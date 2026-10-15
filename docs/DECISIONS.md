@@ -10,7 +10,7 @@ What shipped and when, and how each release affects the funnel numbers, is in
 log). Event names are in `docs/superpowers/specs/2026-08-29-onboarding-event-taxonomy.md`.
 This file keeps only the conclusions.
 
-Last updated: 2026-10-14, later (1.3.1 scope: nothing added beyond build 46; "show the real app before the paywall" dropped; main-paywall monthly A/B, car-face icon/splash, phase-2 lessons and week-1 summary deferred; see "1.3.1 scope" below). Before that 2026-10-14 (A v2 folded into arm A from 1.3.1, user's call; the `app_design` read restarts at 1.3.1). Before that 2026-10-13 (A v2 built behind `isDesignV2()`, not shipped; service explainers drafted, retention, no Learn tab; `app_design` A/B shipped; `exit_offer_plans` ended, the exit offer sells the yearly alone). Before that 2026-10-12: `app_design` A/B built. Before that 2026-10-01: both onboarding tests ended; shorter flow for everyone, OTA `01a0f993`. 10-01 and 10-02 reads done.
+Last updated: 2026-10-15 (store screenshots: the v3 set stays; the v4 and v5 redesigns are not shipped; see "Store screenshots" below). Before that 2026-10-14, later (1.3.1 scope: nothing added beyond build 46; "show the real app before the paywall" dropped; main-paywall monthly A/B, car-face icon/splash, phase-2 lessons and week-1 summary deferred; see "1.3.1 scope" below). Before that 2026-10-14 (A v2 folded into arm A from 1.3.1, user's call; the `app_design` read restarts at 1.3.1). Before that 2026-10-13 (A v2 built behind `isDesignV2()`, not shipped; service explainers drafted, retention, no Learn tab; `app_design` A/B shipped; `exit_offer_plans` ended, the exit offer sells the yearly alone). Before that 2026-10-12: `app_design` A/B built. Before that 2026-10-01: both onboarding tests ended; shorter flow for everyone, OTA `01a0f993`. 10-01 and 10-02 reads done.
 
 ---
 
@@ -58,6 +58,14 @@ Numbers from 09-19 to 09-24, counted per person, with the dev device excluded.
 - **Deferred, no date:** the main-paywall monthly A/B (still not before the `app_design` read), the car-face app icon and native splash, phase-2 personalized lessons (also still gated on the explainer read), the week-1 summary notification.
 
 Deferred means not proposed again until the user brings it back or its existing gate (a read) is met.
+
+## Store screenshots (2026-10-15, user's call)
+
+The App Store page keeps the current dark v3 set (Figma page "App Store Screenshots v3", 16 locales) on 1.3.1 and 1.3.2. The v4 set (real-app renders composed in Figma) and the v5 redesign (HTML compositor, kie.ai garage and road backgrounds) are **not shipped**, in either skin. No Custom Product Pages and no Product Page Optimization test are started. Files stay local and untracked: `store/screenshots-v4/`, `store/screenshots-v5/`, build scripts `store/figma-v4/`, `store/v5/`; research and the CPP/PPO plan in `research/store-pages/`.
+
+*Why:* the user's call. It also keeps the store page fixed while `app_design` runs, so the page is not a second change landing on the installs that read counts.
+
+*Reopen if:* the user brings it back. The light set was meant for a PPO test (dark v3 vs light), which was to wait for the `app_design` read anyway.
 
 ## Live experiments
 

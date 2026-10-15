@@ -724,3 +724,7 @@ document, build the widget before document photos.
 - Reaches 1.3.1 installs only (TestFlight and App Review's copy of 46, which was in review when it went out). Live 1.3.0 (44) predates the explainers and is unaffected.
 - **Funnel effect:** none on onboarding or paywalls. Explainer events (`explainer_opened` and the rest) from 46 before this update came from a blank card; count explainer engagement from this update on.
 
+### 2026-10-15 — store screenshots unchanged (decision, nothing shipped)
+
+- The v3 screenshot set stays on the App Store page for 1.3.1 and 1.3.2. The v4 and v5 redesigns were built and reviewed but are not uploaded; no Custom Product Page or Product Page Optimization test started. See "Store screenshots" in `docs/DECISIONS.md`.
+- **Funnel effect:** none. The page every install arrived through since the v3 set went live is the same page from here on, so store conversion before and after 1.3.1 stays comparable.
