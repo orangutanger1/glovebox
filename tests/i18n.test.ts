@@ -45,6 +45,10 @@ const NUDGE_PREFIXES = NUDGE_KEYS.flatMap((k) => [`system.resume.${k}`, `system.
 const NOTIFICATION_TITLES = [
   "system.notify.title",
   "system.notify.title.named",
+  "system.notify.soon.title",
+  "system.notify.soon.title.named",
+  "system.notify.overdue.title",
+  "system.notify.overdue.title.named",
   ...NUDGE_PREFIXES.flatMap((p) => [`${p}.title`, `${p}.title.named`]),
 ];
 

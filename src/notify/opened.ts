@@ -76,5 +76,12 @@ function describe(request: Notifications.NotificationRequest): Record<string, st
     };
   }
   const serviceType = typeof data.serviceType === "string" ? data.serviceType : null;
-  return { kind: "reminder", service_type: serviceType };
+  // `alert` and the service count arrived with the week-ahead and overdue
+  // reminders; older ones were all on-the-day singles.
+  return {
+    kind: "reminder",
+    service_type: serviceType,
+    alert: typeof data.alert === "string" ? data.alert : "due",
+    services: Array.isArray(data.serviceTypes) ? data.serviceTypes.length : 1,
+  };
 }

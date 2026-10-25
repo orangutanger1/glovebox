@@ -12,6 +12,7 @@ export const checkin: Fragment = {
   "checkin.notify.title": "Time for an odometer check",
   "checkin.notify.title.named": "{name}, time for an odometer check",
   "checkin.notify.body": "{vehicle} · What does the odometer say? One number keeps your reminders on time.",
+  "checkin.notify.body.next": "{vehicle} · Next up: {service}, {date}. What does the odometer say now?",
   "checkin.last": "Last reading, {date}",
   "checkin.field": "Odometer today ({unit})",
   "checkin.why": "Distance-based services, like oil changes, are worked out from this number.",

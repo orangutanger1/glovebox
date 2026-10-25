@@ -1,12 +1,13 @@
 import * as Notifications from "expo-notifications";
 import { SchedulableTriggerInputTypes } from "expo-notifications";
 import { serviceName } from "../schedule/names";
-import { formatDate, t } from "../i18n";
+import { formatDate, formatShortDate, t } from "../i18n";
 import { vehicleSentenceName } from "../format";
-import { tNamed } from "../onboarding";
-import { collectCheckins, collectDocumentAlerts, collectReminders } from "./collect";
+import { isOnboarded, tNamed } from "../onboarding";
+import { collectCheckins, collectDocumentAlerts, collectServiceAlerts, nextDueFor } from "./collect";
 import { documentName } from "../documents/names";
-import { MAX_SCHEDULED, scheduledAt, selectReminders } from "./select";
+import { MAX_SCHEDULED, scheduledAt } from "./select";
+import { groupAlerts, type AlertGroup } from "./plan";
 import { explainPath, hasExplainer } from "../explain";
 import { scheduleOnboardingNudges } from "./resume";
 
@@ -23,6 +24,7 @@ export { MAX_SCHEDULED, selectReminders, type Reminder } from "./select";
 export {
   collectReminders,
   collectCheckins,
+  collectServiceAlerts,
   collectDocumentAlerts,
   nextReminder,
   nextReminders,
@@ -142,7 +144,7 @@ async function rebuild(): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       content: {
         title: tNamed("checkin.notify.title"),
-        body: t("checkin.notify.body", { vehicle: vehicleSentenceName(c.vehicleName) }),
+        body: checkinBody(c.vehicleId, c.vehicleName, new Date(c.at).getTime()),
         data: {
           dueAt: c.at,
           kind: "checkin",
@@ -154,44 +156,89 @@ async function rebuild(): Promise<void> {
   }
 
   const room = Math.max(0, MAX_SCHEDULED - documents.length - checkins.length);
-  for (const reminder of selectReminders(collectReminders(), now, room)) {
+  // While a setup is unfinished the resume nudges own the first week; a
+  // service banner landing among them is the fourth notification in a day.
+  const quietUntil = isOnboarded() ? now : now + 8 * 86400000;
+  const alerts = collectServiceAlerts(now).filter((a) => new Date(a.at).getTime() > quietUntil);
+  for (const group of groupAlerts(alerts).slice(0, room)) {
     await Notifications.scheduleNotificationAsync({
-      content: {
-        // Addressed to the driver by name where the app has one. The name is
-        // baked in at schedule time rather than at delivery time, which is the
-        // only option iOS gives — a pending notification is a fixed string —
-        // and is harmless here: `rescheduleAll` runs on every launch and after
-        // every write, so a name typed today is in every reminder by tomorrow.
-        // The service leads, because it is the payload and the title is the
-        // line iOS truncates: a name, a user-typed vehicle and "Brake
-        // Inspection" ran to seventy-odd characters against the forty iOS
-        // gives, and the word that fell off the end was always the service.
-        // The car moves to the body, which gets two lines and is not competing
-        // with the driver's name for them.
-        title: tNamed("system.notify.title", {
-          service: serviceName(reminder.serviceType),
-        }),
-        body: t("system.notify.body", {
-          vehicle: vehicleSentenceName(reminder.vehicleName),
-          date: formatDate(reminder.lastPerformedAt),
-        }),
-        // iOS keeps a `DATE` trigger only as seconds-from-now, so the due
-        // date itself has to ride along for `reminderStatus` to read back.
-        //
-        // The url opens the service's explainer over the app, so a reminder
-        // for something the owner doesn't recognise answers "what is this?"
-        // on the tap. Services with no card keep opening just the app.
-        data: {
-          dueAt: reminder.dueAt,
-          serviceType: reminder.serviceType,
-          ...(hasExplainer(reminder.serviceType)
-            ? { url: explainPath(reminder.serviceType, "notification", reminder.vehicleId) }
-            : {}),
-        },
-      },
-      trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(reminder.dueAt) },
+      content: serviceContent(group),
+      trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(group.at) },
     });
   }
+}
+
+/**
+ * The banner for one car's reminders on one day.
+ *
+ * Addressed to the driver by name where the app has one. The name is baked in
+ * at schedule time rather than at delivery time, which is the only option iOS
+ * gives — a pending notification is a fixed string — and is harmless here:
+ * `rescheduleAll` runs on every launch and after every write, so a name typed
+ * today is in every reminder by tomorrow. The service leads, because it is the
+ * payload and the title is the line iOS truncates; the car is in the body.
+ *
+ * A single service opens its explainer, so a reminder for something the owner
+ * doesn't recognise answers "what is this?" on the tap. A group opens the car.
+ */
+function serviceContent(group: AlertGroup): Notifications.NotificationContentInput {
+  const vehicle = vehicleSentenceName(group.vehicleName);
+  const first = group.alerts[0];
+  const date = formatShortDate(first.dueAt);
+  // iOS keeps a `DATE` trigger only as seconds-from-now, so the firing time
+  // has to ride along for `reminderStatus` to read back.
+  const data = {
+    dueAt: group.at,
+    alert: group.kind,
+    serviceTypes: group.alerts.map((a) => a.serviceType),
+  };
+  if (group.alerts.length === 1) {
+    const service = serviceName(first.serviceType);
+    return {
+      title:
+        group.kind === "soon"
+          ? tNamed("system.notify.soon.title", { service })
+          : tNamed("system.notify.overdue.title", { service }),
+      body: t(group.kind === "soon" ? "system.notify.soon.body" : "system.notify.overdue.body", {
+        vehicle,
+        due: date,
+        date: formatDate(first.lastPerformedAt),
+      }),
+      data: {
+        ...data,
+        serviceType: first.serviceType,
+        ...(hasExplainer(first.serviceType)
+          ? { url: explainPath(first.serviceType, "notification", first.vehicleId) }
+          : {}),
+      },
+    };
+  }
+  const count = group.alerts.length;
+  return {
+    title:
+      group.kind === "soon"
+        ? tNamed("system.notify.group.soon.title", { count })
+        : tNamed("system.notify.group.overdue.title", { count }),
+    body: t("system.notify.group.body", {
+      vehicle,
+      services: group.alerts.map((a) => serviceName(a.serviceType)).join(", "),
+    }),
+    data: { ...data, url: `/vehicle/${group.vehicleId}` },
+  };
+}
+
+/** The check-in leads with what is coming up, which is the reason to answer
+ *  it; the plain ask is for a car with nothing dated ahead. */
+function checkinBody(vehicleId: string, vehicleName: string, at: number): string {
+  const vehicle = vehicleSentenceName(vehicleName);
+  const next = nextDueFor(vehicleId, at);
+  return next
+    ? t("checkin.notify.body.next", {
+        vehicle,
+        service: serviceName(next.serviceType),
+        date: formatShortDate(next.dueAt),
+      })
+    : t("checkin.notify.body", { vehicle });
 }
 
 /**

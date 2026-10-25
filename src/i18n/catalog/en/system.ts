@@ -14,6 +14,19 @@ export const system: Fragment = {
   "system.notify.title": "{service} is due",
   "system.notify.title.named": "{name}, your {service} is due",
   "system.notify.body": "{vehicle} · Last done {date}.",
+  // The week-ahead heads-up and the overdue run (src/notify/plan.ts). Group
+  // titles are for two or more services on one car on one day.
+  "system.notify.soon.title": "{service} due soon",
+  "system.notify.soon.title.named": "{name}, your {service} is due soon",
+  "system.notify.soon.body": "{vehicle} · Due {due}. Last done {date}.",
+  "system.notify.overdue.title": "{service} is overdue",
+  "system.notify.overdue.title.named": "{name}, your {service} is overdue",
+  "system.notify.overdue.body": "{vehicle} · Last done {date}. Log it once it's done and the clock resets.",
+  "system.notify.group.soon.title": { one: "{count} service due soon", other: "{count} services due soon" },
+  "system.notify.group.soon.title.named": { one: "{name}, {count} service due soon", other: "{name}, {count} services due soon" },
+  "system.notify.group.overdue.title": { one: "{count} service overdue", other: "{count} services overdue" },
+  "system.notify.group.overdue.title.named": { one: "{name}, {count} service overdue", other: "{name}, {count} services overdue" },
+  "system.notify.group.body": "{vehicle} · {services}.",
   // The seven nudges an unfinished onboarding gets: one hour, three hours, a
   // day, three days, a week, three weeks and a month after the user walked
   // away. Two sets — this one for a run that stopped inside the quiz, the
