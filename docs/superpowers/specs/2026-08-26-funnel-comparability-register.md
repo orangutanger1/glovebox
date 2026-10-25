@@ -728,3 +728,10 @@ document, build the widget before document photos.
 
 - The v3 screenshot set stays on the App Store page for 1.3.1 and 1.3.2. The v4 and v5 redesigns were built and reviewed but are not uploaded; no Custom Product Page or Product Page Optimization test started. See "Store screenshots" in `docs/DECISIONS.md`.
 - **Funnel effect:** none. The page every install arrived through since the v3 set went live is the same page from here on, so store conversion before and after 1.3.1 stays comparable.
+
+### 2026-10-25 — OTA `01a174e3` (runtime 1.3.1, production): service reminders reworked (commit 71caee8)
+
+- Service reminders fire 7 days before the due date (was: on the day). Overdue services get up to 3 reminders a month apart (was: none; a back-dated catch-up answer now gets its first the next morning). Distance due points are dated at the quiz's stated rate and the earlier date wins. One car's same-day reminders share a banner that opens the car. The check-in body leads with the next due service. No service banner in an unfinished setup's first 8 days. Both arms.
+- `notification_opened` for reminders gains `alert` (`soon` / `overdue`) and `services` (count). Reminders scheduled before this update report `alert: "due"` when tapped.
+- Reaches 1.3.1 installs only, once each has launched on this update (the queue rebuilds on launch). 1.3.0 installs keep the old rule.
+- **Funnel effect:** none on onboarding or paywalls (the onboarding preview banner is unchanged). Reminder opens, post-open `service_logged` and buyers' return rates change from this update on: compare buyers on `ota_update_id like '01a174%'` against earlier 1.3.1 buyers, never pooled.
