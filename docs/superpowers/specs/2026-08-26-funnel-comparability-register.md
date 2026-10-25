@@ -735,3 +735,8 @@ document, build the widget before document photos.
 - `notification_opened` for reminders gains `alert` (`soon` / `overdue`) and `services` (count). Reminders scheduled before this update report `alert: "due"` when tapped.
 - Reaches 1.3.1 installs only, once each has launched on this update (the queue rebuilds on launch). 1.3.0 installs keep the old rule.
 - **Funnel effect:** none on onboarding or paywalls (the onboarding preview banner is unchanged). Reminder opens, post-open `service_logged` and buyers' return rates change from this update on: compare buyers on `ota_update_id like '01a174%'` against earlier 1.3.1 buyers, never pooled.
+
+### 2026-10-25 — OTA `01a1751b` (runtime 1.3.1, production): paywall privacy link (commit 2bb9f4c)
+
+- The paywall's Privacy link opens `wrenchyapp.com/privacy/` instead of a revision-pinned gist that still said "Glovebox" and "no analytics SDK". Both arms, both paywalls.
+- **Funnel effect:** none. Same link, same place, same label; only the page it opens changed.
