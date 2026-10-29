@@ -21,7 +21,7 @@ import { restore, isPro, presentPaywall, presentCustomerCenter } from "../src/pu
 import { useIsPro } from "../src/purchases/useIsPro";
 import { requestPermission, rescheduleAll, reminderStatus, type ReminderStatus } from "../src/notify";
 import { resetOnboarding } from "../src/onboarding";
-import { recordReviewEvent, maybeRequestReview } from "../src/review";
+import { recordReviewEvent } from "../src/review";
 import { track } from "../src/analytics";
 
 export default function Settings() {
@@ -102,11 +102,7 @@ export default function Settings() {
     try {
       await exportAndShare();
       track("data_exported", { outcome: "shared" });
-      // Someone who just pulled their whole history out has proved the
-      // durability promise to themselves. That is the app at its most
-      // convincing, so it counts as much as logging a service.
       recordReviewEvent("export");
-      setTimeout(() => void maybeRequestReview(), 1200);
     } catch {
       track("data_exported", { outcome: "failed" });
       setMsg(t("settings.export.error"));

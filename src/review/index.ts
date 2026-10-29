@@ -1,21 +1,22 @@
 import { track } from "../analytics";
 import { getDb } from "../db/client";
 import { getState, setState } from "../db/state";
+import { Linking } from "react-native";
 import {
-  shouldRequestReview,
+  canAsk,
   shouldRequestFirstActionReview,
   shouldRequestOnboardingReview,
-  shouldRequestOpenReview,
   spentAsks,
   REVIEW_LAST_ASKED_KEY,
   REVIEW_ASK_COUNT_KEY,
   REVIEW_FIRST_ACTION_KEY,
   REVIEW_ONBOARDING_KEY,
-  REVIEW_OPEN_COUNT_KEY,
-  OPEN_ASK_DELAY_MS,
   type ReviewEvent,
   type ReviewEventKind,
 } from "./state";
+
+/** The App Store's own review page for Wrenchy, with the compose sheet open. */
+export const WRITE_REVIEW_URL = "https://apps.apple.com/app/id6797103341?action=write-review";
 
 /**
  * Loaded on use, never at import.
@@ -39,7 +40,8 @@ function loadStoreReview(): typeof import("expo-store-review") {
 }
 
 /**
- * Notes something the user did that suggests the app is working for them.
+ * Notes something the user did. Only `purchase` decides anything now (it gates
+ * the first-record ask); the rest are kept for when a score comes back.
  *
  * Cheap and silent by design: this sits on the success path of the core
  * actions, so it must never be the reason logging a service fails.
@@ -56,10 +58,9 @@ export function recordReviewEvent(kind: ReviewEventKind): void {
 }
 
 /**
- * Only the window that can still matter. Every half-life in EVENT_WEIGHTS is
- * two weeks or less, so anything older than 30 days contributes less than a
- * thousandth of a point — reading it costs more than it is worth, and the rows
- * are pruned on the same boundary to stop the table growing forever.
+ * Only the window that can still matter: the first-record ask wants a purchase
+ * from the last month, and the rows are pruned on the same boundary to stop
+ * the table growing forever.
  */
 const RELEVANT_DAYS = 30;
 
@@ -72,34 +73,8 @@ function recentEvents(): ReviewEvent[] {
 }
 
 /**
- * Asks iOS for the rating prompt, if the user has earned being asked.
- *
- * Call this after a completed action. Onboarding has its own ask
- * (`requestReviewInOnboarding`); App Store Review Guideline 5.6.3 rejects
- * soliciting reviews before the user has meaningfully used the app.
- *
- * Fire and forget. `requestReview` resolves when the request reaches StoreKit,
- * not when the user acts on it, and iOS may draw nothing at all: the annual
- * count is spent, ratings are disabled on the device, or it is a TestFlight
- * build. None of that is observable, so the ask is recorded either way — the
- * alternative is retrying against a system that has already declined, which
- * spends every good moment on a prompt no one sees.
- */
-export async function maybeRequestReview(): Promise<void> {
-  try {
-    const state = readState();
-    const now = new Date();
-    if (!shouldRequestReview(state, now)) return;
-    await ask(state, now, "happiness");
-  } catch {
-    // A rating prompt is the least important thing on screen. It never breaks
-    // the flow it hangs off.
-  }
-}
-
-/**
- * The ask after a saved service or fill-up: the subscriber's one extra ask on
- * their first saved record, otherwise the happiness engine's.
+ * The ask after a saved service or fill-up: the subscriber's one ask on their
+ * first saved record.
  *
  * The extra ask used to fire on the subscriber's first *tap* on the car
  * screen, which is seconds after the receipt. On 2026-09-24 a buyer was asked
@@ -123,41 +98,9 @@ export async function requestReviewAfterLog(): Promise<void> {
     if (shouldRequestFirstActionReview(state, now)) {
       setState(REVIEW_FIRST_ACTION_KEY, now.toISOString());
       await ask(state, now, "first_log");
-      return;
     }
-    if (shouldRequestReview(state, now)) await ask(state, now, "happiness");
   } catch {
     // Never the reason a save looks like it failed.
-  }
-}
-
-/**
- * Counts this launch and, if it is the third, fifth or tenth, asks for the
- * rating after OPEN_ASK_DELAY_MS. Call once per launch, from boot. The ask
- * waits for `onboarded`: a launch still inside onboarding is counted but
- * never asks, since the screen under it is a quiz.
- */
-export function recordLaunchAndMaybeAsk(onboarded: boolean): void {
-  try {
-    const previous = Number(getState(REVIEW_OPEN_COUNT_KEY) ?? "0");
-    const openCount = (Number.isFinite(previous) ? previous : 0) + 1;
-    setState(REVIEW_OPEN_COUNT_KEY, String(openCount));
-    recordReviewEvent("app_open");
-    if (!onboarded) return;
-    setTimeout(() => {
-      void (async () => {
-        try {
-          const state = { ...readState(), openCount };
-          const now = new Date();
-          if (!shouldRequestOpenReview(state, now)) return;
-          await ask(state, now, "launch", { open_count: openCount });
-        } catch {
-          // Never the reason a launch goes wrong.
-        }
-      })();
-    }, OPEN_ASK_DELAY_MS);
-  } catch {
-    // Same as above.
   }
 }
 
@@ -187,8 +130,9 @@ function readState(): { events: ReviewEvent[]; lastAskedAt: string | null; askCo
   };
 }
 
-/** Which rule decided to ask. Sent with every `review_prompt`. */
-type ReviewTrigger = "onboarding" | "launch" | "first_log" | "happiness";
+/** Which rule decided to ask. Sent with every `review_prompt`. ("launch" and
+ *  "happiness" are retired; older events still carry them.) */
+type ReviewTrigger = "onboarding" | "first_log" | "rate_screen";
 
 /**
  * Spends one of the year's asks and hands the prompt to StoreKit.
@@ -204,8 +148,8 @@ async function ask(
   state: { lastAskedAt: string | null; askCount: number },
   now: Date,
   trigger: ReviewTrigger,
-  extra?: Record<string, number>
-): Promise<void> {
+  extra?: Record<string, string | number>
+): Promise<"requested" | "no_action"> {
   const askNumber = spentAsks(state, now) + 1;
   const report = (outcome: "requested" | "no_action" | "failed") =>
     track("review_prompt", { trigger, outcome, ask_number: askNumber, ...extra });
@@ -213,7 +157,7 @@ async function ask(
     const StoreReview = loadStoreReview();
     if (!(await StoreReview.hasAction())) {
       report("no_action");
-      return;
+      return "no_action";
     }
 
     setState(REVIEW_LAST_ASKED_KEY, now.toISOString());
@@ -221,8 +165,43 @@ async function ask(
     setState(REVIEW_ASK_COUNT_KEY, String(askNumber));
     await StoreReview.requestReview();
     report("requested");
+    return "requested";
   } catch (error) {
     report("failed");
     throw error;
+  }
+}
+
+/**
+ * The rate screen's Rate button: the in-app sheet while the year's budget
+ * lasts, the App Store's review page once it is spent.
+ *
+ * The tap is the user asking to rate, so something must happen. iOS draws
+ * nothing for a fourth ask in a year and says nothing about it, which on a
+ * button the user just pressed reads as broken. Past the budget, or if
+ * StoreKit cannot show a prompt or throws, the review page in the App Store
+ * opens instead. Returns which one it used.
+ */
+export async function rateFromScreen(release: string): Promise<"sheet" | "store"> {
+  try {
+    const state = readState();
+    const now = new Date();
+    if (canAsk(state, now)) {
+      const outcome = await ask(state, now, "rate_screen", { release });
+      if (outcome === "requested") return "sheet";
+    }
+  } catch {
+    // Fall through to the store page.
+  }
+  await openWriteReview();
+  return "store";
+}
+
+/** The App Store's write-a-review page. Never throws. */
+export async function openWriteReview(): Promise<void> {
+  try {
+    await Linking.openURL(WRITE_REVIEW_URL);
+  } catch {
+    // No handler, nothing to do.
   }
 }

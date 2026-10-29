@@ -21,6 +21,7 @@ const COUNTS = [0, 1, 2, 3, 5, 11, 21, 1.5];
  *  arithmetic on them, already-formatted strings where the app formats first. */
 const SAMPLES: Record<string, string | number> = {
   count: 3,
+  rating: "4.7",
   total: 12,
   logged: 4,
   soon: 2,

@@ -26,7 +26,7 @@ import { isOnboarded, getOnboardingStep } from "../src/onboarding";
 import { assignExperiments } from "../src/experiments";
 import { isLocked, resolveGrandfathered } from "../src/paywall";
 import { resumeRoute } from "../src/onboarding/flow";
-import { recordLaunchAndMaybeAsk } from "../src/review";
+import { getDueRelease } from "../src/whatsnew";
 import { recordOpen, getWinbackShownAt } from "../src/winback";
 import { shouldOfferWinback } from "../src/winback/state";
 import { openFeedback } from "../src/feedback";
@@ -259,10 +259,6 @@ export default function RootLayout() {
 
     const onboarded = isOnboarded();
 
-    // Counts the launch (a weak happiness signal too) and, on the third,
-    // fifth and tenth, asks for a rating ten seconds in.
-    boot("review", () => recordLaunchAndMaybeAsk(onboarded));
-
     // The coin is tossed once, for a fresh install only, for every registered
     // experiment (none since 2026-10-01). An install already mid-flow or
     // finished reports "unassigned". `boot` swallows a throw, and an install
@@ -292,6 +288,10 @@ export default function RootLayout() {
       router.replace(`/onboarding/${step}` as Parameters<typeof router.replace>[0]);
       return;
     }
+
+    // A major release this install predates. Read now, routed below once the
+    // wall has had its say. A throw is no release: the launch goes on.
+    const whatsNew = boot("whatsnew", getDueRelease) ?? null;
 
     // Both answers are network-bound, so the garage renders first and the
     // win-back replaces it a beat later if it applies. Blocking the launch on
@@ -335,6 +335,13 @@ export default function RootLayout() {
         // win-back would replace it with a screen the user did not ask for,
         // and its cooldown would then swallow the one chance to show it.
         if (QuickActions.initial || openedFromNotification.current) return;
+
+        // "What's new" (and the rate screen after it) before the win-back:
+        // one launch interruption at most, and news beats an offer.
+        if (whatsNew) {
+          router.replace(`/whatsnew?release=${encodeURIComponent(whatsNew.id)}`);
+          return;
+        }
 
         const due = shouldOfferWinback({
           lastOpenAt: previousOpen,
@@ -523,6 +530,8 @@ function Chrome({
             of `trial` nothing at all — it is a native paywall on a blank
             housing, not a page. */}
         <Stack.Screen name="winback" options={{ headerShown: false }} />
+        <Stack.Screen name="whatsnew" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="rate" options={{ headerShown: false, gestureEnabled: false }} />
         {/* Every feature gate awaits this route through `openPaywall`; a full
             screen modal reads as the sheet it replaced, without the header
             or swipe-back a normal push would add. */}

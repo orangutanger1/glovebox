@@ -26,6 +26,7 @@ import { system } from "./system";
 import { unit } from "./unit";
 import { vehicle } from "./vehicle";
 import { vehicleForms } from "./vehicleForms";
+import { whatsnew } from "./whatsnew";
 
 /**
  * The English catalog: every string the app can put on the glass, assembled from
@@ -69,6 +70,7 @@ export const FRAGMENTS: Record<string, Fragment> = {
   unit,
   vehicle,
   vehicleForms,
+  whatsnew,
 };
 
 export const en: Record<string, Entry> = Object.assign({}, ...Object.values(FRAGMENTS)) as Record<
