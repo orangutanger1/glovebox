@@ -86,6 +86,14 @@ The App Store page keeps the current dark v3 set (Figma page "App Store Screensh
 
 *Reopen if:* the user brings it back. The light set was meant for a PPO test (dark v3 vs light), which was to wait for the `app_design` read anyway.
 
+### iOS 27 header and search results assets (2026-10-28/29, user's call; not placed)
+
+- **Header still** (3840×1646, v3 dark, "Never Miss an Oil Change" + overdue card): 11 images in the Asset Library (`store/creative/assets.json`; en-GB/AU/CA use en-US, es-MX es-ES, fr-CA fr-FR). Submitted for review on their own 2026-10-29 (submission `5133052c`).
+- **Header animation** (user asked for "a slight hover animation, the occasional gleam"): the same frame as the still, a 10 s seamless loop at 30 fps, no audio. The card floats ±14 px on a 5 s period, one soft gleam crosses the card (2.6–3.8 s) and one crosses the red headline line (7.0–8.1 s), and the pill and glows breathe. 10 s because the API's header video spec is 10–30 s (the help page says 5). Preview frame = first frame (= the still). `store/creative/header_anim.py`, ids in `header_video_assets.json`. When placing, `submit.py place` prefers the video once it is approved.
+- **Search results** (3840×2560, still): headline left; a "2016 Honda Civic" card on the right with oil change overdue (red), tire rotation soon (amber) and brake inspection on track (green). Service and badge words come from the app catalog. en-GB/AU say "Tyre". `store/creative/search.py`, ids in `search_assets.json`. It shows in place of the three screenshots in iOS 27 search, so it is a candidate for a PPO treatment rather than a straight swap.
+- **Units:** every locale says "743 mi", the same as the live v3 screenshots.
+- **Placement:** needs an editable version (1.3.2) or a PPO treatment. Nothing is live, and the store page stays fixed until the `app_design` read. Log any placement in the funnel register.
+
 ## Website and AI search (2026-10-19, user's call)
 
 Wrenchy gets a website at **`wrenchyapp.com`** (live since 10-19; repo `~/wrenchyapp-site`, Cloudflare Workers static assets), for search and AI answers (ChatGPT doesn't name Wrenchy for "best car maintenance apps"; it has no site, and a repair-shop product called Wrenchy owns the name online). Plan: `docs/marketing/website-plan.md`.
