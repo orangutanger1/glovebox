@@ -1,0 +1,57 @@
+{
+ "cohort": 1065,
+ "train": 438,
+ "test": 627,
+ "replay": {
+  "test_observed_paid_rate": 0.027777777777777776,
+  "train_chain_predicted": 0.029357798165137613,
+  "sim_interval_95": [
+   0.013285024154589372,
+   0.050724637681159424
+  ]
+ },
+ "chain": {
+  "p1_week_headline": {
+   "n": 370,
+   "observed_paid": 0.02972972972972973,
+   "chain_paid": 0.029729729729729735
+  },
+  "p2_year_headline": {
+   "n": 370,
+   "observed_paid": 0.024324324324324326,
+   "chain_paid": 0.024324324324324326
+  },
+  "p4_short_flow": {
+   "n": 416,
+   "observed_paid": 0.021634615384615384,
+   "chain_paid": 0.021634615384615384
+  },
+  "p5_app_design": {
+   "n": 217,
+   "observed_paid": 0.04608294930875576,
+   "chain_paid": 0.046082949308755755
+  },
+  "TRAIN": {
+   "n": 545,
+   "observed_paid": 0.029357798165137616,
+   "chain_paid": 0.029357798165137613
+  },
+  "TEST": {
+   "n": 828,
+   "observed_paid": 0.027777777777777776,
+   "chain_paid": 0.027777777777777776
+  }
+ }
+}
+Traceback (most recent call last):
+  File "/home/myen/glovebox/research/retention/scripts/analyze.py", line 416, in <module>
+    main()
+  File "/home/myen/glovebox/research/retention/scripts/analyze.py", line 407, in main
+    print(SC[["outcome", "feature", "n_with", "rate_with", "rate_without", "mh_rd", "p", "q_bh", "passes_train", "survives"]].head(25).to_string())
+  File "/home/myen/.local/lib/python3.10/site-packages/pandas/core/frame.py", line 4108, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/home/myen/.local/lib/python3.10/site-packages/pandas/core/indexes/base.py", line 6200, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/myen/.local/lib/python3.10/site-packages/pandas/core/indexes/base.py", line 6252, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['survives'] not in index"

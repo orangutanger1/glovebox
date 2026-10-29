@@ -319,8 +319,27 @@ describe("buy", () => {
     // mount effect on `/subscribed` — a screen a restore reaches too — and the
     // funnel counted seven subscribers against a ledger showing two.
     expect(mockTrack.mock.calls.filter((c) => c[0] === "subscription_success")).toEqual([
-      ["subscription_success", { offering: "current", plan: "$rc_annual", pro: true }],
+      ["subscription_success", { offering: "current", plan: "$rc_annual", pro: true, sandbox: null }],
     ]);
+  });
+
+  test.each([
+    [true, true],
+    [false, false],
+  ] as const)("the sale says whether StoreKit's sandbox made it (isSandbox %s)", async (isSandbox, sandbox) => {
+    // App Review and TestFlight purchases are sandbox receipts. RevenueCat keeps
+    // them out of production; the funnel has to be able to as well.
+    const [year] = (await loadPlans("default", "en-US"))!;
+    const info = { entitlements: { active: { pro: { isSandbox } }, all: { pro: { isSandbox } } }, activeSubscriptions: [] };
+    purchasePackage.mockResolvedValueOnce({ customerInfo: info, productIdentifier: "pro_annual" });
+    getCustomerInfo.mockResolvedValueOnce(info);
+    await buy(year, "default");
+    expect(mockTrack).toHaveBeenCalledWith("subscription_success", {
+      offering: "current",
+      plan: "$rc_annual",
+      pro: true,
+      sandbox,
+    });
   });
 
   test("a purchase the entitlement does not reflect is still a purchase, and reported", async () => {
@@ -335,6 +354,7 @@ describe("buy", () => {
       offering: "current",
       plan: "$rc_annual",
       pro: false,
+      sandbox: null,
     });
   });
 

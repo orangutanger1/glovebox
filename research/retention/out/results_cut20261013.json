@@ -1,0 +1,2663 @@
+{
+ "cutoff": "2026-10-13",
+ "cohort": 1065,
+ "train": 839,
+ "test": 226,
+ "periods": {
+  "p4_short_flow": 416,
+  "p1_week_headline": 370,
+  "p2_year_headline": 370,
+  "p5_app_design": 217
+ },
+ "replay": {
+  "test_observed_paid_rate": 0.0436241610738255,
+  "train_chain_predicted": 0.02418604651162791,
+  "sim_interval_95": [
+   0.006711409395973154,
+   0.0436241610738255
+  ]
+ },
+ "step_rates": {
+  "install->onboarding": {
+   "p1_week_headline": 1.0,
+   "p2_year_headline": 1.0,
+   "p4_short_flow": 1.0,
+   "p5_app_design": 1.0,
+   "TRAIN": 1.0,
+   "TEST": 1.0
+  },
+  "onboarding->main_paywall": {
+   "p1_week_headline": 0.803,
+   "p2_year_headline": 0.786,
+   "p4_short_flow": 0.755,
+   "p5_app_design": 0.737,
+   "TRAIN": 0.779,
+   "TEST": 0.755
+  },
+  "main_paywall->main_tap": {
+   "p1_week_headline": 0.037,
+   "p2_year_headline": 0.052,
+   "p4_short_flow": 0.073,
+   "p5_app_design": 0.093,
+   "TRAIN": 0.051,
+   "TEST": 0.093
+  },
+  "main_tap->paid": {
+   "p1_week_headline": 0.435,
+   "p2_year_headline": 0.129,
+   "p4_short_flow": 0.194,
+   "p5_app_design": 0.25,
+   "TRAIN": 0.225,
+   "TEST": 0.267
+  },
+  "main_paywall->exit_offer": {
+   "p1_week_headline": 0.634,
+   "p2_year_headline": 0.639,
+   "p4_short_flow": 0.667,
+   "p5_app_design": 0.578,
+   "TRAIN": 0.646,
+   "TEST": 0.602
+  },
+  "exit_offer->offer_tap": {
+   "p1_week_headline": 0.259,
+   "p2_year_headline": 0.164,
+   "p4_short_flow": 0.191,
+   "p5_app_design": 0.192,
+   "TRAIN": 0.201,
+   "TEST": 0.205
+  },
+  "offer_tap->paid": {
+   "p1_week_headline": 0.02,
+   "p2_year_headline": 0.135,
+   "p4_short_flow": 0.021,
+   "p5_app_design": 0.19,
+   "TRAIN": 0.057,
+   "TEST": 0.121
+  }
+ },
+ "step_counts": {
+  "p1_week_headline": {
+   "install->onboarding": [
+    370,
+    370
+   ],
+   "onboarding->main_paywall": [
+    297,
+    370
+   ],
+   "main_paywall->main_tap": [
+    11,
+    298
+   ],
+   "main_tap->paid": [
+    10,
+    23
+   ],
+   "main_paywall->exit_offer": [
+    189,
+    298
+   ],
+   "exit_offer->offer_tap": [
+    50,
+    193
+   ],
+   "offer_tap->paid": [
+    1,
+    51
+   ]
+  },
+  "p2_year_headline": {
+   "install->onboarding": [
+    370,
+    370
+   ],
+   "onboarding->main_paywall": [
+    291,
+    370
+   ],
+   "main_paywall->main_tap": [
+    15,
+    291
+   ],
+   "main_tap->paid": [
+    4,
+    31
+   ],
+   "main_paywall->exit_offer": [
+    186,
+    291
+   ],
+   "exit_offer->offer_tap": [
+    32,
+    195
+   ],
+   "offer_tap->paid": [
+    5,
+    37
+   ]
+  },
+  "p4_short_flow": {
+   "install->onboarding": [
+    416,
+    416
+   ],
+   "onboarding->main_paywall": [
+    314,
+    416
+   ],
+   "main_paywall->main_tap": [
+    23,
+    315
+   ],
+   "main_tap->paid": [
+    7,
+    36
+   ],
+   "main_paywall->exit_offer": [
+    210,
+    315
+   ],
+   "exit_offer->offer_tap": [
+    42,
+    220
+   ],
+   "offer_tap->paid": [
+    1,
+    47
+   ]
+  },
+  "p5_app_design": {
+   "install->onboarding": [
+    217,
+    217
+   ],
+   "onboarding->main_paywall": [
+    160,
+    217
+   ],
+   "main_paywall->main_tap": [
+    15,
+    161
+   ],
+   "main_tap->paid": [
+    5,
+    20
+   ],
+   "main_paywall->exit_offer": [
+    93,
+    161
+   ],
+   "exit_offer->offer_tap": [
+    19,
+    99
+   ],
+   "offer_tap->paid": [
+    4,
+    21
+   ]
+  },
+  "TRAIN": {
+   "install->onboarding": [
+    1075,
+    1075
+   ],
+   "onboarding->main_paywall": [
+    837,
+    1075
+   ],
+   "main_paywall->main_tap": [
+    43,
+    839
+   ],
+   "main_tap->paid": [
+    18,
+    80
+   ],
+   "main_paywall->exit_offer": [
+    542,
+    839
+   ],
+   "exit_offer->offer_tap": [
+    113,
+    561
+   ],
+   "offer_tap->paid": [
+    7,
+    123
+   ]
+  },
+  "TEST": {
+   "install->onboarding": [
+    298,
+    298
+   ],
+   "onboarding->main_paywall": [
+    225,
+    298
+   ],
+   "main_paywall->main_tap": [
+    21,
+    226
+   ],
+   "main_tap->paid": [
+    8,
+    30
+   ],
+   "main_paywall->exit_offer": [
+    136,
+    226
+   ],
+   "exit_offer->offer_tap": [
+    30,
+    146
+   ],
+   "offer_tap->paid": [
+    4,
+    33
+   ]
+  }
+ },
+ "chain": {
+  "p1_week_headline": {
+   "n": 370,
+   "observed_paid": 0.02972972972972973,
+   "chain_paid": 0.029729729729729735
+  },
+  "p2_year_headline": {
+   "n": 370,
+   "observed_paid": 0.024324324324324326,
+   "chain_paid": 0.024324324324324326
+  },
+  "p4_short_flow": {
+   "n": 416,
+   "observed_paid": 0.021634615384615384,
+   "chain_paid": 0.021634615384615384
+  },
+  "p5_app_design": {
+   "n": 217,
+   "observed_paid": 0.04608294930875576,
+   "chain_paid": 0.046082949308755755
+  },
+  "TRAIN": {
+   "n": 1075,
+   "observed_paid": 0.024186046511627906,
+   "chain_paid": 0.02418604651162791
+  },
+  "TEST": {
+   "n": 298,
+   "observed_paid": 0.0436241610738255,
+   "chain_paid": 0.04362416107382551
+  }
+ },
+ "dwell": {
+  "current": {
+   "paywall_closed": [
+    6.38125,
+    8.819500000000001,
+    14.537749999999999
+   ],
+   "paywall_purchase_started": [
+    9.65675,
+    18.8235,
+    29.98625
+   ],
+   "n": {
+    "paywall_closed": 680,
+    "paywall_purchase_started": 64
+   }
+  },
+  "discount": {
+   "paywall_closed": null,
+   "paywall_purchase_started": [
+    9.34075,
+    16.3115,
+    29.125
+   ],
+   "n": {
+    "paywall_closed": 0,
+    "paywall_purchase_started": 156
+   }
+  }
+ },
+ "funnel_cohort": 1373,
+ "screen": [
+  {
+   "feature": "worry_upsell",
+   "n_with": 114,
+   "rate_with": 0.3333333333333333,
+   "rate_without": 0.18620689655172415,
+   "mh_rd": 0.14724241455733678,
+   "p": 0.0005084343385171165,
+   "q_bh": 0.019828939202167543,
+   "p_holm": 0.019828939202167543,
+   "outcome": "tap",
+   "passes_train": true,
+   "ci_train": [
+    0.05861922309220964,
+    0.24288857396039265
+   ],
+   "rd_test": 0.10223929660054588,
+   "p_test": 0.2858855164827606,
+   "ci_test": [
+    -0.06213015285400786,
+    0.2804538848724748
+   ],
+   "n_with_test": 34.0,
+   "rate_with_test": 0.3235294117647059,
+   "rate_without_test": 0.21875,
+   "survives": false
+  },
+  {
+   "feature": "last_oil",
+   "n_with": 520,
+   "rate_with": 0.17307692307692307,
+   "rate_without": 0.2601880877742947,
+   "mh_rd": -0.08600185336845068,
+   "p": 0.003832176426307697,
+   "q_bh": 0.07472744031300009,
+   "p_holm": 0.14562270419969248,
+   "outcome": "tap",
+   "passes_train": true,
+   "ci_train": [
+    -0.1461279294782602,
+    -0.029935034829859777
+   ],
+   "rd_test": 0.0730907899049492,
+   "p_test": 0.27144956749317667,
+   "ci_test": [
+    -0.042153533002792024,
+    0.1790529828599798
+   ],
+   "n_with_test": 136.0,
+   "rate_with_test": 0.2647058823529412,
+   "rate_without_test": 0.18888888888888888,
+   "survives": false
+  },
+  {
+   "feature": "track_nothing",
+   "n_with": 197,
+   "rate_with": 0.27411167512690354,
+   "rate_without": 0.1853582554517134,
+   "mh_rd": 0.08931403502068365,
+   "p": 0.00912788927853129,
+   "q_bh": 0.11866256062090678,
+   "p_holm": 0.3377319033056577,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "last_other",
+   "n_with": 148,
+   "rate_with": 0.28378378378378377,
+   "rate_without": 0.18958031837916064,
+   "mh_rd": 0.09197813695766083,
+   "p": 0.017489384463361086,
+   "q_bh": 0.1705214985177706,
+   "p_holm": 0.6296178406809991,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "model_given",
+   "n_with": 797,
+   "rate_with": 0.19949811794228356,
+   "rate_without": 0.3333333333333333,
+   "mh_rd": -0.13461737674201593,
+   "p": 0.05681950127873469,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worries_3plus",
+   "n_with": 237,
+   "rate_with": 0.2489451476793249,
+   "rate_without": 0.1893687707641196,
+   "mh_rd": 0.05980796499247984,
+   "p": 0.06730432857222943,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_6mo",
+   "n_with": 57,
+   "rate_with": 0.10526315789473684,
+   "rate_without": 0.21355498721227623,
+   "mh_rd": -0.10850214154359696,
+   "p": 0.07501976273275254,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_bills",
+   "n_with": 501,
+   "rate_with": 0.2275449101796407,
+   "rate_without": 0.17455621301775148,
+   "mh_rd": 0.0529104599504203,
+   "p": 0.07703427172365225,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_receipts",
+   "n_with": 146,
+   "rate_with": 0.1506849315068493,
+   "rate_without": 0.2178932178932179,
+   "mh_rd": -0.06852380270586478,
+   "p": 0.08168190845838172,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_now",
+   "n_with": 244,
+   "rate_with": 0.2459016393442623,
+   "rate_without": 0.1899159663865546,
+   "mh_rd": 0.05541784817964424,
+   "p": 0.08917101471717948,
+   "q_bh": 0.347766957397,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "notif_granted",
+   "n_with": 739,
+   "rate_with": 0.21515561569688768,
+   "rate_without": 0.14,
+   "mh_rd": 0.07378941442531628,
+   "p": 0.11422030533882752,
+   "q_bh": 0.3615072352319889,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_1mo",
+   "n_with": 244,
+   "rate_with": 0.24180327868852458,
+   "rate_without": 0.1915966386554622,
+   "mh_rd": 0.05027174556654877,
+   "p": 0.1244999056628752,
+   "q_bh": 0.3615072352319889,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "notif_denied",
+   "n_with": 99,
+   "rate_with": 0.1414141414141414,
+   "rate_without": 0.21486486486486486,
+   "mh_rd": -0.07199699084615147,
+   "p": 0.1259323705311492,
+   "q_bh": 0.3615072352319889,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_3mo",
+   "n_with": 137,
+   "rate_with": 0.15328467153284672,
+   "rate_without": 0.21652421652421652,
+   "mh_rd": -0.06168735476838804,
+   "p": 0.12977182803199602,
+   "q_bh": 0.3615072352319889,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_pre2010",
+   "n_with": 235,
+   "rate_with": 0.23829787234042554,
+   "rate_without": 0.19370860927152317,
+   "mh_rd": 0.04346451411241507,
+   "p": 0.1955228048950875,
+   "q_bh": 0.5083592927272275,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_2016_plus",
+   "n_with": 331,
+   "rate_with": 0.18429003021148035,
+   "rate_without": 0.2204724409448819,
+   "mh_rd": -0.03442408888570606,
+   "p": 0.2671747787601353,
+   "q_bh": 0.6457834868110557,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_unsure",
+   "n_with": 157,
+   "rate_with": 0.17197452229299362,
+   "rate_without": 0.21407624633431085,
+   "mh_rd": -0.04262500977482182,
+   "p": 0.2814953660458448,
+   "q_bh": 0.6457834868110557,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_resale",
+   "n_with": 128,
+   "rate_with": 0.2421875,
+   "rate_without": 0.19971870604781997,
+   "mh_rd": 0.043314314923407246,
+   "p": 0.3194881775060042,
+   "q_bh": 0.6922243845963425,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "went_back",
+   "n_with": 157,
+   "rate_with": 0.17834394904458598,
+   "rate_without": 0.2126099706744868,
+   "mh_rd": -0.033469570631494985,
+   "p": 0.4102388831679197,
+   "q_bh": 0.842069286502572,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_spreadsheet",
+   "n_with": 74,
+   "rate_with": 0.17567567567567569,
+   "rate_without": 0.20915032679738563,
+   "mh_rd": -0.03511830313727631,
+   "p": 0.5761138955629661,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_memory",
+   "n_with": 406,
+   "rate_with": 0.19704433497536947,
+   "rate_without": 0.21478060046189376,
+   "mh_rd": -0.016956519299295213,
+   "p": 0.6030082157846086,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_tiktok",
+   "n_with": 516,
+   "rate_with": 0.20930232558139536,
+   "rate_without": 0.20123839009287925,
+   "mh_rd": 0.018398813081071847,
+   "p": 0.6290030252120848,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "onb_fast",
+   "n_with": 270,
+   "rate_with": 0.1962962962962963,
+   "rate_without": 0.210896309314587,
+   "mh_rd": -0.015819248903841187,
+   "p": 0.6628561876787047,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "was_blocked",
+   "n_with": 164,
+   "rate_with": 0.21951219512195122,
+   "rate_without": 0.20296296296296296,
+   "mh_rd": 0.018859710798802973,
+   "p": 0.6701573190112412,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "onb_slow",
+   "n_with": 288,
+   "rate_with": 0.2152777777777778,
+   "rate_without": 0.2014519056261343,
+   "mh_rd": 0.014144668170905398,
+   "p": 0.6963349226365978,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_low",
+   "n_with": 218,
+   "rate_with": 0.21559633027522937,
+   "rate_without": 0.2028985507246377,
+   "mh_rd": 0.012268791476569537,
+   "p": 0.7738204626167019,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "install_evening",
+   "n_with": 250,
+   "rate_with": 0.212,
+   "rate_without": 0.2037351443123939,
+   "mh_rd": 0.010473222725977869,
+   "p": 0.8038449454495576,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_records",
+   "n_with": 307,
+   "rate_with": 0.21172638436482086,
+   "rate_without": 0.20300751879699247,
+   "mh_rd": 0.009029563475764724,
+   "p": 0.8239460000010694,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_dealer",
+   "n_with": 16,
+   "rate_with": 0.25,
+   "rate_without": 0.20534629404617255,
+   "mh_rd": 0.04459153765029926,
+   "p": 0.9015017777036735,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_high",
+   "n_with": 189,
+   "rate_with": 0.20105820105820105,
+   "rate_without": 0.2076923076923077,
+   "mh_rd": -0.007517290867954398,
+   "p": 0.9026606404609299,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "ios_26_plus",
+   "n_with": 784,
+   "rate_with": 0.20535714285714285,
+   "rate_without": 0.21818181818181817,
+   "mh_rd": -0.015367909225702895,
+   "p": 0.9206309855946915,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_app_store",
+   "n_with": 21,
+   "rate_with": 0.19047619047619047,
+   "rate_without": 0.20660146699266504,
+   "mh_rd": -0.01574776986829722,
+   "p": 0.9223327546618507,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "install_night",
+   "n_with": 134,
+   "rate_with": 0.20149253731343283,
+   "rate_without": 0.20709219858156028,
+   "mh_rd": -0.008001907032284952,
+   "p": 0.9267139075747084,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_average",
+   "n_with": 331,
+   "rate_with": 0.2054380664652568,
+   "rate_without": 0.20669291338582677,
+   "mh_rd": -0.0007731025209884299,
+   "p": 0.951938108345396,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_very_high",
+   "n_with": 101,
+   "rate_with": 0.19801980198019803,
+   "rate_without": 0.2073170731707317,
+   "mh_rd": -0.008185310606468859,
+   "p": 0.9529111210710794,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_other",
+   "n_with": 137,
+   "rate_with": 0.20437956204379562,
+   "rate_without": 0.20655270655270655,
+   "mh_rd": 0.0027584919805013442,
+   "p": 0.9641312114698931,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_missed",
+   "n_with": 600,
+   "rate_with": 0.20666666666666667,
+   "rate_without": 0.20502092050209206,
+   "mh_rd": 0.0036023434536467565,
+   "p": 0.983090545035083,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "country_us",
+   "n_with": 587,
+   "rate_with": 0.20442930153321975,
+   "rate_without": 0.21031746031746032,
+   "mh_rd": -0.003404600155458635,
+   "p": 0.9860502186387624,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_2010_15",
+   "n_with": 273,
+   "rate_with": 0.20512820512820512,
+   "rate_without": 0.2067137809187279,
+   "mh_rd": -0.0026251619995648705,
+   "p": 0.9974955414666963,
+   "q_bh": 0.9974955414666963,
+   "p_holm": 1.0,
+   "outcome": "tap",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "country_us",
+   "n_with": 587,
+   "rate_with": 0.04258943781942078,
+   "rate_without": 0.003968253968253968,
+   "mh_rd": 0.039845255636548116,
+   "p": 0.005080230615204193,
+   "q_bh": 0.19812899399296352,
+   "p_holm": 0.19812899399296352,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "was_blocked",
+   "n_with": 164,
+   "rate_with": 0.006097560975609756,
+   "rate_without": 0.037037037037037035,
+   "mh_rd": -0.03168930905957012,
+   "p": 0.06748943038981785,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_bills",
+   "n_with": 501,
+   "rate_with": 0.03992015968063872,
+   "rate_without": 0.01775147928994083,
+   "mh_rd": 0.022432246250007542,
+   "p": 0.10270617603343275,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_tiktok",
+   "n_with": 516,
+   "rate_with": 0.03682170542635659,
+   "rate_without": 0.021671826625386997,
+   "mh_rd": 0.023290957344085626,
+   "p": 0.14014884883505677,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "install_evening",
+   "n_with": 250,
+   "rate_with": 0.016,
+   "rate_without": 0.03735144312393888,
+   "mh_rd": -0.02147334836103522,
+   "p": 0.15668143724554265,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "last_oil",
+   "n_with": 520,
+   "rate_with": 0.038461538461538464,
+   "rate_without": 0.018808777429467086,
+   "mh_rd": 0.019802766256741017,
+   "p": 0.1624037150227156,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_records",
+   "n_with": 307,
+   "rate_with": 0.019543973941368076,
+   "rate_without": 0.03759398496240601,
+   "mh_rd": -0.01784407831685786,
+   "p": 0.21906193206933028,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_low",
+   "n_with": 218,
+   "rate_with": 0.01834862385321101,
+   "rate_without": 0.03542673107890499,
+   "mh_rd": -0.01709542314752278,
+   "p": 0.3056524700431503,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "notif_granted",
+   "n_with": 739,
+   "rate_with": 0.03382949932341001,
+   "rate_without": 0.01,
+   "mh_rd": 0.02340564304488095,
+   "p": 0.33561403704274106,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "notif_denied",
+   "n_with": 99,
+   "rate_with": 0.010101010101010102,
+   "rate_without": 0.033783783783783786,
+   "mh_rd": -0.023333295226699538,
+   "p": 0.341468227529641,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "install_night",
+   "n_with": 134,
+   "rate_with": 0.014925373134328358,
+   "rate_without": 0.03404255319148936,
+   "mh_rd": -0.020031267516535504,
+   "p": 0.3466568143513189,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_pre2010",
+   "n_with": 235,
+   "rate_with": 0.0425531914893617,
+   "rate_without": 0.026490066225165563,
+   "mh_rd": 0.015321147682140202,
+   "p": 0.3589876647619725,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_now",
+   "n_with": 244,
+   "rate_with": 0.040983606557377046,
+   "rate_without": 0.02689075630252101,
+   "mh_rd": 0.014821597898037659,
+   "p": 0.3655944825495998,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_other",
+   "n_with": 137,
+   "rate_with": 0.014598540145985401,
+   "rate_without": 0.03418803418803419,
+   "mh_rd": -0.01872201196097232,
+   "p": 0.3775976162363295,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_resale",
+   "n_with": 128,
+   "rate_with": 0.015625,
+   "rate_without": 0.03375527426160337,
+   "mh_rd": -0.017782289542665367,
+   "p": 0.42765979715485014,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_unsure",
+   "n_with": 157,
+   "rate_with": 0.01910828025477707,
+   "rate_without": 0.03372434017595308,
+   "mh_rd": -0.013988985420805672,
+   "p": 0.5104471926265108,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_2016_plus",
+   "n_with": 331,
+   "rate_with": 0.02416918429003021,
+   "rate_without": 0.03543307086614173,
+   "mh_rd": -0.010512171902707335,
+   "p": 0.5154301762780517,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_spreadsheet",
+   "n_with": 74,
+   "rate_with": 0.013513513513513514,
+   "rate_without": 0.032679738562091505,
+   "mh_rd": -0.020250263359888554,
+   "p": 0.5499748835995666,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_1mo",
+   "n_with": 244,
+   "rate_with": 0.02459016393442623,
+   "rate_without": 0.03361344537815126,
+   "mh_rd": -0.009652856170369376,
+   "p": 0.6105229052155992,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_receipts",
+   "n_with": 146,
+   "rate_with": 0.0410958904109589,
+   "rate_without": 0.02886002886002886,
+   "mh_rd": 0.011865204681007508,
+   "p": 0.627142229723668,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "onb_fast",
+   "n_with": 270,
+   "rate_with": 0.037037037037037035,
+   "rate_without": 0.028119507908611598,
+   "mh_rd": 0.00848187115163744,
+   "p": 0.6554943184454101,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_missed",
+   "n_with": 600,
+   "rate_with": 0.03333333333333333,
+   "rate_without": 0.02510460251046025,
+   "mh_rd": 0.008829521231160627,
+   "p": 0.6594006976088606,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_memory",
+   "n_with": 406,
+   "rate_with": 0.027093596059113302,
+   "rate_without": 0.03464203233256351,
+   "mh_rd": -0.007226371568953081,
+   "p": 0.6868050963390329,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_high",
+   "n_with": 189,
+   "rate_with": 0.037037037037037035,
+   "rate_without": 0.02923076923076923,
+   "mh_rd": 0.007686872058993614,
+   "p": 0.7662446492781484,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_6mo",
+   "n_with": 57,
+   "rate_with": 0.03508771929824561,
+   "rate_without": 0.030690537084398978,
+   "mh_rd": 0.0033337849193143736,
+   "p": 0.8007414082501837,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "went_back",
+   "n_with": 157,
+   "rate_with": 0.025477707006369428,
+   "rate_without": 0.03225806451612903,
+   "mh_rd": -0.007328594976219428,
+   "p": 0.826003367102454,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_nothing",
+   "n_with": 197,
+   "rate_with": 0.03553299492385787,
+   "rate_without": 0.029595015576323987,
+   "mh_rd": 0.006071896607901342,
+   "p": 0.8453657952325746,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_very_high",
+   "n_with": 101,
+   "rate_with": 0.039603960396039604,
+   "rate_without": 0.02981029810298103,
+   "mh_rd": 0.009128092367170569,
+   "p": 0.8515262792774212,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "ios_26_plus",
+   "n_with": 784,
+   "rate_with": 0.03188775510204082,
+   "rate_without": 0.01818181818181818,
+   "mh_rd": 0.01376689291731562,
+   "p": 0.8684997685484885,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "model_given",
+   "n_with": 797,
+   "rate_with": 0.03136762860727729,
+   "rate_without": 0.023809523809523808,
+   "mh_rd": 0.008164562762563716,
+   "p": 0.8744625191247949,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "src_app_store",
+   "n_with": 21,
+   "rate_with": 0.0,
+   "rate_without": 0.03178484107579462,
+   "mh_rd": -0.030212837236930128,
+   "p": 0.878346428833243,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "onb_slow",
+   "n_with": 288,
+   "rate_with": 0.027777777777777776,
+   "rate_without": 0.032667876588021776,
+   "mh_rd": -0.004573439185518641,
+   "p": 0.878439671190041,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "drive_average",
+   "n_with": 331,
+   "rate_with": 0.03323262839879154,
+   "rate_without": 0.02952755905511811,
+   "mh_rd": 0.004123332397739897,
+   "p": 0.8945003069321996,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "when_3mo",
+   "n_with": 137,
+   "rate_with": 0.0364963503649635,
+   "rate_without": 0.029914529914529916,
+   "mh_rd": 0.006280437526324032,
+   "p": 0.9071094003934771,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worries_3plus",
+   "n_with": 237,
+   "rate_with": 0.029535864978902954,
+   "rate_without": 0.03156146179401993,
+   "mh_rd": -0.0016261143319449727,
+   "p": 0.9209476267604843,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "last_other",
+   "n_with": 148,
+   "rate_with": 0.033783783783783786,
+   "rate_without": 0.030390738060781478,
+   "mh_rd": 0.0032829560214938927,
+   "p": 0.9570350626221612,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "track_dealer",
+   "n_with": 16,
+   "rate_with": 0.0625,
+   "rate_without": 0.030376670716889428,
+   "mh_rd": 0.03381616169348455,
+   "p": 0.9646180242715501,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "worry_upsell",
+   "n_with": 114,
+   "rate_with": 0.02631578947368421,
+   "rate_without": 0.031724137931034485,
+   "mh_rd": -0.004654623677016442,
+   "p": 0.9799656743173831,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  },
+  {
+   "feature": "car_2010_15",
+   "n_with": 273,
+   "rate_with": 0.029304029304029304,
+   "rate_without": 0.03180212014134275,
+   "mh_rd": -0.002673655496025576,
+   "p": 0.9971754313934925,
+   "q_bh": 0.9971754313934925,
+   "p_holm": 1.0,
+   "outcome": "paid",
+   "passes_train": false,
+   "ci_train": null,
+   "rd_test": null,
+   "p_test": null,
+   "ci_test": null,
+   "n_with_test": null,
+   "rate_with_test": null,
+   "rate_without_test": null,
+   "survives": null
+  }
+ ],
+ "holdout": {
+  "tap": {
+   "label": "tap",
+   "n_train": 839,
+   "pos_train": 173,
+   "n_test": 226,
+   "pos_test": 53,
+   "train_rate": 0.2061978545887962,
+   "test_rate": 0.2345132743362832,
+   "model": {
+    "brier": 0.18029177686479989,
+    "logloss": 0.5469390932647132,
+    "auc": 0.5176136983313339
+   },
+   "baseline": {
+    "brier": 0.18031856149183473,
+    "logloss": 0.5470444785385795,
+    "auc": 0.5
+   },
+   "brier_gain_ci": [
+    -0.0016690455282494404,
+    0.0017339745652871976
+   ],
+   "brier_skill": 0.0001485405984456012,
+   "auc_ci": [
+    0.42928646425413663,
+    0.6063939553093963
+   ],
+   "calibration": [
+    {
+     "q": 0,
+     "pred": 0.18391791447084532,
+     "obs": 0.2391304347826087,
+     "n": 46
+    },
+    {
+     "q": 1,
+     "pred": 0.19709132607327542,
+     "obs": 0.2222222222222222,
+     "n": 45
+    },
+    {
+     "q": 2,
+     "pred": 0.20634906520528443,
+     "obs": 0.24444444444444444,
+     "n": 45
+    },
+    {
+     "q": 3,
+     "pred": 0.21460138013280855,
+     "obs": 0.2,
+     "n": 45
+    },
+    {
+     "q": 4,
+     "pred": 0.2290315982534541,
+     "obs": 0.26666666666666666,
+     "n": 45
+    }
+   ],
+   "cal_slope": 0.5667788879870916,
+   "cal_intercept": -0.4178791420101449,
+   "top_coefs": {
+    "last_oil": -0.079,
+    "track_receipts": -0.041,
+    "when_3mo": -0.034,
+    "car_2016_plus": -0.034,
+    "notif_denied": -0.033,
+    "when_1mo": 0.047,
+    "when_now": 0.05,
+    "last_other": 0.053,
+    "track_nothing": 0.063,
+    "worry_upsell": 0.071
+   },
+   "C": 0.005994842503189409
+  },
+  "paid": {
+   "label": "paid",
+   "n_train": 839,
+   "pos_train": 26,
+   "n_test": 226,
+   "pos_test": 13,
+   "train_rate": 0.03098927294398093,
+   "test_rate": 0.05752212389380531,
+   "model": {
+    "brier": 0.054812306567233335,
+    "logloss": 0.228145003800555,
+    "auc": 0.5503791982665223
+   },
+   "baseline": {
+    "brier": 0.05491732133607662,
+    "logloss": 0.22950724926383043,
+    "auc": 0.5
+   },
+   "brier_gain_ci": [
+    -0.000321490501046566,
+    0.0005117824623866707
+   ],
+   "brier_skill": 0.0019122339962764912,
+   "auc_ci": [
+    0.38387064839803026,
+    0.7071728718826257
+   ],
+   "calibration": [
+    {
+     "q": 0,
+     "pred": 0.02126796439996951,
+     "obs": 0.043478260869565216,
+     "n": 46
+    },
+    {
+     "q": 1,
+     "pred": 0.026765313824214345,
+     "obs": 0.022222222222222223,
+     "n": 45
+    },
+    {
+     "q": 2,
+     "pred": 0.032077154815130786,
+     "obs": 0.08888888888888889,
+     "n": 45
+    },
+    {
+     "q": 3,
+     "pred": 0.036454917926746724,
+     "obs": 0.044444444444444446,
+     "n": 45
+    },
+    {
+     "q": 4,
+     "pred": 0.04241107246143486,
+     "obs": 0.08888888888888889,
+     "n": 45
+    }
+   ],
+   "cal_slope": 0.7523569021746586,
+   "cal_intercept": -0.21761896331878405,
+   "top_coefs": {
+    "was_blocked": -0.162,
+    "install_evening": -0.158,
+    "worry_records": -0.128,
+    "drive_low": -0.088,
+    "install_night": -0.088,
+    "car_pre2010": 0.091,
+    "src_tiktok": 0.093,
+    "last_oil": 0.135,
+    "worry_bills": 0.167,
+    "country_us": 0.244
+   },
+   "C": 0.046415888336127774
+  }
+ },
+ "buyer_screen": {
+  "n": 32,
+  "returned": 13,
+  "min_q": 0.9814036754647136,
+  "top": [
+   {
+    "feature": "onb_slow",
+    "n_with": 11,
+    "rate_with": 0.5454545454545454,
+    "rate_without": 0.3333333333333333,
+    "mh_rd": 0.21212121212121213,
+    "p": 0.44177349221810147,
+    "q_bh": 0.9814036754647136,
+    "p_holm": 1.0,
+    "outcome": "buyer_return_d1_7"
+   },
+   {
+    "feature": "drive_average",
+    "n_with": 12,
+    "rate_with": 0.5,
+    "rate_without": 0.35,
+    "mh_rd": 0.15,
+    "p": 0.6474133954675451,
+    "q_bh": 0.9814036754647136,
+    "p_holm": 1.0,
+    "outcome": "buyer_return_d1_7"
+   },
+   {
+    "feature": "track_memory",
+    "n_with": 15,
+    "rate_with": 0.4,
+    "rate_without": 0.4117647058823529,
+    "mh_rd": -0.011764705882352941,
+    "p": 0.7730352937495952,
+    "q_bh": 0.9814036754647136,
+    "p_holm": 1.0,
+    "outcome": "buyer_return_d1_7"
+   },
+   {
+    "feature": "when_now",
+    "n_with": 12,
+    "rate_with": 0.3333333333333333,
+    "rate_without": 0.45,
+    "mh_rd": -0.11666666666666667,
+    "p": 0.7837656448632022,
+    "q_bh": 0.9814036754647136,
+    "p_holm": 1.0,
+    "outcome": "buyer_return_d1_7"
+   },
+   {
+    "feature": "car_pre2010",
+    "n_with": 14,
+    "rate_with": 0.42857142857142855,
+    "rate_without": 0.3888888888888889,
+    "mh_rd": 0.03968253968253968,
+    "p": 0.8934809741466903,
+    "q_bh": 0.9814036754647136,
+    "p_holm": 1.0,
+    "outcome": "buyer_return_d1_7"
+   }
+  ]
+ },
+ "survival": {
+  "n": 49,
+  "events": 21,
+  "km": {
+   "all": {
+    "n": 49,
+    "events": 21,
+    "S": {
+     "1": 0.957,
+     "2": 0.766,
+     "7": 0.655,
+     "14": 0.581,
+     "30": 0.547
+    },
+    "ci": {
+     "1": [
+      0.84,
+      0.989
+     ],
+     "2": [
+      0.617,
+      0.863
+     ],
+     "7": [
+      0.5,
+      0.773
+     ],
+     "14": [
+      0.423,
+      0.71
+     ],
+     "30": [
+      0.385,
+      0.683
+     ]
+    },
+    "timeline": [
+     [
+      -0.7485,
+      1.0
+     ],
+     [
+      -0.4528,
+      1.0
+     ],
+     [
+      0.0021,
+      0.9787
+     ],
+     [
+      0.0049,
+      0.9574
+     ],
+     [
+      1.059,
+      0.9362
+     ],
+     [
+      1.1654,
+      0.9149
+     ],
+     [
+      1.295,
+      0.8936
+     ],
+     [
+      1.3784,
+      0.8723
+     ],
+     [
+      1.3922,
+      0.8511
+     ],
+     [
+      1.4094,
+      0.8298
+     ],
+     [
+      1.423,
+      0.8085
+     ],
+     [
+      1.4606,
+      0.7872
+     ],
+     [
+      1.4729,
+      0.766
+     ],
+     [
+      2.3661,
+      0.766
+     ],
+     [
+      2.441,
+      0.7441
+     ],
+     [
+      2.9426,
+      0.7222
+     ],
+     [
+      3.2356,
+      0.7003
+     ],
+     [
+      4.0026,
+      0.7003
+     ],
+     [
+      4.4826,
+      0.6777
+     ],
+     [
+      4.7471,
+      0.6551
+     ],
+     [
+      7.018,
+      0.6325
+     ],
+     [
+      7.0307,
+      0.6325
+     ],
+     [
+      7.0459,
+      0.6091
+     ],
+     [
+      7.1564,
+      0.6091
+     ],
+     [
+      7.4081,
+      0.6091
+     ],
+     [
+      8.4072,
+      0.6091
+     ],
+     [
+      10.7355,
+      0.6091
+     ],
+     [
+      10.7911,
+      0.5814
+     ],
+     [
+      11.909,
+      0.5814
+     ],
+     [
+      14.1235,
+      0.5814
+     ],
+     [
+      14.1262,
+      0.5814
+     ],
+     [
+      14.9558,
+      0.5814
+     ],
+     [
+      15.3087,
+      0.5472
+     ],
+     [
+      21.4171,
+      0.5472
+     ],
+     [
+      25.0005,
+      0.5472
+     ],
+     [
+      26.4486,
+      0.5472
+     ],
+     [
+      29.4403,
+      0.5472
+     ],
+     [
+      31.3197,
+      0.5472
+     ],
+     [
+      31.7402,
+      0.5472
+     ],
+     [
+      32.3699,
+      0.5472
+     ],
+     [
+      32.8938,
+      0.5472
+     ],
+     [
+      33.3986,
+      0.5472
+     ],
+     [
+      34.179,
+      0.5472
+     ],
+     [
+      35.074,
+      0.456
+     ],
+     [
+      35.4802,
+      0.456
+     ],
+     [
+      36.3499,
+      0.456
+     ],
+     [
+      36.786,
+      0.456
+     ],
+     [
+      39.2576,
+      0.456
+     ],
+     [
+      39.3328,
+      0.456
+     ]
+    ]
+   },
+   "annual": {
+    "n": 23,
+    "events": 8,
+    "S": {
+     "1": 0.957,
+     "2": 0.87,
+     "7": 0.727,
+     "14": 0.678,
+     "30": 0.617
+    },
+    "ci": {
+     "1": [
+      0.729,
+      0.994
+     ],
+     "2": [
+      0.648,
+      0.956
+     ],
+     "7": [
+      0.489,
+      0.867
+     ],
+     "14": [
+      0.44,
+      0.833
+     ],
+     "30": [
+      0.372,
+      0.79
+     ]
+    },
+    "timeline": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0049,
+      0.9565
+     ],
+     [
+      1.059,
+      0.913
+     ],
+     [
+      1.1654,
+      0.8696
+     ],
+     [
+      2.3661,
+      0.8696
+     ],
+     [
+      2.9426,
+      0.8238
+     ],
+     [
+      4.0026,
+      0.8238
+     ],
+     [
+      4.4826,
+      0.7753
+     ],
+     [
+      4.7471,
+      0.7269
+     ],
+     [
+      7.018,
+      0.6784
+     ],
+     [
+      7.0307,
+      0.6784
+     ],
+     [
+      7.1564,
+      0.6784
+     ],
+     [
+      14.9558,
+      0.6784
+     ],
+     [
+      15.3087,
+      0.6167
+     ],
+     [
+      21.4171,
+      0.6167
+     ],
+     [
+      26.4486,
+      0.6167
+     ],
+     [
+      29.4403,
+      0.6167
+     ],
+     [
+      31.7402,
+      0.6167
+     ],
+     [
+      32.8938,
+      0.6167
+     ],
+     [
+      33.3986,
+      0.6167
+     ],
+     [
+      34.179,
+      0.6167
+     ],
+     [
+      35.4802,
+      0.6167
+     ],
+     [
+      36.3499,
+      0.6167
+     ],
+     [
+      39.3328,
+      0.6167
+     ]
+    ]
+   },
+   "monthly_weekly": {
+    "n": 26,
+    "events": 13,
+    "S": {
+     "1": 0.958,
+     "2": 0.667,
+     "7": 0.583,
+     "14": 0.487,
+     "30": 0.487
+    },
+    "ci": {
+     "1": [
+      0.739,
+      0.994
+     ],
+     "2": [
+      0.443,
+      0.817
+     ],
+     "7": [
+      0.364,
+      0.75
+     ],
+     "14": [
+      0.275,
+      0.671
+     ],
+     "30": [
+      0.275,
+      0.671
+     ]
+    },
+    "timeline": [
+     [
+      -0.7485,
+      1.0
+     ],
+     [
+      -0.4528,
+      1.0
+     ],
+     [
+      0.0021,
+      0.9583
+     ],
+     [
+      1.295,
+      0.9167
+     ],
+     [
+      1.3784,
+      0.875
+     ],
+     [
+      1.3922,
+      0.8333
+     ],
+     [
+      1.4094,
+      0.7917
+     ],
+     [
+      1.423,
+      0.75
+     ],
+     [
+      1.4606,
+      0.7083
+     ],
+     [
+      1.4729,
+      0.6667
+     ],
+     [
+      2.441,
+      0.625
+     ],
+     [
+      3.2356,
+      0.5833
+     ],
+     [
+      7.0459,
+      0.5417
+     ],
+     [
+      7.4081,
+      0.5417
+     ],
+     [
+      8.4072,
+      0.5417
+     ],
+     [
+      10.7355,
+      0.5417
+     ],
+     [
+      10.7911,
+      0.4875
+     ],
+     [
+      11.909,
+      0.4875
+     ],
+     [
+      14.1235,
+      0.4875
+     ],
+     [
+      14.1262,
+      0.4875
+     ],
+     [
+      25.0005,
+      0.4875
+     ],
+     [
+      31.3197,
+      0.4875
+     ],
+     [
+      32.3699,
+      0.4875
+     ],
+     [
+      35.074,
+      0.325
+     ],
+     [
+      36.786,
+      0.325
+     ],
+     [
+      39.2576,
+      0.325
+     ]
+    ]
+   }
+  },
+  "logrank_plan_p": 0.20633028557538058,
+  "cancel_hours": [
+   0.0,
+   0.1,
+   25.4,
+   28.0,
+   31.1,
+   33.1,
+   33.4,
+   33.8,
+   34.2,
+   35.1,
+   35.3,
+   58.6,
+   70.6,
+   77.7,
+   107.6,
+   113.9,
+   168.4,
+   169.1,
+   259.0,
+   367.4,
+   841.8
+  ],
+  "cox": {
+   "short_plan": {
+    "HR": 1.62,
+    "ci": [
+     0.74,
+     3.57
+    ],
+    "p": 0.228
+   },
+   "tiktok": {
+    "HR": 0.76,
+    "ci": [
+     0.34,
+     1.69
+    ],
+    "p": 0.505
+   }
+  },
+  "cox_concordance": 0.599,
+  "cox_note": "2 covariates only (24 events); penalizer 0.1; descriptive",
+  "early_cancel_48h": 11
+ }
+}

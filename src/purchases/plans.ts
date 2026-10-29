@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Purchases, {
   INTRO_ELIGIBILITY_STATUS,
+  type CustomerInfo,
   type PurchasesOffering,
   type PurchasesPackage,
 } from "react-native-purchases";
 import { track } from "../analytics";
-import { DISCOUNT_OFFERING, isPro, withStallWatch } from "./index";
+import { DISCOUNT_OFFERING, ENTITLEMENT, isPro, withStallWatch } from "./index";
 import { getLanguage } from "../i18n";
 
 /**
@@ -363,8 +364,10 @@ export type PurchaseResult = "purchased" | "dismissed" | "unavailable";
 export async function buy(plan: Plan, offering: OfferingId): Promise<PurchaseResult> {
   const label = offeringLabel(offering);
   track("paywall_purchase_started", { offering: label, plan: plan.id });
+  let sandbox: boolean | null = null;
   try {
-    await Purchases.purchasePackage(plan.package);
+    const { customerInfo } = await Purchases.purchasePackage(plan.package);
+    sandbox = sandboxOf(customerInfo);
   } catch (error) {
     const cancelled = (error as { userCancelled?: boolean | null })?.userCancelled === true;
     const outcome: PurchaseResult = cancelled ? "dismissed" : "unavailable";
@@ -386,6 +389,15 @@ export async function buy(plan: Plan, offering: OfferingId): Promise<PurchaseRes
   // two subscriptions. StoreKit has now honoured this purchase, so this fires
   // once per sale, and `pro` carries the entitlement disagreement rather than
   // suppressing the event — a sale the dashboard cannot see is still a sale.
-  track("subscription_success", { offering: label, plan: plan.id, pro });
+  // `sandbox` marks App Review and TestFlight purchases, which RevenueCat
+  // keeps out of production and the funnel counted as sales (three of them by
+  // 2026-10-28). Null when the receipt carries no entitlement to ask.
+  track("subscription_success", { offering: label, plan: plan.id, pro, sandbox });
   return "purchased";
+}
+
+/** Whether the entitlement this purchase granted came from StoreKit's sandbox. */
+function sandboxOf(info: CustomerInfo | undefined): boolean | null {
+  const ent = info?.entitlements?.all?.[ENTITLEMENT] ?? info?.entitlements?.active?.[ENTITLEMENT];
+  return typeof ent?.isSandbox === "boolean" ? ent.isSandbox : null;
 }

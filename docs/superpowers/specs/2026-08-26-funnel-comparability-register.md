@@ -740,3 +740,8 @@ document, build the widget before document photos.
 
 - The paywall's Privacy link opens `wrenchyapp.com/privacy/` instead of a revision-pinned gist that still said "Glovebox" and "no analytics SDK". Both arms, both paywalls.
 - **Funnel effect:** none. Same link, same place, same label; only the page it opens changed.
+
+### 2026-10-28 — `subscription_success` gains `sandbox` (commit on `feat/app-design-v2`, not shipped; goes out with the next OTA)
+
+- `buy()` reads `isSandbox` from the `pro` entitlement on the receipt StoreKit returns and adds `sandbox` (`true` / `false`, `null` when the receipt carries no entitlement) to `subscription_success`. Why: by 10-28 three PostHog "sales" had no RevenueCat record (App Review or TestFlight purchases; see `research/retention/`).
+- **Funnel effect:** none on what users see. Counting changes once the update is out: filter `properties.sandbox != true`. Sales before the update carry no `sandbox`; for those, RevenueCat stays the source of truth for paid.
