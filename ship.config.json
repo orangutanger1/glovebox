@@ -16,6 +16,19 @@
 		"platform": "ios",
 		"channel": "production"
 	},
+	"ota": {
+		"requiredEnv": [
+			"EXPO_PUBLIC_RC_IOS_KEY",
+			"EXPO_PUBLIC_POSTHOG_KEY"
+		],
+		"ignorePaths": [
+			"docs/",
+			"research/",
+			"store/",
+			"tiktok/"
+		],
+		"after": "Add an entry to docs/superpowers/specs/2026-08-26-funnel-comparability-register.md (and docs/DECISIONS.md if a decision changed) in one commit."
+	},
 	"store": {
 		"dir": "store",
 		"locales": [
