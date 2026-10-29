@@ -25,7 +25,7 @@ broken app.
 
 | When | What |
 |---|---|
-| Next OTA | `sandbox` tag on `subscription_success` (approved and built 10-28) goes out. |
+| Done 10-28 | `sandbox` tag on `subscription_success` shipped in OTA `01a18665`. |
 | ~11-06 | `app_design` read. Onboarding and paywall stay frozen until then. |
 | After 11-06 | Exit-offer price A/B, the one place the data points to (proposed, not approved). Open question: why `paywall_prices` was reverted on 10-05. |
 | TikTok traffic | Every test gets faster; at ~18 offer viewers a day a price test takes ~2.5 months. Traffic is the biggest lever. |

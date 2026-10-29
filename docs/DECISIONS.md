@@ -66,7 +66,7 @@ Asked for by the user: model the funnel and retention from the raw data, keep on
 | # | Change | Supported by | Prediction | Read | Traffic for an A/B? |
 |---|---|---|---|---|---|
 | 1 | Exit offer price A/B: $29.99 vs a lower yearly (e.g. $19.99), after the `app_design` read | offer 1.1% paid/viewer in every period; price top objection | Lower arm ≥ 2.2% paid per offer viewer, and revenue per viewer not lower ($19.99 needs ≥ 1.65%) | ~11-06 + 10 weeks, or 650 viewers per arm | Barely: a 3× gap needs ~650 per arm (~74 days at 18 viewers a day); a 2× gap ~2,000 (~230 days). Feasible only with the TikTok traffic. |
-| 2 | **Approved and built 10-28 (user's call), ships with the next OTA:** `sandbox` (true/false) on `subscription_success`, from the entitlement's `isSandbox` | 3 PostHog "sales" with no RevenueCat record | With `sandbox != true`, PostHog and RevenueCat sales match | next re-run | n/a (measurement) |
+| 2 | **Approved and built 10-28 (user's call), shipped in OTA `01a18665` 10-28:** `sandbox` (true/false) on `subscription_success`, from the entitlement's `isSandbox` | 3 PostHog "sales" with no RevenueCat record | With `sandbox != true`, PostHog and RevenueCat sales match | next re-run | n/a (measurement) |
 | — | Reminder rework (shipped 10-25, `01a174e3`) | — | **No change** in 48 h cancellations: 24% before (11/45, CI 14–39%), since returning didn't protect | at ~100 post-OTA buyers (~Feb at today's rate) | 24% → 10% needs ~100 buyers per side |
 
 ## 1.3.1 scope (2026-10-14, user's call)
