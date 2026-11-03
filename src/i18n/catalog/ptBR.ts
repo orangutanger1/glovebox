@@ -646,6 +646,11 @@ export const ptBR: Fragment = {
   "vehicle.logService": "Registrar um serviço",
 
   "vehicle.edit.title": "Editar veículo",
+  "vehicle.look.title": "Pintura",
+  "vehicle.look.change": "Mudar pintura",
+  "vehicle.look.factory": "Cores de fábrica deste modelo",
+  "vehicle.look.bodyHint": "Ainda não temos imagem deste modelo. Escolha a cor mais parecida com a sua.",
+  "vehicle.look.swatch": "Cor {index} de {total}",
   "vehicle.edit.odometerHint": "Uma leitura digitada aqui substitui a do veículo, mesmo que seja menor. Deixe em branco para mantê-la.",
   "vehicle.deleteVehicle": "Apagar veículo",
   "vehicle.delete.title": "Apagar {name}?",

@@ -647,6 +647,11 @@ export const ko: Fragment = {
   "vehicle.logService": "정비 기록하기",
 
   "vehicle.edit.title": "차량 편집",
+  "vehicle.look.title": "도장 색상",
+  "vehicle.look.change": "색상 변경",
+  "vehicle.look.factory": "이 모델의 순정 색상",
+  "vehicle.look.bodyHint": "아직 이 모델의 이미지가 없습니다. 가장 비슷한 색을 고르세요.",
+  "vehicle.look.swatch": "색상 {index}/{total}",
   "vehicle.edit.odometerHint": "여기에 입력한 값은 더 낮더라도 현재 주행거리를 대체합니다. 비워 두면 그대로 유지됩니다.",
   "vehicle.deleteVehicle": "차량 삭제",
   "vehicle.delete.title": "{name}, 삭제할까요?",

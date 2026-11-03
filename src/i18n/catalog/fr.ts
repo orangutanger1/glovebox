@@ -678,6 +678,11 @@ export const fr: Fragment = {
   "vehicle.logService": "Noter un entretien",
 
   "vehicle.edit.title": "Modifier le véhicule",
+  "vehicle.look.title": "Peinture",
+  "vehicle.look.change": "Changer la peinture",
+  "vehicle.look.factory": "Teintes d'origine de ce modèle",
+  "vehicle.look.bodyHint": "Pas encore d'image de ce modèle. Choisissez la couleur la plus proche de la vôtre.",
+  "vehicle.look.swatch": "Couleur {index} sur {total}",
   "vehicle.edit.odometerHint": "Un relevé saisi ici remplace celui du véhicule, même s’il est plus bas. Laissez vide pour le conserver.",
   "vehicle.deleteVehicle": "Supprimer le véhicule",
   "vehicle.delete.title": "Supprimer {name}\u00a0?",

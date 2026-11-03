@@ -649,6 +649,11 @@ export const it: Fragment = {
   "vehicle.logService": "Registra un tagliando",
 
   "vehicle.edit.title": "Modifica veicolo",
+  "vehicle.look.title": "Vernice",
+  "vehicle.look.change": "Cambia vernice",
+  "vehicle.look.factory": "Colori di serie di questo modello",
+  "vehicle.look.bodyHint": "Non abbiamo ancora un'immagine di questo modello. Scegli il colore più vicino al tuo.",
+  "vehicle.look.swatch": "Colore {index} di {total}",
   "vehicle.edit.odometerHint": "Un valore inserito qui sostituisce quello del veicolo, anche se più basso. Lascia vuoto per conservarlo.",
   "vehicle.deleteVehicle": "Elimina veicolo",
   "vehicle.delete.title": "Eliminare {name}?",

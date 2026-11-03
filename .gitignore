@@ -72,3 +72,6 @@ research/onboarding-competitive/flows-opening/*/*.webp
 research/onboarding-competitive/habit-loop/
 research/onboarding-competitive/quiz-archetype/
 research/onboarding-competitive/paywall-and-post-purchase/
+
+# Python bytecode
+__pycache__/

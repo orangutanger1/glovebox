@@ -654,6 +654,11 @@ export const sv: Fragment = {
   "vehicle.logService": "Logga en service",
 
   "vehicle.edit.title": "Redigera fordon",
+  "vehicle.look.title": "Lack",
+  "vehicle.look.change": "Byt lack",
+  "vehicle.look.factory": "Fabriksfärger för den här modellen",
+  "vehicle.look.bodyHint": "Vi har ingen bild av den här modellen än. Välj färgen som liknar din mest.",
+  "vehicle.look.swatch": "Färg {index} av {total}",
   "vehicle.edit.odometerHint": "En ställning som anges här ersätter fordonets, även om den är lägre. Lämna tomt för att behålla den.",
   "vehicle.deleteVehicle": "Ta bort fordon",
   "vehicle.delete.title": "Ta bort {name}?",

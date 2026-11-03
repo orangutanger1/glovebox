@@ -666,6 +666,11 @@ export const es: Fragment = {
   "vehicle.logService": "Registrar un mantenimiento",
 
   "vehicle.edit.title": "Editar vehículo",
+  "vehicle.look.title": "Pintura",
+  "vehicle.look.change": "Cambiar pintura",
+  "vehicle.look.factory": "Colores de fábrica de este modelo",
+  "vehicle.look.bodyHint": "Aún no tenemos imagen de este modelo. Elige el color más parecido al tuyo.",
+  "vehicle.look.swatch": "Color {index} de {total}",
   "vehicle.edit.odometerHint": "Una lectura escrita aquí sustituye a la del vehículo, aunque sea menor. Déjalo en blanco para conservarla.",
   "vehicle.deleteVehicle": "Borrar vehículo",
   "vehicle.delete.title": "¿Borrar {name}?",

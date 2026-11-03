@@ -107,6 +107,11 @@ export const nl: Fragment = {
   "vehicle.logService": "Onderhoud vastleggen",
 
   "vehicle.edit.title": "Voertuig bewerken",
+  "vehicle.look.title": "Lak",
+  "vehicle.look.change": "Lak wijzigen",
+  "vehicle.look.factory": "Fabriekskleuren van dit model",
+  "vehicle.look.bodyHint": "Nog geen afbeelding van dit model. Kies de kleur die het dichtst bij de jouwe ligt.",
+  "vehicle.look.swatch": "Kleur {index} van {total}",
   "vehicle.edit.odometerHint": "Een stand die je hier invult vervangt de huidige, ook als die lager is. Laat leeg om hem te behouden.",
   "vehicle.deleteVehicle": "Voertuig verwijderen",
   "vehicle.delete.title": "{name} verwijderen?",

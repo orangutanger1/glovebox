@@ -621,6 +621,11 @@ export const ja: Fragment = {
   "vehicle.logService": "整備を記録",
 
   "vehicle.edit.title": "車両を編集",
+  "vehicle.look.title": "ボディカラー",
+  "vehicle.look.change": "カラーを変更",
+  "vehicle.look.factory": "このモデルの純正カラー",
+  "vehicle.look.bodyHint": "このモデルの画像はまだありません。いちばん近い色を選んでください。",
+  "vehicle.look.swatch": "カラー {index}/{total}",
   "vehicle.edit.odometerHint": "ここに入力した値は、より小さくても現在の走行距離を置き換えます。空欄のままにすると変更されません。",
   "vehicle.deleteVehicle": "車を削除",
   "vehicle.delete.title": "{name}を削除しますか？",

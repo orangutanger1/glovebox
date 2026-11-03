@@ -666,6 +666,11 @@ export const de: Fragment = {
   "vehicle.logService": "Service eintragen",
 
   "vehicle.edit.title": "Fahrzeug bearbeiten",
+  "vehicle.look.title": "Lack",
+  "vehicle.look.change": "Lack ändern",
+  "vehicle.look.factory": "Werksfarben dieses Modells",
+  "vehicle.look.bodyHint": "Für dieses Modell gibt es noch kein Bild. Wähle die Farbe, die deiner am nächsten kommt.",
+  "vehicle.look.swatch": "Farbe {index} von {total}",
   "vehicle.edit.odometerHint": "Ein hier eingegebener Stand ersetzt den aktuellen – auch nach unten. Leer lassen, um ihn zu behalten.",
   "vehicle.deleteVehicle": "Fahrzeug löschen",
   "vehicle.delete.title": "{name} löschen?",

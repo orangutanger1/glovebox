@@ -33,6 +33,7 @@ import { formatTread, latestTread, treadStatus } from "../../src/tires/tread";
 import { FuelSummary, fillSubtitle, recordSubtitle } from "../../src/vehicles/rows";
 import { isRedesign } from "../../src/design/theme";
 import { RedesignVehicle } from "../../src/redesign/VehicleScreen";
+import { CarHero } from "../../src/carlook/CarHero";
 import { explainPath, hasExplainer } from "../../src/explain";
 
 type DueItem = { type: string; status: "due" | "soon"; line: string };
@@ -253,6 +254,8 @@ function VehicleDetail() {
         }}
         ListHeaderComponent={
           <View style={{ gap: tokens.space.md, paddingBottom: tokens.space.md }}>
+            {/* Classic+ car picture; renders nothing while its flag is off. */}
+            <CarHero vehicleId={id} vehicle={vehicle} />
             {/* The cluster: everything the driver wants without scrolling. */}
             <Panel>
               <View style={{ padding: tokens.space.md, gap: tokens.space.md }}>

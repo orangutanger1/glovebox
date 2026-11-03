@@ -61,6 +61,11 @@ export const vehicle: Fragment = {
   "vehicle.logService": "Log a service",
 
   "vehicle.edit.title": "Edit vehicle",
+  "vehicle.look.title": "Paint",
+  "vehicle.look.change": "Change paint",
+  "vehicle.look.factory": "Factory colours for this model",
+  "vehicle.look.bodyHint": "No picture of this model yet. Pick the colour closest to yours.",
+  "vehicle.look.swatch": "Colour {index} of {total}",
   /** Under the odometer field on the edit screen, the one write that may lower the reading. */
   "vehicle.edit.odometerHint": "Typed here, the reading replaces what the car has — lower is allowed. Leave it blank to keep it.",
   "vehicle.deleteVehicle": "Delete vehicle",
