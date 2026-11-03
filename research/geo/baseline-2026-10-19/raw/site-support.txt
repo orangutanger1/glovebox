@@ -1,0 +1,33 @@
+Skip to content
+      Wrenchy
+    Home
+Pricing
+Support
+About
+  Support
+  Email support@wrenchyapp.com and you'll get a reply from the person who builds the app. Include your iPhone model and what you were doing when the problem happened.
+  Common questions
+  How do I export my service records?
+Open Settings in Wrenchy and tap Export all records (CSV). The share sheet opens, so you can save the file to Files, AirDrop it, or email it to yourself.
+I'm subscribed but the app asks me to pay.
+Open Settings in Wrenchy and tap Restore purchases, making sure you're signed in to the App Store with the Apple ID that bought the subscription.
+How do I cancel my subscription?
+On your iPhone open Settings, tap your name, then Subscriptions, then Wrenchy. Apple handles all billing. See Apple's guide.
+Reminders aren't showing up.
+Check that notifications are allowed for Wrenchy in iPhone Settings › Notifications › Wrenchy. Reminders are based on the last time you logged a service and the odometer reading you entered, so keeping the odometer up to date keeps mileage reminders accurate.
+How do I change a service interval?
+Open Settings in Wrenchy and tap Service intervals. Set the miles (or kilometres) and months for any service to match your owner's manual.
+Does Wrenchy work in kilometres?
+Yes. Tap Units in Wrenchy's Settings to switch; existing readings are converted.
+Which devices are supported?
+iPhone and iPad with iOS 16.4 or later. There is no Android version yet.
+Can I move my records to a new phone?
+Yes. Set up the new phone from an iCloud or computer backup of the old one and your records come with it.
+Last updated October 19, 2026
+    Wrenchy: Car Service Log is an iPhone app made by Inspiration Technologies Inc..
+      App Store
+      Pricing
+      Privacy
+      Terms
+      Support
+      About

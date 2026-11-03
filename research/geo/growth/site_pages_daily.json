@@ -1,0 +1,172 @@
+[
+ {
+  "day": "2026-10-19",
+  "path": "/",
+  "requests": 54
+ },
+ {
+  "day": "2026-10-19",
+  "path": "/about/",
+  "requests": 6
+ },
+ {
+  "day": "2026-10-19",
+  "path": "/pricing/",
+  "requests": 8
+ },
+ {
+  "day": "2026-10-19",
+  "path": "/privacy/",
+  "requests": 3
+ },
+ {
+  "day": "2026-10-19",
+  "path": "/support/",
+  "requests": 5
+ },
+ {
+  "day": "2026-10-19",
+  "path": "/terms/",
+  "requests": 3
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/",
+  "requests": 264
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/about/",
+  "requests": 24
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/best-car-maintenance-apps/",
+  "requests": 15
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/blog/",
+  "requests": 2
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/car-maintenance-log/",
+  "requests": 12
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/car-maintenance-schedule/",
+  "requests": 16
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/compare/carfax-car-care/",
+  "requests": 9
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/compare/drivvo/",
+  "requests": 9
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/compare/simply-auto/",
+  "requests": 7
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/pricing/",
+  "requests": 18
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/privacy/",
+  "requests": 17
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/service-records-when-selling-a-car/",
+  "requests": 14
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/support/",
+  "requests": 18
+ },
+ {
+  "day": "2026-10-20",
+  "path": "/terms/",
+  "requests": 15
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/",
+  "requests": 11
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/about/",
+  "requests": 2
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/best-car-maintenance-apps/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/blog/",
+  "requests": 5
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/car-maintenance-log/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/car-maintenance-schedule/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/compare/carfax-car-care/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/compare/drivvo/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/compare/simply-auto/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/pricing/",
+  "requests": 2
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/privacy/",
+  "requests": 2
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/service-records-when-selling-a-car/",
+  "requests": 1
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/support/",
+  "requests": 2
+ },
+ {
+  "day": "2026-10-21",
+  "path": "/terms/",
+  "requests": 1
+ }
+]

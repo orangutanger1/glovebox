@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<?php include 'contact-page.php';?>
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <!-- SITE TITTLE ss-->
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simply Auto is an all in one mileage tracker and car maintenance app that helps you save money by keeping track of your mileage, fuel consumption, services & expenses with customisable reports.">
+  <meta name="keywords" content="car maintenance app, fuel log, fuel app, car, mileage tracker, gas tracker, car maintenance tracker,mileage log, business miles, tax,car logging app, trip log, service, fuel, reminder, expenses">
+  <title>Simply Auto: Car maintenance and Mileage Tracker app</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!-- Google Captcha -->
+  <script src='https://www.google.com/recaptcha/api.js'></script>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <!--CSS -->
+  <link href="style.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+  <!-- FAVICON -->
+  <link href="images/simply_auto.png" rel="shortcut icon">
+  
+     <!--google analytics-->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-140855981-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-140855981-1');
+      
+    ga('create', 'UA-140855981-1', 'auto');
+    ga('send', 'pageview');
+    </script>
+    <style>
+      .main-nav{
+        top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+<!--=====================================
+=            Start Of Nav Bar    2        =
+======================================-->     
+    <nav class="navbar main-nav navbar-expand-xl z">
+      <div class="container p-0">
+        <a class="navbar-brand" href="https://simplyauto.app"><img src="./images/simply-auto-header.png" alt="simply auto logo" style="width:220px; height:55px;"> </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"><i class="fas fa-bars text-white"></i></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="https://simplyauto.app/#features">Features</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://simplyauto.app/#pricing">Pricing</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://simplyauto.app/customer-success-stories.html">Customer Success</a>
+              </li>  
+      
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  Help
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                  <a class="dropdown-item" href="https://simplyauto.app/userguide/index.php">User Guide</a>
+                  <a class="dropdown-item" href="https://simplyauto.app/importguide.php">Import Guide</a>
+                  <a class="dropdown-item" href="https://simplyauto.app/faq.php">FAQs</a>
+                </div>
+              </li>
+                          <li class="nav-item">
+                <a class="nav-link" href="https://simplyauto.app/blog.html">Blog</a>
+              </li> 
+              <li class="nav-item">
+                <a class="nav-link" href="https://forum.simplyauto.app/" target="blank">Forum</a>
+              </li>
+              	<li class="nav-item"><a class="nav-link" href="#"  data-toggle="modal" data-target="#selectsignin-modal">Sign In</a></li>
+      <!-- nitin -start - Custom Google Sign-in Button -->
+      <script src="https://apis.google.com/js/api:client.js"></script>
+      <script>
+      var googleUser = {};
+      var startApp = function() {
+        gapi.load('auth2', function(){
+          // Retrieve the singleton for the GoogleAuth library and set up the client
+          auth2 = gapi.auth2.init({
+            client_id: '336428349177-ltd2t026eo1b9bvu9o8ic8ud0d5a0mml.apps.googleusercontent.com',
+            cookiepolicy: 'single_host_origin',
+            // Request scopes in addition to 'profile' and 'email'
+            //scope: 'additional_scope'
+          });
+          attachSignin(document.getElementById('customBtn'));
+        });
+      };
+      
+      function attachSignin(element) {
+        auth2.attachClickHandler(element, {},
+            function(googleUser) {
+              // Useful data for your client-side scripts:
+            var profile = googleUser.getBasicProfile();
+      
+            // The ID token you need to pass to your backend:
+            var id_token = googleUser.getAuthResponse().id_token;
+            $("#loading").show();
+            $("#selectsignin-modal").modal('hide');
+            $.post(FUELBUDDY_CHECKLOGIN_URL,
+                { "id_token": id_token},
+              function(response) {
+                if (response['status'] == 'success') {
+                  location.href = FUELBUDDY_INDEX_URL;
+                } else if (response['status'] == 'nobeta') {
+                  $("#nobeta-modal").modal('show');
+                  console.log("reached");
+                } 
+                else if (response['status'] == 'nopro') {
+                  $("#nobetapro-modal").modal('show');
+                  
+                }
+                else {
+                  alert("Error in login. Please try again.");
+                  
+                  $("#loading").hide();
+                  startApp();
+                }
+              },
+              "json");
+                    }, function(error) {
+                     // alert("Error in login. Please try again and make sure you have enabled third party cookies.");
+               $("#nocookies-modal").modal('show');
+              $("#loading").hide();
+              startApp();
+                    });
+              }
+        </script>
+         <style type="text/css">
+         .cc_container .cc_message
+         {
+             color:#fff;
+         }
+          #customBtn {
+            display: inline-block;
+            background: #fff;
+            color: #444;
+            width: 190px;
+            border-radius: 5px;
+            border: thin solid #888;
+            box-shadow: 1px 1px 1px grey;
+            white-space: nowrap;
+          }
+          
+          #customBtn:hover {
+            cursor: pointer;
+          }
+          span.label {
+            font-family: serif;
+            font-weight: normal;
+          }
+          span.icon {
+            background: url('./images/g-normal.png') transparent 5px 50% no-repeat;
+            display: inline-block;
+            vertical-align: middle;
+            width: 42px;
+            height: 42px;
+          }
+          span.buttonText {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 14px;
+            font-weight: bold;
+            /* Use the Roboto font that is loaded in the <head> */
+            font-family: 'Poppins', sans-serif;
+          }
+           #appleid-signin {
+           height:50px;
+            width: 190px;
+        }
+        </style>
+      <!--=====================================
+      =         Start Of Nobeta Modal         =
+      ======================================-->       
+      <div class="modal " id="nobeta-modal" tabindex="-1" role="dialog">
+              <div class="modal-dialog bg-dark">
+                  <div class="modal-content bg-dark">
+                      <!-- Modal Header -->
+                      <div class="modal-header">
+                        <h6 class="modal-title text-white">Access Denied</h6>
+                        <button type="button" class="close text-white" data-dismiss="modal" >&times;</button>
+                      </div>
+                      <!-- Modal body -->
+                      <div class="modal-body">
+                          <p class="text-white">To access your data here, you need to sign in from the app first (Main menu > Sign In).</p>
+                      </div>
+                 </div>
+             </div>
+      </div>  
+      
+      <!-- Nopro Modal -->
+        <div class="modal fade" id="nobetapro-modal" tabindex="-1" role="dialog">
+              <div class="modal-dialog bg-dark" role="document">
+                  <div class="modal-content bg-dark">
+                      <!-- Modal Header -->
+                      <div class="modal-header">
+                        <h6 class="modal-title text-white">Access Denied</h6>
+                        <button type="button" class="close text-white" data-dismiss="modal" >&times;</button>
+                      </div>
+                      <!-- Modal body -->
+                      <div class="modal-body">
+                       <p class="text-white"> Accessing data on the web is available to pro users. To become a pro user, please purchase the pro version from the mobile app.</p>
+                      </div>
+                 </div>
+             </div>
+         </div>
+      
+       <div class="modal" id="nocookies-modal" tabindex="-1" role="dialog">
+              <div class="modal-dialog bg-dark">
+                  <div class="modal-content bg-dark">
+                      <!-- Modal Header -->
+                      <div class="modal-header ">
+                        <h6 class="modal-title text-white">Error In Login</h6>
+                        <button type="button" class="close text-white" data-dismiss="modal" >&times;</button>
+                      </div>
+                      <!-- Modal body -->
+                      <div class="modal-body">
+                          <p class="text-white"> Please make sure you have enabled third party cookies. <a target="_blank" href="https://support.google.com/accounts/answer/61416">Learn More</a></p>
+                      </div>
+                 </div>
+             </div>
+         </div>      
+		 
+		 
+<!-- signin modal-->
+<div class="modal fade" id="selectsignin-modal"  role="dialog" tabindex="-1">
+<div class="modal-dialog" role="document" style="width:30%">
+<div class="modal-content" style="overflow:hidden;padding-top:40px;padding-bottom:40px;">
+ 
+
+<div class="modal-body" id=""   >
+   <div class="col-lg-12 text-center" style="margin-bottom:15%">
+       <img src="images/signinlogo.png"  class="center" style="width:70px;height:auto">
+       </div>
+        <div id="gSignInWrapper"  class="col-lg-12 text-center" style="margin-bottom:10%">
+      <div id="customBtn" class="customGPlusSignIn">
+      <span class="icon"></span>
+      <span class="buttonText">Login With Google</span>
+      </div>
+      </div>  
+         <div class="col-lg-12 text-center" style="cursor: pointer;margin-bottom:5%"  >
+      <center><div id="appleid-signin">
+          
+      </div></center>
+   </div>
+  
+   
+</div>
+</div>
+</div>
+</div>
+<script type="text/javascript">
+            
+           
+        </script>
+      <!--=====================================
+      =         end Of Nobeta Modal         =
+      ======================================-->        
+        
+    <!--  <div id="gSignInWrapper">
+      <div id="customBtn" class="customGPlusSignIn">
+      <span class="icon"></span>
+      <span class="buttonText">Login With Google</span>
+      </div>
+      </div>-->
+        <style>
+            .signin{
+                cursor:pointer;
+            }
+        </style>
+         <script>$( document ).ready(function() {startApp() });</script>
+      <!-- nitin -end - Custom Google Sign-in Button  -->
+            </ul>
+        </div>
+      </div>
+      </nav>
+    <!--=====================================
+    =             End Of Nav Bar            =
+    ======================================--> 
+
+<!--=====================================
+=              Home  Banner             =
+======================================-->
+        <!-- Hero-->    
+        <section class="module-cover parallax fullscreen bg-light" data-overlay="0.6" >
+          <style>
+            .module-cover{
+              padding: 100px 0 0;
+              background: linear-gradient(#f0f0f0, #fff);
+            }
+            .inner-hero{
+              padding: 100px 0 0;
+            }
+            .app-badge{
+              width: 100%;
+              display: flex;
+            }
+            .app-badge img{
+              height: 50px;
+              padding-right: 10px;
+              flex-wrap:wrap;
+            }
+          </style>
+          <div class="container p-0"> 
+              <div class="row mb-5">
+                  <div class="col-lg-6 col-md-12">
+                      <div class="inner-hero" >
+                          <h1 style="color: #111; text-align: left; line-height: 1.2em;">Simply Auto, Perfect Companion for your vehicle</h1>
+                          <p style="color: #111; text-align: left;">Managing your vehicle and mileage has never been this simple.</p>
+                          <div class="app-badge mt-3"> 
+                            <a href="https://apps.apple.com/us/app/fuel-buddy-mileage-expense/id893278325?ls=1"><img src="./images/app-store.png" alt="app store download button, simply auto download button ios"></a>
+                            <a href="https://play.google.com/store/apps/details?id=mrigapps.andriod.fuelcons"><img src="./images/google-play.png" alt="google download button, simply auto download button"></a>
+                            
+                            
+                          </div>
+
+                      </div>
+                  </div>
+                  <div class="col-lg-6 col-md-12 " >     
+                    <img class="img-fluid" src="./images/car1_transp-01.png" alt="">   
+                  </div> 
+              </div>
+          
+      
+            <div class="row counter mt-2">
+              <div class="col-lg-3 col-md-6 counter-item">
+                  <!-- Counter Image --> 
+                  <img src="./images/downloads.png" alt="">         
+                  <!-- Counter Name -->
+                  <p>Downloads</p>          
+                  <!-- Counter Number -->
+                  <h3>0.7<span> Million</span></h3>
+              </div>
+              <div class="col-lg-3 col-md-6 counter-item">
+                  <!-- Counter Image --> 
+                  <img src="./images/fill-ups.png" alt="">         
+                  <!-- Counter Name -->
+                  <p>FILL-UPS RECORDED</p>          
+                  <!-- Counter Number -->
+                  <h3>4 <span>Million</span></h3>
+              </div>
+              <div class="col-lg-3 col-md-6 counter-item">
+                  <!-- Counter Image --> 
+                  <img src="./images/vehicle.png" alt="">         
+                  <!-- Counter Name -->
+                  <p>VEHICLES TRACKED</p>          
+                  <!-- Counter Number -->
+                  <h3>250,000 <span>+</span></h3>
+              </div>
+              <div class="col-lg-3 col-md-6 counter-item">
+                  <!-- Counter Image --> 
+                  <img src="./images/miles.png" alt="">         
+                  <!-- Counter Name -->
+                  <p>MILES LOGGED</p>          
+                  <!-- Counter Number -->
+                  <h3>1.8 <span>Billion</span></h3>
+              </div>
+          </div>
+        </div>
+      </section>    
+      <!-- Hero end-->
+<!--============================
+=       End Of Home Banner     =
+=============================-->
+
+<!--=====================================
+=         Start Of Feature Section        =
+======================================--> 
+<section class="features" id="features">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-5">
+        <img style="width: 50%; display: block;margin: auto;" src="./images/iPhone-app-feature.png" alt="iphone mockup">
+      </div>
+      <div class="col-md-7">
+        <div class="section-title">
+          <h2>App Features</h2>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/gas-station.png" alt="fuel station icon, fuel pump">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">FILL-UPS</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Record fill-ups for all your cars and monitor your car’s efficiency.</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/placeholder.png" alt="automatic mileage tracking icon">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">AUTOMATIC MILEAGE RECORDING</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Need to track business mileage? Just start auto trip and we will track all your trips in the background whenever you are on the move.</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/tool.png" alt="maintenance icon, reparing icon, service icon">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">SERVICE REMINDERS</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Don’t lose sight of your maintenance and services. Log your services and we will remind you when its due.</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/dollar-symbol.png" alt="dollor icon">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">CONTROL YOUR EXPENSES</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Know your vehicle's running costs and plan for your expenses.</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/cloud.png" alt="cloud backup icon">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">SECURE CLOUD BACK-UP</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Sign into the cloud and get easy access to all your data from anywhere and any device.</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="box-f">
+              <div class="pr-4">
+                  <div class="feature-icon">
+                  <img src="./images/features/statistics.png" alt="analysis icon">
+                  </div>
+              </div>
+
+              <div class="icon-text">
+                  <h5 class="h5">SCHEDULE REPORT</h5>
+                  <p class="mb-0 mt-0" style="font-size: 15px; line-height: 25px;">Run your reports or schedule them weekly or monthly to know more about your fill-ups , mileage and expenses.</p>
+              </div>
+          </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!--=====================================
+=          End Of FEATURE Section         =
+======================================-->
+
+<!--=====================================
+=        Start Of Pricing Section       =
+======================================-->
+<section class="pricing-table" id="pricing">
+<div class="container">
+  <div class="section-title">
+    <h2 class="text-center">Pricing</h2>
+</div>
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col" class="table-bg">
+                <div class="row">
+                  <div class="col-12">
+                    <h5 class="text-center text-white ">Free Version</h5>
+                  </div>  
+                  <div class="col-12 ">                  
+                    <h2 class="text-center text-white">$0<span class="text-white">.00<p class="text-center text-white">&nbsp;&nbsp;&nbsp;&nbsp;Always free&nbsp;&nbsp;&nbsp;&nbsp;</p></span></h2>
+                  </div>
+                </div>
+              </th>
+              <th scope="col" class="table-bg1">
+                <div class="row">
+                  <div class="col-12 ">
+                    <h5 class="text-center text-white ">Gold Version</h5>
+                  </div>  
+                  <div class="col-12 ">                  
+                    <h2 class="text-center text-white">$9<span class="text-white">.99<p class="text-center text-white">One time payment</p></span></h2>
+                    
+                  </div>                 
+                </div>
+              </th>
+              <th scope="col" class="table-bg1">
+                <div class="row">
+                  <div class="col-12 ">
+                    <h5 class="text-center text-white ">Platinum Version</h5>
+                  </div>  
+                  <div class="col-12 ">                  
+                    <h2 class="text-center text-white">$9<span class="text-white">.99</span><p class="text-center text-white">/year</p></h2>
+                    
+                  </div>
+                </div>
+              </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Unlimited fill-ups, services, expenses</th>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+                <th scope="row">Unlimited manual trips</th>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+                <th scope="row">In-depth analysis and reports</th>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+
+            </tr>
+            <tr>
+                <th scope="row">Reminders based on mileage or date for services and expenses</th>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+                <th scope="row">Voice activated input</th>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Sync data between multiple devices</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+                <th scope="row">Add Unlimited services and expenses</th>
+                <td><p class="text-center">Upto 10 service<br>and expense tasks</p></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+                <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+
+            <tr>
+                <th scope="row">Add Multiple vehicles</th>
+                <td><p class="text-center">Upto 4</p></td>
+                <td><p class="text-center">Upto 7</p></td>
+                <td><p class="text-center">Unlimited</p></td>
+            </tr>
+
+            <tr>
+                <th scope="row">Instant backup of all your data to the cloud</th>
+                <td><p class="text-center">Only Log</p></td>
+                <td><p class="text-center">Log + Receipts</p></td>
+                <td><p class="text-center">Log + Receipts</p></td>
+            </tr>
+            <tr>
+              <th scope="row">Automatic trip logging</th>
+              <td><p class="text-center">15 trips / month</p></td>
+              <td><p class="text-center">15 trips / month</p></td>
+              <td><p class="text-center">Unlimited</p></td>
+            </tr>
+            <tr>
+              <th scope="row">Export to Google Drive</th>
+              <td><p class="text-center">Only Log</p></td>
+              <td><p class="text-center">Log + Receipts</p></td>
+              <td><p class="text-center">Log + Receipts</p></td>
+            </tr>
+            <tr>
+              <th scope="row">Sync data between multiple drivers</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td class="text-center"><p>Up to 3 drivers</p></td>
+              <td class="text-center"><p>Unlimited</p></td>
+            </tr>
+            <tr>
+              <th scope="row">Generate reports</th>
+              <td><p class="text-center">Cannot attach raw<br>data and receipts</p></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Access your data on the web</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Add multiple receipts for fill-ups, services and expenses</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Attach pdf files as receipts</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">GPS tracking in manual trips</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Change quantity unit for individual fill-ups</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">No Ads</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Schedule Automated weekly or monthly reports</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Receive maintenance reminder via email</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">View saved trips on maps</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Automatically fill in station names</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+            <tr>
+              <th scope="row">Upload documents for vehicles</th>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/wrong.png" alt=""></td>
+              <td><img class="opt-p d-block mx-auto" src="./images/right.png" alt=""></td>
+            </tr>
+        </tbody>
+    </table>
+</div>    
+</section>
+<!--=====================================
+=        End Of Pricing Section       =
+======================================-->
+
+<!--=====================================
+=          Start Of Client        =
+======================================-->
+<section class="client">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="text-center">We are Loved by Businesses too!</h2>
+    </div>
+    <div class="row">
+        <div class="feature-img col-md-2 col-6">
+            <img src="./images/fleet logo1.png" width="100%">
+        </div>
+        <div class="feature-img col-md-2 col-6">
+                <img src="./images/fleet logo2.png" width="100%">
+        </div>
+        <div class="feature-img col-md-2 col-6">
+                <img src="./images/fleet logo3.png"width="100%">
+        </div>
+        <div class="feature-img col-md-2 col-6">
+                <img src="./images/fleet logo4.png"width="100%">
+        </div>
+        <div class="feature-img col-md-2 col-6">
+                <img src="./images/fleet logo5.png"width="100%">
+        </div>
+        <div class="feature-img col-md-2 col-6">
+                <img src="./images/fleet logo6.png"width="100%">
+        </div>                                                     
+    </div><!--Ends row-->
+  </div>
+</section>
+<!--=====================================
+=          End Of Client         =
+======================================-->
+
+<!--=====================================
+=   Start Of Simply Fleet Banner        =
+======================================-->
+<section class="app-custom fixed-top">
+  <div class="container featured">
+    <div class="row" style="justify-content: center; align-items: center;">
+          <h5 class="text-white" >Businesses with fleets can also check out our new app, Simply Fleet.</h5>
+        <a href="https://simplyfleet.app"> <button type="button">Learn More</button> </a>
+  </div>
+  </div>
+</section>
+
+<!--=====================================
+=   End Of Simply Fleet Banner        =
+======================================-->
+
+<!--============================
+=     Start of Testimonial     =
+=============================-->
+<section class="testimonial">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="section-title">
+          <h2 class="text-center">Our Happy Customers</h2>
+        </div>
+      </div>
+
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+      <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
+    </ol>
+    <div class="carousel-inner">
+      <!--Carousel 1-->
+      <div class="carousel-item active">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/Lucy Selvaggio-Diaz.jpg" alt="" width="20%;">
+            <h5>Lucy Selvaggio-Diaz</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>I love this app! It is so easy to use and I can keep track of all my car related expenses. It tracks your overall expenses as well as the per mile statistics. It makes it easy to modify your driving to maximize fuel efficiency. May 2019 - still using and still love the app.</p>
+          </div>
+        </div>
+      </div>
+      <!--Carousel 2-->      
+      <div class="carousel-item">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/Tariq Mahmood.jpg" alt="" width="20%;">
+            <h5> Tariq Mahmood</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>Simply the great app having all required features. I used it after 11000 km running of my car. Now I never note any fuel or maintenance record. It made my life easiest. Thanks to simply auto team.</p>
+          </div>
+        </div>
+      </div>
+      <!--Carousel 3-->      
+      <div class="carousel-item">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/Steve N.jpg" alt="" width="20%;">
+            <h5>Steve N</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>This little app really keeps me in the loop about expenses, mileage, and total costs. Makes it super simple. I have 4 rigs that I track and it let's me know if a certain brand is doing better than another. Love it.</p>
+          </div>
+        </div>
+      </div>
+      <!--Carousel 4-->      
+      <div class="carousel-item">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/George Self.png" alt="" width="20%;">
+            <h5>George Self</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>I use this to track my mileage and fuel consumption and it works great. I tried several other apps with auto-start features but they never work properly. It's nice to have an app that's simple to use and just plain works.</p>
+          </div>
+        </div>
+      </div>
+      <!--Carousel 5-->      
+      <div class="carousel-item">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/ADAM K.jpg" alt="" width="20%;">
+            <h5>Adam K</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>Great app, tracks everything I need it too. I'm able to track multiple vehicles, their mileage, expenses fuel consumption and more importantly taxable deductions. Love it!</p>
+          </div>
+        </div>
+      </div>
+              <!--Carousel 6-->      
+      <div class="carousel-item">
+        <div class="row card test-card">
+          <div class="col-12 card-body">
+            <img class="d-block mx-auto" src="./images/Josiah Coffey.jpg" alt="" width="20%;">
+            <h5>Josiah Coffey</h5>
+            <img class="rating" src="./images/RATING.png" alt="">
+            <p>I love this app. Its so simple, yet it has everything you need for your car. Fuel mileage, along with maintenance records (and reminders if you choose). More than 1 vehicle at no extra charge! ive been looking for an app like this since I got my first smart phone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+    </div>
+
+    <div style="display: block; margin: 60px auto 0;">
+    <a href="https://simplyauto.app/customer-success-stories.html"><button type="button" class="" style="width:100%; background:#1A648E; border:none; border-radius: 5px; color: #fff; padding:15px 25px;">Read Our Customer Success Stories</button></a>
+        
+    </div>
+
+  </div>  
+</section>
+<!--============================
+=     End of Testimonial     =
+=============================-->
+
+<!--============================
+=     Start of Contact     =
+=============================-->
+<section class="contact" id="contact">
+    <div class="container d-block mx-auto">
+      <div class="row">
+        <div class="col-md-6">
+          <img class="img-fluid" src="./images/CONTACT.png">
+        </div>
+
+        <div class="col-md-6 d-block mx-auto">
+          <div class="section-title">
+            <h2 class="">cONTACT US!</h2>
+          </div>
+          <form id="form" method="post" name="form">
+            <div class="form-group">
+                    <div class="col-sm-12"> 
+                    <input type="text" class="form-control" name="name" id="name" placeholder="Enter Name">
+                    </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-12">
+                <input type="email" class="form-control" name="email" id="email" placeholder="Enter email">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-12"> 
+                <textarea rows="6" class="form-control" name="msg" id="msg" placeholder="Message"></textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-12"> 
+                <div class="g-recaptcha" data-sitekey="6Lfx16kUAAAAAB_Yu5P0f62ErbRufM6unVtLKG_Z" ></div>
+                </div>
+            </div>
+            
+            <div class="form-group"> 
+                <div class="col-sm-offset-2 col-sm-12">
+                <button type="submit" name="contactsubmit" class="btn btn-default btn-lg d-block mx-auto" style="width:100%;">Submit</button>
+                </div>
+            </div>
+          </form>
+        </div>
+
+      </div>      
+  </div>
+</section>
+<!--============================
+=     End of Contact        =
+=============================-->
+
+<!--============================
+=     Call to Action     =
+=============================-->
+<section class="cta" id="cta">
+  <div class="container d-block mx-auto">
+    <div class="row">
+      <div class="col-md-12 cta-col p-0 m-0">
+        <h1 style="color: #111; text-align: center; line-height: 1.2em;">A Fleet Management Solution to fit ALL Sizes</h1>
+        <p style="color: #111; text-align: center;">Simply Fleet is a simple and affordable software to help you track, monitor and analyse your fleet’s operations. </p>
+       
+        <div class="cta-download">
+          <div class="play-store">
+            <ul>
+              <li><img class="img-fluid" src="./images/google-rating.png" alt="google download button, simply auto download button"></li>
+              <li><a href="https://play.google.com/store/apps/details?id=mrigapps.andriod.fuelcons">Download from Play Store</a></li>
+            </ul>
+          </div>
+          <div class="app-store">
+            <ul>
+              <li>
+                <img class="img-fluid" src="./images/appstore-rating.png" alt="app store download button, simply auto download button ios">
+              </li>
+              <li><a href="https://apps.apple.com/us/app/fuel-buddy-mileage-expense/id893278325?ls=1">Download from App Store</a></li>
+            </ul>
+             </div>
+        </div>
+      </div>
+      </div>
+    </div>      
+</div>
+</section>
+<!--============================
+=     Call to Action        =
+=============================-->
+
+
+<!-- Footer -->
+<footer class="page-footer font-small unique-color-dark">
+
+  <div style="background-color: #1A648E;">
+    <div class="container">
+
+      <!-- Grid row-->
+      <div class="row py-4 d-flex align-items-center">
+
+        <!-- Grid column -->
+        <div class="col-md-6 col-lg-5 text-center text-md-left mb-4 mb-md-0">
+          <h6 class="mb-0 text-white"><a class="text-white" href="https://simplyauto.app/write-for-us.html">Write For Us!</a> </h6>
+        </div>
+        <!-- Grid column -->
+
+        <!-- Grid column -->
+        <div class="col-md-6 col-lg-7 text-center text-md-right">
+
+          <!-- Facebook -->
+          <a class="fb-ic" href="https://www.facebook.com/fuelbuddytheapp/">
+            <i class="fab fa-facebook-f white-text mr-4" style="color: #fff;"> </i>
+          </a>
+          <!-- Twitter -->
+          <a class="tw-ic" href="https://twitter.com/simply_auto_app">
+            <i class="fab fa-twitter white-text mr-4" style="color: #fff;"> </i>
+          </a>
+          <!--Instagram-->
+          <a class="ins-ic" href="https://www.instagram.com/simply.auto_app/">
+            <i class="fab fa-instagram white-text" style="color: #fff;"> </i>
+          </a>
+
+        </div>
+        <!-- Grid column -->
+
+      </div>
+      <!-- Grid row-->
+
+    </div>
+  </div>
+
+  <!-- Footer Links -->
+  <div class="container text-center text-md-left mt-5">
+
+    <!-- Grid row -->
+    <div class="row mt-3">
+
+      <!-- Grid column -->
+      <div class="col-md-6 col-lg-6  mx-auto mb-4">
+
+        <!-- Content -->
+        <img src="./images/simply-auto.footer.png" alt="" class="img-fluid">
+        <hr class="deep-purple  accent-2 mb-4 mt-0 d-inline-block mx-auto" style="width: 60px;">
+        <p class="text-white text-left">Simply Auto is a simple yet powerful car management app for Android and iPhone. It is designed for managing fuel consumption, maintenance, and expenses of your vehicle. It also helps keep track of your mileage if you are looking for tax deductions or reimbursements.</p>
+        <div class="app mt-3"> 
+          <a href="https://apps.apple.com/us/app/fuel-buddy-mileage-expense/id893278325?ls=1"><img src="./images/app-store.png" alt="app store download button, simply auto download button ios"></a>
+          <a href="https://play.google.com/store/apps/details?id=mrigapps.andriod.fuelcons"><img src="./images/google-play.png" alt="google download button, simply auto download button"></a>
+        </div>
+
+      </div>
+      <!-- Grid column -->
+
+      <!-- Grid column -->
+      <div class="col-md-6">
+        <!-- Recent entries widget-->
+        <aside class="widget widget-recent-entries-custom">
+            <div class="widget-title">
+                <h6 class="text-white">Recent Posts</h6>
+            </div>
+            <ul class="pl-0 mt-3">
+                <li class="clearfix">
+                    <div class="wi"><a href="./blog/fuelly-alternative.html"><img src="./blog/images/blog10.png" alt="fuely alternative, simply auto fuelly alternative, best app for car management"></a></div>
+                    <div class="wb"><a href="./blog/fuelly-alternative.html">
+                      Simply Auto: The Best Alternative To Fuelly/Acar
+                      </a></div>
+                </li> 
+                <li class="clearfix">
+                    <div class="wi"><a href="./blog/progress-report-and-road-ahead.html"><img src="./blog/images/blog9-1.png" alt="car maintenance tips, maintenance tip, car maintenance app"></a></div>
+                    <div class="wb"><a href="./blog/progress-report-and-road-ahead.html"> Our Progress and The Road Ahead</a></div>
+                </li>
+                <li class="clearfix">
+                    <div class="wi"><a href="./blog/tips-for-reducing-fuel-consumption.html"><img src="./blog/images/blog8.jpg" alt="how to save fuel, fuel reducing tips, fuel consumption"></a></div>
+                    <div class="wb"><a href="./blog/tips-for-reducing-fuel-consumption.html">
+                      Best 10 Tips for Reducing Fuel Consumption?
+                      </a></div>
+                </li>
+                <li class="clearfix">
+                  <div class="wi"><a href="./blog/mileage-tracker-app-for-uber&lyft-drivers.html"><img src="./blog/images/blog7.jpg" alt="uber, lyft, drivers, mileage tracking tips, milager tracker"></a></div>
+                  <div class="wb"><a href="./blog/mileage-tracker-app-for-uber&lyft-drivers.html">
+                    How Mileage Tracker App Helpful For Uber & Lyft Drivers
+                    </a></div>
+              </li>
+            </ul>
+        </aside>
+    </div>
+      <!-- Grid column -->
+
+    </div>
+    <!-- Grid row -->
+
+  </div>
+  <!-- Footer Links -->
+
+  <!-- Copyright -->
+  <div class="footer-bar">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="copyright">
+                    <p>© 2021 <a href="https://mobifolio.net">Mobifolio</a>, All Rights Reserved.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="privacy">
+                    <div style="display:block; margin-left: auto; width: 75%; ">
+                        <ul class="footer-pri">
+                          <li><a href="https://simplyauto.app/write-for-us.html">Write For Us</a></li>
+                            <li><a href="https://simplyauto.app/policy.html">Privacy Policy</a></li>
+                            <li><a href="mailto:support@simplyauto.app">Contact Us</a></li>
+                        </ul>
+                      </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- Copyright -->
+
+</footer>
+<!-- Footer -->
+
+
+  <!-- JAVASCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+	<script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+	
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+	<script src="/web/js/apple-auth.js"></script>
+    <script src="/web/js/auth.js"></script>
+    
+	<!-- Begin Cookie Consent plugin by Silktide - http://silktide.com/cookieconsent --><script type="text/javascript">
+    window.cookieconsent_options = {"message":"Simply Auto use cookies to ensure you get the best experience on our website, Please allow access to third party cookies from your browser","dismiss":"Got it!","learnMore":"More info","link":"https://en.wikipedia.org/wiki/HTTP_cookie","theme":"dark-top"};
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/1.0.10/cookieconsent.min.js"></script>
+<!-- End Cookie Consent plugin -->
+    <script>
+   if ( window.history.replaceState ) {
+       window.history.replaceState( null, null, window.location.href );
+   }
+</script>
+</body>
+
+</html>
+
+

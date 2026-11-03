@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "classic",
+  "build": "1.3.1+",
+  "main_paywall_viewers": 31,
+  "buy_tappers": 11,
+  "paid": 5
+ },
+ {
+  "arm": "redesign",
+  "build": "1.3.1+",
+  "main_paywall_viewers": 40,
+  "buy_tappers": 5,
+  "paid": 1
+ },
+ {
+  "arm": "classic",
+  "build": "before 1.3.1",
+  "main_paywall_viewers": 29,
+  "buy_tappers": 4,
+  "paid": 0
+ },
+ {
+  "arm": "redesign",
+  "build": "before 1.3.1",
+  "main_paywall_viewers": 21,
+  "buy_tappers": 8,
+  "paid": 4
+ }
+]

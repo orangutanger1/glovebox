@@ -75,3 +75,10 @@ research/onboarding-competitive/paywall-and-post-purchase/
 
 # Python bytecode
 __pycache__/
+
+# Bulk generated media, kept local (user's call 2026-11-02): competitor store
+# pages, and the unshipped v4/v5 screenshot sets (regenerable from their scripts).
+research/store-pages/
+store/v5/
+store/screenshots-v4/
+store/screenshots-v5/

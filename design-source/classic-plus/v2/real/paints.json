@@ -1,0 +1,3370 @@
+{
+ "makes": {
+  "Toyota": {
+   "super-white": {
+    "name": "Super White",
+    "hex": "#EEEEEC",
+    "finish": "solid"
+   },
+   "blizzard-pearl": {
+    "name": "Blizzard Pearl",
+    "hex": "#F2F1EB",
+    "finish": "tricoat"
+   },
+   "wind-chill-pearl": {
+    "name": "Wind Chill Pearl",
+    "hex": "#F1F0EA",
+    "finish": "tricoat"
+   },
+   "ice-cap": {
+    "name": "Ice Cap",
+    "hex": "#EDEEEC",
+    "finish": "solid"
+   },
+   "classic-silver": {
+    "name": "Classic Silver Metallic",
+    "hex": "#B5B8BA",
+    "finish": "metallic"
+   },
+   "celestial-silver": {
+    "name": "Celestial Silver Metallic",
+    "hex": "#A6A9AC",
+    "finish": "metallic"
+   },
+   "silver-sky": {
+    "name": "Silver Sky Metallic",
+    "hex": "#B0B3B5",
+    "finish": "metallic"
+   },
+   "celestite-gray": {
+    "name": "Celestite Gray Metallic",
+    "hex": "#7D8286",
+    "finish": "metallic"
+   },
+   "magnetic-gray": {
+    "name": "Magnetic Gray Metallic",
+    "hex": "#56595D",
+    "finish": "metallic"
+   },
+   "predawn-gray": {
+    "name": "Predawn Gray Mica",
+    "hex": "#4A4C50",
+    "finish": "pearl"
+   },
+   "cosmic-gray": {
+    "name": "Cosmic Gray Mica",
+    "hex": "#4D5054",
+    "finish": "pearl"
+   },
+   "slate": {
+    "name": "Slate Metallic",
+    "hex": "#6A6D70",
+    "finish": "metallic"
+   },
+   "cement": {
+    "name": "Cement",
+    "hex": "#8A8C86",
+    "finish": "solid"
+   },
+   "lunar-rock": {
+    "name": "Lunar Rock",
+    "hex": "#8E8F88",
+    "finish": "solid"
+   },
+   "midnight-black": {
+    "name": "Midnight Black Metallic",
+    "hex": "#141516",
+    "finish": "metallic"
+   },
+   "attitude-black": {
+    "name": "Attitude Black Metallic",
+    "hex": "#151618",
+    "finish": "metallic"
+   },
+   "black-sand": {
+    "name": "Black Sand Pearl",
+    "hex": "#141414",
+    "finish": "pearl"
+   },
+   "black": {
+    "name": "Black",
+    "hex": "#0D0D0E",
+    "finish": "solid"
+   },
+   "barcelona-red": {
+    "name": "Barcelona Red Metallic",
+    "hex": "#7A1A1F",
+    "finish": "metallic"
+   },
+   "ruby-flare": {
+    "name": "Ruby Flare Pearl",
+    "hex": "#8C1622",
+    "finish": "pearl"
+   },
+   "supersonic-red": {
+    "name": "Supersonic Red",
+    "hex": "#A3131C",
+    "finish": "tricoat"
+   },
+   "hypersonic-red": {
+    "name": "Hypersonic Red",
+    "hex": "#A0141E",
+    "finish": "tricoat"
+   },
+   "salsa-red": {
+    "name": "Salsa Red Pearl",
+    "hex": "#8A1A1E",
+    "finish": "pearl"
+   },
+   "absolutely-red": {
+    "name": "Absolutely Red",
+    "hex": "#B0141B",
+    "finish": "solid"
+   },
+   "blueprint": {
+    "name": "Blueprint",
+    "hex": "#2E3E5B",
+    "finish": "solid"
+   },
+   "blue-crush": {
+    "name": "Blue Crush Metallic",
+    "hex": "#2A5DA3",
+    "finish": "metallic"
+   },
+   "blue-streak": {
+    "name": "Blue Streak Metallic",
+    "hex": "#2A5BA8",
+    "finish": "metallic"
+   },
+   "electric-storm": {
+    "name": "Electric Storm Blue",
+    "hex": "#2D4E86",
+    "finish": "metallic"
+   },
+   "shoreline-blue": {
+    "name": "Shoreline Blue Pearl",
+    "hex": "#3A4F6B",
+    "finish": "pearl"
+   },
+   "nautical-blue": {
+    "name": "Nautical Blue Metallic",
+    "hex": "#2A3C5C",
+    "finish": "metallic"
+   },
+   "parisian-night": {
+    "name": "Parisian Night Pearl",
+    "hex": "#2B2A3B",
+    "finish": "pearl"
+   },
+   "cavalry-blue": {
+    "name": "Cavalry Blue",
+    "hex": "#2A3A50",
+    "finish": "solid"
+   },
+   "voodoo-blue": {
+    "name": "Voodoo Blue",
+    "hex": "#2753A0",
+    "finish": "solid"
+   },
+   "blazing-blue": {
+    "name": "Blazing Blue Pearl",
+    "hex": "#2B4F95",
+    "finish": "pearl"
+   },
+   "galactic-aqua": {
+    "name": "Galactic Aqua Mica",
+    "hex": "#2B4E5C",
+    "finish": "pearl"
+   },
+   "sea-glass": {
+    "name": "Sea Glass Pearl",
+    "hex": "#9DB8B0",
+    "finish": "pearl"
+   },
+   "moon-dust": {
+    "name": "Moon Dust",
+    "hex": "#9EA6AE",
+    "finish": "metallic"
+   },
+   "army-green": {
+    "name": "Army Green",
+    "hex": "#5E6450",
+    "finish": "solid"
+   },
+   "cypress": {
+    "name": "Cypress",
+    "hex": "#59604D",
+    "finish": "solid"
+   },
+   "quicksand": {
+    "name": "Quicksand",
+    "hex": "#B5A688",
+    "finish": "solid"
+   },
+   "inferno": {
+    "name": "Inferno",
+    "hex": "#D24A1A",
+    "finish": "solid"
+   },
+   "creme-brulee": {
+    "name": "Creme Brulee Mica",
+    "hex": "#A99A84",
+    "finish": "pearl"
+   },
+   "toasted-walnut": {
+    "name": "Toasted Walnut Pearl",
+    "hex": "#4F3A2E",
+    "finish": "pearl"
+   },
+   "brownstone": {
+    "name": "Brownstone",
+    "hex": "#5B4A3E",
+    "finish": "metallic"
+   },
+   "silver-streak": {
+    "name": "Silver Streak Mica",
+    "hex": "#A9ACAE",
+    "finish": "pearl"
+   },
+   "pyrite": {
+    "name": "Pyrite Mica",
+    "hex": "#9C8E6E",
+    "finish": "pearl"
+   },
+   "speedway-blue": {
+    "name": "Speedway Blue",
+    "hex": "#2A55A0",
+    "finish": "metallic"
+   },
+   "spruce": {
+    "name": "Spruce Mica",
+    "hex": "#3A4A3C",
+    "finish": "pearl"
+   },
+   "pacific-blue": {
+    "name": "Pacific Blue Metallic",
+    "hex": "#2E4A6E",
+    "finish": "metallic"
+   },
+   "sandy-beach": {
+    "name": "Sandy Beach Metallic",
+    "hex": "#A89C82",
+    "finish": "metallic"
+   },
+   "everglade": {
+    "name": "Everglade Metallic",
+    "hex": "#3F5446",
+    "finish": "metallic"
+   },
+   "solar-octane": {
+    "name": "Solar Octane",
+    "hex": "#E06A1C",
+    "finish": "solid"
+   }
+  },
+  "Honda": {
+   "taffeta-white": {
+    "name": "Taffeta White",
+    "hex": "#F1F1EE",
+    "finish": "solid"
+   },
+   "white-orchid": {
+    "name": "White Orchid Pearl",
+    "hex": "#EFEDE6",
+    "finish": "pearl"
+   },
+   "white-diamond": {
+    "name": "White Diamond Pearl",
+    "hex": "#EFEEE8",
+    "finish": "pearl"
+   },
+   "platinum-white": {
+    "name": "Platinum White Pearl",
+    "hex": "#EEEDE7",
+    "finish": "tricoat"
+   },
+   "alabaster-silver": {
+    "name": "Alabaster Silver Metallic",
+    "hex": "#B5B8BA",
+    "finish": "metallic"
+   },
+   "lunar-silver": {
+    "name": "Lunar Silver Metallic",
+    "hex": "#A9ACAE",
+    "finish": "metallic"
+   },
+   "sonic-gray": {
+    "name": "Sonic Gray Pearl",
+    "hex": "#8E9093",
+    "finish": "pearl"
+   },
+   "urban-gray": {
+    "name": "Urban Gray Pearl",
+    "hex": "#6C6E6C",
+    "finish": "pearl"
+   },
+   "polished-metal": {
+    "name": "Polished Metal Metallic",
+    "hex": "#6A6C6E",
+    "finish": "metallic"
+   },
+   "urban-titanium": {
+    "name": "Urban Titanium Metallic",
+    "hex": "#6E675E",
+    "finish": "metallic"
+   },
+   "modern-steel": {
+    "name": "Modern Steel Metallic",
+    "hex": "#5B5E62",
+    "finish": "metallic"
+   },
+   "gunmetal": {
+    "name": "Gunmetal Metallic",
+    "hex": "#4E5154",
+    "finish": "metallic"
+   },
+   "meteoroid-gray": {
+    "name": "Meteoroid Gray Metallic",
+    "hex": "#50545A",
+    "finish": "metallic"
+   },
+   "pacific-pewter": {
+    "name": "Pacific Pewter Metallic",
+    "hex": "#807D78",
+    "finish": "metallic"
+   },
+   "crystal-black": {
+    "name": "Crystal Black Pearl",
+    "hex": "#121315",
+    "finish": "pearl"
+   },
+   "basque-red": {
+    "name": "Basque Red Pearl II",
+    "hex": "#7B1B20",
+    "finish": "pearl"
+   },
+   "molten-lava": {
+    "name": "Molten Lava Pearl",
+    "hex": "#8F1F1C",
+    "finish": "pearl"
+   },
+   "radiant-red": {
+    "name": "Radiant Red Metallic",
+    "hex": "#8C151C",
+    "finish": "metallic"
+   },
+   "rallye-red": {
+    "name": "Rallye Red",
+    "hex": "#C51C22",
+    "finish": "solid"
+   },
+   "san-marino-red": {
+    "name": "San Marino Red",
+    "hex": "#B3151D",
+    "finish": "solid"
+   },
+   "deep-scarlet": {
+    "name": "Deep Scarlet Pearl",
+    "hex": "#6B151C",
+    "finish": "pearl"
+   },
+   "aegean-blue": {
+    "name": "Aegean Blue Metallic",
+    "hex": "#284068",
+    "finish": "metallic"
+   },
+   "cosmic-blue": {
+    "name": "Cosmic Blue Metallic",
+    "hex": "#2A3F6B",
+    "finish": "metallic"
+   },
+   "dyno-blue": {
+    "name": "Dyno Blue Pearl",
+    "hex": "#2B3C72",
+    "finish": "pearl"
+   },
+   "twilight-blue": {
+    "name": "Twilight Blue Metallic",
+    "hex": "#2C3A55",
+    "finish": "metallic"
+   },
+   "obsidian-blue": {
+    "name": "Obsidian Blue Pearl",
+    "hex": "#1E2638",
+    "finish": "pearl"
+   },
+   "still-night": {
+    "name": "Still Night Pearl",
+    "hex": "#232A3B",
+    "finish": "pearl"
+   },
+   "canyon-river": {
+    "name": "Canyon River Blue Metallic",
+    "hex": "#3F5A78",
+    "finish": "metallic"
+   },
+   "morning-mist": {
+    "name": "Morning Mist Blue Metallic",
+    "hex": "#8EA3B0",
+    "finish": "metallic"
+   },
+   "dark-olive": {
+    "name": "Dark Olive Metallic",
+    "hex": "#4C4F3E",
+    "finish": "metallic"
+   },
+   "black-forest": {
+    "name": "Black Forest Pearl",
+    "hex": "#2E3830",
+    "finish": "pearl"
+   },
+   "kona-coffee": {
+    "name": "Kona Coffee Metallic",
+    "hex": "#4A3A31",
+    "finish": "metallic"
+   },
+   "champagne-frost": {
+    "name": "Champagne Frost Pearl",
+    "hex": "#C9BFA9",
+    "finish": "pearl"
+   },
+   "glacier-blue": {
+    "name": "Glacier Blue Metallic",
+    "hex": "#6F8BA6",
+    "finish": "metallic"
+   },
+   "royal-blue": {
+    "name": "Royal Blue Pearl",
+    "hex": "#202D4E",
+    "finish": "pearl"
+   },
+   "tango-red": {
+    "name": "Tango Red Pearl",
+    "hex": "#7C1820",
+    "finish": "pearl"
+   },
+   "opal-sage": {
+    "name": "Opal Sage Metallic",
+    "hex": "#8C927F",
+    "finish": "metallic"
+   },
+   "milano-red": {
+    "name": "Milano Red",
+    "hex": "#B5141E",
+    "finish": "solid"
+   },
+   "misty-green": {
+    "name": "Misty Green Pearl",
+    "hex": "#7F9286",
+    "finish": "pearl"
+   },
+   "orangeburst": {
+    "name": "Orangeburst Metallic",
+    "hex": "#C1561E",
+    "finish": "metallic"
+   },
+   "atomic-blue": {
+    "name": "Atomic Blue Metallic",
+    "hex": "#2E4D8A",
+    "finish": "metallic"
+   },
+   "bold-beige": {
+    "name": "Bold Beige Metallic",
+    "hex": "#A8997F",
+    "finish": "metallic"
+   },
+   "celestial-blue": {
+    "name": "Celestial Blue Metallic",
+    "hex": "#3F5672",
+    "finish": "metallic"
+   }
+  },
+  "Nissan": {
+   "glacier-white": {
+    "name": "Glacier White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "aspen-white": {
+    "name": "Aspen White",
+    "hex": "#EFEFEC",
+    "finish": "solid"
+   },
+   "pearl-white": {
+    "name": "Pearl White Tricoat",
+    "hex": "#EEEDE6",
+    "finish": "tricoat"
+   },
+   "fresh-powder": {
+    "name": "Fresh Powder",
+    "hex": "#EEEDE7",
+    "finish": "pearl"
+   },
+   "brilliant-silver": {
+    "name": "Brilliant Silver Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "champagne-silver": {
+    "name": "Champagne Silver Metallic",
+    "hex": "#BDB7A9",
+    "finish": "metallic"
+   },
+   "gun-metallic": {
+    "name": "Gun Metallic",
+    "hex": "#5A5D61",
+    "finish": "metallic"
+   },
+   "boulder-gray": {
+    "name": "Boulder Gray Pearl",
+    "hex": "#7F7E78",
+    "finish": "pearl"
+   },
+   "magnetic-black": {
+    "name": "Magnetic Black Pearl",
+    "hex": "#141517",
+    "finish": "pearl"
+   },
+   "super-black": {
+    "name": "Super Black",
+    "hex": "#0F0F10",
+    "finish": "solid"
+   },
+   "scarlet-ember": {
+    "name": "Scarlet Ember Tintcoat",
+    "hex": "#8E1820",
+    "finish": "tricoat"
+   },
+   "cayenne-red": {
+    "name": "Cayenne Red Metallic",
+    "hex": "#8C1E22",
+    "finish": "metallic"
+   },
+   "palatial-ruby": {
+    "name": "Palatial Ruby",
+    "hex": "#6B1A22",
+    "finish": "metallic"
+   },
+   "coulis-red": {
+    "name": "Coulis Red",
+    "hex": "#9B1522",
+    "finish": "metallic"
+   },
+   "red-alert": {
+    "name": "Red Alert",
+    "hex": "#B5151D",
+    "finish": "solid"
+   },
+   "caspian-blue": {
+    "name": "Caspian Blue Metallic",
+    "hex": "#23365C",
+    "finish": "metallic"
+   },
+   "deep-blue": {
+    "name": "Deep Blue Pearl",
+    "hex": "#1E2843",
+    "finish": "pearl"
+   },
+   "storm-blue": {
+    "name": "Storm Blue Metallic",
+    "hex": "#3F566E",
+    "finish": "metallic"
+   },
+   "midnight-pine": {
+    "name": "Midnight Pine Metallic",
+    "hex": "#2C3A35",
+    "finish": "metallic"
+   },
+   "monarch-orange": {
+    "name": "Monarch Orange Metallic",
+    "hex": "#B8521E",
+    "finish": "metallic"
+   },
+   "sandstone": {
+    "name": "Sandstone Metallic",
+    "hex": "#9C907D",
+    "finish": "metallic"
+   },
+   "lava-red": {
+    "name": "Lava Red",
+    "hex": "#A8161E",
+    "finish": "solid"
+   },
+   "forged-copper": {
+    "name": "Forged Copper Metallic",
+    "hex": "#7A4A30",
+    "finish": "metallic"
+   },
+   "arctic-blue": {
+    "name": "Arctic Blue Metallic",
+    "hex": "#3A5E86",
+    "finish": "metallic"
+   },
+   "pacific-sunset": {
+    "name": "Pacific Sunset Metallic",
+    "hex": "#9A4E2E",
+    "finish": "metallic"
+   },
+   "java": {
+    "name": "Java Metallic",
+    "hex": "#3D3029",
+    "finish": "metallic"
+   }
+  },
+  "Ford": {
+   "oxford-white": {
+    "name": "Oxford White",
+    "hex": "#F2F2EE",
+    "finish": "solid"
+   },
+   "white-platinum": {
+    "name": "White Platinum Metallic Tri-Coat",
+    "hex": "#EEEDE6",
+    "finish": "tricoat"
+   },
+   "star-white": {
+    "name": "Star White Metallic Tri-Coat",
+    "hex": "#EDEBE3",
+    "finish": "tricoat"
+   },
+   "ingot-silver": {
+    "name": "Ingot Silver Metallic",
+    "hex": "#B1B4B6",
+    "finish": "metallic"
+   },
+   "iconic-silver": {
+    "name": "Iconic Silver Metallic",
+    "hex": "#AEB1B3",
+    "finish": "metallic"
+   },
+   "stone-gray": {
+    "name": "Stone Gray Metallic",
+    "hex": "#8C8D8A",
+    "finish": "metallic"
+   },
+   "sterling-gray": {
+    "name": "Sterling Gray Metallic",
+    "hex": "#6A6C6E",
+    "finish": "metallic"
+   },
+   "lead-foot": {
+    "name": "Lead Foot",
+    "hex": "#6E6F6B",
+    "finish": "solid"
+   },
+   "magnetic": {
+    "name": "Magnetic Metallic",
+    "hex": "#575A5E",
+    "finish": "metallic"
+   },
+   "carbonized-gray": {
+    "name": "Carbonized Gray Metallic",
+    "hex": "#5E6064",
+    "finish": "metallic"
+   },
+   "tuxedo-black": {
+    "name": "Tuxedo Black Metallic",
+    "hex": "#121315",
+    "finish": "metallic"
+   },
+   "shadow-black": {
+    "name": "Shadow Black",
+    "hex": "#0F1011",
+    "finish": "solid"
+   },
+   "agate-black": {
+    "name": "Agate Black Metallic",
+    "hex": "#141517",
+    "finish": "metallic"
+   },
+   "race-red": {
+    "name": "Race Red",
+    "hex": "#B5171E",
+    "finish": "solid"
+   },
+   "ruby-red": {
+    "name": "Ruby Red Metallic Tinted Clearcoat",
+    "hex": "#7E1219",
+    "finish": "tricoat"
+   },
+   "rapid-red": {
+    "name": "Rapid Red Metallic Tinted Clearcoat",
+    "hex": "#8A1A1F",
+    "finish": "tricoat"
+   },
+   "burgundy-velvet": {
+    "name": "Burgundy Velvet Metallic Tinted Clearcoat",
+    "hex": "#4E1820",
+    "finish": "tricoat"
+   },
+   "blue-flame": {
+    "name": "Blue Flame Metallic",
+    "hex": "#2A4FA0",
+    "finish": "metallic"
+   },
+   "blue-jeans": {
+    "name": "Blue Jeans Metallic",
+    "hex": "#2E4E78",
+    "finish": "metallic"
+   },
+   "lightning-blue": {
+    "name": "Lightning Blue Metallic",
+    "hex": "#2F4D88",
+    "finish": "metallic"
+   },
+   "velocity-blue": {
+    "name": "Velocity Blue Metallic",
+    "hex": "#2D5DA8",
+    "finish": "metallic"
+   },
+   "atlas-blue": {
+    "name": "Atlas Blue Metallic",
+    "hex": "#2A3A58",
+    "finish": "metallic"
+   },
+   "antimatter-blue": {
+    "name": "Antimatter Blue Metallic",
+    "hex": "#1D2232",
+    "finish": "metallic"
+   },
+   "green-gem": {
+    "name": "Green Gem Metallic",
+    "hex": "#1E3A2D",
+    "finish": "metallic"
+   },
+   "baltic-sea-green": {
+    "name": "Baltic Sea Green Metallic",
+    "hex": "#5E7A78",
+    "finish": "metallic"
+   },
+   "smoked-quartz": {
+    "name": "Smoked Quartz Metallic Tinted Clearcoat",
+    "hex": "#4A443F",
+    "finish": "tricoat"
+   },
+   "canyon-ridge": {
+    "name": "Canyon Ridge Metallic",
+    "hex": "#A5683E",
+    "finish": "metallic"
+   },
+   "kodiak-brown": {
+    "name": "Kodiak Brown Metallic",
+    "hex": "#4A3A2E",
+    "finish": "metallic"
+   },
+   "white-gold": {
+    "name": "White Gold Metallic",
+    "hex": "#C7BCA4",
+    "finish": "metallic"
+   },
+   "hot-pepper-red": {
+    "name": "Hot Pepper Red Metallic Tinted Clearcoat",
+    "hex": "#8E1C1E",
+    "finish": "tricoat"
+   },
+   "saber": {
+    "name": "Saber",
+    "hex": "#E0B020",
+    "finish": "solid"
+   },
+   "cactus-gray": {
+    "name": "Cactus Gray",
+    "hex": "#8A8E86",
+    "finish": "solid"
+   },
+   "kona-blue": {
+    "name": "Kona Blue Metallic",
+    "hex": "#1F3A78",
+    "finish": "metallic"
+   },
+   "orange-fury": {
+    "name": "Orange Fury Metallic Tri-Coat",
+    "hex": "#D2561C",
+    "finish": "tricoat"
+   },
+   "triple-yellow": {
+    "name": "Triple Yellow Tri-Coat",
+    "hex": "#F0C21E",
+    "finish": "tricoat"
+   },
+   "grabber-blue": {
+    "name": "Grabber Blue",
+    "hex": "#2E6EC0",
+    "finish": "solid"
+   },
+   "grabber-lime": {
+    "name": "Grabber Lime",
+    "hex": "#A8C83A",
+    "finish": "solid"
+   },
+   "twister-orange": {
+    "name": "Twister Orange Metallic Tri-Coat",
+    "hex": "#D8641E",
+    "finish": "tricoat"
+   },
+   "blue-candy": {
+    "name": "Blue Candy Metallic Tinted Clearcoat",
+    "hex": "#1F3E84",
+    "finish": "tricoat"
+   },
+   "tectonic": {
+    "name": "Tectonic Metallic",
+    "hex": "#55575A",
+    "finish": "metallic"
+   },
+   "tiger-eye": {
+    "name": "Tiger Eye Metallic",
+    "hex": "#8C5A2E",
+    "finish": "metallic"
+   }
+  },
+  "Chevrolet": {
+   "summit-white": {
+    "name": "Summit White",
+    "hex": "#F2F2EE",
+    "finish": "solid"
+   },
+   "iridescent-pearl": {
+    "name": "Iridescent Pearl Tricoat",
+    "hex": "#EEECE5",
+    "finish": "tricoat"
+   },
+   "white-diamond": {
+    "name": "White Diamond Tricoat",
+    "hex": "#EEEDE6",
+    "finish": "tricoat"
+   },
+   "silver-ice": {
+    "name": "Silver Ice Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "champagne-silver": {
+    "name": "Champagne Silver Metallic",
+    "hex": "#BFB6A2",
+    "finish": "metallic"
+   },
+   "satin-steel": {
+    "name": "Satin Steel Metallic",
+    "hex": "#7C7F82",
+    "finish": "metallic"
+   },
+   "tungsten": {
+    "name": "Tungsten Metallic",
+    "hex": "#6C6E6E",
+    "finish": "metallic"
+   },
+   "shadow-gray": {
+    "name": "Shadow Gray Metallic",
+    "hex": "#565A5E",
+    "finish": "metallic"
+   },
+   "nightfall-gray": {
+    "name": "Nightfall Gray Metallic",
+    "hex": "#3D3F42",
+    "finish": "metallic"
+   },
+   "graphite": {
+    "name": "Graphite Metallic",
+    "hex": "#4D5054",
+    "finish": "metallic"
+   },
+   "mosaic-black": {
+    "name": "Mosaic Black Metallic",
+    "hex": "#141517",
+    "finish": "metallic"
+   },
+   "black": {
+    "name": "Black",
+    "hex": "#0E0E0F",
+    "finish": "solid"
+   },
+   "red-hot": {
+    "name": "Red Hot",
+    "hex": "#C21A1E",
+    "finish": "solid"
+   },
+   "cajun-red": {
+    "name": "Cajun Red Tintcoat",
+    "hex": "#7F1A1E",
+    "finish": "tricoat"
+   },
+   "cherry-red": {
+    "name": "Cherry Red Tintcoat",
+    "hex": "#8B1A22",
+    "finish": "tricoat"
+   },
+   "siren-red": {
+    "name": "Siren Red Tintcoat",
+    "hex": "#8E141D",
+    "finish": "tricoat"
+   },
+   "crystal-red": {
+    "name": "Crystal Red Tintcoat",
+    "hex": "#7A1520",
+    "finish": "tricoat"
+   },
+   "blue-velvet": {
+    "name": "Blue Velvet Metallic",
+    "hex": "#28304A",
+    "finish": "metallic"
+   },
+   "deep-ocean": {
+    "name": "Deep Ocean Blue Metallic",
+    "hex": "#23324E",
+    "finish": "metallic"
+   },
+   "northsky-blue": {
+    "name": "Northsky Blue Metallic",
+    "hex": "#2E4E7B",
+    "finish": "metallic"
+   },
+   "pacific-blue": {
+    "name": "Pacific Blue Metallic",
+    "hex": "#2E6AA8",
+    "finish": "metallic"
+   },
+   "kinetic-blue": {
+    "name": "Kinetic Blue Metallic",
+    "hex": "#3E6EA6",
+    "finish": "metallic"
+   },
+   "deepwood-green": {
+    "name": "Deepwood Green Metallic",
+    "hex": "#3B4636",
+    "finish": "metallic"
+   },
+   "pepperdust": {
+    "name": "Pepperdust Metallic",
+    "hex": "#6C6455",
+    "finish": "metallic"
+   },
+   "havana": {
+    "name": "Havana Metallic",
+    "hex": "#5A4335",
+    "finish": "metallic"
+   },
+   "oakwood": {
+    "name": "Oakwood Metallic",
+    "hex": "#6A5847",
+    "finish": "metallic"
+   },
+   "sheer-silver": {
+    "name": "Sheer Silver Metallic",
+    "hex": "#B2B5B7",
+    "finish": "metallic"
+   },
+   "blue-granite": {
+    "name": "Blue Granite Metallic",
+    "hex": "#4C5868",
+    "finish": "metallic"
+   },
+   "victory-red": {
+    "name": "Victory Red",
+    "hex": "#B8191E",
+    "finish": "solid"
+   },
+   "deep-ruby": {
+    "name": "Deep Ruby Metallic",
+    "hex": "#5E1A22",
+    "finish": "metallic"
+   },
+   "imperial-blue": {
+    "name": "Imperial Blue Metallic",
+    "hex": "#24345A",
+    "finish": "metallic"
+   },
+   "mocha-steel": {
+    "name": "Mocha Steel Metallic",
+    "hex": "#6A5C50",
+    "finish": "metallic"
+   },
+   "taupe-gray": {
+    "name": "Taupe Gray Metallic",
+    "hex": "#7E776C",
+    "finish": "metallic"
+   },
+   "empire-beige": {
+    "name": "Empire Beige Metallic",
+    "hex": "#A8997E",
+    "finish": "metallic"
+   },
+   "midnight-blue": {
+    "name": "Midnight Blue Metallic",
+    "hex": "#1F2638",
+    "finish": "metallic"
+   }
+  },
+  "GMC": {
+   "summit-white": {
+    "name": "Summit White",
+    "hex": "#F2F2EE",
+    "finish": "solid"
+   },
+   "white-frost": {
+    "name": "White Frost Tricoat",
+    "hex": "#EEECE5",
+    "finish": "tricoat"
+   },
+   "quicksilver": {
+    "name": "Quicksilver Metallic",
+    "hex": "#B2B5B7",
+    "finish": "metallic"
+   },
+   "satin-steel": {
+    "name": "Satin Steel Metallic",
+    "hex": "#7C7F82",
+    "finish": "metallic"
+   },
+   "dark-sky": {
+    "name": "Dark Sky Metallic",
+    "hex": "#4D5257",
+    "finish": "metallic"
+   },
+   "onyx-black": {
+    "name": "Onyx Black",
+    "hex": "#0F0F10",
+    "finish": "solid"
+   },
+   "ebony-twilight": {
+    "name": "Ebony Twilight Metallic",
+    "hex": "#17181A",
+    "finish": "metallic"
+   },
+   "cardinal-red": {
+    "name": "Cardinal Red",
+    "hex": "#B8191E",
+    "finish": "solid"
+   },
+   "cayenne-red": {
+    "name": "Cayenne Red Tintcoat",
+    "hex": "#7E1B1F",
+    "finish": "tricoat"
+   },
+   "red-quartz": {
+    "name": "Red Quartz Tintcoat",
+    "hex": "#7A1820",
+    "finish": "tricoat"
+   },
+   "pacific-blue": {
+    "name": "Pacific Blue Metallic",
+    "hex": "#2E6AA8",
+    "finish": "metallic"
+   },
+   "dark-walnut": {
+    "name": "Dark Walnut Metallic",
+    "hex": "#4A3B31",
+    "finish": "metallic"
+   },
+   "pepperdust": {
+    "name": "Pepperdust Metallic",
+    "hex": "#6C6455",
+    "finish": "metallic"
+   },
+   "iridium": {
+    "name": "Iridium Metallic",
+    "hex": "#5E6165",
+    "finish": "metallic"
+   },
+   "dark-slate": {
+    "name": "Dark Slate Metallic",
+    "hex": "#4A5056",
+    "finish": "metallic"
+   },
+   "fire-red": {
+    "name": "Fire Red",
+    "hex": "#B5181E",
+    "finish": "solid"
+   },
+   "crimson-red": {
+    "name": "Crimson Red Tintcoat",
+    "hex": "#6E1520",
+    "finish": "tricoat"
+   },
+   "stone-blue": {
+    "name": "Stone Blue Metallic",
+    "hex": "#3E4C5E",
+    "finish": "metallic"
+   },
+   "bronze-alloy": {
+    "name": "Bronze Alloy Metallic",
+    "hex": "#7A6650",
+    "finish": "metallic"
+   }
+  },
+  "Ram": {
+   "bright-white": {
+    "name": "Bright White",
+    "hex": "#F2F2EF",
+    "finish": "solid"
+   },
+   "ivory-white": {
+    "name": "Ivory White Tri-Coat Pearl",
+    "hex": "#EEECE3",
+    "finish": "tricoat"
+   },
+   "bright-silver": {
+    "name": "Bright Silver Metallic",
+    "hex": "#B5B8BA",
+    "finish": "metallic"
+   },
+   "billet-silver": {
+    "name": "Billet Silver Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "granite-crystal": {
+    "name": "Granite Crystal Metallic",
+    "hex": "#4E5156",
+    "finish": "metallic"
+   },
+   "maximum-steel": {
+    "name": "Maximum Steel Metallic",
+    "hex": "#5D646B",
+    "finish": "metallic"
+   },
+   "diamond-black": {
+    "name": "Diamond Black Crystal Pearl",
+    "hex": "#141516",
+    "finish": "pearl"
+   },
+   "brilliant-black": {
+    "name": "Brilliant Black Crystal Pearl",
+    "hex": "#121314",
+    "finish": "pearl"
+   },
+   "flame-red": {
+    "name": "Flame Red",
+    "hex": "#C01A1E",
+    "finish": "solid"
+   },
+   "deep-cherry": {
+    "name": "Deep Cherry Red Crystal Pearl",
+    "hex": "#75141C",
+    "finish": "pearl"
+   },
+   "delmonico-red": {
+    "name": "Delmonico Red Pearl",
+    "hex": "#7E1A1E",
+    "finish": "pearl"
+   },
+   "blue-streak": {
+    "name": "Blue Streak Pearl",
+    "hex": "#2C4C90",
+    "finish": "pearl"
+   },
+   "true-blue": {
+    "name": "True Blue Pearl",
+    "hex": "#2A3E7A",
+    "finish": "pearl"
+   },
+   "patriot-blue": {
+    "name": "Patriot Blue Pearl",
+    "hex": "#22304E",
+    "finish": "pearl"
+   },
+   "hydro-blue": {
+    "name": "Hydro Blue Pearl",
+    "hex": "#2E7BB4",
+    "finish": "pearl"
+   },
+   "walnut-brown": {
+    "name": "Walnut Brown Metallic",
+    "hex": "#4E3B30",
+    "finish": "metallic"
+   },
+   "prairie-pearl": {
+    "name": "Prairie Pearl",
+    "hex": "#A39784",
+    "finish": "pearl"
+   }
+  },
+  "Dodge": {
+   "white-knuckle": {
+    "name": "White Knuckle",
+    "hex": "#EEEDEA",
+    "finish": "solid"
+   },
+   "billet-silver": {
+    "name": "Billet Silver Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "granite-crystal": {
+    "name": "Granite Crystal Metallic",
+    "hex": "#4E5156",
+    "finish": "metallic"
+   },
+   "maximum-steel": {
+    "name": "Maximum Steel Metallic",
+    "hex": "#5D646B",
+    "finish": "metallic"
+   },
+   "pitch-black": {
+    "name": "Pitch Black",
+    "hex": "#0F0F10",
+    "finish": "solid"
+   },
+   "brilliant-black": {
+    "name": "Brilliant Black Crystal Pearl",
+    "hex": "#121314",
+    "finish": "pearl"
+   },
+   "redline-red": {
+    "name": "Redline Red Tri-Coat Pearl",
+    "hex": "#9F1622",
+    "finish": "tricoat"
+   },
+   "octane-red": {
+    "name": "Octane Red Pearl",
+    "hex": "#5E1A22",
+    "finish": "pearl"
+   },
+   "contusion-blue": {
+    "name": "Contusion Blue Pearl",
+    "hex": "#2A3A6A",
+    "finish": "pearl"
+   },
+   "true-blue": {
+    "name": "True Blue Pearl",
+    "hex": "#2A3E7A",
+    "finish": "pearl"
+   },
+   "vice-white": {
+    "name": "Vice White",
+    "hex": "#EFEFEC",
+    "finish": "solid"
+   },
+   "destroyer-gray": {
+    "name": "Destroyer Gray",
+    "hex": "#6E7276",
+    "finish": "solid"
+   },
+   "triple-nickel": {
+    "name": "Triple Nickel",
+    "hex": "#9DA0A2",
+    "finish": "metallic"
+   },
+   "db-black": {
+    "name": "DB Black",
+    "hex": "#101112",
+    "finish": "solid"
+   },
+   "torred": {
+    "name": "TorRed",
+    "hex": "#C81E1E",
+    "finish": "solid"
+   },
+   "reactor-blue": {
+    "name": "Reactor Blue",
+    "hex": "#2E5E9E",
+    "finish": "pearl"
+   },
+   "indigo-blue": {
+    "name": "IndiGo Blue",
+    "hex": "#2C52A6",
+    "finish": "solid"
+   },
+   "b5-blue": {
+    "name": "B5 Blue",
+    "hex": "#2E78C0",
+    "finish": "pearl"
+   },
+   "go-mango": {
+    "name": "Go Mango",
+    "hex": "#E0601E",
+    "finish": "solid"
+   },
+   "plum-crazy": {
+    "name": "Plum Crazy",
+    "hex": "#4E2A6E",
+    "finish": "pearl"
+   },
+   "sublime": {
+    "name": "Sublime",
+    "hex": "#9CC43A",
+    "finish": "solid"
+   },
+   "frostbite": {
+    "name": "Frostbite",
+    "hex": "#2E5AA8",
+    "finish": "solid"
+   }
+  },
+  "Jeep": {
+   "bright-white": {
+    "name": "Bright White",
+    "hex": "#F2F2EF",
+    "finish": "solid"
+   },
+   "ivory-white": {
+    "name": "Ivory Tri-Coat Pearl",
+    "hex": "#EEECE3",
+    "finish": "tricoat"
+   },
+   "billet-silver": {
+    "name": "Billet Silver Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "sting-gray": {
+    "name": "Sting-Gray",
+    "hex": "#8F9497",
+    "finish": "solid"
+   },
+   "rhino": {
+    "name": "Rhino",
+    "hex": "#9DA1A0",
+    "finish": "solid"
+   },
+   "granite-crystal": {
+    "name": "Granite Crystal Metallic",
+    "hex": "#4E5156",
+    "finish": "metallic"
+   },
+   "black": {
+    "name": "Black",
+    "hex": "#0E0E0F",
+    "finish": "solid"
+   },
+   "diamond-black": {
+    "name": "Diamond Black Crystal Pearl",
+    "hex": "#141516",
+    "finish": "pearl"
+   },
+   "firecracker-red": {
+    "name": "Firecracker Red",
+    "hex": "#B81A1E",
+    "finish": "solid"
+   },
+   "velvet-red": {
+    "name": "Velvet Red Pearl",
+    "hex": "#6A1520",
+    "finish": "pearl"
+   },
+   "snazzberry": {
+    "name": "Snazzberry",
+    "hex": "#7A1631",
+    "finish": "pearl"
+   },
+   "hydro-blue": {
+    "name": "Hydro Blue Pearl",
+    "hex": "#2E7BB4",
+    "finish": "pearl"
+   },
+   "ocean-blue": {
+    "name": "Ocean Blue Metallic",
+    "hex": "#2D4E77",
+    "finish": "metallic"
+   },
+   "true-blue": {
+    "name": "True Blue Pearl",
+    "hex": "#2A3E7A",
+    "finish": "pearl"
+   },
+   "chief": {
+    "name": "Chief",
+    "hex": "#3B5672",
+    "finish": "solid"
+   },
+   "bikini": {
+    "name": "Bikini Pearl",
+    "hex": "#2E8AA5",
+    "finish": "pearl"
+   },
+   "sarge-green": {
+    "name": "Sarge Green",
+    "hex": "#5B5F4E",
+    "finish": "solid"
+   },
+   "tank": {
+    "name": "Tank",
+    "hex": "#6A6A55",
+    "finish": "solid"
+   },
+   "gobi": {
+    "name": "Gobi",
+    "hex": "#B7A786",
+    "finish": "solid"
+   },
+   "punkn": {
+    "name": "Punk'n Metallic",
+    "hex": "#C25B1F",
+    "finish": "metallic"
+   },
+   "mango-tango": {
+    "name": "Mango Tango Pearl",
+    "hex": "#D2601E",
+    "finish": "pearl"
+   },
+   "mojito": {
+    "name": "Mojito!",
+    "hex": "#A6CE3A",
+    "finish": "solid"
+   },
+   "hellayella": {
+    "name": "Hellayella",
+    "hex": "#F1C41C",
+    "finish": "solid"
+   },
+   "baja-yellow": {
+    "name": "Baja Yellow",
+    "hex": "#E6B81E",
+    "finish": "solid"
+   },
+   "walnut-brown": {
+    "name": "Walnut Brown Metallic",
+    "hex": "#4E3B30",
+    "finish": "metallic"
+   },
+   "olive-green": {
+    "name": "Olive Green Pearl",
+    "hex": "#4E5440",
+    "finish": "pearl"
+   },
+   "light-brownstone": {
+    "name": "Light Brownstone Pearl",
+    "hex": "#8C7A64",
+    "finish": "pearl"
+   },
+   "spitfire-orange": {
+    "name": "Spitfire Orange",
+    "hex": "#D2581C",
+    "finish": "solid"
+   },
+   "slate-blue": {
+    "name": "Slate Blue Pearl",
+    "hex": "#3E4E66",
+    "finish": "pearl"
+   },
+   "redline": {
+    "name": "Redline Pearl",
+    "hex": "#A0141E",
+    "finish": "tricoat"
+   },
+   "jazz-blue": {
+    "name": "Jazz Blue Pearl",
+    "hex": "#2A3E70",
+    "finish": "pearl"
+   },
+   "laser-blue": {
+    "name": "Laser Blue Pearl",
+    "hex": "#2E5AA0",
+    "finish": "pearl"
+   },
+   "silver-zynith": {
+    "name": "Silver Zynith",
+    "hex": "#B0B3B6",
+    "finish": "metallic"
+   },
+   "baltic-gray": {
+    "name": "Baltic Gray Metallic",
+    "hex": "#6E7478",
+    "finish": "metallic"
+   },
+   "rocky-mountain": {
+    "name": "Rocky Mountain Pearl",
+    "hex": "#2C3E5A",
+    "finish": "pearl"
+   }
+  },
+  "Mazda": {
+   "snowflake-white": {
+    "name": "Snowflake White Pearl Mica",
+    "hex": "#E6E5E0",
+    "finish": "tricoat"
+   },
+   "rhodium-white": {
+    "name": "Rhodium White Metallic",
+    "hex": "#ECEBE5",
+    "finish": "metallic"
+   },
+   "sonic-silver": {
+    "name": "Sonic Silver Metallic",
+    "hex": "#A3A6A8",
+    "finish": "metallic"
+   },
+   "platinum-quartz": {
+    "name": "Platinum Quartz Metallic",
+    "hex": "#B3AA9D",
+    "finish": "metallic"
+   },
+   "polymetal-gray": {
+    "name": "Polymetal Gray Metallic",
+    "hex": "#7A8186",
+    "finish": "metallic"
+   },
+   "titanium-flash": {
+    "name": "Titanium Flash Mica",
+    "hex": "#7A7B7A",
+    "finish": "pearl"
+   },
+   "machine-gray": {
+    "name": "Machine Gray Metallic",
+    "hex": "#55595C",
+    "finish": "metallic"
+   },
+   "jet-black": {
+    "name": "Jet Black Mica",
+    "hex": "#101113",
+    "finish": "pearl"
+   },
+   "soul-red-crystal": {
+    "name": "Soul Red Crystal Metallic",
+    "hex": "#8E1219",
+    "finish": "tricoat"
+   },
+   "deep-crystal-blue": {
+    "name": "Deep Crystal Blue Mica",
+    "hex": "#121A2E",
+    "finish": "pearl"
+   },
+   "eternal-blue": {
+    "name": "Eternal Blue Mica",
+    "hex": "#26324A",
+    "finish": "pearl"
+   },
+   "zircon-sand": {
+    "name": "Zircon Sand Metallic",
+    "hex": "#8A8970",
+    "finish": "metallic"
+   },
+   "crystal-white-pearl": {
+    "name": "Crystal White Pearl Mica",
+    "hex": "#EEEDE7",
+    "finish": "pearl"
+   },
+   "liquid-silver": {
+    "name": "Liquid Silver Metallic",
+    "hex": "#B0B3B5",
+    "finish": "metallic"
+   },
+   "meteor-gray": {
+    "name": "Meteor Gray Mica",
+    "hex": "#5E6164",
+    "finish": "pearl"
+   },
+   "soul-red": {
+    "name": "Soul Red Metallic",
+    "hex": "#8A1218",
+    "finish": "tricoat"
+   },
+   "blue-reflex": {
+    "name": "Blue Reflex Mica",
+    "hex": "#2A4E8E",
+    "finish": "pearl"
+   }
+  },
+  "Hyundai": {
+   "winter-white": {
+    "name": "Winter White",
+    "hex": "#EEEEEB",
+    "finish": "solid"
+   },
+   "polar-white": {
+    "name": "Polar White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "dazzling-white": {
+    "name": "Dazzling White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "quartz-white": {
+    "name": "Quartz White Pearl",
+    "hex": "#EEEDE7",
+    "finish": "pearl"
+   },
+   "chromium-silver": {
+    "name": "Chromium Silver",
+    "hex": "#B1B4B6",
+    "finish": "metallic"
+   },
+   "symphony-silver": {
+    "name": "Symphony Air Silver",
+    "hex": "#B2B5B8",
+    "finish": "metallic"
+   },
+   "shimmering-silver": {
+    "name": "Shimmering Silver",
+    "hex": "#B1B4B6",
+    "finish": "metallic"
+   },
+   "portofino-gray": {
+    "name": "Portofino Gray",
+    "hex": "#8A8C8E",
+    "finish": "metallic"
+   },
+   "coliseum-gray": {
+    "name": "Coliseum Gray",
+    "hex": "#6B6E71",
+    "finish": "metallic"
+   },
+   "machine-gray": {
+    "name": "Machine Gray",
+    "hex": "#5C5F62",
+    "finish": "metallic"
+   },
+   "cyber-gray": {
+    "name": "Cyber Gray",
+    "hex": "#6E7174",
+    "finish": "metallic"
+   },
+   "phantom-black": {
+    "name": "Phantom Black",
+    "hex": "#121314",
+    "finish": "pearl"
+   },
+   "black-noir": {
+    "name": "Black Noir Pearl",
+    "hex": "#121315",
+    "finish": "pearl"
+   },
+   "scarlet-red": {
+    "name": "Scarlet Red",
+    "hex": "#A2161E",
+    "finish": "pearl"
+   },
+   "calypso-red": {
+    "name": "Calypso Red",
+    "hex": "#9C1A22",
+    "finish": "pearl"
+   },
+   "gemstone-red": {
+    "name": "Gemstone Red",
+    "hex": "#7E151E",
+    "finish": "pearl"
+   },
+   "venetian-red": {
+    "name": "Venetian Red",
+    "hex": "#8C1A20",
+    "finish": "pearl"
+   },
+   "electric-blue": {
+    "name": "Electric Blue",
+    "hex": "#2E5AA8",
+    "finish": "metallic"
+   },
+   "intense-blue": {
+    "name": "Intense Blue",
+    "hex": "#2C4FA0",
+    "finish": "metallic"
+   },
+   "lakeside-blue": {
+    "name": "Lakeside Blue",
+    "hex": "#3B5D85",
+    "finish": "metallic"
+   },
+   "dusk-blue": {
+    "name": "Dusk Blue",
+    "hex": "#2F3F5A",
+    "finish": "metallic"
+   },
+   "aqua-blue": {
+    "name": "Aqua Blue",
+    "hex": "#3E7AA3",
+    "finish": "metallic"
+   },
+   "twilight-black": {
+    "name": "Twilight Black",
+    "hex": "#121315",
+    "finish": "pearl"
+   },
+   "rainforest": {
+    "name": "Rainforest",
+    "hex": "#3E4A3A",
+    "finish": "metallic"
+   },
+   "lava-orange": {
+    "name": "Lava Orange",
+    "hex": "#C2561E",
+    "finish": "metallic"
+   },
+   "stormy-sea": {
+    "name": "Stormy Sea",
+    "hex": "#3C4E66",
+    "finish": "metallic"
+   },
+   "earthy-bronze": {
+    "name": "Earthy Bronze",
+    "hex": "#6E5A44",
+    "finish": "metallic"
+   },
+   "serenity-white": {
+    "name": "Serenity White Pearl",
+    "hex": "#EEEDE7",
+    "finish": "pearl"
+   },
+   "amazon-gray": {
+    "name": "Amazon Gray",
+    "hex": "#5E6662",
+    "finish": "metallic"
+   }
+  },
+  "Subaru": {
+   "crystal-white": {
+    "name": "Crystal White Pearl",
+    "hex": "#EFEEEA",
+    "finish": "tricoat"
+   },
+   "ice-silver": {
+    "name": "Ice Silver Metallic",
+    "hex": "#B3B6B8",
+    "finish": "metallic"
+   },
+   "tungsten": {
+    "name": "Tungsten Metallic",
+    "hex": "#6C6A64",
+    "finish": "metallic"
+   },
+   "magnetite-gray": {
+    "name": "Magnetite Gray Metallic",
+    "hex": "#5A5D61",
+    "finish": "metallic"
+   },
+   "cool-gray-khaki": {
+    "name": "Cool Gray Khaki",
+    "hex": "#8C8E84",
+    "finish": "solid"
+   },
+   "crystal-black": {
+    "name": "Crystal Black Silica",
+    "hex": "#131416",
+    "finish": "pearl"
+   },
+   "venetian-red": {
+    "name": "Venetian Red Pearl",
+    "hex": "#7C1A1E",
+    "finish": "pearl"
+   },
+   "crimson-red": {
+    "name": "Crimson Red Pearl",
+    "hex": "#7C1A22",
+    "finish": "pearl"
+   },
+   "pure-red": {
+    "name": "Pure Red",
+    "hex": "#B4151C",
+    "finish": "solid"
+   },
+   "lapis-blue": {
+    "name": "Lapis Blue Pearl",
+    "hex": "#2A3E66",
+    "finish": "pearl"
+   },
+   "dark-blue": {
+    "name": "Dark Blue Pearl",
+    "hex": "#232F4B",
+    "finish": "pearl"
+   },
+   "abyss-blue": {
+    "name": "Abyss Blue Pearl",
+    "hex": "#22304A",
+    "finish": "pearl"
+   },
+   "horizon-blue": {
+    "name": "Horizon Blue Pearl",
+    "hex": "#6E8BA5",
+    "finish": "pearl"
+   },
+   "twilight-blue": {
+    "name": "Twilight Blue Metallic",
+    "hex": "#3C4A63",
+    "finish": "metallic"
+   },
+   "lagoon-blue": {
+    "name": "Lagoon Blue Pearl",
+    "hex": "#2C6A7E",
+    "finish": "pearl"
+   },
+   "wilderness-green": {
+    "name": "Wilderness Green Metallic",
+    "hex": "#2E3B2E",
+    "finish": "metallic"
+   },
+   "jasper-green": {
+    "name": "Jasper Green Metallic",
+    "hex": "#4E5E4E",
+    "finish": "metallic"
+   },
+   "autumn-green": {
+    "name": "Autumn Green Metallic",
+    "hex": "#4A5444",
+    "finish": "metallic"
+   },
+   "sepia-bronze": {
+    "name": "Sepia Bronze Metallic",
+    "hex": "#5C4B3E",
+    "finish": "metallic"
+   },
+   "oak-brown": {
+    "name": "Oak Brown Pearl",
+    "hex": "#4C3B30",
+    "finish": "pearl"
+   },
+   "sunshine-orange": {
+    "name": "Sunshine Orange",
+    "hex": "#D85B1A",
+    "finish": "solid"
+   },
+   "plasma-yellow": {
+    "name": "Plasma Yellow Pearl",
+    "hex": "#E2C21E",
+    "finish": "pearl"
+   },
+   "brilliant-bronze": {
+    "name": "Brilliant Bronze Metallic",
+    "hex": "#7A6048",
+    "finish": "metallic"
+   },
+   "cinnamon-brown": {
+    "name": "Cinnamon Brown Pearl",
+    "hex": "#5E3E2E",
+    "finish": "pearl"
+   },
+   "northern-blue": {
+    "name": "Northern Blue Pearl",
+    "hex": "#2E4A6E",
+    "finish": "pearl"
+   },
+   "dark-gray": {
+    "name": "Dark Gray Metallic",
+    "hex": "#55585C",
+    "finish": "metallic"
+   },
+   "quartz-blue": {
+    "name": "Quartz Blue Pearl",
+    "hex": "#3A5584",
+    "finish": "pearl"
+   },
+   "jasmine-green": {
+    "name": "Jasmine Green Metallic",
+    "hex": "#3E4E3E",
+    "finish": "metallic"
+   },
+   "burnished-bronze": {
+    "name": "Burnished Bronze Metallic",
+    "hex": "#6E5644",
+    "finish": "metallic"
+   }
+  },
+  "Tesla": {
+   "pearl-white": {
+    "name": "Pearl White Multi-Coat",
+    "hex": "#F0EFEA",
+    "finish": "tricoat"
+   },
+   "silver": {
+    "name": "Silver Metallic",
+    "hex": "#B0B3B5",
+    "finish": "metallic"
+   },
+   "midnight-silver": {
+    "name": "Midnight Silver Metallic",
+    "hex": "#3C3F43",
+    "finish": "metallic"
+   },
+   "solid-black": {
+    "name": "Solid Black",
+    "hex": "#0F0F10",
+    "finish": "solid"
+   },
+   "deep-blue": {
+    "name": "Deep Blue Metallic",
+    "hex": "#1F3460",
+    "finish": "metallic"
+   },
+   "red": {
+    "name": "Red Multi-Coat",
+    "hex": "#A3141F",
+    "finish": "tricoat"
+   }
+  },
+  "Lexus": {
+   "eminent-white": {
+    "name": "Eminent White Pearl",
+    "hex": "#EFEEE9",
+    "finish": "tricoat"
+   },
+   "silver-lining": {
+    "name": "Silver Lining Metallic",
+    "hex": "#B4B7B9",
+    "finish": "metallic"
+   },
+   "atomic-silver": {
+    "name": "Atomic Silver",
+    "hex": "#9FA2A4",
+    "finish": "metallic"
+   },
+   "nebula-gray": {
+    "name": "Nebula Gray Pearl",
+    "hex": "#6A6D70",
+    "finish": "pearl"
+   },
+   "obsidian": {
+    "name": "Obsidian",
+    "hex": "#0F1011",
+    "finish": "solid"
+   },
+   "caviar": {
+    "name": "Caviar",
+    "hex": "#17181A",
+    "finish": "pearl"
+   },
+   "matador-red": {
+    "name": "Matador Red Mica",
+    "hex": "#7E141C",
+    "finish": "pearl"
+   },
+   "nightfall": {
+    "name": "Nightfall Mica",
+    "hex": "#1E2638",
+    "finish": "pearl"
+   },
+   "autumn-shimmer": {
+    "name": "Autumn Shimmer",
+    "hex": "#6A4E3C",
+    "finish": "metallic"
+   },
+   "satin-cashmere": {
+    "name": "Satin Cashmere Metallic",
+    "hex": "#C2B8A4",
+    "finish": "metallic"
+   }
+  },
+  "Kia": {
+   "clear-white": {
+    "name": "Clear White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "snow-white-pearl": {
+    "name": "Snow White Pearl",
+    "hex": "#EEEDE7",
+    "finish": "pearl"
+   },
+   "glacial-white": {
+    "name": "Glacial White Pearl",
+    "hex": "#EDEDE8",
+    "finish": "pearl"
+   },
+   "sparkling-silver": {
+    "name": "Sparkling Silver",
+    "hex": "#B2B5B7",
+    "finish": "metallic"
+   },
+   "silky-silver": {
+    "name": "Silky Silver",
+    "hex": "#B1B4B6",
+    "finish": "metallic"
+   },
+   "everlasting-silver": {
+    "name": "Everlasting Silver",
+    "hex": "#ABAEB0",
+    "finish": "metallic"
+   },
+   "titanium-silver": {
+    "name": "Titanium Silver",
+    "hex": "#8C8F91",
+    "finish": "metallic"
+   },
+   "platinum-graphite": {
+    "name": "Platinum Graphite",
+    "hex": "#5E6063",
+    "finish": "metallic"
+   },
+   "steel-gray": {
+    "name": "Steel Gray",
+    "hex": "#5A5D60",
+    "finish": "metallic"
+   },
+   "gravity-gray": {
+    "name": "Gravity Gray",
+    "hex": "#5A5E62",
+    "finish": "metallic"
+   },
+   "platinum-gray": {
+    "name": "Platinum Gray",
+    "hex": "#7E8184",
+    "finish": "metallic"
+   },
+   "ebony-black": {
+    "name": "Ebony Black",
+    "hex": "#0F1011",
+    "finish": "solid"
+   },
+   "aurora-black": {
+    "name": "Aurora Black Pearl",
+    "hex": "#121315",
+    "finish": "pearl"
+   },
+   "cherry-black": {
+    "name": "Cherry Black",
+    "hex": "#1A1214",
+    "finish": "pearl"
+   },
+   "black-cherry": {
+    "name": "Black Cherry",
+    "hex": "#3A1A20",
+    "finish": "metallic"
+   },
+   "remington-red": {
+    "name": "Remington Red",
+    "hex": "#8A1820",
+    "finish": "metallic"
+   },
+   "hyper-red": {
+    "name": "Hyper Red",
+    "hex": "#9E1A20",
+    "finish": "metallic"
+   },
+   "inferno-red": {
+    "name": "Inferno Red",
+    "hex": "#A3151E",
+    "finish": "solid"
+   },
+   "currant-red": {
+    "name": "Currant Red",
+    "hex": "#7A1A22",
+    "finish": "metallic"
+   },
+   "sangria": {
+    "name": "Sangria",
+    "hex": "#5A1A26",
+    "finish": "metallic"
+   },
+   "pacific-blue": {
+    "name": "Pacific Blue",
+    "hex": "#2A4A78",
+    "finish": "metallic"
+   },
+   "gravity-blue": {
+    "name": "Gravity Blue",
+    "hex": "#2A3550",
+    "finish": "metallic"
+   },
+   "neptune-blue": {
+    "name": "Neptune Blue",
+    "hex": "#2E5EA0",
+    "finish": "solid"
+   },
+   "deep-sea-blue": {
+    "name": "Deep Sea Blue",
+    "hex": "#24324E",
+    "finish": "metallic"
+   },
+   "undersea": {
+    "name": "Undersea",
+    "hex": "#3A5E66",
+    "finish": "solid"
+   },
+   "dark-moss": {
+    "name": "Dark Moss",
+    "hex": "#4A4E40",
+    "finish": "metallic"
+   },
+   "mojave-sand": {
+    "name": "Mojave Sand",
+    "hex": "#A8987C",
+    "finish": "solid"
+   },
+   "burnished-copper": {
+    "name": "Burnished Copper",
+    "hex": "#7A4E36",
+    "finish": "metallic"
+   }
+  },
+  "Volkswagen": {
+   "pure-white": {
+    "name": "Pure White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "pyrite-silver": {
+    "name": "Pyrite Silver Metallic",
+    "hex": "#B3B3AE",
+    "finish": "metallic"
+   },
+   "platinum-gray": {
+    "name": "Platinum Gray Metallic",
+    "hex": "#6A6D70",
+    "finish": "metallic"
+   },
+   "black": {
+    "name": "Black",
+    "hex": "#0E0E0F",
+    "finish": "solid"
+   },
+   "deep-black-pearl": {
+    "name": "Deep Black Pearl",
+    "hex": "#141518",
+    "finish": "pearl"
+   },
+   "tornado-red": {
+    "name": "Tornado Red",
+    "hex": "#B5161E",
+    "finish": "solid"
+   },
+   "kings-red": {
+    "name": "Kings Red Metallic",
+    "hex": "#7E1520",
+    "finish": "metallic"
+   },
+   "silk-blue": {
+    "name": "Silk Blue Metallic",
+    "hex": "#2E4E7E",
+    "finish": "metallic"
+   },
+   "habanero-orange": {
+    "name": "Habanero Orange Metallic",
+    "hex": "#C2581E",
+    "finish": "metallic"
+   }
+  },
+  "BMW": {
+   "alpine-white": {
+    "name": "Alpine White",
+    "hex": "#F0F0EE",
+    "finish": "solid"
+   },
+   "mineral-white": {
+    "name": "Mineral White Metallic",
+    "hex": "#E9E8E2",
+    "finish": "metallic"
+   },
+   "glacier-silver": {
+    "name": "Glacier Silver Metallic",
+    "hex": "#B6B9BB",
+    "finish": "metallic"
+   },
+   "platinum-silver": {
+    "name": "Platinum Silver Metallic",
+    "hex": "#A6A8A8",
+    "finish": "metallic"
+   },
+   "mineral-grey": {
+    "name": "Mineral Grey Metallic",
+    "hex": "#55595D",
+    "finish": "metallic"
+   },
+   "black-sapphire": {
+    "name": "Black Sapphire Metallic",
+    "hex": "#121316",
+    "finish": "metallic"
+   },
+   "jet-black": {
+    "name": "Jet Black",
+    "hex": "#0D0D0E",
+    "finish": "solid"
+   },
+   "melbourne-red": {
+    "name": "Melbourne Red Metallic",
+    "hex": "#6E1520",
+    "finish": "metallic"
+   },
+   "estoril-blue": {
+    "name": "Estoril Blue Metallic",
+    "hex": "#24427E",
+    "finish": "metallic"
+   },
+   "mediterranean-blue": {
+    "name": "Mediterranean Blue Metallic",
+    "hex": "#2E4A6A",
+    "finish": "metallic"
+   },
+   "imperial-blue": {
+    "name": "Imperial Blue Brilliant Effect",
+    "hex": "#1E2A4E",
+    "finish": "metallic"
+   },
+   "sparkling-brown": {
+    "name": "Sparkling Brown Metallic",
+    "hex": "#4A3A30",
+    "finish": "metallic"
+   }
+  }
+ },
+ "models": {
+  "f150-g12": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "sterling-gray",
+   "tuxedo-black",
+   "race-red",
+   "ruby-red",
+   "blue-flame",
+   "blue-jeans",
+   "green-gem",
+   "kodiak-brown"
+  ],
+  "f150-g13": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "stone-gray",
+   "lead-foot",
+   "magnetic",
+   "shadow-black",
+   "race-red",
+   "ruby-red",
+   "blue-jeans",
+   "lightning-blue",
+   "velocity-blue"
+  ],
+  "f150-g14": [
+   "oxford-white",
+   "star-white",
+   "iconic-silver",
+   "stone-gray",
+   "lead-foot",
+   "carbonized-gray",
+   "agate-black",
+   "race-red",
+   "rapid-red",
+   "velocity-blue",
+   "atlas-blue",
+   "antimatter-blue",
+   "smoked-quartz"
+  ],
+  "silverado-g3": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "tungsten",
+   "graphite",
+   "black",
+   "red-hot",
+   "siren-red",
+   "deep-ocean",
+   "pepperdust",
+   "deepwood-green",
+   "havana"
+  ],
+  "silverado-g4": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "satin-steel",
+   "shadow-gray",
+   "mosaic-black",
+   "black",
+   "red-hot",
+   "cherry-red",
+   "cajun-red",
+   "northsky-blue",
+   "pacific-blue"
+  ],
+  "ram-g4": [
+   "bright-white",
+   "bright-silver",
+   "granite-crystal",
+   "maximum-steel",
+   "brilliant-black",
+   "flame-red",
+   "deep-cherry",
+   "blue-streak",
+   "true-blue",
+   "prairie-pearl"
+  ],
+  "ram-g5": [
+   "bright-white",
+   "ivory-white",
+   "billet-silver",
+   "granite-crystal",
+   "maximum-steel",
+   "diamond-black",
+   "flame-red",
+   "delmonico-red",
+   "patriot-blue",
+   "hydro-blue",
+   "walnut-brown"
+  ],
+  "sierra-g4": [
+   "summit-white",
+   "white-frost",
+   "quicksilver",
+   "satin-steel",
+   "dark-sky",
+   "onyx-black",
+   "ebony-twilight",
+   "cardinal-red",
+   "cayenne-red",
+   "red-quartz",
+   "pacific-blue",
+   "dark-walnut"
+  ],
+  "tacoma-g3": [
+   "super-white",
+   "silver-sky",
+   "cement",
+   "magnetic-gray",
+   "midnight-black",
+   "barcelona-red",
+   "blazing-blue",
+   "voodoo-blue",
+   "cavalry-blue",
+   "army-green",
+   "quicksand",
+   "inferno",
+   "lunar-rock"
+  ],
+  "rav4-xa40": [
+   "super-white",
+   "blizzard-pearl",
+   "classic-silver",
+   "magnetic-gray",
+   "black",
+   "barcelona-red",
+   "electric-storm",
+   "shoreline-blue"
+  ],
+  "rav4-xa50": [
+   "super-white",
+   "blizzard-pearl",
+   "ice-cap",
+   "silver-sky",
+   "magnetic-gray",
+   "lunar-rock",
+   "midnight-black",
+   "ruby-flare",
+   "blueprint",
+   "blue-crush",
+   "cavalry-blue",
+   "cypress",
+   "army-green"
+  ],
+  "crv-g4": [
+   "white-diamond",
+   "alabaster-silver",
+   "modern-steel",
+   "polished-metal",
+   "urban-titanium",
+   "crystal-black",
+   "basque-red",
+   "twilight-blue",
+   "obsidian-blue",
+   "kona-coffee"
+  ],
+  "crv-g5": [
+   "white-diamond",
+   "platinum-white",
+   "lunar-silver",
+   "modern-steel",
+   "gunmetal",
+   "sonic-gray",
+   "crystal-black",
+   "basque-red",
+   "molten-lava",
+   "radiant-red",
+   "obsidian-blue",
+   "aegean-blue",
+   "dark-olive"
+  ],
+  "crv-g6": [
+   "platinum-white",
+   "lunar-silver",
+   "urban-gray",
+   "meteoroid-gray",
+   "sonic-gray",
+   "crystal-black",
+   "radiant-red",
+   "canyon-river",
+   "still-night"
+  ],
+  "rogue-t32": [
+   "glacier-white",
+   "pearl-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "magnetic-black",
+   "palatial-ruby",
+   "scarlet-ember",
+   "cayenne-red",
+   "caspian-blue",
+   "midnight-pine",
+   "monarch-orange",
+   "sandstone"
+  ],
+  "rogue-t33": [
+   "glacier-white",
+   "pearl-white",
+   "champagne-silver",
+   "gun-metallic",
+   "boulder-gray",
+   "magnetic-black",
+   "super-black",
+   "scarlet-ember",
+   "caspian-blue",
+   "deep-blue"
+  ],
+  "equinox-g2": [
+   "summit-white",
+   "white-diamond",
+   "silver-ice",
+   "champagne-silver",
+   "tungsten",
+   "black",
+   "crystal-red",
+   "siren-red",
+   "blue-velvet"
+  ],
+  "equinox-g3": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "nightfall-gray",
+   "mosaic-black",
+   "cajun-red",
+   "pacific-blue",
+   "kinetic-blue",
+   "oakwood"
+  ],
+  "explorer-g5": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "magnetic",
+   "shadow-black",
+   "ruby-red",
+   "burgundy-velvet",
+   "blue-jeans",
+   "lightning-blue",
+   "smoked-quartz",
+   "canyon-ridge"
+  ],
+  "explorer-g6": [
+   "oxford-white",
+   "star-white",
+   "iconic-silver",
+   "carbonized-gray",
+   "agate-black",
+   "rapid-red",
+   "atlas-blue",
+   "stone-gray"
+  ],
+  "escape-g3": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "magnetic",
+   "shadow-black",
+   "ruby-red",
+   "lightning-blue",
+   "canyon-ridge",
+   "burgundy-velvet",
+   "baltic-sea-green"
+  ],
+  "escape-g4": [
+   "oxford-white",
+   "star-white",
+   "iconic-silver",
+   "carbonized-gray",
+   "agate-black",
+   "rapid-red",
+   "velocity-blue",
+   "atlas-blue",
+   "antimatter-blue"
+  ],
+  "grandcherokee-wk2": [
+   "bright-white",
+   "ivory-white",
+   "billet-silver",
+   "sting-gray",
+   "granite-crystal",
+   "diamond-black",
+   "velvet-red",
+   "true-blue",
+   "walnut-brown"
+  ],
+  "wrangler-jk": [
+   "bright-white",
+   "billet-silver",
+   "rhino",
+   "granite-crystal",
+   "black",
+   "firecracker-red",
+   "hydro-blue",
+   "ocean-blue",
+   "sarge-green",
+   "tank",
+   "mango-tango",
+   "baja-yellow"
+  ],
+  "wrangler-jl": [
+   "bright-white",
+   "billet-silver",
+   "sting-gray",
+   "granite-crystal",
+   "black",
+   "firecracker-red",
+   "snazzberry",
+   "hydro-blue",
+   "ocean-blue",
+   "chief",
+   "bikini",
+   "sarge-green",
+   "gobi",
+   "punkn",
+   "mojito",
+   "hellayella"
+  ],
+  "highlander-xu50": [
+   "blizzard-pearl",
+   "celestial-silver",
+   "predawn-gray",
+   "midnight-black",
+   "salsa-red",
+   "shoreline-blue",
+   "toasted-walnut"
+  ],
+  "highlander-xu70": [
+   "blizzard-pearl",
+   "celestial-silver",
+   "moon-dust",
+   "magnetic-gray",
+   "midnight-black",
+   "ruby-flare",
+   "blueprint"
+  ],
+  "cx5-kf": [
+   "snowflake-white",
+   "rhodium-white",
+   "sonic-silver",
+   "platinum-quartz",
+   "polymetal-gray",
+   "titanium-flash",
+   "machine-gray",
+   "jet-black",
+   "soul-red-crystal",
+   "deep-crystal-blue",
+   "eternal-blue",
+   "zircon-sand"
+  ],
+  "tucson-tl": [
+   "winter-white",
+   "dazzling-white",
+   "chromium-silver",
+   "coliseum-gray",
+   "black-noir",
+   "gemstone-red",
+   "dusk-blue",
+   "aqua-blue"
+  ],
+  "pilot-g3": [
+   "white-diamond",
+   "platinum-white",
+   "lunar-silver",
+   "modern-steel",
+   "crystal-black",
+   "deep-scarlet",
+   "obsidian-blue",
+   "black-forest"
+  ],
+  "outback-g5": [
+   "crystal-white",
+   "ice-silver",
+   "tungsten",
+   "magnetite-gray",
+   "crystal-black",
+   "venetian-red",
+   "lapis-blue",
+   "dark-blue",
+   "twilight-blue",
+   "wilderness-green",
+   "oak-brown"
+  ],
+  "forester-sk": [
+   "crystal-white",
+   "ice-silver",
+   "magnetite-gray",
+   "crystal-black",
+   "crimson-red",
+   "horizon-blue",
+   "abyss-blue",
+   "jasper-green",
+   "autumn-green",
+   "sepia-bronze"
+  ],
+  "crosstrek-g2": [
+   "crystal-white",
+   "ice-silver",
+   "magnetite-gray",
+   "cool-gray-khaki",
+   "crystal-black",
+   "pure-red",
+   "venetian-red",
+   "horizon-blue",
+   "dark-blue",
+   "lagoon-blue",
+   "sunshine-orange",
+   "plasma-yellow"
+  ],
+  "tahoe-g4": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "satin-steel",
+   "tungsten",
+   "black",
+   "siren-red",
+   "blue-velvet",
+   "pepperdust",
+   "havana"
+  ],
+  "modely": [
+   "pearl-white",
+   "midnight-silver",
+   "solid-black",
+   "deep-blue",
+   "red"
+  ],
+  "edge-g2": [
+   "oxford-white",
+   "star-white",
+   "iconic-silver",
+   "carbonized-gray",
+   "agate-black",
+   "rapid-red",
+   "ruby-red",
+   "atlas-blue",
+   "baltic-sea-green"
+  ],
+  "4runner-n280": [
+   "super-white",
+   "classic-silver",
+   "cement",
+   "magnetic-gray",
+   "midnight-black",
+   "barcelona-red",
+   "nautical-blue",
+   "voodoo-blue",
+   "army-green",
+   "quicksand",
+   "lunar-rock"
+  ],
+  "camry-xv50": [
+   "super-white",
+   "blizzard-pearl",
+   "celestial-silver",
+   "cosmic-gray",
+   "attitude-black",
+   "ruby-flare",
+   "parisian-night",
+   "blue-streak",
+   "creme-brulee"
+  ],
+  "camry-xv70": [
+   "super-white",
+   "wind-chill-pearl",
+   "celestial-silver",
+   "celestite-gray",
+   "predawn-gray",
+   "midnight-black",
+   "ruby-flare",
+   "supersonic-red",
+   "blue-streak",
+   "galactic-aqua",
+   "brownstone"
+  ],
+  "civic-g9": [
+   "taffeta-white",
+   "alabaster-silver",
+   "polished-metal",
+   "urban-titanium",
+   "crystal-black",
+   "rallye-red",
+   "dyno-blue",
+   "kona-coffee"
+  ],
+  "civic-g10": [
+   "taffeta-white",
+   "white-orchid",
+   "lunar-silver",
+   "sonic-gray",
+   "modern-steel",
+   "crystal-black",
+   "rallye-red",
+   "molten-lava",
+   "aegean-blue",
+   "cosmic-blue"
+  ],
+  "civic-g11": [
+   "platinum-white",
+   "lunar-silver",
+   "sonic-gray",
+   "meteoroid-gray",
+   "crystal-black",
+   "rallye-red",
+   "radiant-red",
+   "morning-mist",
+   "aegean-blue"
+  ],
+  "accord-g9": [
+   "taffeta-white",
+   "white-orchid",
+   "alabaster-silver",
+   "lunar-silver",
+   "modern-steel",
+   "crystal-black",
+   "san-marino-red",
+   "obsidian-blue",
+   "kona-coffee",
+   "champagne-frost"
+  ],
+  "accord-g10": [
+   "platinum-white",
+   "lunar-silver",
+   "sonic-gray",
+   "modern-steel",
+   "crystal-black",
+   "san-marino-red",
+   "radiant-red",
+   "still-night",
+   "obsidian-blue",
+   "kona-coffee"
+  ],
+  "corolla-e170": [
+   "super-white",
+   "blizzard-pearl",
+   "classic-silver",
+   "slate",
+   "black-sand",
+   "barcelona-red",
+   "absolutely-red",
+   "blue-crush",
+   "galactic-aqua"
+  ],
+  "corolla-e210": [
+   "super-white",
+   "wind-chill-pearl",
+   "classic-silver",
+   "celestite-gray",
+   "midnight-black",
+   "black-sand",
+   "barcelona-red",
+   "supersonic-red",
+   "blueprint",
+   "blue-crush"
+  ],
+  "altima-l33": [
+   "glacier-white",
+   "pearl-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "super-black",
+   "cayenne-red",
+   "coulis-red",
+   "storm-blue",
+   "deep-blue",
+   "sandstone"
+  ],
+  "altima-l34": [
+   "glacier-white",
+   "pearl-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "super-black",
+   "scarlet-ember",
+   "deep-blue",
+   "storm-blue"
+  ],
+  "fusion-g2": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "magnetic",
+   "shadow-black",
+   "ruby-red",
+   "burgundy-velvet",
+   "lightning-blue",
+   "blue-jeans",
+   "white-gold"
+  ],
+  "malibu-g9": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "nightfall-gray",
+   "mosaic-black",
+   "cajun-red",
+   "pacific-blue",
+   "kinetic-blue",
+   "blue-velvet"
+  ],
+  "sentra-b17": [
+   "aspen-white",
+   "fresh-powder",
+   "brilliant-silver",
+   "gun-metallic",
+   "super-black",
+   "red-alert",
+   "deep-blue",
+   "monarch-orange"
+  ],
+  "elantra-ad": [
+   "polar-white",
+   "quartz-white",
+   "symphony-silver",
+   "machine-gray",
+   "phantom-black",
+   "scarlet-red",
+   "electric-blue",
+   "lakeside-blue"
+  ],
+  "elantra-cn7": [
+   "quartz-white",
+   "shimmering-silver",
+   "portofino-gray",
+   "cyber-gray",
+   "phantom-black",
+   "calypso-red",
+   "intense-blue"
+  ],
+  "sonata-lf": [
+   "quartz-white",
+   "shimmering-silver",
+   "symphony-silver",
+   "machine-gray",
+   "phantom-black",
+   "venetian-red",
+   "lakeside-blue"
+  ],
+  "cruze-g2": [
+   "summit-white",
+   "silver-ice",
+   "nightfall-gray",
+   "mosaic-black",
+   "red-hot",
+   "cajun-red",
+   "kinetic-blue"
+  ],
+  "model3": [
+   "pearl-white",
+   "silver",
+   "midnight-silver",
+   "solid-black",
+   "deep-blue",
+   "red"
+  ],
+  "prius-xw50": [
+   "super-white",
+   "blizzard-pearl",
+   "classic-silver",
+   "magnetic-gray",
+   "midnight-black",
+   "hypersonic-red",
+   "sea-glass",
+   "electric-storm"
+  ],
+  "odyssey-g5": [
+   "platinum-white",
+   "lunar-silver",
+   "modern-steel",
+   "pacific-pewter",
+   "crystal-black",
+   "deep-scarlet",
+   "obsidian-blue"
+  ],
+  "grandcaravan-g5": [
+   "white-knuckle",
+   "billet-silver",
+   "granite-crystal",
+   "maximum-steel",
+   "pitch-black",
+   "brilliant-black",
+   "redline-red",
+   "octane-red",
+   "contusion-blue",
+   "true-blue"
+  ],
+  "sienna-xl30": [
+   "super-white",
+   "blizzard-pearl",
+   "classic-silver",
+   "celestial-silver",
+   "predawn-gray",
+   "midnight-black",
+   "salsa-red",
+   "parisian-night",
+   "creme-brulee"
+  ],
+  "silverado-g2": [
+   "summit-white",
+   "white-diamond",
+   "sheer-silver",
+   "graphite",
+   "blue-granite",
+   "taupe-gray",
+   "black",
+   "victory-red",
+   "deep-ruby",
+   "imperial-blue",
+   "mocha-steel"
+  ],
+  "sierra-g3": [
+   "summit-white",
+   "white-frost",
+   "quicksilver",
+   "iridium",
+   "dark-slate",
+   "onyx-black",
+   "fire-red",
+   "crimson-red",
+   "stone-blue",
+   "bronze-alloy"
+  ],
+  "tundra-g2": [
+   "super-white",
+   "blizzard-pearl",
+   "silver-sky",
+   "magnetic-gray",
+   "midnight-black",
+   "barcelona-red",
+   "cement",
+   "quicksand",
+   "inferno",
+   "voodoo-blue",
+   "army-green"
+  ],
+  "tundra-g3": [
+   "wind-chill-pearl",
+   "ice-cap",
+   "celestial-silver",
+   "magnetic-gray",
+   "midnight-black",
+   "supersonic-red",
+   "blueprint",
+   "lunar-rock",
+   "army-green",
+   "solar-octane"
+  ],
+  "tacoma-g2": [
+   "super-white",
+   "silver-streak",
+   "magnetic-gray",
+   "black-sand",
+   "barcelona-red",
+   "pyrite",
+   "speedway-blue",
+   "nautical-blue",
+   "spruce",
+   "quicksand"
+  ],
+  "colorado-g2": [
+   "summit-white",
+   "silver-ice",
+   "satin-steel",
+   "shadow-gray",
+   "graphite",
+   "black",
+   "red-hot",
+   "cajun-red",
+   "kinetic-blue",
+   "pacific-blue",
+   "deepwood-green"
+  ],
+  "ranger-p703": [
+   "oxford-white",
+   "iconic-silver",
+   "carbonized-gray",
+   "shadow-black",
+   "race-red",
+   "hot-pepper-red",
+   "lightning-blue",
+   "velocity-blue",
+   "saber",
+   "cactus-gray"
+  ],
+  "frontier-d40": [
+   "glacier-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "magnetic-black",
+   "super-black",
+   "lava-red",
+   "cayenne-red",
+   "forged-copper",
+   "arctic-blue"
+  ],
+  "rav4-xa30": [
+   "super-white",
+   "blizzard-pearl",
+   "classic-silver",
+   "magnetic-gray",
+   "black",
+   "barcelona-red",
+   "pacific-blue",
+   "sandy-beach",
+   "everglade"
+  ],
+  "crv-g3": [
+   "taffeta-white",
+   "white-diamond",
+   "alabaster-silver",
+   "polished-metal",
+   "urban-titanium",
+   "crystal-black",
+   "tango-red",
+   "royal-blue",
+   "glacier-blue",
+   "opal-sage"
+  ],
+  "hrv-g1": [
+   "white-orchid",
+   "platinum-white",
+   "lunar-silver",
+   "modern-steel",
+   "crystal-black",
+   "milano-red",
+   "aegean-blue",
+   "misty-green",
+   "orangeburst"
+  ],
+  "cherokee-kl": [
+   "bright-white",
+   "billet-silver",
+   "granite-crystal",
+   "diamond-black",
+   "firecracker-red",
+   "velvet-red",
+   "true-blue",
+   "olive-green",
+   "light-brownstone",
+   "mango-tango"
+  ],
+  "cherokee-kl2": [
+   "bright-white",
+   "billet-silver",
+   "sting-gray",
+   "granite-crystal",
+   "diamond-black",
+   "firecracker-red",
+   "velvet-red",
+   "hydro-blue",
+   "olive-green",
+   "spitfire-orange",
+   "slate-blue"
+  ],
+  "compass-mp": [
+   "bright-white",
+   "billet-silver",
+   "sting-gray",
+   "granite-crystal",
+   "diamond-black",
+   "redline",
+   "velvet-red",
+   "jazz-blue",
+   "laser-blue",
+   "olive-green",
+   "spitfire-orange"
+  ],
+  "grandcherokee-wl": [
+   "bright-white",
+   "silver-zynith",
+   "baltic-gray",
+   "granite-crystal",
+   "diamond-black",
+   "velvet-red",
+   "rocky-mountain",
+   "hydro-blue"
+  ],
+  "traverse-g2": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "satin-steel",
+   "nightfall-gray",
+   "mosaic-black",
+   "black",
+   "cajun-red",
+   "pacific-blue",
+   "blue-velvet",
+   "midnight-blue",
+   "oakwood"
+  ],
+  "tahoe-g5": [
+   "summit-white",
+   "iridescent-pearl",
+   "silver-ice",
+   "satin-steel",
+   "shadow-gray",
+   "black",
+   "cherry-red",
+   "empire-beige",
+   "midnight-blue"
+  ],
+  "expedition-u553": [
+   "oxford-white",
+   "white-platinum",
+   "star-white",
+   "ingot-silver",
+   "iconic-silver",
+   "stone-gray",
+   "magnetic",
+   "agate-black",
+   "shadow-black",
+   "ruby-red",
+   "rapid-red",
+   "burgundy-velvet",
+   "blue-jeans"
+  ],
+  "durango-wd": [
+   "white-knuckle",
+   "vice-white",
+   "billet-silver",
+   "destroyer-gray",
+   "granite-crystal",
+   "db-black",
+   "octane-red",
+   "redline-red",
+   "reactor-blue",
+   "contusion-blue"
+  ],
+  "santafe-tm": [
+   "quartz-white",
+   "symphony-silver",
+   "machine-gray",
+   "twilight-black",
+   "rainforest",
+   "lava-orange",
+   "calypso-red",
+   "stormy-sea",
+   "earthy-bronze"
+  ],
+  "tucson-nx4": [
+   "serenity-white",
+   "shimmering-silver",
+   "amazon-gray",
+   "portofino-gray",
+   "phantom-black",
+   "calypso-red",
+   "intense-blue"
+  ],
+  "sorento-um": [
+   "snow-white-pearl",
+   "sparkling-silver",
+   "titanium-silver",
+   "platinum-graphite",
+   "ebony-black",
+   "remington-red",
+   "pacific-blue"
+  ],
+  "sportage-ql": [
+   "clear-white",
+   "snow-white-pearl",
+   "sparkling-silver",
+   "steel-gray",
+   "ebony-black",
+   "black-cherry",
+   "hyper-red",
+   "pacific-blue",
+   "burnished-copper"
+  ],
+  "telluride": [
+   "snow-white-pearl",
+   "glacial-white",
+   "everlasting-silver",
+   "gravity-gray",
+   "ebony-black",
+   "dark-moss",
+   "gravity-blue",
+   "sangria"
+  ],
+  "soul-sk3": [
+   "clear-white",
+   "snow-white-pearl",
+   "platinum-gray",
+   "gravity-gray",
+   "cherry-black",
+   "aurora-black",
+   "inferno-red",
+   "neptune-blue",
+   "undersea",
+   "mojave-sand"
+  ],
+  "murano-z52": [
+   "pearl-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "magnetic-black",
+   "cayenne-red",
+   "pacific-sunset",
+   "java",
+   "deep-blue"
+  ],
+  "pathfinder-r52": [
+   "glacier-white",
+   "pearl-white",
+   "brilliant-silver",
+   "gun-metallic",
+   "magnetic-black",
+   "cayenne-red",
+   "caspian-blue",
+   "sandstone",
+   "java"
+  ],
+  "outback-g6": [
+   "crystal-white",
+   "ice-silver",
+   "magnetite-gray",
+   "crystal-black",
+   "crimson-red",
+   "abyss-blue",
+   "autumn-green",
+   "brilliant-bronze",
+   "cinnamon-brown",
+   "northern-blue"
+  ],
+  "forester-sj": [
+   "crystal-white",
+   "ice-silver",
+   "dark-gray",
+   "crystal-black",
+   "venetian-red",
+   "quartz-blue",
+   "jasmine-green",
+   "burnished-bronze"
+  ],
+  "cx5-ke": [
+   "crystal-white-pearl",
+   "snowflake-white",
+   "liquid-silver",
+   "sonic-silver",
+   "meteor-gray",
+   "titanium-flash",
+   "jet-black",
+   "soul-red",
+   "soul-red-crystal",
+   "deep-crystal-blue",
+   "blue-reflex"
+  ],
+  "rx-al20": [
+   "eminent-white",
+   "silver-lining",
+   "atomic-silver",
+   "nebula-gray",
+   "obsidian",
+   "caviar",
+   "matador-red",
+   "nightfall",
+   "autumn-shimmer",
+   "satin-cashmere"
+  ],
+  "corolla-e140": [
+   "super-white",
+   "classic-silver",
+   "magnetic-gray",
+   "black-sand",
+   "barcelona-red",
+   "nautical-blue",
+   "sandy-beach"
+  ],
+  "civic-g8": [
+   "taffeta-white",
+   "alabaster-silver",
+   "polished-metal",
+   "urban-titanium",
+   "crystal-black",
+   "rallye-red",
+   "tango-red",
+   "atomic-blue",
+   "royal-blue"
+  ],
+  "accord-g8": [
+   "taffeta-white",
+   "white-diamond",
+   "alabaster-silver",
+   "polished-metal",
+   "crystal-black",
+   "basque-red",
+   "royal-blue",
+   "celestial-blue",
+   "bold-beige"
+  ],
+  "charger-ld": [
+   "white-knuckle",
+   "triple-nickel",
+   "destroyer-gray",
+   "granite-crystal",
+   "pitch-black",
+   "torred",
+   "octane-red",
+   "go-mango",
+   "indigo-blue",
+   "frostbite",
+   "b5-blue",
+   "plum-crazy",
+   "sublime",
+   "contusion-blue"
+  ],
+  "mustang-s550": [
+   "oxford-white",
+   "ingot-silver",
+   "iconic-silver",
+   "magnetic",
+   "carbonized-gray",
+   "shadow-black",
+   "race-red",
+   "rapid-red",
+   "ruby-red",
+   "velocity-blue",
+   "kona-blue",
+   "grabber-blue",
+   "orange-fury",
+   "twister-orange",
+   "triple-yellow",
+   "grabber-lime"
+  ],
+  "focus-g3": [
+   "oxford-white",
+   "white-platinum",
+   "ingot-silver",
+   "magnetic",
+   "tectonic",
+   "shadow-black",
+   "race-red",
+   "ruby-red",
+   "hot-pepper-red",
+   "blue-candy",
+   "lightning-blue",
+   "kona-blue",
+   "tiger-eye"
+  ],
+  "jetta-mk7": [
+   "pure-white",
+   "pyrite-silver",
+   "platinum-gray",
+   "black",
+   "deep-black-pearl",
+   "tornado-red",
+   "kings-red",
+   "silk-blue",
+   "habanero-orange"
+  ],
+  "forte-bd": [
+   "clear-white",
+   "snow-white-pearl",
+   "silky-silver",
+   "gravity-gray",
+   "aurora-black",
+   "currant-red",
+   "deep-sea-blue"
+  ],
+  "bmw3-f30": [
+   "alpine-white",
+   "mineral-white",
+   "glacier-silver",
+   "platinum-silver",
+   "mineral-grey",
+   "black-sapphire",
+   "jet-black",
+   "melbourne-red",
+   "estoril-blue",
+   "mediterranean-blue",
+   "imperial-blue",
+   "sparkling-brown"
+  ]
+ }
+}

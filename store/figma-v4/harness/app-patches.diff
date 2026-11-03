@@ -1,0 +1,48 @@
+diff --git a/app.json b/app.json
+index 5d4a64e..0d3f458 100644
+--- a/app.json
++++ b/app.json
+@@ -8,7 +8,8 @@
+     "icon": "./assets/icon.png",
+     "userInterfaceStyle": "automatic",
+     "platforms": [
+-      "ios"
++      "ios",
++      "web"
+     ],
+     "ios": {
+       "bundleIdentifier": "com.idea6.carmaintenancelog",
+@@ -104,6 +105,9 @@
+     "updates": {
+       "url": "https://u.expo.dev/fd84867d-9447-4a57-991a-d7e6a8ef1ac6",
+       "fallbackToCacheTimeout": 10000
++    },
++    "web": {
++      "bundler": "metro"
+     }
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/src/i18n/device.ts b/src/i18n/device.ts
+index aa30b67..fe4f50e 100644
+--- a/src/i18n/device.ts
++++ b/src/i18n/device.ts
+@@ -20,6 +20,8 @@ function localization(): typeof Localization | null {
+ 
+ /** The user's preferred languages, most-preferred first, as BCP-47 tags. */
+ export function deviceLanguageTags(): string[] {
++  const g = globalThis as { __LANG?: string };
++  if (g.__LANG) return [g.__LANG];
+   try {
+     const locales = localization()?.getLocales() ?? [];
+     return locales
+@@ -37,6 +39,8 @@ export function deviceLanguageTags(): string[] {
+  * cadence follow the region while the words follow the language.
+  */
+ export function deviceRegion(): string | null {
++  const g = globalThis as { __REGION?: string };
++  if (g.__REGION) return g.__REGION;
+   try {
+     return localization()?.getLocales()[0]?.regionCode ?? null;
+   } catch {

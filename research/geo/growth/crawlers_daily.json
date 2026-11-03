@@ -1,0 +1,116 @@
+[
+ {
+  "day": "2026-10-19",
+  "crawler": "Claude-SearchBot",
+  "kind": "ai",
+  "hits": 1
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "ClaudeBot",
+  "kind": "ai",
+  "hits": 7
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "GPTBot",
+  "kind": "ai",
+  "hits": 7
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "Googlebot",
+  "kind": "search",
+  "hits": 1
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "OAI-SearchBot",
+  "kind": "ai",
+  "hits": 2
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "PerplexityBot",
+  "kind": "ai",
+  "hits": 2
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "bingbot",
+  "kind": "search",
+  "hits": 8
+ },
+ {
+  "day": "2026-10-19",
+  "crawler": "meta-webindexer",
+  "kind": "ai",
+  "hits": 2
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "Applebot",
+  "kind": "search",
+  "hits": 2
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "ClaudeBot",
+  "kind": "ai",
+  "hits": 9
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "GPTBot",
+  "kind": "ai",
+  "hits": 6
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "Google-CloudVertexBot",
+  "kind": "ai",
+  "hits": 3
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "GoogleOther",
+  "kind": "ai",
+  "hits": 16
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "Googlebot",
+  "kind": "search",
+  "hits": 29
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "OAI-SearchBot",
+  "kind": "ai",
+  "hits": 3
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "PerplexityBot",
+  "kind": "ai",
+  "hits": 3
+ },
+ {
+  "day": "2026-10-20",
+  "crawler": "bingbot",
+  "kind": "search",
+  "hits": 20
+ },
+ {
+  "day": "2026-10-21",
+  "crawler": "PerplexityBot",
+  "kind": "ai",
+  "hits": 2
+ },
+ {
+  "day": "2026-10-21",
+  "crawler": "YandexBot",
+  "kind": "search",
+  "hits": 6
+ }
+]

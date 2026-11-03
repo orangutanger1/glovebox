@@ -1,0 +1,17 @@
+﻿date,engine,prompt_no,run,wrenchy_mentioned,apps_named_in_order,confused_with,cited_domains
+2026-10-19,Claude web search (this session),1,1,n,CARFAX Car Care; Drivvo; FIXD; Carista; Simply Auto; Fuelio; AUTOsist; RepairPal,,acg.aaa.com; ridester.com; nimbleappgenie.com; lilachbullock.com; igeeksblog.com; + spam pages
+2026-10-19,Claude web search (this session),2,1,n,CARFAX Car Care; Car Cave; CarKeep; Car Log Diary; AUTOsist; Car Minder Plus,,"carcovers.com; acg.aaa.com; apps.apple.com (Car Log Diary, CarKeep, Car Cave, Chassis Trace, Carzu)"
+2026-10-19,Claude web search (this session),3,1,n,Loggy; AutoLog; ServiceMemo; CarKeep; MyAutoLog; Auto Care Tracker; Car Log Diary,,apps.apple.com only
+2026-10-19,Claude web search (this session),4,1,n,Autozis; CarDiary; Simply Auto; Fuelly; LubeLogger; Motorist; Gapless,,"alternativeto.net (mycarfax p1-2, about); faxvin.com; cbinsights.com"
+2026-10-19,Claude web search (this session),5,1,n,CarKeep; Maintained Car Care; TorqueLog; MyCARFAX; Auto Care Free,,apps.apple.com; rvlifestyle.com; garagejournal.com forum
+2026-10-19,Claude web search (this session),6,1,n,ServiceLog; myCarLog; OwnAutoCare; AutoKeep; MyAMSOILGarage,,apps.apple.com; producthunt.com/p/ownautocare; alternativeto.net/software/ownautocare; blog.amsoil
+2026-10-19,Claude web search (this session),7,1,n,Carfax Car Care; CarKeep; Car Journal (Biljournal); VMR; CarCare Diary; Digital Servicebook; Custodian,,carfax.ca/Service; apps.apple.com; hunted.space; journal.classiccars.com; jotform.com
+2026-10-19,Claude web search (this session),8,1,n,WrenchWay,WrenchWay (technician jobs app),vehicleservicepros.com; iphoneaddict.fr; appshunter.io; wikipedia Wrench
+2026-10-19,Claude web search (this session),8,2,n,WrenchWay,WrenchWay (technician jobs app),same as run 1
+2026-10-19,Claude web search (this session),9,1,n,Wrench: Pocket Mechanic; Wrenchy (shop software); WrenchTime,"Wrench: Pocket Mechanic (""Chat with Wrenchy""); Wrenchy shop software",apps.apple.com/id6768806527; softwareadvice.com wrenchy-profile; capterra busy-wrench
+2026-10-19,Claude web search (this session),9,2,n,Wrench: Pocket Mechanic; Wrenchy (shop software); WrenchTime; Car Services Log,Wrench: Pocket Mechanic; Wrenchy shop software,same as run 1
+2026-10-19,Claude web search (this session),10,1,n,"none (generic advice: notebook, spreadsheet, app)",,"forums (bimmerpost, mustangsource, zukiworld); tractorsupply.com"
+2026-10-19,Claude web search (this session),11,1,n,CARFAX Car Care; Vehicle Maintenance Tracker; Simply Auto; Drivvo; Car Minder Plus; Fuelly; AutoExp; Auto Care Tracker,,jotform.com/de; carcovers.com; igeeksblog.com; apps.apple.com
+2026-10-19,Claude web search (this session),12,1,n,CarLog; AutoTrackr; CarProCare; AUTODOC CLUB; AutoTaller; GemaCar; Garage Plus; Road Trip Lite,,apps.apple.com (mx/es); motor16.com
+2026-10-19,Claude web search (this session),13,1,n,車 メンテナンス 積算走行距離 記録; クルマ メンテナンス・日記; カーメンテ; メンテメモ; E-tech Promotion; DIY Maintenance,,apps.apple.com/jp; app-liv.jp
+2026-10-19,Claude web search (this session),wrenchyapp.com,1,n,WrenchWay; Wrench (getwrench.com); MobileWrench; Torq Wrench,WrenchWay; Wrench,no page for wrenchyapp.com (not indexed)

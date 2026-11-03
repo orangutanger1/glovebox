@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- Basic Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The car maintenance app that tracks every oil change, repair and cost. Get service reminders, attach receipts and keep a complete vehicle service history." />
+  <meta name="keywords" content="car maintenance app, vehicle maintenance tracker, car service history app, oil change reminder app, car maintenance log book, auto repair tracker, motorcycle maintenance app, vehicle service tracker, ServiceLog" />
+  <meta name="author" content="Robert Pinl" />
+
+  <!-- SEO -->
+  <link rel="canonical" href="https://servicelog-app.com/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="alternate" hreflang="en" href="https://servicelog-app.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://servicelog-app.com/" />
+
+  <!-- Web App / Mobile -->
+  <meta name="application-name" content="ServiceLog" />
+  <meta name="apple-mobile-web-app-title" content="ServiceLog" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#04070d" />
+
+  <!-- Open Graph (Social Media Sharing) -->
+  <meta property="og:title" content="ServiceLog — the car maintenance app that remembers everything" />
+  <meta property="og:description" content="Track every oil change, repair and cost. Service reminders, receipt photos and a complete vehicle history in your pocket." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://servicelog-app.com/" />
+  <meta property="og:image" content="https://servicelog-app.com/og-image.png" />
+  <meta property="og:image:alt" content="ServiceLog - Vehicle Maintenance App interface" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="ServiceLog" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ServiceLog — the car maintenance app that remembers everything" />
+  <meta name="twitter:description" content="Track every oil change, repair and cost. Service reminders, receipt photos and a complete vehicle history in your pocket." />
+  <meta name="twitter:image" content="https://servicelog-app.com/og-image.png" />
+
+  <!-- iTunes -->
+  <meta name="apple-itunes-app" content="app-id=1628067059">
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" />
+
+  <!-- Styles -->
+
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "ServiceLog",
+        "alternateName": "Car Maintenance: ServiceLog",
+        "description": "The car maintenance app that tracks every oil change, repair and cost. Service reminders, receipt photos and a complete vehicle service history with iCloud backup.",
+        "url": "https://servicelog-app.com/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "iOS, iPadOS, macOS",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.5",
+          "ratingCount": "150"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Robert Pinl"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is ServiceLog?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ServiceLog is a car maintenance tracker app for iPhone, iPad and Mac. It logs every service — oil changes, repairs, inspections — with date, mileage, cost, parts and receipt photos, and reminds you when the next maintenance is due." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep track of my car's maintenance?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Record the date, mileage, work performed and cost of every service in one place, and set a reminder for the next one. ServiceLog does all of this in a few taps per service." }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should I change my oil?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Most modern cars on full synthetic oil go 7,500–10,000 miles between changes; conventional oil needs changing every 3,000–5,000 miles. Change oil at least once a year regardless of mileage." }
+          },
+          {
+            "@type": "Question",
+            "name": "What maintenance does my car need at 30k, 60k or 90k miles?",
+            "acceptedAnswer": { "@type": "Answer", "text": "At 30,000 miles: filters, tire rotation and fluid checks. At 60,000: transmission fluid, belts, brakes and fuel system. At 90,000: timing belt, hoses, gaskets and spark plugs. Your owner's manual has the exact schedule." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ServiceLog replace my paper maintenance log book?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — it records every field a paper log book has, adds receipt photos and automatic reminders, backs up to iCloud, and exports the whole history to PDF or CSV on demand." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check a used car's service history?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ask the seller for records, query dealer and manufacturer databases by VIN, or buy a vehicle history report. All have gaps — independent-shop and DIY work rarely appears — so keeping your own log is the only complete record." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do service records increase my car's resale value?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — a well-documented service history is commonly estimated to add 10–20% to a private-party sale price, because it removes the buyer's uncertainty about how the car was cared for." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ServiceLog work for motorcycles and other vehicles?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — track any vehicle you maintain: cars, motorcycles, scooters or vans. Log chain service, oil changes, tires and repairs with mileage, cost and parts, and set reminders per vehicle." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I track car repair costs with ServiceLog?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — every service entry records its cost, so your vehicle's full expense history builds itself. Export to CSV for spreadsheets or PDF for a readable report." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ServiceLog free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ServiceLog is free to download and use, with no account required and no ads. ServiceLog Pro unlocks multiple vehicles and image and document attachments." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my data stored?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On your device and in your own iCloud. ServiceLog has no servers, no account and no tracking — your service history belongs to you." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <title>Car Maintenance App — Track Service History &amp; Repairs | ServiceLog</title>
+  <link rel="stylesheet" crossorigin href="/assets/styles-BYoHHFly.css">
+</head>
+
+<body class="min-h-screen antialiased overflow-x-hidden">
+
+  <!-- Floating navbar -->
+  <header class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <div class="mx-auto flex max-w-6xl items-center justify-between rounded-2xl glass px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-3">
+        <img class="h-9 w-9 rounded-[22.5%]" src="data:image/webp;base64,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" srcset="data:image/webp;base64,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 1x, /assets/main-icon@2x-DVeyEiiR.webp 2x" alt="ServiceLog app icon" width="36" height="36" loading="eager">
+        <span class="text-lg font-bold tracking-tight">ServiceLog</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="flex items-center gap-5 text-sm font-medium text-muted sm:gap-7">
+          <li class="hidden sm:block"><a class="transition-colors duration-200 hover:text-fg" href="#features">Features</a></li>
+          <li class="hidden sm:block"><a class="transition-colors duration-200 hover:text-fg" href="#how-it-works">How it works</a></li>
+          <li class="hidden sm:block"><a class="transition-colors duration-200 hover:text-fg" href="/guides">Guides</a></li>
+          <li class="hidden sm:block"><a class="transition-colors duration-200 hover:text-fg" href="#faq">FAQ</a></li>
+          <li>
+            <a href="https://apps.apple.com/app/id1628067059" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-brand-400">
+              Download
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden px-4 pb-20 pt-36 sm:pt-44">
+      <div class="aurora pointer-events-none absolute inset-x-0 -top-20 h-[600px] opacity-80" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <div class="reveal text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-elevated/60 px-3 py-1 text-xs font-medium text-muted">
+            <span class="inline-flex" aria-hidden="true">
+              <!-- 5 stars -->
+              <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+            </span>
+            4.5 rating · 150+ reviews
+          </span>
+
+          <h1 class="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            The car maintenance app that <span class="text-gradient">remembers everything</span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted lg:mx-0">
+            Track every oil change, repair and cost for all your vehicles. ServiceLog keeps your complete service history in your pocket — receipts attached, reminders set before maintenance is due.
+          </p>
+
+          <div class="mt-8 flex flex-col items-center gap-3 lg:flex-row lg:justify-start">
+            <a href="https://apps.apple.com/app/id1628067059" target="_blank" rel="noopener"
+               class="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-7 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-400">
+              <svg class="h-[16px] w-[16px] -translate-y-[2px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              Download on App Store
+            </a>
+            <a href="#features" class="hidden h-[54px] items-center rounded-xl border border-line bg-elevated/60 px-6 text-base font-semibold text-fg transition-colors duration-200 hover:border-brand-500/50 hover:text-brand-300 lg:inline-flex">
+              Learn more
+            </a>
+          </div>
+
+          <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted lg:justify-start">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Smart reminders
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Attach receipts
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Full history
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal relative flex justify-center">
+          <div class="absolute inset-0 -z-10 mx-auto h-96 w-96 self-center rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true"></div>
+          <img class="h-auto w-full max-w-[342px] drop-shadow-2xl sm:max-w-[414px] lg:max-w-[468px]" src="/assets/hero-CEXeURJ2.webp" srcset="/assets/hero-CEXeURJ2.webp 1x, /assets/hero@2x-CbTn6Qdm.webp 2x" alt="ServiceLog app showing a vehicle's maintenance timeline" width="715" height="749" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="px-4">
+      <div class="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+        <div class="bg-surface px-4 py-6 text-center">
+          <p class="text-2xl font-bold text-brand-400">4.5★</p>
+          <p class="mt-1 text-sm text-muted">App Store rating</p>
+        </div>
+        <div class="bg-surface px-4 py-6 text-center">
+          <p class="text-2xl font-bold text-brand-400">No ads</p>
+          <p class="mt-1 text-sm text-muted">Ever</p>
+        </div>
+        <div class="bg-surface px-4 py-6 text-center">
+          <p class="text-2xl font-bold text-brand-400">No account</p>
+          <p class="mt-1 text-sm text-muted">Start in seconds</p>
+        </div>
+        <div class="bg-surface px-4 py-6 text-center">
+          <p class="text-2xl font-bold text-brand-400">iCloud</p>
+          <p class="mt-1 text-sm text-muted">Your data, your backup</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="px-4 py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Everything you need to track vehicle maintenance</h2>
+          <p class="mt-4 text-lg text-muted">From oil changes to repair receipts: organized, searchable, and never lost again.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Service Records -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18v3h3l6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.1-2.1z"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Service records</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Log oil changes, repairs, inspections and more for each vehicle.</p>
+          </article>
+
+          <!-- Multiple Vehicles -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13m-14 0h14m-14 0v4m14-4v4M7 17h.01M17 17h.01M5 17h14v1a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1m-8 0a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Multiple vehicles</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Manage maintenance logs for one car or your whole fleet.</p>
+          </article>
+
+          <!-- Images & Documents -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3 3 0 0 1 4.24 4.24l-9.2 9.19a1 1 0 0 1-1.41-1.41l8.48-8.49"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Images &amp; documents</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Attach service receipts, invoices or photos to any entry.</p>
+          </article>
+
+          <!-- Reminders -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Smart reminders</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Get notified when it's time for your next service task.</p>
+          </article>
+
+          <!-- Notes -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12l-4 4H4z"/><path d="M14 20v-4h4M8 9h8M8 13h5"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Notes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Add extra context and details alongside each record.</p>
+          </article>
+
+          <!-- Export -->
+          <article class="reveal glass group rounded-2xl p-6 transition-colors duration-200 hover:border-brand-500/50">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Export</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Export logs to PDF or CSV for backup or selling your car.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="px-4 py-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Designed to feel effortless</h2>
+          <p class="mt-4 text-lg text-muted">A clean, native iOS experience that focuses on the essentials.</p>
+        </div>
+        <div class="reveal mt-12 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+          <img class="mx-auto w-full max-w-[248px] rounded-2xl" src="/assets/mock1-B3igdFR0.webp" srcset="/assets/mock1-B3igdFR0.webp 1x, /assets/mock1@2x-C7znTsk5.webp 2x" alt="ServiceLog vehicle list and service history" width="385" height="785" loading="lazy">
+          <img class="mx-auto w-full max-w-[248px] rounded-2xl" src="/assets/mock2-C5mph95n.webp" srcset="/assets/mock2-C5mph95n.webp 1x, /assets/mock2@2x-a7dENdEh.webp 2x" alt="Adding a new service record in ServiceLog" width="385" height="785" loading="lazy">
+          <img class="mx-auto w-full max-w-[248px] rounded-2xl" src="/assets/mock3-3DxM3iYv.webp" srcset="/assets/mock3-3DxM3iYv.webp 1x, /assets/mock3@2x-sZC_lRSn.webp 2x" alt="Service details and notes in ServiceLog" width="385" height="785" loading="lazy">
+          <img class="mx-auto w-full max-w-[248px] rounded-2xl" src="/assets/mock4-DrXJ2ARl.webp" srcset="/assets/mock4-DrXJ2ARl.webp 1x, /assets/mock4@2x-KmeURiI_.webp 2x" alt="Maintenance reminders and notifications in ServiceLog" width="385" height="785" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="px-4 py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">How ServiceLog works</h2>
+          <p class="mt-4 text-lg text-muted">From download to a complete service history in three steps.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <div class="reveal glass rounded-2xl p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-lg font-bold text-brand-400" aria-hidden="true">1</span>
+            <h3 class="mt-4 text-lg font-semibold">Add your vehicle</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">No account, no sign-up. Add your car, motorcycle or van and you're ready to log — in seconds.</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-lg font-bold text-brand-400" aria-hidden="true">2</span>
+            <h3 class="mt-4 text-lg font-semibold">Log services in seconds</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Date, mileage, cost, parts and oil type — and a photo of the receipt attached right to the record.</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-lg font-bold text-brand-400" aria-hidden="true">3</span>
+            <h3 class="mt-4 text-lg font-semibold">Get reminded before it's due</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">ServiceLog notifies you when the next oil change or service is coming up — no stickers, no guessing.</p>
+          </div>
+        </div>
+
+        <div class="reveal mt-10 flex justify-center">
+          <a href="https://apps.apple.com/app/id1628067059" target="_blank" rel="noopener"
+             class="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-6 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-400">
+            <svg class="h-[16px] w-[16px] -translate-y-[2px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            Download on App Store
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="px-4 py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Loved by drivers worldwide</h2>
+          <p class="mt-4 text-lg text-muted">Real reviews from the App Store.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <figure class="reveal glass rounded-2xl p-6">
+            <div class="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-fg/90">“The best car service app I've used. Very user-friendly, runs incredibly smooth, and looks sleek and modern.”</blockquote>
+            <figcaption class="mt-4 text-sm text-muted">Watino64 · United States</figcaption>
+          </figure>
+
+          <figure class="reveal glass rounded-2xl p-6">
+            <div class="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-fg/90">“I tracked all my services and when I sold the car it came in super handy. I couldn't have sold it at that price without the app.”</blockquote>
+            <figcaption class="mt-4 text-sm text-muted">LucNissan · New Zealand</figcaption>
+          </figure>
+
+          <figure class="reveal glass rounded-2xl p-6">
+            <div class="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 0 0 .95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 0 0-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 0 0-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 0 0-.36-1.12L1.6 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 0 0 .95-.69z"/></svg>
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-fg/90">“Easy to use and visually appealing, focuses on the essentials. No account required, no advertising, and backups to your own iCloud.”</blockquote>
+            <figcaption class="mt-4 text-sm text-muted">omena800 · Germany</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section id="guides" class="px-4 pb-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Car maintenance guides</h2>
+          <p class="mt-4 text-lg text-muted">Practical answers to the questions every owner asks — and how to handle them with a log that keeps itself.</p>
+        </div>
+
+        <div class="reveal mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="/guides/how-to-keep-track-of-car-maintenance" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">How to keep track of car maintenance</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Paper, spreadsheet or app — what to record and which method survives.</p>
+          </a>
+          <a href="/guides/car-maintenance-schedule" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Maintenance schedule by mileage</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">The 30k / 60k / 90k checklist your owner's manual agrees with.</p>
+          </a>
+          <a href="/guides/how-often-to-change-oil" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">How often to change your oil</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Real intervals for synthetic and conventional — and when to halve them.</p>
+          </a>
+          <a href="/guides/car-maintenance-log-book" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Car maintenance log book</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">What a proper log includes, and why digital beats the glovebox notebook.</p>
+          </a>
+          <a href="/guides/check-car-service-history" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Check a car's service history</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Free and paid ways to see a vehicle's past — and where every report has gaps.</p>
+          </a>
+          <a href="/guides/car-service-records-resale-value" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Service records &amp; resale value</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Documented history can add 10–20% to a private sale. Here's how.</p>
+          </a>
+          <a href="/guides/motorcycle-maintenance-tracker" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Motorcycle maintenance tracker</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Chain, oil, tires, valves — intervals too tight to keep in your head.</p>
+          </a>
+          <a href="/guides/car-repair-cost-tracker" class="group glass rounded-2xl p-5 transition-colors duration-200 hover:border-brand-500/50">
+            <h3 class="font-semibold transition-colors duration-200 group-hover:text-brand-300">Track car repair costs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Budget with real numbers and know when to repair or replace.</p>
+          </a>
+        </div>
+
+        <div class="reveal mt-8 text-center">
+          <a href="/guides" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition-colors duration-200 hover:text-brand-200">
+            Browse all guides
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="px-4 pb-24">
+      <div class="mx-auto max-w-3xl">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Frequently asked questions</h2>
+          <p class="mt-4 text-lg text-muted">Everything about tracking car maintenance with ServiceLog.</p>
+        </div>
+
+        <div class="reveal mt-12 space-y-3">
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              What is ServiceLog?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">ServiceLog is a car maintenance tracker app for iPhone, iPad and Mac. It logs every service — oil changes, repairs, inspections — with date, mileage, cost, parts and receipt photos, and reminds you when the next maintenance is due.</p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              How do I keep track of my car's maintenance?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Record the date, mileage, work performed and cost of every service in one place, and set a reminder for the next one. ServiceLog does all of this in a few taps per service. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/how-to-keep-track-of-car-maintenance">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              How often should I change my oil?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Most modern cars on full synthetic oil go 7,500–10,000 miles between changes; conventional oil needs changing every 3,000–5,000 miles — and at least once a year regardless of mileage. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/how-often-to-change-oil">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              What maintenance does my car need at 30k, 60k or 90k miles?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">At 30,000 miles: filters, tire rotation, fluid checks. At 60,000: transmission fluid, belts, brakes, fuel system. At 90,000: timing belt, hoses, gaskets and spark plugs. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/car-maintenance-schedule">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Can ServiceLog replace my paper maintenance log book?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Yes — it records every field a paper log book has, adds receipt photos and automatic reminders, backs up to iCloud, and exports your whole history to PDF or CSV on demand. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/car-maintenance-log-book">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              How do I check a used car's service history?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Ask the seller for records, query dealer and manufacturer databases by VIN, or buy a vehicle history report. All have gaps — independent-shop and DIY work rarely appears — so your own log is the only complete record. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/check-car-service-history">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Do service records increase my car's resale value?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Yes — a well-documented service history is commonly estimated to add 10–20% to a private-party sale price, because it removes the buyer's uncertainty about how the car was cared for. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/car-service-records-resale-value">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Does ServiceLog work for motorcycles and other vehicles?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Yes — track any vehicle you maintain: cars, motorcycles, scooters or vans. Log chain service, oil changes, tires and repairs with mileage, cost and parts, per vehicle. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/motorcycle-maintenance-tracker">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Can I track car repair costs with ServiceLog?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Yes — every service entry records its cost, so your vehicle's full expense history builds itself. Export to CSV for spreadsheets or PDF for a readable report. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/guides/car-repair-cost-tracker">Learn more</a></p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Is ServiceLog free?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">ServiceLog is free to download and use, with no account required and no ads. ServiceLog Pro unlocks multiple vehicles and image and document attachments.</p>
+          </details>
+
+          <details class="group rounded-2xl glass p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              Where is my data stored?
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">On your device and in your own iCloud. ServiceLog has no servers, no account and no tracking — your service history belongs to you. <a class="font-medium text-brand-300 transition-colors duration-200 hover:text-brand-200" href="/privacy-policy">Read the privacy policy</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="px-4 pb-24">
+      <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-line bg-elevated px-6 py-16 text-center sm:py-20">
+        <div class="aurora pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+        <div class="reveal relative">
+          <h2 class="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">Keep your car's history in your pocket</h2>
+          <p class="mx-auto mt-4 max-w-xl text-lg text-muted">Download ServiceLog and log your first service in under a minute.</p>
+          <div class="mt-8 flex justify-center">
+            <a href="https://apps.apple.com/app/id1628067059" target="_blank" rel="noopener"
+               class="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-7 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-400">
+              <svg class="h-[16px] w-[16px] -translate-y-[2px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-line px-4 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+      <div class="flex items-center gap-3">
+        <img class="h-8 w-8 rounded-[22.5%]" src="data:image/webp;base64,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" srcset="data:image/webp;base64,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 1x, /assets/main-icon@2x-DVeyEiiR.webp 2x" alt="ServiceLog app icon" width="32" height="32" loading="lazy">
+        <div>
+          <p class="text-sm font-semibold">ServiceLog</p>
+          <p class="text-xs text-muted">&copy; 2026 ServiceLog. All rights reserved.</p>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+          <li><a class="transition-colors duration-200 hover:text-fg" href="/guides">Guides</a></li>
+          <li><a class="transition-colors duration-200 hover:text-fg" href="/privacy-policy">Privacy Policy</a></li>
+          <li><a class="transition-colors duration-200 hover:text-fg" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use</a></li>
+          <li><a class="transition-colors duration-200 hover:text-fg" href="https://robertpinl.github.io" target="_blank" rel="noopener">Developer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="mx-auto mt-6 max-w-6xl text-center text-xs text-muted/70 sm:text-left">ServiceLog is a common law trademark.</p>
+  </footer>
+
+  <script>
+    // Scroll-reveal: opt-out for reduced motion
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>

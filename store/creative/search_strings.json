@@ -1,0 +1,162 @@
+{
+ "en-US": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi over the interval",
+  "soonTitle": "Tire Rotation",
+  "soonSub": "Due in 9 days",
+  "soonPill": "Soon",
+  "okTitle": "Brake Inspection",
+  "okSub": "Logged today",
+  "okPill": "On track"
+ },
+ "en-GB": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi over the interval",
+  "soonTitle": "Tyre Rotation",
+  "soonSub": "Due in 9 days",
+  "soonPill": "Soon",
+  "okTitle": "Brake Inspection",
+  "okSub": "Logged today",
+  "okPill": "On track"
+ },
+ "en-AU": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi over the interval",
+  "soonTitle": "Tyre Rotation",
+  "soonSub": "Due in 9 days",
+  "soonPill": "Soon",
+  "okTitle": "Brake Inspection",
+  "okSub": "Logged today",
+  "okPill": "On track"
+ },
+ "en-CA": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi over the interval",
+  "soonTitle": "Tire Rotation",
+  "soonSub": "Due in 9 days",
+  "soonPill": "Soon",
+  "okTitle": "Brake Inspection",
+  "okSub": "Logged today",
+  "okPill": "On track"
+ },
+ "de-DE": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi über dem Intervall",
+  "soonTitle": "Reifenwechsel",
+  "soonSub": "Fällig in 9 Tagen",
+  "soonPill": "Bald",
+  "okTitle": "Bremsen prüfen",
+  "okSub": "Heute eingetragen",
+  "okPill": "Im Plan"
+ },
+ "fr-FR": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi au-delà de l’intervalle",
+  "soonTitle": "Rotation des pneus",
+  "soonSub": "Dans 9 jours",
+  "soonPill": "Bientôt",
+  "okTitle": "Contrôle des freins",
+  "okSub": "Noté aujourd’hui",
+  "okPill": "À jour"
+ },
+ "fr-CA": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi au-delà de l’intervalle",
+  "soonTitle": "Rotation des pneus",
+  "soonSub": "Dans 9 jours",
+  "soonPill": "Bientôt",
+  "okTitle": "Contrôle des freins",
+  "okSub": "Noté aujourd’hui",
+  "okPill": "À jour"
+ },
+ "es-ES": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi por encima del intervalo",
+  "soonTitle": "Rotación de neumáticos",
+  "soonSub": "Vence en 9 días",
+  "soonPill": "Pronto",
+  "okTitle": "Revisión de frenos",
+  "okSub": "Registrado hoy",
+  "okPill": "Al día"
+ },
+ "es-MX": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi por encima del intervalo",
+  "soonTitle": "Rotación de neumáticos",
+  "soonSub": "Vence en 9 días",
+  "soonPill": "Pronto",
+  "okTitle": "Revisión de frenos",
+  "okSub": "Registrado hoy",
+  "okPill": "Al día"
+ },
+ "it": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi oltre l’intervallo",
+  "soonTitle": "Rotazione gomme",
+  "soonSub": "Tra 9 giorni",
+  "soonPill": "A breve",
+  "okTitle": "Controllo freni",
+  "okSub": "Registrato oggi",
+  "okPill": "In regola"
+ },
+ "nl-NL": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi over het interval",
+  "soonTitle": "Banden rouleren",
+  "soonSub": "Over 9 dagen",
+  "soonPill": "Binnenkort",
+  "okTitle": "Remmen controleren",
+  "okSub": "Vandaag gelogd",
+  "okPill": "Op schema"
+ },
+ "pl": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi po terminie",
+  "soonTitle": "Rotacja opon",
+  "soonSub": "Za 9 dni",
+  "soonPill": "Wkrótce",
+  "okTitle": "Kontrola hamulców",
+  "okSub": "Zapisano dziś",
+  "okPill": "W normie"
+ },
+ "pt-BR": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi além do intervalo",
+  "soonTitle": "Rodízio de pneus",
+  "soonSub": "Vence em 9 dias",
+  "soonPill": "Logo",
+  "okTitle": "Revisão dos freios",
+  "okSub": "Registrado hoje",
+  "okPill": "Em dia"
+ },
+ "sv": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "743 mi över intervallet",
+  "soonTitle": "Hjulskifte",
+  "soonSub": "Om 9 dagar",
+  "soonPill": "Snart",
+  "okTitle": "Bromskontroll",
+  "okSub": "Loggad i dag",
+  "okPill": "I fas"
+ },
+ "ja": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "間隔を743 mi超過",
+  "soonTitle": "タイヤローテーション",
+  "soonSub": "あと9日",
+  "soonPill": "まもなく",
+  "okTitle": "ブレーキ点検",
+  "okSub": "今日記録",
+  "okPill": "順調"
+ },
+ "ko": {
+  "car": "2016 Honda Civic",
+  "overdueSub": "주기 743 mi 초과",
+  "soonTitle": "타이어 위치 교환",
+  "soonSub": "9일 남음",
+  "soonPill": "임박",
+  "okTitle": "브레이크 점검",
+  "okSub": "오늘 기록됨",
+  "okPill": "정상"
+ }
+}

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MyAutoLog – Car Maintenance Tracker &amp; Service Log App</title>
+<meta name="description" content="Track car maintenance, services, fuel and documents in one app. Reminders by date or mileage, full service history and real costs. Free on iPhone and Android.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+<link rel="canonical" href="https://carmaintenance.app/">
+<meta name="theme-color" content="#07090e">
+<meta name="color-scheme" content="dark">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyAutoLog">
+<meta property="og:title" content="MyAutoLog – Car Maintenance Tracker &amp; Service Log App">
+<meta property="og:description" content="Log services, fuel and documents, get reminders by date or mileage, and see exactly what your car costs. Free on iPhone and Android.">
+<meta property="og:url" content="https://carmaintenance.app/">
+<meta property="og:image" content="https://carmaintenance.app/wp-content/uploads/2025/12/og-image.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MyAutoLog – Car Maintenance Tracker &amp; Service Log App">
+<meta name="twitter:description" content="Log services, fuel and documents, get reminders by date or mileage, and see what your car really costs.">
+<meta property="og:image:alt" content="MyAutoLog running on an iPhone, showing a vehicle dashboard with odometer and fuel economy">
+<meta name="twitter:image" content="https://carmaintenance.app/wp-content/uploads/2025/12/og-image.webp">
+<meta name="apple-itunes-app" content="app-id=6748665282">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="https://carmaintenance.app/wp-content/uploads/2026/06/mal_2-1241x2048.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "MyAutoLog",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Car maintenance tracker and service log with reminders, fuel and EV tracking, document storage, cost insights and an AI assistant.",
+      "url": "https://carmaintenance.app/",
+      "downloadUrl": "https://apps.apple.com/us/app/id6748665282",
+      "publisher": { "@type": "Organization", "name": "Tapronix LLC", "url": "https://tapronix.com/" },
+      "installUrl": "https://carmaintenance.app/download/",
+      "screenshot": "https://carmaintenance.app/wp-content/uploads/2025/12/fuel-log-mpg-insights.webp",
+      "featureList": "Service and repair history, reminders by date or mileage, fuel and EV charging logs, document storage with expiry alerts, cost tracking, PDF export, AI vehicle assistant, home screen widgets",
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "74", "bestRating": "5", "worstRating": "1" },
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+    },
+    {
+      "@type": "Organization",
+      "name": "Tapronix LLC",
+      "url": "https://carmaintenance.app/",
+      "logo": "https://carmaintenance.app/apple-touch-icon.png",
+      "sameAs": [
+        "https://apps.apple.com/us/app/myautolog-car-maintenance-log/id6748665282",
+        "https://play.google.com/store/apps/details?id=com.tapronix.myautolog",
+        "https://myautolog.tapronix.com/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "MyAutoLog",
+      "url": "https://carmaintenance.app/",
+      "publisher": { "@type": "Organization", "name": "Tapronix LLC" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is MyAutoLog really better than a spreadsheet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. MyAutoLog is built specifically for car maintenance. It understands vehicles, services, mileage and due dates, and automatically gives you reminders and insights that a spreadsheet can't. You spend less time managing data and more time staying on top of maintenance." } },
+        { "@type": "Question", "name": "How much does MyAutoLog cost?", "acceptedAnswer": { "@type": "Answer", "text": "MyAutoLog is free to download and use with one vehicle. MyAutoLog Pro adds more vehicles, PDF export of your service records and more, as a monthly or yearly subscription, or a one-time Lifetime unlock on iPhone." } },
+        { "@type": "Question", "name": "Is MyAutoLog available on Android?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. MyAutoLog is available on iPhone and Android. Sign in with the same MyAutoLog account and your garage syncs between both, and Pro bought on one platform unlocks Pro on the other." } },
+        { "@type": "Question", "name": "Can I track multiple cars?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With Pro you can manage multiple vehicles in one garage: everyday cars, project cars, motorcycles, trucks or work vehicles. A MyAutoLog account holds up to 15 vehicles; larger fleets will be supported with a Fleet account." } },
+        { "@type": "Question", "name": "What happens to my data if I change phones?", "acceptedAnswer": { "@type": "Answer", "text": "When you sign in to a MyAutoLog account, your vehicles, service history, photos and documents are synced, so they come back on your new phone, even if you switch between iPhone and Android. On iPhone you can also keep a copy in your personal iCloud." } },
+        { "@type": "Question", "name": "Do you sell my data or show ads?", "acceptedAnswer": { "@type": "Answer", "text": "No. There are no ads in MyAutoLog, and we never sell your data or use your vehicle records for advertising." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #07090e;
+    --bg-2: #0b0e15;
+    --surface: #10131c;
+    --surface-2: #161a25;
+    --ink: #f4f5f7;
+    --ink-2: #a6adbb;
+    --ink-3: #6e7688;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --accent: #ff7a2e;
+    --accent-2: #ffab2e;
+    --accent-3: #ff4d2d;
+    --accent-soft: rgba(255, 122, 46, 0.13);
+    --good: #34d399;
+    --grad: linear-gradient(135deg, #ffab2e 0%, #ff7a2e 48%, #ff3d2d 100%);
+    --radius: 24px;
+    --shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+    --display: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--text);
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  /* Faint grid so flat dark areas keep some texture */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  }
+  main, header, footer { position: relative; z-index: 1; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3, .h2, .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: #000; padding: 10px 16px; border-radius: 10px; }
+  .skip:focus { left: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ===== Nav ===== */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; padding-top: env(safe-area-inset-top); border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
+  .nav.scrolled { background: rgba(7,9,14,0.82); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .brand img { height: 28px; width: auto; }
+  .nav-links { display: flex; gap: 26px; margin-left: auto; list-style: none; }
+  .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .15s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 999px; background: var(--grad); color: #fff; font-weight: 650; font-size: 15px; text-decoration: none; transition: transform .15s, filter .15s; }
+  .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+  /* ===== Buttons ===== */
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .store { display: inline-flex; align-items: center; gap: 11px; min-height: 58px; padding: 8px 22px 8px 18px; border-radius: 16px; background: #fff; color: #07090e; text-decoration: none; transition: transform .15s, box-shadow .15s; box-shadow: 0 10px 30px -12px rgba(255,255,255,0.35); }
+  .store.alt { background: transparent; color: #fff; border: 1px solid var(--line-2); box-shadow: none; }
+  .store:hover { transform: translateY(-2px); }
+  .store.alt:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
+  .store svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .store span { display: flex; flex-direction: column; line-height: 1.12; text-align: left; }
+  .store small { font-size: 11px; opacity: .72; }
+  .store strong { font-size: 19px; font-weight: 650; letter-spacing: -0.015em; font-family: var(--display); }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; overflow: hidden; padding: calc(132px + env(safe-area-inset-top)) 0 0; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto -10%; height: 900px; z-index: -1;
+    background:
+      radial-gradient(620px 420px at 72% 32%, rgba(255, 90, 30, 0.34), transparent 62%),
+      radial-gradient(760px 520px at 12% 8%, rgba(38, 74, 150, 0.40), transparent 64%),
+      radial-gradient(500px 400px at 52% 76%, rgba(255, 171, 46, 0.14), transparent 66%);
+    filter: blur(6px);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; align-items: center; }
+  .hero-copy { padding-bottom: 96px; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 6px 15px 6px 7px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+  .pill b { background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .05em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(44px, 5.5vw, 76px); margin: 24px 0 22px; letter-spacing: -0.048em; }
+  .lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-2); max-width: 31em; line-height: 1.55; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; list-style: none; font-size: 14.5px; color: var(--ink-3); }
+  .checks li { display: flex; align-items: center; gap: 8px; }
+  .checks svg { width: 15px; height: 15px; color: var(--accent); }
+  .rating { margin-top: 18px; font-size: 14.5px; color: var(--ink-3); }
+  .rating .stars { color: var(--accent-2); letter-spacing: 1px; }
+  .rating strong { color: var(--ink); font-family: var(--display); font-weight: 700; }
+
+  .hero-art { position: relative; align-self: end; height: 660px; }
+  .hero-art::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 460px; height: 460px; transform: translateX(-50%); border-radius: 50%; border: 1px solid var(--line); }
+  .hero-art .phone { position: absolute; left: 50%; bottom: -60px; width: 340px; transform: translateX(-50%); filter: drop-shadow(0 50px 70px rgba(0,0,0,0.65)); }
+  .float {
+    position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 17px 12px 12px;
+    border-radius: 18px; background: rgba(16, 19, 28, 0.74); border: 1px solid var(--line-2);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    animation: bob 6.5s ease-in-out infinite;
+  }
+  .float .fi { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); flex-shrink: 0; }
+  .float .fi svg { width: 20px; height: 20px; color: #fff; }
+  .float small { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.2; }
+  .float strong { font-size: 16px; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+  .float.a { top: 78px; left: -10px; }
+  .float.b { top: 262px; right: -14px; animation-delay: -2.2s; }
+  .float.c { bottom: 104px; left: 6px; animation-delay: -4.4s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
+
+  /* ===== Marquee ===== */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding: 18px 0; }
+  .marquee-track { display: flex; gap: 0; width: max-content; animation: slide 38s linear infinite; }
+  .marquee ul { display: flex; gap: 44px; list-style: none; padding-right: 44px; align-items: center; }
+  .marquee li { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .02em; color: var(--ink-3); white-space: nowrap; text-transform: uppercase; }
+  .marquee li span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+  /* ===== Sections ===== */
+  section { scroll-margin-top: 84px; }
+  .section { padding: 120px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--grad); }
+  .h2 { font-size: clamp(34px, 4.6vw, 58px); margin: 16px 0 16px; }
+  .sub { font-size: 18.5px; color: var(--ink-2); max-width: 36em; }
+  .head { margin-bottom: 58px; }
+  .head.center { text-align: center; }
+  .head.center .sub { margin: 0 auto; }
+  .head.center .eyebrow::before { display: none; }
+
+  /* ===== Bento ===== */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile {
+    grid-column: span 2; position: relative; padding: 30px; border-radius: var(--radius); overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px;
+    transition: border-color .2s, transform .2s;
+  }
+  .tile:hover { border-color: var(--line-2); transform: translateY(-3px); }
+  .tile.w3 { grid-column: span 3; }
+  .tile.w4 { grid-column: span 4; }
+  .tile h3 { font-size: 22px; letter-spacing: -0.025em; }
+  .tile p { color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+  .ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; }
+  .ico svg { width: 22px; height: 22px; }
+  .tile.hot { background: radial-gradient(520px 260px at 100% 0%, rgba(255,122,46,0.24), transparent 62%), linear-gradient(170deg, #141a2b, #0b0e15); }
+  .demo { margin-top: auto; padding-top: 20px; }
+
+  /* mini reminder mock */
+  .rem { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.045); border: 1px solid var(--line); }
+  .rem + .rem { margin-top: 8px; }
+  .ring { width: 44px; height: 44px; position: relative; flex-shrink: 0; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; font-family: var(--display); }
+  .rem-t { font-weight: 650; font-size: 15px; line-height: 1.25; }
+  .rem-s { font-size: 13px; color: var(--ink-3); }
+  .rem-s em { font-style: normal; color: var(--accent-2); font-weight: 650; }
+  /* mini chat mock */
+  .chat { display: flex; flex-direction: column; gap: 9px; }
+  .bubble { padding: 11px 15px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; max-width: 86%; }
+  .bubble.me { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 6px; }
+  .bubble.bot { align-self: flex-start; background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  /* mini bars */
+  .total { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .total strong { font-size: 28px; font-family: var(--display); letter-spacing: -0.03em; }
+  .total small { font-size: 12.5px; color: var(--ink-3); }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 104px; }
+  .bars span { flex: 1; border-radius: 6px 6px 3px 3px; background: rgba(255,255,255,0.07); }
+  .bars span.hot { background: var(--grad); }
+  /* doc chips */
+  .doc { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid var(--line); font-size: 14.5px; }
+  .doc + .doc { margin-top: 8px; }
+  .tag { font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: rgba(52,211,153,0.14); color: var(--good); }
+  .tag.soon { background: var(--accent-soft); color: var(--accent-2); }
+  /* widget mock */
+  .widget { width: 100%; max-width: 225px; padding: 16px; border-radius: 22px; background: linear-gradient(165deg, #1b2440, #0b0e15); border: 1px solid var(--line); }
+  .widget-top { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 650; }
+  .widget-top i { width: 20px; height: 20px; border-radius: 6px; background: var(--grad); display: block; }
+  .widget strong { display: block; font-size: 25px; font-family: var(--display); letter-spacing: -0.03em; margin: 8px 0 10px; }
+  .widget-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+  .widget-row em { font-style: normal; font-weight: 700; color: var(--accent-2); }
+  .widget-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.12); margin-top: 8px; overflow: hidden; }
+  .widget-bar i { display: block; height: 100%; width: 76%; border-radius: 3px; background: var(--grad); }
+
+  /* ===== Showcase ===== */
+  .show { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .show + .show { margin-top: 140px; }
+  .show.flip .show-art { order: -1; }
+  .show-art { position: relative; display: grid; place-items: center; min-height: 540px; }
+  .show-art::before { content: ""; position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,122,46,0.26), transparent 66%); }
+  .show-art::after { content: ""; position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); }
+  .show-art img { position: relative; width: 300px; filter: drop-shadow(0 40px 60px rgba(0,0,0,0.6)); }
+  .list { list-style: none; margin-top: 28px; display: grid; gap: 16px; }
+  .list li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); font-size: 16px; }
+  .list strong { display: block; color: var(--ink); font-size: 16.5px; font-family: var(--display); font-weight: 650; letter-spacing: -0.015em; }
+  .tick { width: 25px; height: 25px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+  .tick svg { width: 14px; height: 14px; }
+
+  /* ===== Compare ===== */
+  .compare { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 52px; align-items: center; }
+  .compare-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .compare-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 460px; }
+  th, td { padding: 15px 16px; text-align: center; border-bottom: 1px solid var(--line); }
+  tbody th { text-align: left; color: var(--ink-2); font-weight: 500; font-family: var(--text); font-size: 15px; letter-spacing: 0; }
+  thead th { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); background: rgba(255,255,255,0.03); font-family: var(--display); }
+  thead th.us { color: #fff; background: var(--grad); }
+  td.us { background: var(--accent-soft); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .yes, .no { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+  .yes { background: rgba(52,211,153,0.16); color: var(--good); }
+  .no { background: rgba(255,255,255,0.06); color: var(--ink-3); }
+  .yes svg, .no svg { width: 14px; height: 14px; }
+  .muted { font-size: 13px; color: var(--ink-3); }
+
+  /* ===== Steps ===== */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; position: relative; }
+  .steps::before { content: ""; position: absolute; top: 34px; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+  .step { position: relative; text-align: center; padding: 0 12px; }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 22px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line-2); color: var(--accent-2); font-family: var(--display); font-weight: 800; font-size: 22px; }
+  .step h3 { font-size: 20px; margin-bottom: 8px; }
+  .step p { color: var(--ink-2); font-size: 15.5px; }
+
+  /* ===== FAQ ===== */
+  .faq { max-width: 840px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { border-radius: 20px; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s; }
+  .faq details[open] { border-color: var(--line-2); }
+  .faq summary { list-style: none; cursor: pointer; padding: 23px 62px 23px 26px; font-family: var(--display); font-size: 18px; font-weight: 650; letter-spacing: -0.02em; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; position: absolute; right: 26px; top: 50%; width: 11px; height: 11px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+  .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  .faq .ans { padding: 0 26px 23px; color: var(--ink-2); font-size: 16px; }
+  .faq .ans p + p { margin-top: 10px; }
+  .faq .ans a { color: var(--accent-2); font-weight: 600; }
+
+  /* ===== Blog ===== */
+  .blog-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 42px; }
+  .blog-head .head { margin-bottom: 0; }
+  .link-more { font-weight: 650; color: var(--accent-2); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+  .link-more svg { width: 16px; height: 16px; transition: transform .15s; }
+  .link-more:hover svg { transform: translateX(3px); }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .post { display: flex; flex-direction: column; text-decoration: none; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+  .post:hover { transform: translateY(-4px); border-color: var(--line-2); }
+  .post img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); }
+  .post div { padding: 22px 24px 26px; }
+  .post small { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); }
+  .post h3 { font-size: 18.5px; letter-spacing: -0.02em; line-height: 1.28; margin-top: 8px; }
+
+  /* ===== CTA ===== */
+  .cta { position: relative; overflow: hidden; border-radius: 34px; padding: 76px 58px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; border: 1px solid var(--line);
+    background: radial-gradient(620px 320px at 88% 6%, rgba(255,140,40,0.34), transparent 68%), linear-gradient(165deg, #141a2b, #0a0d14); }
+  .cta-icon { width: 84px; height: 84px; border-radius: 21px; margin-bottom: 26px; box-shadow: 0 20px 45px -12px rgba(255,122,46,0.5); }
+  .cta h2 { font-size: clamp(34px, 4.4vw, 54px); }
+  .cta p { color: var(--ink-2); margin-top: 16px; font-size: 18px; max-width: 28em; }
+  .cta .art { position: relative; min-height: 270px; height: 100%; }
+  .cta .art img { position: absolute; right: 0; bottom: -160px; width: 270px; transform: rotate(7deg); filter: drop-shadow(0 40px 60px rgba(0,0,0,0.6)); }
+
+  /* ===== Footer ===== */
+  footer { padding: 70px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); margin-top: 120px; }
+  .foot { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+  .foot-brand img { height: 26px; width: auto; }
+  .foot-brand p { color: var(--ink-3); font-size: 14.5px; margin-top: 16px; max-width: 24em; }
+  .foot h4 { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; font-family: var(--display); }
+  .foot ul { list-style: none; }
+  .foot a { color: var(--ink-2); text-decoration: none; font-size: 15px; display: inline-block; padding: 6px 0; }
+  .foot a:hover { color: var(--accent-2); }
+  .copy { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+
+  /* ===== Reveal ===== */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1040px) {
+    .nav-links { display: none; }
+    .nav .wrap { justify-content: space-between; }
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero-copy { padding-bottom: 16px; }
+    .lede { margin: 0 auto; }
+    .stores, .checks { justify-content: center; }
+    .hero-art { height: 560px; max-width: 470px; margin: 0 auto; width: 100%; }
+    .hero-art .phone { width: 290px; }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .tile, .tile.w3 { grid-column: span 1; }
+    .tile.w4 { grid-column: span 2; }
+    .show, .compare { grid-template-columns: 1fr; gap: 44px; }
+    .show.flip .show-art { order: 0; }
+    .show + .show { margin-top: 90px; }
+    .show-art { min-height: 460px; }
+    .steps { grid-template-columns: 1fr; gap: 34px; }
+    .steps::before { display: none; }
+    .posts { grid-template-columns: 1fr 1fr; }
+    .cta { grid-template-columns: 1fr; text-align: center; padding: 58px 28px 0; }
+    .cta p { margin-left: auto; margin-right: auto; }
+    .cta-icon { margin-left: auto; margin-right: auto; }
+    .cta .stores { justify-content: center; }
+    .cta .art { min-height: 250px; }
+    .cta .art img { position: relative; right: auto; bottom: auto; margin: 12px auto -42px; transform: none; width: 230px; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 16.5px; }
+    .section { padding: 80px 0; }
+    .bento, .posts { grid-template-columns: 1fr; }
+    .tile, .tile.w4 { grid-column: span 1; }
+    .tile { padding: 24px; }
+    .hero { padding-top: calc(108px + env(safe-area-inset-top)); }
+    .hero-art { height: 470px; }
+    .hero-art::before { width: 330px; height: 330px; }
+    .hero-art .phone { width: 245px; bottom: -50px; }
+    .float { padding: 9px 13px 9px 9px; border-radius: 15px; gap: 9px; }
+    .float .fi { width: 32px; height: 32px; }
+    .float strong { font-size: 14px; }
+    .float.a { top: 44px; left: 0; }
+    .float.b { top: 198px; right: 0; }
+    .float.c { bottom: 86px; left: 0; }
+    .show-art { min-height: 390px; }
+    .show-art img { width: 236px; }
+    footer { margin-top: 80px; }
+    .cta { border-radius: 26px; }
+  }
+  @media (max-width: 400px) {
+    .wrap { padding: 0 16px; }
+    .store { flex: 1 1 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="https://carmaintenance.app/" aria-label="MyAutoLog home"><img src="https://carmaintenance.app/wp-content/uploads/2026/05/mallogo.svg" alt="MyAutoLog" width="145" height="28"></a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://carmaintenance.app/blog/">Blog</a></li>
+    </ul>
+    <a class="nav-cta" href="#download">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="pill"><b>New</b>Now on Android, too</span>
+        <h1 id="hero-title">The car maintenance app that <span class="grad-text">remembers everything.</span></h1>
+        <p class="lede">Log every service, fill-up and document. Get reminded before anything is due. See exactly what your car costs you — no clutter, no ads, no guesswork.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/us/app/myautolog-car-maintenance-log/id6748665282"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.51 2.68-1.28z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+          <a class="store alt" href="https://play.google.com/store/apps/details?id=com.tapronix.myautolog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7z"/><path fill="#ffce00" d="M16.3 15.2 13.1 12l3.2-3.2 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.3 15.2 13.1 12l-9.5 9.7c.4.4.9.4 1.6.1z"/><path fill="#00f076" d="M16.3 8.8 5.2 2.2c-.7-.4-1.2-.3-1.6.1l9.5 9.7z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free to start</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads, ever</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Syncs iPhone &amp; Android</li>
+        </ul>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.8</strong> from 74 ratings on the App Store</p>
+      </div>
+      <div class="hero-art">
+        <img class="phone" src="https://carmaintenance.app/wp-content/uploads/2026/06/mal_2-1241x2048.webp" alt="The MyAutoLog car maintenance app on an iPhone, showing a Lexus IS 500 with its odometer at 42,144 miles and 19.7 MPG" width="1241" height="2048" fetchpriority="high" decoding="async">
+        <div class="float a" aria-hidden="true"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><small>Oil change due</small><strong>in 231 mi</strong></div></div>
+        <div class="float b" aria-hidden="true"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M3 22h12"/><path d="M15 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div><div><small>Average</small><strong>19.7 MPG</strong></div></div>
+        <div class="float c" aria-hidden="true"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><small>Fuel this month</small><strong>$253.00</strong></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Marquee ===== -->
+  <div class="marquee" aria-label="Supported vehicles and promises">
+    <div class="marquee-track"><ul aria-hidden="false"><li><span></span>Cars</li><li><span></span>Trucks</li><li><span></span>Vans</li><li><span></span>Motorcycles</li><li><span></span>EVs</li><li><span></span>ATVs</li><li><span></span>Scooters</li><li><span></span>Project cars</li><li><span></span>No ads</li><li><span></span>No data selling</li><li><span></span>Works offline</li></ul><ul aria-hidden="true"><li><span></span>Cars</li><li><span></span>Trucks</li><li><span></span>Vans</li><li><span></span>Motorcycles</li><li><span></span>EVs</li><li><span></span>ATVs</li><li><span></span>Scooters</li><li><span></span>Project cars</li><li><span></span>No ads</li><li><span></span>No data selling</li><li><span></span>Works offline</li></ul></div>
+  </div>
+
+  <!-- ===== Features ===== -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">Take full control</span>
+        <h2 class="h2" id="features-title">One car maintenance log for every<br>mile, receipt and renewal.</h2>
+        <p class="sub">It replaces the glovebox receipts, the notebook, and the spreadsheet you stopped updating.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile hot w4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+          <h3>Your own AI vehicle assistant</h3>
+          <p>Ask anything about your car and get answers based on its real history and mileage — from planning the next service to spotting where the money goes.</p>
+          <div class="demo">
+            <div class="chat" aria-hidden="true">
+              <div class="bubble me">Am I overspending on maintenance?</div>
+              <div class="bubble bot">You've spent $745 this year, mostly on scheduled service. Next up is an oil change, due in 231 mi.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+          <h3>Reminders that watch the odometer</h3>
+          <p>By date, by mileage, or both.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="rem">
+              <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="22"/><defs><linearGradient id="g1"><stop offset="0" stop-color="#ffab2e"/><stop offset="1" stop-color="#ff3d2d"/></linearGradient></defs></svg><b>231</b></div>
+              <div><div class="rem-t">Oil Change</div><div class="rem-s">BMW 550i · <em>due in 231 mi</em></div></div>
+            </div>
+            <div class="rem">
+              <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="62"/></svg><b>12d</b></div>
+              <div><div class="rem-t">Registration</div><div class="rem-s">Renews in 12 days</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Costs, added up for you</h3>
+          <p>Maintenance, repairs, fuel and mods per vehicle.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="total"><strong>$745</strong><small>Service cost · 2025</small></div>
+            <div class="bars">
+              <span style="height:26%"></span><span class="hot" style="height:80%"></span><span style="height:20%"></span><span class="hot" style="height:96%"></span><span style="height:16%"></span><span style="height:30%"></span><span class="hot" style="height:68%"></span><span style="height:22%"></span><span class="hot" style="height:88%"></span><span style="height:18%"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+          <h3>Documents that never expire quietly</h3>
+          <p>Registration, insurance, inspection.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="doc"><b>Insurance</b><span class="tag ok">Active</span></div>
+            <div class="doc"><b>Registration</b><span class="tag soon">Expires soon</span></div>
+            <div class="doc"><b>Inspection</b><span class="tag ok">Renewed</span></div>
+          </div>
+        </article>
+
+        <article class="tile reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+          <h3>Home screen widgets</h3>
+          <p>Mileage and what's next, without opening the app.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="widget">
+              <div class="widget-top"><i></i><span>BMW 550i</span></div>
+              <strong>42,144 mi</strong>
+              <div class="widget-row"><span>Oil change</span><em>231 mi</em></div>
+              <div class="widget-bar"><i></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile w4 reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+          <h3>A service record worth handing over</h3>
+          <p>Export your full service and modification history as a clean PDF — for resale, an insurance claim, or your own files. Buyers pay more for a car with proof.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Showcase ===== -->
+  <section class="section" aria-labelledby="dash-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="show">
+        <div class="reveal">
+          <span class="eyebrow">Dashboard &amp; fuel insights</span>
+          <h2 class="h2" id="dash-title">The math does itself.</h2>
+          <p class="sub">Reminders, maintenance trends, fuel efficiency, mileage and total cost — the moment you open the app.</p>
+          <ul class="list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>MPG that calculates itself</strong>Efficiency, fuel grade and spending update with every fill-up.</div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>EV charging too</strong>Log charging sessions in kWh right alongside fuel.</div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Trends you can act on</strong>See a cost creeping up before it becomes a repair bill.</div></li>
+          </ul>
+        </div>
+        <div class="show-art reveal"><img src="https://carmaintenance.app/wp-content/uploads/2025/12/fuel-log-mpg-insights.webp" alt="MyAutoLog fuel log showing 19.7 average MPG, an efficiency chart and recent fill-ups" width="1399" height="2209" loading="lazy"></div>
+      </div>
+
+      <div class="show flip">
+        <div class="reveal">
+          <span class="eyebrow">Smart presets</span>
+          <h2 class="h2">Log a service in seconds.</h2>
+          <p class="sub">Pick a ready-made preset like Oil Change, Tire Rotation or Brake Service, or build your own to match your vehicle's real schedule.</p>
+          <ul class="list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Custom services and icons</strong>From basic upkeep to advanced repairs and upgrades.</div></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Receipts attached</strong>Every entry keeps its proof, right where you need it.</div></li>
+          </ul>
+        </div>
+        <div class="show-art reveal"><img src="https://carmaintenance.app/wp-content/uploads/2025/12/service-presets-car-maintenance-app.webp" alt="Add Service screen with presets for oil change, alignment, tire rotation, brake service, brake fluid and air filter" width="1399" height="2209" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Compare ===== -->
+  <section class="section" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">Against the alternatives</span>
+        <h2 class="h2" id="compare-title">Paper fades. MyAutoLog doesn't.</h2>
+        <p class="sub">A notebook can't warn you before a service is due, and a spreadsheet can't do the math for you.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-photo reveal"><img src="https://carmaintenance.app/wp-content/uploads/2025/11/coverguide2-1024x559.webp" alt="A phone running MyAutoLog resting on an old paper car maintenance logbook" width="1024" height="559" loading="lazy"></div>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="sr-only">Feature comparison between MyAutoLog, a paper notebook and a spreadsheet</caption>
+            <thead><tr><th scope="col">Feature</th><th scope="col" class="us">MyAutoLog</th><th scope="col">Notebook</th><th scope="col">Spreadsheet</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Reminders by date or mileage</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td></tr>
+              <tr><th scope="row">Automatic MPG and cost totals</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="muted">Manual</span></td></tr>
+              <tr><th scope="row">Receipt photos and documents</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td></tr>
+              <tr><th scope="row">Syncs across iPhone and Android</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td></tr>
+              <tr><th scope="row">One-tap PDF service report</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="muted">Manual</span></td></tr>
+              <tr><th scope="row">AI tips for your vehicle</th><td class="us"><span class="yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td><span class="no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2" id="how-title">Set up in under a minute.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Add your vehicle</h3><p>Enter the make, model and odometer, or decode it from the VIN. Cars, trucks, bikes and EVs all work.</p></div>
+        <div class="step reveal"><h3>Log what's been done</h3><p>Add services, fill-ups and documents with a tap using smart presets, and attach photos of receipts.</p></div>
+        <div class="step reveal"><h3>Stay ahead of it</h3><p>MyAutoLog tells you what's due next by date or mileage, and shows where your money goes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">Questions</span>
+        <h2 class="h2" id="faq-title">Good to know</h2>
+      </div>
+      <div class="faq reveal">
+        <details open><summary>Is MyAutoLog really better than a spreadsheet?</summary><div class="ans"><p>Yes. MyAutoLog is built specifically for car maintenance. It understands vehicles, services, mileage and due dates, and automatically gives you reminders and insights that a spreadsheet can't.</p><p>You spend less time managing data and more time staying on top of maintenance. Our guide to the <a href="https://carmaintenance.app/best-car-maintenance-app-iphone/">best car maintenance app for iPhone</a> goes through the differences.</p></div></details>
+        <details><summary>How much does MyAutoLog cost?</summary><div class="ans"><p>MyAutoLog is free to download and use with one vehicle. MyAutoLog Pro adds more vehicles, PDF export of your service records and more, as a monthly or yearly subscription, or a one-time Lifetime unlock on iPhone.</p></div></details>
+        <details><summary>Is MyAutoLog available on Android?</summary><div class="ans"><p>Yes. MyAutoLog is available on iPhone and Android. Sign in with the same MyAutoLog account and your garage syncs between both, and Pro bought on one platform unlocks Pro on the other.</p></div></details>
+        <details><summary>Can I track multiple cars?</summary><div class="ans"><p>Yes. With Pro you can manage multiple vehicles in one garage: everyday cars, project cars, motorcycles, trucks or work vehicles. A MyAutoLog account holds up to 15 vehicles; larger fleets will be supported with a Fleet account.</p></div></details>
+        <details><summary>What happens to my data if I change phones?</summary><div class="ans"><p>When you sign in to a MyAutoLog account, your vehicles, service history, photos and documents are synced, so they come back on your new phone, even if you switch between iPhone and Android. On iPhone you can also keep a copy in your personal iCloud.</p></div></details>
+        <details><summary>Do you sell my data or show ads?</summary><div class="ans"><p>No. There are no ads in MyAutoLog, and we never sell your data or use your vehicle records for advertising. Read the <a href="https://myautolog.tapronix.com/privacy.html">Privacy Policy</a> for details.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Blog ===== -->
+  <section class="section" id="blog" aria-labelledby="blog-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="blog-head">
+        <div class="head reveal">
+          <span class="eyebrow">From the blog</span>
+          <h2 class="h2" id="blog-title">Maintenance guides &amp; schedules</h2>
+        </div>
+        <a class="link-more" href="https://carmaintenance.app/blog/">View all articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="posts">
+        <a class="post reveal" href="https://carmaintenance.app/best-car-maintenance-app-iphone/"><img src="https://carmaintenance.app/wp-content/uploads/2025/12/Logging-Toyota-Camry-Maintenance-on-Mobile-App.webp" alt="Logging Toyota Camry maintenance in the MyAutoLog app" width="640" height="400" loading="lazy"><div><small>Guide</small><h3>Best Car Maintenance App for iPhone</h3></div></a>
+        <a class="post reveal" href="https://carmaintenance.app/toyota-tundra-maintenance-schedule-3rd-gen/"><img src="https://carmaintenance.app/wp-content/uploads/2026/05/toyota-tundra-v35a-fts-engine-bay.webp" alt="Engine bay of a third-generation Toyota Tundra with the V35A-FTS engine" width="640" height="400" loading="lazy"><div><small>Schedule</small><h3>Toyota Tundra Maintenance Schedule, 2022–2026</h3></div></a>
+        <a class="post reveal" href="https://carmaintenance.app/chevy-silverado-1500-maintenance-schedule-2019-2025/"><img src="https://carmaintenance.app/wp-content/uploads/2026/04/2025-chevrolet-silverado-1500-service.webp" alt="A 2025 Chevrolet Silverado 1500 being serviced" width="640" height="400" loading="lazy"><div><small>Schedule</small><h3>Chevy Silverado 1500 Maintenance Schedule, 2019–2025</h3></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section" id="download" aria-labelledby="cta-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <img class="cta-icon" src="/apple-touch-icon.png" alt="MyAutoLog app icon" width="84" height="84">
+          <h2 id="cta-title">Start your car's service record today.</h2>
+          <p>Free on iPhone and Android. Your first log entry takes less than a minute.</p>
+          <div class="stores">
+          <a class="store" href="https://apps.apple.com/us/app/myautolog-car-maintenance-log/id6748665282"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.51 2.68-1.28z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+          <a class="store alt" href="https://play.google.com/store/apps/details?id=com.tapronix.myautolog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7z"/><path fill="#ffce00" d="M16.3 15.2 13.1 12l3.2-3.2 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.3 15.2 13.1 12l-9.5 9.7c.4.4.9.4 1.6.1z"/><path fill="#00f076" d="M16.3 8.8 5.2 2.2c-.7-.4-1.2-.3-1.6.1l9.5 9.7z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+        </div>
+        </div>
+        <div class="art" aria-hidden="true"><img src="https://carmaintenance.app/wp-content/uploads/2026/06/mal_2-1241x2048.webp" alt="" width="1241" height="2048" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="https://carmaintenance.app/wp-content/uploads/2026/05/mallogo.svg" alt="MyAutoLog" width="135" height="26">
+        <p>The car maintenance tracker and service log for iPhone and Android. Made by Tapronix LLC.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://carmaintenance.app/blog/">Blog</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="https://carmaintenance.app/contact/">Contact</a></li><li><a href="https://myautolog.tapronix.com/delete-account.html">Delete account</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://myautolog.tapronix.com/terms.html">Terms of Use</a></li><li><a href="https://myautolog.tapronix.com/privacy.html">Privacy Policy</a></li></ul></div>
+      <div><h4>For business</h4><ul><li><a href="https://logtend.com" rel="noopener">Logtend for fleets</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Tapronix LLC. All rights reserved.</span><span>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+
+<script>
+
+  (function () {
+    document.body.classList.remove('no-js');
+    var nav = document.getElementById('nav');
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>

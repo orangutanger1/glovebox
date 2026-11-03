@@ -1,0 +1,1352 @@
+{
+ "makes": {
+  "ford": "Ford",
+  "chevrolet": "Chevrolet",
+  "ram": "Ram",
+  "gmc": "GMC",
+  "toyota": "Toyota",
+  "honda": "Honda",
+  "nissan": "Nissan",
+  "jeep": "Jeep",
+  "mazda": "Mazda",
+  "hyundai": "Hyundai",
+  "subaru": "Subaru",
+  "tesla": "Tesla",
+  "dodge": "Dodge",
+  "kia": "Kia",
+  "lexus": "Lexus",
+  "volkswagen": "Volkswagen",
+  "bmw": "BMW",
+  "chevy": "Chevrolet",
+  "chev": "Chevrolet",
+  "vw": "Volkswagen",
+  "volks wagen": "Volkswagen",
+  "mercedes": "Mercedes-Benz",
+  "merc": "Mercedes-Benz",
+  "benz": "Mercedes-Benz",
+  "dodge ram": "Ram",
+  "toyta": "Toyota",
+  "hundai": "Hyundai",
+  "hyundia": "Hyundai"
+ },
+ "models": [
+  {
+   "id": "f150-g12",
+   "make": "Ford",
+   "names": [
+    "f 150"
+   ],
+   "not": [
+    "lightning",
+    "raptor"
+   ],
+   "y0": 2009,
+   "y1": 2014,
+   "body": "pickup"
+  },
+  {
+   "id": "f150-g13",
+   "make": "Ford",
+   "names": [
+    "f 150"
+   ],
+   "not": [
+    "lightning",
+    "raptor"
+   ],
+   "y0": 2015,
+   "y1": 2020,
+   "body": "pickup"
+  },
+  {
+   "id": "f150-g14",
+   "make": "Ford",
+   "names": [
+    "f 150"
+   ],
+   "not": [
+    "lightning",
+    "raptor"
+   ],
+   "y0": 2021,
+   "y1": 2026,
+   "body": "pickup"
+  },
+  {
+   "id": "silverado-g3",
+   "make": "Chevrolet",
+   "names": [
+    "silverado"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "hd",
+    "classic",
+    "ev"
+   ],
+   "y0": 2014,
+   "y1": 2018,
+   "body": "pickup",
+   "genWords": {
+    "words": [
+     "ld",
+     "limited"
+    ],
+    "years": [
+     2019,
+     2022
+    ]
+   }
+  },
+  {
+   "id": "silverado-g4",
+   "make": "Chevrolet",
+   "names": [
+    "silverado"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "hd",
+    "classic",
+    "ev"
+   ],
+   "y0": 2019,
+   "y1": 2026,
+   "body": "pickup"
+  },
+  {
+   "id": "ram-g4",
+   "make": "Ram",
+   "names": [
+    "ram 1500",
+    "ram",
+    "1500"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "trx",
+    "classic"
+   ],
+   "y0": 2010,
+   "y1": 2018,
+   "body": "pickup"
+  },
+  {
+   "id": "ram-g5",
+   "make": "Ram",
+   "names": [
+    "ram 1500",
+    "ram",
+    "1500"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "trx",
+    "classic"
+   ],
+   "y0": 2019,
+   "y1": 2026,
+   "body": "pickup"
+  },
+  {
+   "id": "sierra-g4",
+   "make": "GMC",
+   "names": [
+    "sierra"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "hd",
+    "classic",
+    "ev"
+   ],
+   "y0": 2019,
+   "y1": 2026,
+   "body": "pickup"
+  },
+  {
+   "id": "tacoma-g3",
+   "make": "Toyota",
+   "names": [
+    "tacoma"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2023,
+   "body": "pickup"
+  },
+  {
+   "id": "rav4-xa40",
+   "make": "Toyota",
+   "names": [
+    "rav 4"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2018,
+   "body": "suv"
+  },
+  {
+   "id": "rav4-xa50",
+   "make": "Toyota",
+   "names": [
+    "rav 4"
+   ],
+   "not": [],
+   "y0": 2019,
+   "y1": 2025,
+   "body": "suv"
+  },
+  {
+   "id": "crv-g4",
+   "make": "Honda",
+   "names": [
+    "cr v",
+    "crv"
+   ],
+   "not": [],
+   "y0": 2012,
+   "y1": 2016,
+   "body": "suv"
+  },
+  {
+   "id": "crv-g5",
+   "make": "Honda",
+   "names": [
+    "cr v",
+    "crv"
+   ],
+   "not": [],
+   "y0": 2017,
+   "y1": 2022,
+   "body": "suv"
+  },
+  {
+   "id": "crv-g6",
+   "make": "Honda",
+   "names": [
+    "cr v",
+    "crv"
+   ],
+   "not": [],
+   "y0": 2023,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "rogue-t32",
+   "make": "Nissan",
+   "names": [
+    "rogue"
+   ],
+   "not": [
+    "sport",
+    "select"
+   ],
+   "y0": 2014,
+   "y1": 2020,
+   "body": "suv"
+  },
+  {
+   "id": "rogue-t33",
+   "make": "Nissan",
+   "names": [
+    "rogue"
+   ],
+   "not": [
+    "sport",
+    "select"
+   ],
+   "y0": 2021,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "equinox-g2",
+   "make": "Chevrolet",
+   "names": [
+    "equinox"
+   ],
+   "not": [
+    "ev"
+   ],
+   "y0": 2010,
+   "y1": 2017,
+   "body": "suv"
+  },
+  {
+   "id": "equinox-g3",
+   "make": "Chevrolet",
+   "names": [
+    "equinox"
+   ],
+   "not": [
+    "ev"
+   ],
+   "y0": 2018,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "explorer-g5",
+   "make": "Ford",
+   "names": [
+    "explorer"
+   ],
+   "not": [
+    "sport trac"
+   ],
+   "y0": 2011,
+   "y1": 2019,
+   "body": "suv"
+  },
+  {
+   "id": "explorer-g6",
+   "make": "Ford",
+   "names": [
+    "explorer"
+   ],
+   "not": [
+    "sport trac"
+   ],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "escape-g3",
+   "make": "Ford",
+   "names": [
+    "escape"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2019,
+   "body": "suv"
+  },
+  {
+   "id": "escape-g4",
+   "make": "Ford",
+   "names": [
+    "escape"
+   ],
+   "not": [],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "grandcherokee-wk2",
+   "make": "Jeep",
+   "names": [
+    "grand cherokee",
+    "grandcherokee"
+   ],
+   "not": [
+    "srt",
+    "trackhawk"
+   ],
+   "y0": 2011,
+   "y1": 2021,
+   "body": "suv"
+  },
+  {
+   "id": "wrangler-jk",
+   "make": "Jeep",
+   "names": [
+    "wrangler"
+   ],
+   "not": [],
+   "y0": 2007,
+   "y1": 2018,
+   "body": "suv"
+  },
+  {
+   "id": "wrangler-jl",
+   "make": "Jeep",
+   "names": [
+    "wrangler"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "highlander-xu50",
+   "make": "Toyota",
+   "names": [
+    "highlander"
+   ],
+   "not": [
+    "grand"
+   ],
+   "y0": 2014,
+   "y1": 2019,
+   "body": "suv"
+  },
+  {
+   "id": "highlander-xu70",
+   "make": "Toyota",
+   "names": [
+    "highlander"
+   ],
+   "not": [
+    "grand"
+   ],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "cx5-kf",
+   "make": "Mazda",
+   "names": [
+    "cx 5"
+   ],
+   "not": [],
+   "y0": 2017,
+   "y1": 2025,
+   "body": "suv"
+  },
+  {
+   "id": "tucson-tl",
+   "make": "Hyundai",
+   "names": [
+    "tucson"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2021,
+   "body": "suv"
+  },
+  {
+   "id": "pilot-g3",
+   "make": "Honda",
+   "names": [
+    "pilot"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2022,
+   "body": "suv"
+  },
+  {
+   "id": "outback-g5",
+   "make": "Subaru",
+   "names": [
+    "outback"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2019,
+   "body": "wagon"
+  },
+  {
+   "id": "forester-sk",
+   "make": "Subaru",
+   "names": [
+    "forester"
+   ],
+   "not": [],
+   "y0": 2019,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "crosstrek-g2",
+   "make": "Subaru",
+   "names": [
+    "xv crosstrek",
+    "crosstrek"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2023,
+   "body": "suv"
+  },
+  {
+   "id": "tahoe-g4",
+   "make": "Chevrolet",
+   "names": [
+    "tahoe"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2020,
+   "body": "suv"
+  },
+  {
+   "id": "modely",
+   "make": "Tesla",
+   "names": [
+    "model y",
+    "modely",
+    "y"
+   ],
+   "not": [],
+   "y0": 2020,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "edge-g2",
+   "make": "Ford",
+   "names": [
+    "edge"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "4runner-n280",
+   "make": "Toyota",
+   "names": [
+    "4 runner",
+    "four runner",
+    "forerunner"
+   ],
+   "not": [],
+   "y0": 2010,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "camry-xv50",
+   "make": "Toyota",
+   "names": [
+    "camry"
+   ],
+   "not": [],
+   "y0": 2012,
+   "y1": 2017,
+   "body": "sedan"
+  },
+  {
+   "id": "camry-xv70",
+   "make": "Toyota",
+   "names": [
+    "camry"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2024,
+   "body": "sedan"
+  },
+  {
+   "id": "civic-g9",
+   "make": "Honda",
+   "names": [
+    "civic"
+   ],
+   "not": [
+    "hatch",
+    "hatchback",
+    "coupe",
+    "type r",
+    "si coupe"
+   ],
+   "y0": 2012,
+   "y1": 2015,
+   "body": "sedan"
+  },
+  {
+   "id": "civic-g10",
+   "make": "Honda",
+   "names": [
+    "civic"
+   ],
+   "not": [
+    "hatch",
+    "hatchback",
+    "coupe",
+    "type r",
+    "si coupe"
+   ],
+   "y0": 2016,
+   "y1": 2021,
+   "body": "sedan"
+  },
+  {
+   "id": "civic-g11",
+   "make": "Honda",
+   "names": [
+    "civic"
+   ],
+   "not": [
+    "hatch",
+    "hatchback",
+    "coupe",
+    "type r",
+    "si coupe"
+   ],
+   "y0": 2022,
+   "y1": 2026,
+   "body": "sedan"
+  },
+  {
+   "id": "accord-g9",
+   "make": "Honda",
+   "names": [
+    "accord"
+   ],
+   "not": [
+    "coupe",
+    "crosstour"
+   ],
+   "y0": 2013,
+   "y1": 2017,
+   "body": "sedan"
+  },
+  {
+   "id": "accord-g10",
+   "make": "Honda",
+   "names": [
+    "accord"
+   ],
+   "not": [
+    "coupe",
+    "crosstour"
+   ],
+   "y0": 2018,
+   "y1": 2022,
+   "body": "sedan"
+  },
+  {
+   "id": "corolla-e170",
+   "make": "Toyota",
+   "names": [
+    "corolla"
+   ],
+   "not": [
+    "cross",
+    "hatch",
+    "hatchback",
+    "im"
+   ],
+   "y0": 2014,
+   "y1": 2019,
+   "body": "sedan"
+  },
+  {
+   "id": "corolla-e210",
+   "make": "Toyota",
+   "names": [
+    "corolla"
+   ],
+   "not": [
+    "cross",
+    "hatch",
+    "hatchback",
+    "im"
+   ],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "sedan"
+  },
+  {
+   "id": "altima-l33",
+   "make": "Nissan",
+   "names": [
+    "altima"
+   ],
+   "not": [
+    "coupe"
+   ],
+   "y0": 2013,
+   "y1": 2018,
+   "body": "sedan"
+  },
+  {
+   "id": "altima-l34",
+   "make": "Nissan",
+   "names": [
+    "altima"
+   ],
+   "not": [
+    "coupe"
+   ],
+   "y0": 2019,
+   "y1": 2026,
+   "body": "sedan"
+  },
+  {
+   "id": "fusion-g2",
+   "make": "Ford",
+   "names": [
+    "fusion"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2020,
+   "body": "sedan"
+  },
+  {
+   "id": "malibu-g9",
+   "make": "Chevrolet",
+   "names": [
+    "malibu"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2024,
+   "body": "sedan"
+  },
+  {
+   "id": "sentra-b17",
+   "make": "Nissan",
+   "names": [
+    "sentra"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2019,
+   "body": "sedan"
+  },
+  {
+   "id": "elantra-ad",
+   "make": "Hyundai",
+   "names": [
+    "elantra"
+   ],
+   "not": [
+    "gt",
+    "coupe",
+    "touring"
+   ],
+   "y0": 2017,
+   "y1": 2020,
+   "body": "sedan"
+  },
+  {
+   "id": "elantra-cn7",
+   "make": "Hyundai",
+   "names": [
+    "elantra"
+   ],
+   "not": [
+    "gt",
+    "coupe",
+    "touring"
+   ],
+   "y0": 2021,
+   "y1": 2026,
+   "body": "sedan"
+  },
+  {
+   "id": "sonata-lf",
+   "make": "Hyundai",
+   "names": [
+    "sonata"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2019,
+   "body": "sedan"
+  },
+  {
+   "id": "cruze-g2",
+   "make": "Chevrolet",
+   "names": [
+    "cruze"
+   ],
+   "not": [
+    "hatch",
+    "hatchback"
+   ],
+   "y0": 2016,
+   "y1": 2019,
+   "body": "sedan"
+  },
+  {
+   "id": "model3",
+   "make": "Tesla",
+   "names": [
+    "model 3",
+    "3"
+   ],
+   "not": [],
+   "y0": 2017,
+   "y1": 2023,
+   "body": "sedan"
+  },
+  {
+   "id": "prius-xw50",
+   "make": "Toyota",
+   "names": [
+    "prius"
+   ],
+   "not": [
+    "c",
+    "v",
+    "prime"
+   ],
+   "y0": 2016,
+   "y1": 2022,
+   "body": "hatchback"
+  },
+  {
+   "id": "odyssey-g5",
+   "make": "Honda",
+   "names": [
+    "odyssey"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2026,
+   "body": "minivan"
+  },
+  {
+   "id": "grandcaravan-g5",
+   "make": "Dodge",
+   "names": [
+    "grand caravan",
+    "grandcaravan",
+    "caravan"
+   ],
+   "not": [],
+   "y0": 2011,
+   "y1": 2020,
+   "body": "minivan"
+  },
+  {
+   "id": "sienna-xl30",
+   "make": "Toyota",
+   "names": [
+    "sienna"
+   ],
+   "not": [],
+   "y0": 2011,
+   "y1": 2020,
+   "body": "minivan"
+  },
+  {
+   "id": "silverado-g2",
+   "make": "Chevrolet",
+   "names": [
+    "silverado"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "hd",
+    "classic",
+    "ev"
+   ],
+   "y0": 2007,
+   "y1": 2013,
+   "body": "pickup"
+  },
+  {
+   "id": "sierra-g3",
+   "make": "GMC",
+   "names": [
+    "sierra"
+   ],
+   "not": [
+    "2500",
+    "3500",
+    "hd",
+    "classic",
+    "ev"
+   ],
+   "y0": 2014,
+   "y1": 2018,
+   "body": "pickup",
+   "genWords": {
+    "words": [
+     "limited"
+    ],
+    "years": [
+     2019,
+     2022
+    ]
+   }
+  },
+  {
+   "id": "tundra-g2",
+   "make": "Toyota",
+   "names": [
+    "tundra"
+   ],
+   "not": [],
+   "y0": 2014,
+   "y1": 2021,
+   "body": "pickup"
+  },
+  {
+   "id": "tundra-g3",
+   "make": "Toyota",
+   "names": [
+    "tundra"
+   ],
+   "not": [],
+   "y0": 2022,
+   "y1": 2026,
+   "body": "pickup"
+  },
+  {
+   "id": "tacoma-g2",
+   "make": "Toyota",
+   "names": [
+    "tacoma"
+   ],
+   "not": [],
+   "y0": 2005,
+   "y1": 2015,
+   "body": "pickup"
+  },
+  {
+   "id": "colorado-g2",
+   "make": "Chevrolet",
+   "names": [
+    "colorado"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2022,
+   "body": "pickup"
+  },
+  {
+   "id": "ranger-p703",
+   "make": "Ford",
+   "names": [
+    "ranger"
+   ],
+   "not": [],
+   "y0": 2019,
+   "y1": 2023,
+   "body": "pickup"
+  },
+  {
+   "id": "frontier-d40",
+   "make": "Nissan",
+   "names": [
+    "frontier"
+   ],
+   "not": [],
+   "y0": 2005,
+   "y1": 2021,
+   "body": "pickup"
+  },
+  {
+   "id": "rav4-xa30",
+   "make": "Toyota",
+   "names": [
+    "rav 4"
+   ],
+   "not": [],
+   "y0": 2006,
+   "y1": 2012,
+   "body": "suv"
+  },
+  {
+   "id": "crv-g3",
+   "make": "Honda",
+   "names": [
+    "cr v",
+    "crv"
+   ],
+   "not": [],
+   "y0": 2007,
+   "y1": 2011,
+   "body": "suv"
+  },
+  {
+   "id": "hrv-g1",
+   "make": "Honda",
+   "names": [
+    "hr v",
+    "hrv"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2022,
+   "body": "suv"
+  },
+  {
+   "id": "cherokee-kl",
+   "make": "Jeep",
+   "names": [
+    "cherokee"
+   ],
+   "not": [],
+   "y0": 2014,
+   "y1": 2018,
+   "body": "suv"
+  },
+  {
+   "id": "cherokee-kl2",
+   "make": "Jeep",
+   "names": [
+    "cherokee"
+   ],
+   "not": [],
+   "y0": 2019,
+   "y1": 2023,
+   "body": "suv"
+  },
+  {
+   "id": "compass-mp",
+   "make": "Jeep",
+   "names": [
+    "compass"
+   ],
+   "not": [],
+   "y0": 2017,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "grandcherokee-wl",
+   "make": "Jeep",
+   "names": [
+    "grand cherokee",
+    "grandcherokee"
+   ],
+   "not": [
+    "srt",
+    "trackhawk"
+   ],
+   "y0": 2022,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "traverse-g2",
+   "make": "Chevrolet",
+   "names": [
+    "traverse"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2023,
+   "body": "suv"
+  },
+  {
+   "id": "tahoe-g5",
+   "make": "Chevrolet",
+   "names": [
+    "tahoe"
+   ],
+   "not": [],
+   "y0": 2021,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "expedition-u553",
+   "make": "Ford",
+   "names": [
+    "expedition"
+   ],
+   "not": [],
+   "y0": 2018,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "durango-wd",
+   "make": "Dodge",
+   "names": [
+    "durango"
+   ],
+   "not": [
+    "srt"
+   ],
+   "y0": 2014,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "santafe-tm",
+   "make": "Hyundai",
+   "names": [
+    "santa fe",
+    "santafe"
+   ],
+   "not": [
+    "xl",
+    "sport"
+   ],
+   "y0": 2019,
+   "y1": 2023,
+   "body": "suv"
+  },
+  {
+   "id": "tucson-nx4",
+   "make": "Hyundai",
+   "names": [
+    "tucson"
+   ],
+   "not": [],
+   "y0": 2022,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "sorento-um",
+   "make": "Kia",
+   "names": [
+    "sorento"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2020,
+   "body": "suv"
+  },
+  {
+   "id": "sportage-ql",
+   "make": "Kia",
+   "names": [
+    "sportage"
+   ],
+   "not": [],
+   "y0": 2017,
+   "y1": 2022,
+   "body": "suv"
+  },
+  {
+   "id": "telluride",
+   "make": "Kia",
+   "names": [
+    "telluride"
+   ],
+   "not": [],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "suv"
+  },
+  {
+   "id": "soul-sk3",
+   "make": "Kia",
+   "names": [
+    "soul"
+   ],
+   "not": [],
+   "y0": 2020,
+   "y1": 2026,
+   "body": "hatchback"
+  },
+  {
+   "id": "murano-z52",
+   "make": "Nissan",
+   "names": [
+    "murano"
+   ],
+   "not": [
+    "crosscabriolet"
+   ],
+   "y0": 2015,
+   "y1": 2024,
+   "body": "suv"
+  },
+  {
+   "id": "pathfinder-r52",
+   "make": "Nissan",
+   "names": [
+    "pathfinder"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2020,
+   "body": "suv"
+  },
+  {
+   "id": "outback-g6",
+   "make": "Subaru",
+   "names": [
+    "outback"
+   ],
+   "not": [],
+   "y0": 2020,
+   "y1": 2025,
+   "body": "wagon"
+  },
+  {
+   "id": "forester-sj",
+   "make": "Subaru",
+   "names": [
+    "forester"
+   ],
+   "not": [],
+   "y0": 2014,
+   "y1": 2018,
+   "body": "suv"
+  },
+  {
+   "id": "cx5-ke",
+   "make": "Mazda",
+   "names": [
+    "cx 5"
+   ],
+   "not": [],
+   "y0": 2013,
+   "y1": 2016,
+   "body": "suv"
+  },
+  {
+   "id": "rx-al20",
+   "make": "Lexus",
+   "names": [
+    "rx"
+   ],
+   "not": [],
+   "y0": 2016,
+   "y1": 2022,
+   "body": "suv"
+  },
+  {
+   "id": "corolla-e140",
+   "make": "Toyota",
+   "names": [
+    "corolla"
+   ],
+   "not": [
+    "cross",
+    "hatch",
+    "hatchback",
+    "im"
+   ],
+   "y0": 2009,
+   "y1": 2013,
+   "body": "sedan"
+  },
+  {
+   "id": "civic-g8",
+   "make": "Honda",
+   "names": [
+    "civic"
+   ],
+   "not": [
+    "hatch",
+    "hatchback",
+    "coupe",
+    "type r",
+    "si coupe"
+   ],
+   "y0": 2006,
+   "y1": 2011,
+   "body": "sedan"
+  },
+  {
+   "id": "accord-g8",
+   "make": "Honda",
+   "names": [
+    "accord"
+   ],
+   "not": [
+    "coupe",
+    "crosstour"
+   ],
+   "y0": 2008,
+   "y1": 2012,
+   "body": "sedan"
+  },
+  {
+   "id": "charger-ld",
+   "make": "Dodge",
+   "names": [
+    "charger"
+   ],
+   "not": [],
+   "y0": 2015,
+   "y1": 2023,
+   "body": "sedan"
+  },
+  {
+   "id": "mustang-s550",
+   "make": "Ford",
+   "names": [
+    "mustang"
+   ],
+   "not": [
+    "mach",
+    "mache",
+    "convertible"
+   ],
+   "y0": 2015,
+   "y1": 2023,
+   "body": "coupe"
+  },
+  {
+   "id": "focus-g3",
+   "make": "Ford",
+   "names": [
+    "focus"
+   ],
+   "not": [
+    "hatch",
+    "hatchback",
+    "st",
+    "rs",
+    "electric",
+    "wagon"
+   ],
+   "y0": 2012,
+   "y1": 2018,
+   "body": "sedan"
+  },
+  {
+   "id": "jetta-mk7",
+   "make": "Volkswagen",
+   "names": [
+    "jetta"
+   ],
+   "not": [
+    "wagon",
+    "sportwagen"
+   ],
+   "y0": 2019,
+   "y1": 2026,
+   "body": "sedan"
+  },
+  {
+   "id": "forte-bd",
+   "make": "Kia",
+   "names": [
+    "forte"
+   ],
+   "not": [
+    "5",
+    "koup",
+    "hatch",
+    "hatchback"
+   ],
+   "y0": 2019,
+   "y1": 2024,
+   "body": "sedan"
+  },
+  {
+   "id": "bmw3-f30",
+   "make": "BMW",
+   "names": [
+    "3 er",
+    "3 series",
+    "328",
+    "335",
+    "330",
+    "320",
+    "340"
+   ],
+   "not": [
+    "gt",
+    "gran turismo",
+    "wagon",
+    "touring",
+    "sports wagon",
+    "m 3"
+   ],
+   "y0": 2012,
+   "y1": 2018,
+   "body": "sedan"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+date,engine,model,prompt_no,run,wrenchy_mentioned,credits_used,cited,answer
+2026-10-19,openai,gpt-6-1-sol,8,1,check,0.53,https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341?platform=ipad&utm_source=openai | https://www.wrenchy.io/?utm_source=openai,"I’ll look up Wrenchy to check which app it is and what it does.
+**Wrenchy is a car maintenance log and reminder app for iPhone and iPad**, previously called Glovebox. It lets you record oil changes, tire rotations, repairs, and inspections, then reminds you when service is due by date or mileage. ([apps.apple.com](https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341?platform=ipad&utm_source=openai))
+
+It also supports multiple vehicles, fuel logging, CSV exports, and photos of insurance and registration cards. According to its App Store description, maintenance records stay on your device without an account or cloud sync. It’s free to download, with a subscription for use. ([apps.apple.com](https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341?platform=ipad&utm_source=openai))
+
+There’s also a separate **Wrenchy shop management platform** for auto repair businesses that handles appointments, estimates, invoices, payments, and inventory. If you encountered it through a repair shop, that may be the one you mean. ([wrenchy.io](https://www.wrenchy.io/?utm_source=openai))"
+2026-10-19,openai,gpt-6-1-sol,9,1,check,0.65,https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341,"I’ll look up Wrenchy’s pricing and check whether it has a free version or paid upgrades.
+**Wrenchy: Car Service Log is free to download, but requires a subscription to use.** Its U.S. App Store lists these prices in USD: ([apps.apple.com](https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341))
+
+| Plan | Price |
+|---|---:|
+| Weekly | $3.99 |
+| Monthly | $5.99 |
+| Annual | $39.99 |
+| “Yearly Offer” | $29.99 |
+
+The discounted yearly offer is listed, but eligibility isn’t explained. One subscription covers all your vehicles, service records, reminders, fuel logging, and CSV export. ([apps.apple.com](https://apps.apple.com/us/app/wrenchy-car-service-log/id6797103341))"
+2026-10-19,gemini,gemini-4-argon,8,1,check,0.61,,"Depending on whether you are looking for business software, a consumer vehicle tool, or a gaming utility, **""Wrenchy""** (and several very similarly spelled apps) can refer to a few different platforms:
+
+### 1. Wrenchy (Auto Repair Shop Management Software)
+If you are looking at business software, **Wrenchy** is a cloud-based shop management platform designed for automotive and repair businesses. 
+* **What it does:** It streamlines garage operations by organizing appointment scheduling, inventory management, parts ordering, digital vehicle inspections, and customer invoicing in one dashboard. 
+* **Features:** It includes automated SMS/email appointment reminders for customers, technician time-clock tracking, and financial reporting to track net and gross margins.
+
+### 2. Wrenchy (Discord Bot)
+In the gaming and online community space, **Wrenchy** (wrenchy.org) is an all-in-one utility and moderation bot for Discord servers. 
+* **What it does:** It provides server management tools, custom commands, and reaction roles. It markets itself as a ""community-first,"" transparent, and low-cost alternative to heavy-duty bots like MEE6 and Dyno, offering most of its features for free without aggressive paywalls.
+
+### 3. AI Assistants Named ""Wrenchy""
+* **WRENCH: Pocket Mechanic:** An iOS app for car owners that features an AI assistant named **Wrenchy**. You can describe car symptoms or noises to Wrenchy to get instant diagnoses, ""safe to drive"" verdicts, and DIY repair guides.
+* **WrenchBot AI:** A 24/7 AI phone-answering service built for trade businesses (HVAC, plumbing, electrical) that uses a virtual receptionist named **Wrenchy** to answer customer calls and book jobs.
+
+---
+
+### Did you mean one of these similarly named mobile apps?
+If you are looking in the Apple App Store or Google Play Store for a personal vehicle app, you might actually be thinking of one of these closely named apps:
+
+* **Wrench** (Mobile Mechanic Service): A very popular on-demand app that lets you book certified mechanics to come to your home or office to perform car maintenance and repairs.
+* **Wrenchly** (Maintenance Tracker): A mobile app (requiring a one-time payment) used by vehicle and fleet owners to log oil changes, track upkeep, and set maintenance reminders for cars, boats, lawnmowers, and heavy equipment. *(Note: There is also an iOS app called **Wrenchly AI** focused on AI car problem diagnostics).*
+* **Wrenchlyy** (Mechanic Quote Checker): An app where drivers can enter their vehicle info or upload a photo of a mechanic's invoice to check if the parts and labor charges are fair compared to local pricing."
+2026-10-19,gemini,gemini-4-argon,9,1,check,0.49,,"**Wrenchy: Car Service Log** (available on the Apple App Store for iPhone, iPad, and Mac) is **free to download and use for one vehicle**, with optional **Wrenchy Pro** subscription tiers for users who want more features.
+
+### **Pricing Breakdown (USD)**
+
+* **Free Plan ($0):** 
+  * Track maintenance, oil changes, tires, and repair logs for **1 car**.
+  * Local on-device storage (no account or cloud login required).
+  * Unlimited **CSV data exports** (free for all users).
+
+* **Wrenchy Pro (In-App Purchases):**
+  Upgrading to Pro unlocks **unlimited vehicles** and **custom service intervals**. Depending on regional tiering and promotional offers in the App Store, the subscription costs:
+  * **Weekly:** $3.99 – $4.99 / week
+  * **Monthly:** $5.99 – $7.99 / month
+  * **Annual:** $39.99 – $49.99 / year *(discounted ""Yearly Offers"" frequently appear in-app for **$29.99 – $34.99 / year**)*
+
+---
+
+*(Note: If you are instead looking for the B2B commercial auto repair shop management software also named **Wrenchy**, its commercial plans start at **$79 to $102.99 per month**.)*"

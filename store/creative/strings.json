@@ -1,0 +1,114 @@
+{
+ "en-US": {
+  "line1": "Never Miss an",
+  "line2": "Oil Change",
+  "cardTitle": "Oil Change",
+  "cardSub": "743 mi over the interval · 2016 Honda Civic",
+  "pill": "OVERDUE"
+ },
+ "en-GB": {
+  "line1": "Never Miss an",
+  "line2": "Oil Change",
+  "cardTitle": "Oil Change",
+  "cardSub": "743 mi over the interval · 2016 Honda Civic",
+  "pill": "OVERDUE"
+ },
+ "en-AU": {
+  "line1": "Never Miss an",
+  "line2": "Oil Change",
+  "cardTitle": "Oil Change",
+  "cardSub": "743 mi over the interval · 2016 Honda Civic",
+  "pill": "OVERDUE"
+ },
+ "en-CA": {
+  "line1": "Never Miss an",
+  "line2": "Oil Change",
+  "cardTitle": "Oil Change",
+  "cardSub": "743 mi over the interval · 2016 Honda Civic",
+  "pill": "OVERDUE"
+ },
+ "de-DE": {
+  "line1": "Kein Ölwechsel",
+  "line2": "mehr verpasst",
+  "cardTitle": "Ölwechsel",
+  "cardSub": "743 mi über dem Intervall · 2016 Honda Civic",
+  "pill": "ÜBERFÄLLIG"
+ },
+ "fr-FR": {
+  "line1": "Ne ratez plus",
+  "line2": "une vidange",
+  "cardTitle": "Vidange",
+  "cardSub": "743 mi au-delà de l’intervalle · 2016 Honda Civic",
+  "pill": "EN RETARD"
+ },
+ "fr-CA": {
+  "line1": "Ne ratez plus",
+  "line2": "une vidange",
+  "cardTitle": "Vidange",
+  "cardSub": "743 mi au-delà de l’intervalle · 2016 Honda Civic",
+  "pill": "EN RETARD"
+ },
+ "es-ES": {
+  "line1": "No olvides",
+  "line2": "el cambio de aceite",
+  "cardTitle": "Cambio de aceite",
+  "cardSub": "743 mi por encima del intervalo · 2016 Honda Civic",
+  "pill": "VENCIDO"
+ },
+ "es-MX": {
+  "line1": "No olvides",
+  "line2": "el cambio de aceite",
+  "cardTitle": "Cambio de aceite",
+  "cardSub": "743 mi por encima del intervalo · 2016 Honda Civic",
+  "pill": "VENCIDO"
+ },
+ "it": {
+  "line1": "Non saltare più",
+  "line2": "un cambio olio",
+  "cardTitle": "Cambio olio",
+  "cardSub": "743 mi oltre l’intervallo · 2016 Honda Civic",
+  "pill": "SCADUTO"
+ },
+ "nl-NL": {
+  "line1": "Mis nooit meer",
+  "line2": "een oliebeurt",
+  "cardTitle": "Oliebeurt",
+  "cardSub": "743 mi over het interval · 2016 Honda Civic",
+  "pill": "TE LAAT"
+ },
+ "pl": {
+  "line1": "Nie przegap",
+  "line2": "wymiany oleju",
+  "cardTitle": "Wymiana oleju",
+  "cardSub": "743 mi po terminie · 2016 Honda Civic",
+  "pill": "PO TERMINIE"
+ },
+ "pt-BR": {
+  "line1": "Nunca mais perca",
+  "line2": "uma troca de óleo",
+  "cardTitle": "Troca de óleo",
+  "cardSub": "743 mi além do intervalo · 2016 Honda Civic",
+  "pill": "ATRASADO"
+ },
+ "sv": {
+  "line1": "Missa aldrig",
+  "line2": "ett oljebyte",
+  "cardTitle": "Oljebyte",
+  "cardSub": "743 mi över intervallet · 2016 Honda Civic",
+  "pill": "FÖRSENAD"
+ },
+ "ja": {
+  "line1": "オイル交換を",
+  "line2": "もう忘れない",
+  "cardTitle": "オイル交換",
+  "cardSub": "間隔を743 mi超過 · 2016 Honda Civic",
+  "pill": "期限切れ"
+ },
+ "ko": {
+  "line1": "오일 교체,",
+  "line2": "이제 놓치지 마세요",
+  "cardTitle": "오일 교체",
+  "cardSub": "주기 743 mi 초과 · 2016 Honda Civic",
+  "pill": "기한 초과"
+ }
+}

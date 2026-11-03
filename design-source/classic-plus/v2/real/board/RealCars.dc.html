@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real cars</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:opsz,wght@14..32,400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+.r{width:1880px;padding:56px;box-sizing:border-box;background:#F3F1EC;color:#121212;font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.r *{box-sizing:border-box}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(18,18,18,.46)}
+.lt{font-size:44px;line-height:50px;font-weight:720;letter-spacing:-1.4px;margin:10px 0 0}
+.h2{font-size:24px;line-height:29px;font-weight:700;letter-spacing:-.5px;margin:0}
+.h3{font-size:18px;line-height:23px;font-weight:700;letter-spacing:-.3px}
+.b1{font-size:17px;line-height:24px} .b2{font-size:15px;line-height:21px} .cap{font-size:13px;line-height:17px} .m{color:rgba(18,18,18,.52)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+.card{background:#fff;border-radius:24px;padding:12px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.well{position:relative;background:#F3F1EC;border-radius:16px;aspect-ratio:3/2;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gen{width:100%;height:100%;object-fit:contain}
+.ref{position:absolute;right:10px;bottom:10px;width:132px;height:88px;object-fit:cover;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.reftag{position:absolute;right:16px;bottom:102px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(18,18,18,.5)}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 8px 6px}
+.chip{white-space:nowrap;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.chip.ok{background:rgba(46,154,88,.12);color:#2E9A58} .chip.mid{background:rgba(18,18,18,.07);color:rgba(18,18,18,.7)} .chip.bad{background:rgba(210,58,46,.12);color:#D23A2E}
+.note{padding:24px} .note ol{margin:14px 0 16px;padding-left:20px} .note li{margin-bottom:10px}
+.paints{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:24px}
+.tile .pw{background:#fff;border-radius:18px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.tile img{width:100%;height:100%;object-fit:contain}
+</style>
+</helmet>
+<div class="r">
+<div class="eb">Spike · 2 Nov · throwaway, not in the app</div>
+<h1 class="lt">Real cars, in their real paints.</h1>
+<p class="b1 m" style="max-width:900px;margin:12px 0 0">Seven real models, each rendered by kie from its name and generation, with a real photo of that car in the corner. The second row repaints one of them into every factory colour it was sold in.</p>
+<div class="grid"><div class="card"><div class="well"><img class="gen" src="/_blob/bd8b4b9167aa52ab996871e9daf9d771"><img class="ref" src="/_blob/803f48a89bde8a5f5fd8fcb2f85a024d"></div>
+<div class="meta"><div><div class="h3">2022 Mazda CX-5</div><div class="cap m">2nd gen facelift · SUV</div></div><span class="chip ok">Match</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/6b6876d7ac9350565efa6f129f78679b"><img class="ref" src="/_blob/60b31a11ce8251a352f8d5a922d46465"></div>
+<div class="meta"><div><div class="h3">2015 Mazda CX-5</div><div class="cap m">1st gen · same model, older</div></div><span class="chip mid">Close · grille simpler</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/e10219dde6a8226a8e8162415e41bb6b"><img class="ref" src="/_blob/3d57be92bbebf4f6f50f458a4c0d4cde"></div>
+<div class="meta"><div><div class="h3">2019 Toyota Camry</div><div class="cap m">XV70 · sedan</div></div><span class="chip ok">Match</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/644f2fb45273f56531fc82773437be8c"><img class="ref" src="/_blob/f0e0802487fb9fbe0a90c8022e5c26a6"></div>
+<div class="meta"><div><div class="h3">2021 Ford F-150</div><div class="cap m">14th gen SuperCrew · pickup</div></div><span class="chip ok">Match</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/26e0a28617ceb1113ad0efa1033809d9"><img class="ref" src="/_blob/83b164e1ba52fed10a3ab4b537b8a878"></div>
+<div class="meta"><div><div class="h3">2021 Honda Odyssey</div><div class="cap m">5th gen facelift · minivan</div></div><span class="chip ok">Match</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/364ceac66e9171ad2c6eff6af6e08c30"><img class="ref" src="/_blob/717e4b3b04dfd284cc66860cc023b8f4"></div>
+<div class="meta"><div><div class="h3">2023 Honda Civic Sport</div><div class="cap m">11th gen · hatchback</div></div><span class="chip ok">Match</span></div></div><div class="card"><div class="well"><img class="gen" src="/_blob/df2de37ca86d85416090e2cd66dbfd4d"><img class="ref" src="/_blob/3336da649d801e22bf0a060f7c99edb1"></div>
+<div class="meta"><div><div class="h3">2016 Mitsubishi Outlander Sport</div><div class="cap m">1st try drew the 2018 front; redo named the 2016 grille</div></div><span class="chip mid">Close after redo</span></div></div><div class="card note"><div class="eb">How each car is made</div>
+<ol class="b2"><li>One kie render per model + generation, grey paint, same angle and light. No badges.</li>
+<li>Checked against a real photo of that exact generation. Wrong year or shape → regenerate, else fall back to the body type.</li>
+<li>One kie edit pass paints the body panels magenta: that is the paint mask.</li>
+<li>Every factory paint for that model is recoloured from the grey render, so the car's shape never changes between colours.</li></ol>
+<div class="cap m" style="margin-bottom:10px">On the phone: 3 layers per car (car, paint shading, gloss), tinted with plain React Native. Any paint, no new library, OTA-safe.</div><div class="cap m">kie: 10 credits per car + 10 for the mask. Recolours are free.</div></div></div>
+<div style="margin-top:56px"><div class="eb">2022–25 Mazda CX-5 · factory paints</div><h2 class="h2" style="margin-top:8px">Same car, every colour it came in.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:900px">Recolour = free and pixel-identical in shape. kie repaint = one more call, deeper on candy and pearl paints (compare the two reds).</p></div>
+<div class="paints"><div class="tile"><div class="pw"><img src="/_blob/332397a44dc32a9c1598659526884e95"></div><div class="b2" style="font-weight:600">Soul Red Crystal</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/1f1ff69c1c2011ab2f458a64b5b03dd9"></div><div class="b2" style="font-weight:600">Soul Red Crystal</div><div class="eb" style="margin-top:2px">kie repaint</div></div><div class="tile"><div class="pw"><img src="/_blob/26ffa0e3fc42931a50df2cfa7c61fdb6"></div><div class="b2" style="font-weight:600">Machine Gray</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/d601fe0d7de4e0bcf30dd2dc018519ce"></div><div class="b2" style="font-weight:600">Deep Crystal Blue</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/fc1aa63b7da772418a3e7a7d5d253a20"></div><div class="b2" style="font-weight:600">Jet Black</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/8ab2b8b3983aaccee180762771c76d8f"></div><div class="b2" style="font-weight:600">Jet Black</div><div class="eb" style="margin-top:2px">kie repaint</div></div><div class="tile"><div class="pw"><img src="/_blob/72d2dba1263c86b38492f204a1d67527"></div><div class="b2" style="font-weight:600">Snowflake White Pearl</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/b94c227ecf50ea7632b1b85857b6c5e7"></div><div class="b2" style="font-weight:600">Polymetal Gray</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/c55ef279ecc17b35a27e6c3dbda6cffa"></div><div class="b2" style="font-weight:600">Sonic Silver</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/6053ae3edb985ee486faaf53bf5dc91b"></div><div class="b2" style="font-weight:600">Platinum Quartz</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/9d8c94c69dafb00fd9680b9ba0f831bf"></div><div class="b2" style="font-weight:600">Zircon Sand</div><div class="eb" style="margin-top:2px">Recolour</div></div><div class="tile"><div class="pw"><img src="/_blob/bd8b4b9167aa52ab996871e9daf9d771"></div><div class="b2" style="font-weight:600">Grey base</div><div class="eb" style="margin-top:2px">kie render</div></div></div>
+<div style="margin-top:56px"><div class="eb">Cheaper pipeline · 6 credits a car</div><h2 class="h2" style="margin-top:8px">One call per car: rendered in a green key paint, recoloured from it.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:980px">GPT Image at 1K (6 credits, enough for the app's largest car) instead of 2K plus a separate mask pass (20). The green paint is keyed out like a green screen, so the mask comes free and reflections stay white on every colour. Glossier than the two-call version above.</p></div>
+<div class="paints" style="grid-template-columns:repeat(4,1fr)"><div class="tile"><div class="pw"><img src="/_blob/dbf114e55decf8004cd5785b6ce11c9b"></div><div class="b2" style="font-weight:600">Key render</div><div class="eb" style="margin-top:2px">kie · 6 credits</div></div><div class="tile"><div class="pw"><img src="/_blob/13cfd30b4edd3d36622e327016f20cea"></div><div class="b2" style="font-weight:600">Soul Red Crystal</div><div class="eb" style="margin-top:2px">Recolour · free</div></div><div class="tile"><div class="pw"><img src="/_blob/d4f76819d7d061b1d88d51abaf096405"></div><div class="b2" style="font-weight:600">Jet Black</div><div class="eb" style="margin-top:2px">Recolour · free</div></div><div class="tile"><div class="pw"><img src="/_blob/58290cc46f05dfc9c62144b43a8eb0a1"></div><div class="b2" style="font-weight:600">Snowflake White Pearl</div><div class="eb" style="margin-top:2px">Recolour · free</div></div></div>
+<div style="margin-top:56px"><div class="eb">Batch 1 · top 60 US model-generations · 372 credits</div><h2 class="h2" style="margin-top:8px">60 real cars, each checked against a photo of its generation.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:980px">58 of 60 right first time; the CX-5 and Pilot were close, so they were redone with their grille spelled out. Shown alternately in Soul Red Crystal and Snowflake White, recoloured from one green render each.</p></div>
+<img src="/_blob/b3f570ac9d6a086626fde68e5bdc9f53" style="display:block;width:100%;margin-top:24px;border-radius:18px">
+<div style="margin-top:56px"><div class="eb">Paints and cut-outs · 0 credits</div><h2 class="h2" style="margin-top:8px">Each car in its own factory colours, cut out for light and dark.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:980px">13 makes, 280 named paints, about 10 per model (now 17 makes and 430 paints with batch 2). Four of each car's paints on dark, the fifth on paper. Outline from a local matting model (floor and paper gone, soft ground shadow kept); the app stacks three layers and tints one, so a new paint never needs a new picture.</p></div>
+<img src="/_blob/b27cd58775bd107c10447191163f7677" style="display:block;width:100%;margin-top:24px;border-radius:18px">
+<div style="margin-top:56px"><div class="eb">Batch 2 · next 40 US model-generations · 246 credits</div><h2 class="h2" style="margin-top:8px">40 more: older generations still on the road, plus Kia, VW, Lexus and BMW.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:980px">39 of 40 right first time against a photo of their generation; the Mustang came out stretched and was redone as a true two-door fastback. Same green key, same cut-out layers, each shown in one of its own paints. 100 model-generations in all.</p></div>
+<img src="/_blob/33f9818df2d58229b0a0dc1ac34bc5eb" style="display:block;width:100%;margin-top:24px;border-radius:18px">
+<p class="b2 m" style="margin:24px 0 0;max-width:980px">Every factory paint of all 100 is on the board to the right, “Every paint”.</p>
+<div style="margin-top:56px"><div class="eb">Fallback · 7 body types · 48 credits</div><h2 class="h2" style="margin-top:8px">Any car outside the 100 gets its body type, in its own colour.</h2>
+<p class="b2 m" style="margin:8px 0 0;max-width:980px">One generic, unbranded car for each of the app's seven body styles, made the same way as the real ones (same light, angle, layers and tint). The app picks one of the 100 from what the user typed (make, model, year); if none fits, it uses the body style they chose. 100 cars + 7 bodies download as WebP, about 220 KB per car.</p></div>
+<img src="/_blob/4a68065a96be6454759ae7a1b70dc270" style="display:block;width:100%;margin-top:24px;border-radius:18px">
+<p class="cap m" style="margin:40px 0 0">Real photos, Wikimedia Commons, used only to check the renders (none is in any render): CX-5 2024 and Civic, Mr.choppers (CC BY-SA 3.0); CX-5 2014, Vauxford; Camry, EurovisionNim; F-150 and Odyssey, Kevauto (CC BY-SA 4.0); RVR/Outlander Sport, Bull-Doser (public domain).</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1880,"height":4400}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

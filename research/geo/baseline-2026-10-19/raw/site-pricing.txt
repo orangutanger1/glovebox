@@ -1,0 +1,47 @@
+Skip to content
+      Wrenchy
+    Home
+Pricing
+Support
+About
+  Wrenchy pricing
+  How much does Wrenchy cost?
+  As of October 2026, Wrenchy costs $39.99 a year, $5.99 a month, $3.99 a week in the US. Every plan includes every feature and every vehicle. The yearly plan is the cheapest per week (about $0.77 a week); the weekly plan suits someone who only needs the app for a short time, such as while buying or selling a car.
+    US App Store prices as of October 2026
+    PlanPriceBilled
+      Yearly$39.99
+Every year, renews automatically
+      Monthly$5.99
+Every month, renews automatically
+      Weekly$3.99
+Every week, renews automatically
+  Outside the US, Apple sets the price in your local currency, so it can differ. The price shown in the app is the one you pay. Offers shown in the app from time to time may be lower.
+  What every plan includes
+    Unlimited vehicles and service records
+    Reminders by date or mileage, whichever comes first
+    Custom intervals for every service
+    Service guides for each maintenance item
+    Glovebox documents with photos and expiry reminders
+    Fuel log with spend and efficiency
+    Safety recall check for US vehicles
+    CSV export of your whole log
+  Billing questions
+  Is there a free version of Wrenchy?
+No. Wrenchy is a subscription app. Nothing is charged until you confirm a purchase with Apple.
+Does one subscription cover all my cars?
+Yes. Every plan includes every vehicle, every service record, custom intervals, reminders, glovebox documents, the fuel log and CSV export. There is nothing else to buy.
+How do I cancel?
+Open the Settings app on your iPhone, tap your name, then Subscriptions, then Wrenchy, and choose Cancel Subscription. Apple handles billing, so cancellation happens there. Your records stay on your phone either way. Apple's guide: Cancel a subscription from Apple.
+Can I get a refund?
+Refunds are handled by Apple, not by us. Request one at reportaproblem.apple.com.
+I got a new phone. Do I have to pay again?
+No. Sign in with the same Apple ID, open Wrenchy, and tap Restore purchases in Settings. Your service records come across when you set up the new phone from an iCloud or computer backup of the old one.
+    Download on the App Store
+Last updated October 19, 2026
+    Wrenchy: Car Service Log is an iPhone app made by Inspiration Technologies Inc..
+      App Store
+      Pricing
+      Privacy
+      Terms
+      Support
+      About

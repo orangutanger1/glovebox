@@ -1,0 +1,46 @@
+{
+ "servicelog": {
+  "status": 200,
+  "final": "https://servicelog-app.com/",
+  "title": "Car Maintenance App \u2014 Track Service History & Repairs | ServiceLog",
+  "meta_desc": "The car maintenance app that tracks every oil change, repair and cost. Get service reminders, attach receipts and keep a complete vehicle service history.",
+  "h1": [
+   "The car maintenance app that remembers everything"
+  ],
+  "h2": [
+   "Everything you need to track vehicle maintenance",
+   "Designed to feel effortless",
+   "How ServiceLog works",
+   "Loved by drivers worldwide",
+   "Car maintenance guides",
+   "Frequently asked questions",
+   "Keep your car's history in your pocket"
+  ],
+  "words": 994,
+  "jsonld": [
+   "AggregateRating",
+   "Answer",
+   "FAQPage",
+   "MobileApplication",
+   "Offer",
+   "Person",
+   "Question"
+  ],
+  "robots_status": 200,
+  "star_disallow_all": false,
+  "ai_bots": {
+   "GPTBot": "ok",
+   "OAI-SearchBot": "ok",
+   "ClaudeBot": "ok",
+   "PerplexityBot": "ok",
+   "Google-Extended": "ok",
+   "CCBot": "ok"
+  },
+  "sitemap_urls": 11,
+  "blog_like": 8,
+  "compare_pages": [],
+  "schedule_pages": 3,
+  "llms_txt": false,
+  "first_text": "ServiceLog Features How it works Guides FAQ Download 4.5 rating \u00b7 150+ reviews The car maintenance app that remembers everything Track every oil change, repair and cost for all your vehicles. ServiceLog keeps your complete service history in your pocket \u2014 receipts attached, reminders set before maintenance is due. Download on App Store Learn more Smart reminders Attach receipts Full history 4.5\u2605 A"
+ }
+}

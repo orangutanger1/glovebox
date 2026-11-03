@@ -1,0 +1,23 @@
+[
+ {
+  "day": "2026-10-19",
+  "browser": 79,
+  "ai": 21,
+  "search": 9,
+  "other_bot": 31
+ },
+ {
+  "day": "2026-10-20",
+  "browser": 440,
+  "ai": 40,
+  "search": 51,
+  "other_bot": 83
+ },
+ {
+  "day": "2026-10-21",
+  "browser": 32,
+  "ai": 2,
+  "search": 6,
+  "other_bot": 6
+ }
+]

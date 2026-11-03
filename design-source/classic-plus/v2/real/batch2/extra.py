@@ -1,0 +1,2 @@
+EXTRA = {'mustang-s550': 'It is a TWO-door 2+2 fastback coupe, not a sedan: long hood, short rear deck, one long door per side, the roofline falls in one smooth line from the windshield to the short tail, a small triangular rear side window, wide muscular rear haunches; overall length like a real Mustang, not stretched.',
+ 'forester-sj': 'The whole vehicle sits well inside the frame with clear paper margin on every side, especially in front of the front bumper on the left; vehicle fills about 72% of the width.'}

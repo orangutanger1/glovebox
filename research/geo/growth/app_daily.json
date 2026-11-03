@@ -1,0 +1,172 @@
+[
+ {
+  "day": "2026-10-05",
+  "installs": 45,
+  "paywall_viewers": 34,
+  "main_paywall_viewers": 34,
+  "buy_tappers": 4,
+  "paid": 1,
+  "service_loggers": 0,
+  "app_openers": 58
+ },
+ {
+  "day": "2026-10-06",
+  "installs": 27,
+  "paywall_viewers": 32,
+  "main_paywall_viewers": 32,
+  "buy_tappers": 3,
+  "paid": 2,
+  "service_loggers": 0,
+  "app_openers": 43
+ },
+ {
+  "day": "2026-10-07",
+  "installs": 42,
+  "paywall_viewers": 39,
+  "main_paywall_viewers": 39,
+  "buy_tappers": 8,
+  "paid": 1,
+  "service_loggers": 3,
+  "app_openers": 58
+ },
+ {
+  "day": "2026-10-08",
+  "installs": 30,
+  "paywall_viewers": 19,
+  "main_paywall_viewers": 17,
+  "buy_tappers": 6,
+  "paid": 1,
+  "service_loggers": 0,
+  "app_openers": 41
+ },
+ {
+  "day": "2026-10-09",
+  "installs": 20,
+  "paywall_viewers": 19,
+  "main_paywall_viewers": 18,
+  "buy_tappers": 3,
+  "paid": 1,
+  "service_loggers": 1,
+  "app_openers": 37
+ },
+ {
+  "day": "2026-10-10",
+  "installs": 16,
+  "paywall_viewers": 24,
+  "main_paywall_viewers": 21,
+  "buy_tappers": 7,
+  "paid": 1,
+  "service_loggers": 1,
+  "app_openers": 31
+ },
+ {
+  "day": "2026-10-11",
+  "installs": 16,
+  "paywall_viewers": 12,
+  "main_paywall_viewers": 12,
+  "buy_tappers": 3,
+  "paid": 0,
+  "service_loggers": 0,
+  "app_openers": 23
+ },
+ {
+  "day": "2026-10-12",
+  "installs": 20,
+  "paywall_viewers": 20,
+  "main_paywall_viewers": 20,
+  "buy_tappers": 4,
+  "paid": 0,
+  "service_loggers": 0,
+  "app_openers": 35
+ },
+ {
+  "day": "2026-10-13",
+  "installs": 32,
+  "paywall_viewers": 36,
+  "main_paywall_viewers": 35,
+  "buy_tappers": 9,
+  "paid": 3,
+  "service_loggers": 1,
+  "app_openers": 46
+ },
+ {
+  "day": "2026-10-14",
+  "installs": 15,
+  "paywall_viewers": 16,
+  "main_paywall_viewers": 15,
+  "buy_tappers": 4,
+  "paid": 0,
+  "service_loggers": 0,
+  "app_openers": 23
+ },
+ {
+  "day": "2026-10-15",
+  "installs": 25,
+  "paywall_viewers": 21,
+  "main_paywall_viewers": 21,
+  "buy_tappers": 5,
+  "paid": 1,
+  "service_loggers": 1,
+  "app_openers": 34
+ },
+ {
+  "day": "2026-10-16",
+  "installs": 17,
+  "paywall_viewers": 16,
+  "main_paywall_viewers": 16,
+  "buy_tappers": 1,
+  "paid": 1,
+  "service_loggers": 1,
+  "app_openers": 27
+ },
+ {
+  "day": "2026-10-17",
+  "installs": 15,
+  "paywall_viewers": 17,
+  "main_paywall_viewers": 14,
+  "buy_tappers": 4,
+  "paid": 3,
+  "service_loggers": 0,
+  "app_openers": 25
+ },
+ {
+  "day": "2026-10-18",
+  "installs": 26,
+  "paywall_viewers": 23,
+  "main_paywall_viewers": 23,
+  "buy_tappers": 4,
+  "paid": 0,
+  "service_loggers": 1,
+  "app_openers": 39
+ },
+ {
+  "day": "2026-10-19",
+  "installs": 16,
+  "paywall_viewers": 17,
+  "main_paywall_viewers": 16,
+  "buy_tappers": 3,
+  "paid": 1,
+  "service_loggers": 0,
+  "app_openers": 24
+ },
+ {
+  "day": "2026-10-20",
+  "installs": 26,
+  "paywall_viewers": 24,
+  "main_paywall_viewers": 24,
+  "buy_tappers": 6,
+  "paid": 3,
+  "service_loggers": 1,
+  "app_openers": 33
+ },
+ {
+  "day": "2026-10-21",
+  "installs": 2,
+  "paywall_viewers": 3,
+  "main_paywall_viewers": 3,
+  "buy_tappers": 1,
+  "paid": 0,
+  "service_loggers": 0,
+  "app_openers": 4
+ }
+]

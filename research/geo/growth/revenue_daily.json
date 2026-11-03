@@ -1,0 +1,114 @@
+[
+ {
+  "day": "2026-10-05",
+  "revenue": 39.99,
+  "transactions": 1.0,
+  "new_paid": 1.0,
+  "active_subscriptions": 25.0
+ },
+ {
+  "day": "2026-10-06",
+  "revenue": 45.98,
+  "transactions": 2.0,
+  "new_paid": 2.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-07",
+  "revenue": 39.99,
+  "transactions": 1.0,
+  "new_paid": 1.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-08",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-09",
+  "revenue": 9.98,
+  "transactions": 2.0,
+  "new_paid": 1.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-10",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-11",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-12",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 27.0
+ },
+ {
+  "day": "2026-10-13",
+  "revenue": 41.97,
+  "transactions": 3.0,
+  "new_paid": 3.0,
+  "active_subscriptions": 30.0
+ },
+ {
+  "day": "2026-10-14",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 30.0
+ },
+ {
+  "day": "2026-10-15",
+  "revenue": 0.0,
+  "transactions": 0.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 30.0
+ },
+ {
+  "day": "2026-10-16",
+  "revenue": 35.98,
+  "transactions": 2.0,
+  "new_paid": 2.0,
+  "active_subscriptions": 31.0
+ },
+ {
+  "day": "2026-10-17",
+  "revenue": 75.3,
+  "transactions": 3.0,
+  "new_paid": 3.0,
+  "active_subscriptions": 34.0
+ },
+ {
+  "day": "2026-10-18",
+  "revenue": 5.99,
+  "transactions": 1.0,
+  "new_paid": 0.0,
+  "active_subscriptions": 32.0
+ },
+ {
+  "day": "2026-10-19",
+  "revenue": 7.99,
+  "transactions": 1.0,
+  "new_paid": 1.0,
+  "active_subscriptions": 33.0
+ },
+ {
+  "day": "2026-10-20",
+  "revenue": 75.97,
+  "transactions": 3.0,
+  "new_paid": 3.0,
+  "active_subscriptions": 36.0
+ }
+]
