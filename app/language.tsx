@@ -5,14 +5,9 @@ import { Card } from "../src/design/Card";
 import { ListRow } from "../src/design/ListRow";
 import { Check } from "../src/design/Check";
 import { tokens } from "../src/design/tokens";
-import { LANGUAGES, getLanguage, setLanguage, t, type Language } from "../src/i18n";
+import { LANGUAGES, getLanguage, t, type Language } from "../src/i18n";
 import { LANGUAGE_NAMES } from "../src/i18n/names";
-import {
-  getLanguagePreference,
-  setLanguagePreference,
-  bootLanguage,
-} from "../src/i18n/preference";
-import { notifyLocaleChanged } from "../src/i18n/epoch";
+import { chooseLanguage, getLanguagePreference } from "../src/i18n/preference";
 
 /**
  * The language picker.
@@ -33,12 +28,7 @@ export default function LanguagePicker() {
   const explicit = getLanguagePreference();
 
   function choose(language: Language | "system") {
-    setLanguagePreference(language);
-    // Resolved rather than assumed: "system" has to go back through the phone's
-    // preference list, and that is exactly what boot does.
-    if (language === "system") bootLanguage();
-    else setLanguage(language);
-    notifyLocaleChanged();
+    chooseLanguage(language);
     router.back();
   }
 

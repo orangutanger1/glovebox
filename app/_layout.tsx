@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Pressable, Text, View, type ViewStyle } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { FONT_ASSETS, markFontsLoaded } from "../src/design/type";
@@ -131,9 +131,25 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   }, [error]);
 
   return (
+    <FatalLayout style={{ flex: 1 }}>
+      <StatusBar style={isRedesign() ? "dark" : "light"} />
+      <FatalTitle />
+      <FatalDetail text={error.message} />
+      <Pressable onPress={() => void retry()} hitSlop={12}>
+        <Text style={{ ...tokens.text.body, color: tokens.color.text }}>
+          {t("layout.fatal.retry")}
+        </Text>
+      </Pressable>
+    </FatalLayout>
+  );
+}
+
+/** The frame both fatal screens share. */
+function FatalLayout({ style, children }: { style: ViewStyle; children: ReactNode }) {
+  return (
     <View
       style={{
-        flex: 1,
+        ...style,
         backgroundColor: tokens.color.housing,
         alignItems: "center",
         justifyContent: "center",
@@ -141,19 +157,24 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
         gap: tokens.space.md,
       }}
     >
-      <StatusBar style={isRedesign() ? "dark" : "light"} />
-      <Text style={{ ...tokens.text.heading, color: tokens.color.text, textAlign: "center" }}>
-        {t("layout.fatal.title")}
-      </Text>
-      <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>
-        {error.message}
-      </Text>
-      <Pressable onPress={() => void retry()} hitSlop={12}>
-        <Text style={{ ...tokens.text.body, color: tokens.color.text }}>
-          {t("layout.fatal.retry")}
-        </Text>
-      </Pressable>
+      {children}
     </View>
+  );
+}
+
+function FatalTitle() {
+  return (
+    <Text style={{ ...tokens.text.heading, color: tokens.color.text, textAlign: "center" }}>
+      {t("layout.fatal.title")}
+    </Text>
+  );
+}
+
+function FatalDetail({ text }: { text: string }) {
+  return (
+    <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>
+      {text}
+    </Text>
   );
 }
 
@@ -436,30 +457,13 @@ const WALL_WAIT_MS = 1500;
  */
 function FatalNotice({ detail }: { detail: string }) {
   return (
-    <View
-      style={{
-        position: "absolute",
-        top: 0,
-        right: 0,
-        bottom: 0,
-        left: 0,
-        backgroundColor: tokens.color.housing,
-        alignItems: "center",
-        justifyContent: "center",
-        padding: tokens.space.xl,
-        gap: tokens.space.md,
-      }}
-    >
-      <Text style={{ ...tokens.text.heading, color: tokens.color.text, textAlign: "center" }}>
-        {t("layout.fatal.title")}
-      </Text>
+    <FatalLayout style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}>
+      <FatalTitle />
       <Text style={{ ...tokens.text.body, color: tokens.color.textMuted, textAlign: "center" }}>
         {t("layout.fatal.body")}
       </Text>
-      <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>
-        {detail}
-      </Text>
-    </View>
+      <FatalDetail text={detail} />
+    </FatalLayout>
   );
 }
 

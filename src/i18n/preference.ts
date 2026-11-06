@@ -1,5 +1,6 @@
 import { cachedSetting } from "../db/setting";
-import { LANGUAGES, initLanguage, type Language } from "./index";
+import { LANGUAGES, initLanguage, setLanguage, type Language } from "./index";
+import { notifyLocaleChanged } from "./epoch";
 
 /**
  * The language the user picked, or null for "follow the phone".
@@ -32,4 +33,13 @@ export function setLanguagePreference(language: Language | "system"): void {
  *  for. Called once, before the first screen renders. */
 export function bootLanguage(): Language {
   return initLanguage(getLanguagePreference());
+}
+
+/** The picker's choice, applied: stored, resolved ("system" goes back through
+ *  the phone's preference list, exactly as boot does), and announced. */
+export function chooseLanguage(language: Language | "system"): void {
+  setLanguagePreference(language);
+  if (language === "system") bootLanguage();
+  else setLanguage(language);
+  notifyLocaleChanged();
 }
