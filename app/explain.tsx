@@ -6,7 +6,6 @@ import { tokens } from "../src/design/tokens";
 import { isRedesign } from "../src/design/theme";
 import { v2 } from "../src/design/type";
 import { ServiceSticker } from "../src/redesign/stickers";
-import { RED_TEXT } from "../src/redesign/HeroCard";
 import { track } from "../src/analytics";
 import { t } from "../src/i18n";
 import { getIntervals } from "../src/db/intervals";
@@ -175,7 +174,7 @@ export default function ExplainSheet() {
               color:
                 i === lines.length - 1 && status === "overdue"
                   ? redesign
-                    ? RED_TEXT
+                    ? tokens.redesign.redText
                     : tokens.color.red
                   : tokens.color.text,
             }}

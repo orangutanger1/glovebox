@@ -10,12 +10,6 @@ import {
 } from "react-native";
 import { Well } from "./Surface";
 import { tokens } from "./tokens";
-import { isRedesign } from "./theme";
-
-/** The height of every well, whichever type sits in it. A comfortable tap
- *  target, and the number that makes a text field and a numeric one the same
- *  size on a screen that shows both. */
-const FIELD_HEIGHT = 48;
 
 /**
  * An input. It sits one value below the background, so the field is a place
@@ -95,7 +89,7 @@ export function Field({
             onBlur?.();
           }}
           placeholderTextColor={tokens.color.textFaint}
-          selectionColor={isRedesign() ? tokens.color.accent : tokens.color.white}
+          selectionColor={tokens.color.selected}
           inputAccessoryViewID={needsAccessory ? accessoryId : undefined}
           style={{
             ...(numeric ? tokens.text.readout : tokens.text.body),
@@ -113,8 +107,8 @@ export function Field({
             // the glyphs: a 16pt name field and a 24pt mileage readout are
             // then the same height, and two fields side by side line up
             // whatever is typed into them.
-            minHeight: isRedesign() ? 56 : FIELD_HEIGHT,
-            ...(isRedesign() && !numeric ? { fontSize: 19, fontWeight: "500" as const } : null),
+            minHeight: tokens.shape.fieldHeight,
+            ...(numeric ? null : tokens.shape.fieldText),
             paddingVertical: 0,
           }}
         />
@@ -139,7 +133,7 @@ export function Field({
                 style={{
                   ...tokens.text.body,
                   fontWeight: "600",
-                  color: isRedesign() ? tokens.color.accent : tokens.color.white,
+                  color: tokens.color.selected,
                 }}
               >
                 Done

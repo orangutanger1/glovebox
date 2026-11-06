@@ -1,6 +1,5 @@
 import { View, Text } from "react-native";
 import { tokens } from "./tokens";
-import { isRedesign } from "./theme";
 
 /**
  * The affirmative mark. Green, never a lamp.
@@ -20,11 +19,7 @@ import { isRedesign } from "./theme";
 export function Check({ size, filled = false }: { size?: number; filled?: boolean }) {
   const glyph = size ?? tokens.text.body.fontSize;
   const disc = Math.round(glyph * 1.4);
-  // Arm A of `app_design` has one accent, and a confirmed thing is drawn in
-  // it: the same filled check the answer pills use.
-  const mark = isRedesign() ? tokens.color.accent : tokens.color.green;
-  const wash = isRedesign() ? tokens.color.accentWash : tokens.color.greenWash;
-  const ring = isRedesign() ? tokens.color.accentWash : tokens.color.greenGlow;
+  const mark = tokens.color.confirm;
 
   return (
     <View
@@ -37,9 +32,9 @@ export function Check({ size, filled = false }: { size?: number; filled?: boolea
         // Filled, the disc is the colour and the tick is cut out of it: the
         // exit offer's list, where seven washed rings read as a form and
         // seven solid marks read as a receipt.
-        backgroundColor: filled ? mark : wash,
+        backgroundColor: filled ? mark : tokens.color.confirmWash,
         borderWidth: 1,
-        borderColor: filled ? mark : ring,
+        borderColor: filled ? mark : tokens.color.confirmRing,
       }}
     >
       <Text
@@ -48,7 +43,7 @@ export function Check({ size, filled = false }: { size?: number; filled?: boolea
           fontSize: glyph * 0.72,
           lineHeight: glyph * 0.9,
           fontWeight: "700",
-          color: filled ? (isRedesign() ? tokens.color.onAccent : tokens.color.housing) : mark,
+          color: filled ? tokens.color.onSelected : mark,
         }}
       >
         ✓

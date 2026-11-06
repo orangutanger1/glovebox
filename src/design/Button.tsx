@@ -2,7 +2,6 @@ import { Animated, Pressable, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import { tokens } from "./tokens";
 import { usePressScale } from "./press";
-import { isRedesign } from "./theme";
 
 /**
  * The primary control.
@@ -35,7 +34,6 @@ import { isRedesign } from "./theme";
  * that refused and a phone that did not register the tap.
  */
 
-// Read per render, never captured at import: the arm decides the palette.
 function face(variant: Variant): string {
   return {
     // Primary is the highest-contrast ink: white on the classic black page,
@@ -44,7 +42,7 @@ function face(variant: Variant): string {
     // The one lit button in the app: the exit offer's claim, where the saving
     // above it is already green and the button is the same fact, pressed.
     accent: tokens.color.green,
-    secondary: isRedesign() ? tokens.color.surface : tokens.color.surfaceHi,
+    secondary: tokens.color.controlIdle,
     danger: tokens.color.red,
   }[variant];
 }
@@ -52,7 +50,7 @@ function face(variant: Variant): string {
 function ink(variant: Variant): string {
   return {
     primary: tokens.color.housing,
-    accent: isRedesign() ? tokens.color.onAccent : tokens.color.housing,
+    accent: tokens.color.onSelected,
     secondary: tokens.color.text,
     danger: tokens.color.onAccent,
   }[variant];
@@ -71,7 +69,7 @@ function border(variant: Variant): string {
  * A's light page the step down is the grey well, not white.
  */
 function faceOff(): string {
-  return isRedesign() ? tokens.color.surfaceHi : tokens.color.surface;
+  return tokens.color.controlOff;
 }
 
 type Variant = "primary" | "accent" | "secondary" | "danger";
@@ -102,9 +100,6 @@ export function Button({
   onBlockedPress?: () => void;
 }) {
   const reportsBlocked = disabled && onBlockedPress !== undefined;
-  // Arm A of `app_design`: every action is a pill. Arm B (classic) keeps the
-  // squared button untouched.
-  const redesign = isRedesign();
   // A blocked button still answers the press: the scale is the only thing
   // telling a user whose tap was swallowed that the tap was registered at all.
   const press = usePressScale();
@@ -139,11 +134,11 @@ export function Button({
       <Animated.View
         style={{
           transform: [{ scale: press.scale }],
-          borderRadius: redesign ? tokens.radius.pill : tokens.radius.md,
+          borderRadius: tokens.shape.buttonRadius,
           backgroundColor: disabled ? faceOff() : face(variant),
           borderWidth: 1,
           borderColor: disabled ? tokens.color.hairline : border(variant),
-          paddingVertical: redesign ? 18 : 16,
+          paddingVertical: tokens.shape.buttonPadding,
           alignItems: "center",
         }}
       >

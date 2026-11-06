@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, Text, View } from "react-native";
-import { tokens } from "../design/tokens";
+import { statusInk, tokens } from "../design/tokens";
 import { v2 } from "../design/type";
 import { useReduceMotion } from "../design/useReduceMotion";
 import { t, formatNumber } from "../i18n";
@@ -13,7 +13,6 @@ import type { Road as RoadModel } from "./model";
 import { whenLabel } from "./copy";
 import { ServiceSticker } from "./stickers";
 import { SectionTitle } from "./ui";
-import { ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 const ASPHALT = "#2B2F3A";
 const STRIP = 56;
 const DASH = { width: 3, height: 8, gap: 14 };
@@ -110,7 +109,7 @@ export function Road({
             <View style={{ flexDirection: "row" }}>
               <View style={{ flex: 1 }} />
               <View style={{ width: STRIP + STUB * 2 }} />
-              <Text style={{ ...tokens.text.legend, fontWeight: "600", color: RED_TEXT, flex: 1 }}>
+              <Text style={{ ...tokens.text.legend, fontWeight: "600", color: tokens.redesign.redText, flex: 1 }}>
                 {t("redesign.road.behind")}
               </Text>
             </View>
@@ -162,7 +161,7 @@ function Sign({
 
   const overdue = state.status === "due";
   const when = whenLabel(state);
-  const tone = overdue ? RED_TEXT : state.status === "soon" ? AMBER_TEXT : ACCENT_TEXT;
+  const tone = statusInk(state.status);
   const card = (
     <Pressable
       onPress={onOpen}

@@ -345,9 +345,7 @@ export function OnboardingScreen({
                   backgroundColor: tokens.color.surface,
                   borderTopLeftRadius: 28,
                   borderTopRightRadius: 28,
-                  shadowColor: "#1A1D3A",
-                  shadowOpacity: 0.1,
-                  shadowRadius: 24,
+                  ...tokens.redesign.sheetShadow,
                   shadowOffset: { width: 0, height: -6 },
                 }}
               >
