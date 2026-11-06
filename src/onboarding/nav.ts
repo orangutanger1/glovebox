@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useRouter } from "expo-router";
 import { completeOnboarding, setOnboardingStep } from ".";
 import { track, trackStepAdvanced } from "../analytics";
-import { cancelOnboardingNudges } from "../notify";
+import { cancelOnboardingNudges } from "./nudges";
 import { nextRoute, type OnboardingRoute } from "./flow";
 
 /**

@@ -20,7 +20,7 @@ import { t } from "../i18n";
 import { setOnboardingStep } from ".";
 import { trackStepBack, trackStepViewed } from "../analytics";
 import { isAskStep, previousRoute, quizStep, type OnboardingRoute } from "./flow";
-import { scheduleOnboardingNudges } from "../notify/resume";
+import { scheduleOnboardingNudges } from "./nudges";
 import { ConvoStage, ConvoHeader } from "./Convo";
 
 /**

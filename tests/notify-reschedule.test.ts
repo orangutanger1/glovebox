@@ -143,7 +143,8 @@ test("an unfinished setup gets no service banner in its first week", async () =>
 
 test("the resume nudges count against the queue, so iOS's 64 are never exceeded", async () => {
   const { resetOnboarding } = jest.requireActual("../src/onboarding");
-  const { MAX_SCHEDULED, RESUME_NUDGE_IDS } = jest.requireActual("../src/notify");
+  const { MAX_SCHEDULED } = jest.requireActual("../src/notify");
+  const { RESUME_NUDGE_IDS } = jest.requireActual("../src/onboarding/nudges");
   resetOnboarding?.();
   for (let i = 0; i < 20; i++) {
     const v = createVehicle({ name: `Car ${i}` });

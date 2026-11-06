@@ -1,6 +1,6 @@
 import * as Notifications from "expo-notifications";
 import { track } from "../analytics";
-import { RESUME_NUDGE_IDS } from "./resume";
+import { RESUME_NUDGE_IDS } from "../onboarding/nudges";
 import type { StoredNotificationData } from "./select";
 
 /**

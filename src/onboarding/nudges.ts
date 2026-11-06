@@ -1,11 +1,13 @@
 import * as Notifications from "expo-notifications";
 import { SchedulableTriggerInputTypes } from "expo-notifications";
 import { t } from "../i18n";
+import { HOUR_MS } from "../time";
+import type { NotificationData } from "../notify/select";
 import { vehicleSentenceName } from "../format";
 import { getVehicle } from "../db/vehicles";
-import type { NudgeState } from "../onboarding/state";
-import { isAskStep } from "../onboarding/routes";
-import { readFindings } from "../onboarding/findings";
+import type { NudgeState } from "./state";
+import { isAskStep } from "./routes";
+import { readFindings } from "./findings";
 import {
   isOnboarded,
   getOnboardingVehicleId,
@@ -14,7 +16,7 @@ import {
   setNudgeState,
   clearNudgeState,
   tNamed,
-} from "../onboarding";
+} from "./index";
 
 /**
  * The seven notifications an unfinished setup gets.
@@ -66,7 +68,7 @@ const LIFETIME = NUDGES.length;
  *  the day-out one alone. Counting the two-hour offset against that arming
  *  read "both delivered" two hours in and cancelled the one still pending. */
 function elapsed(armedAt: number, before: number, now: number): number {
-  return NUDGES.slice(before).filter((n) => armedAt + n.afterHours * 60 * 60 * 1000 <= now)
+  return NUDGES.slice(before).filter((n) => armedAt + n.afterHours * HOUR_MS <= now)
     .length;
 }
 
@@ -189,7 +191,7 @@ export async function scheduleOnboardingNudges(now: number = Date.now()): Promis
  * they were already promised for.
  */
 async function arm(armedAt: number, skip: number, now: number): Promise<number> {
-  const remaining = NUDGES.slice(skip).filter((n) => armedAt + n.afterHours * 60 * 60 * 1000 > now);
+  const remaining = NUDGES.slice(skip).filter((n) => armedAt + n.afterHours * HOUR_MS > now);
   if (remaining.length === 0) return 0;
   // Which of the two message sets depends on where the run stopped. A user parked
   // at the ask has answered everything and the plan is built; "finish setting
@@ -197,12 +199,12 @@ async function arm(armedAt: number, skip: number, now: number): Promise<number> 
   // the plan itself.
   const content = isAskStep(getOnboardingStep()) ? askCopy() : setupCopy();
   for (const nudge of remaining) {
-    const at = armedAt + nudge.afterHours * 60 * 60 * 1000;
+    const at = armedAt + nudge.afterHours * HOUR_MS;
     await Notifications.scheduleNotificationAsync({
       identifier: nudge.id,
       content: {
         ...content[nudge.key],
-        data: { dueAt: new Date(at).toISOString() } satisfies import("./select").NotificationData,
+        data: { dueAt: new Date(at).toISOString() } satisfies NotificationData,
       },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(at) },
     });

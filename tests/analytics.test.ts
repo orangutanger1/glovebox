@@ -88,7 +88,7 @@ let mockGrandfathered = false;
 jest.mock("../src/paywall", () => ({ isGrandfathered: () => mockGrandfathered }));
 // `useFinish` clears the unfinished-onboarding nudges. The real module reaches
 // expo-notifications, which is ESM and has no place in the logic project.
-jest.mock("../src/notify", () => ({ cancelOnboardingNudges: async () => {} }));
+jest.mock("../src/onboarding/nudges", () => ({ cancelOnboardingNudges: async () => {} }));
 
 // `useFinish` is a hook only so it can reach the router; the callback it
 // returns is what carries the event. Memoisation is not what is under test,

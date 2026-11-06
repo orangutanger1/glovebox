@@ -44,7 +44,7 @@ import {
   cancelOnboardingNudges,
   RESUME_NUDGE_IDS,
   NUDGE_KEYS,
-} from "../src/notify/resume";
+} from "../src/onboarding/nudges";
 import {
   completeOnboarding,
   resetOnboarding,

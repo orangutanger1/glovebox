@@ -9,7 +9,7 @@ import { documentName } from "../documents/names";
 import { MAX_SCHEDULED, scheduledAt, type NotificationData } from "./select";
 import { groupAlerts, type AlertGroup } from "./plan";
 import { explainPath, hasExplainer } from "../explain";
-import { scheduleOnboardingNudges } from "./resume";
+import { scheduleOnboardingNudges } from "../onboarding/nudges";
 import { DAY_MS } from "../time";
 
 Notifications.setNotificationHandler({
@@ -30,7 +30,6 @@ export {
   nextReminder,
   nextReminders,
 } from "./collect";
-export { scheduleOnboardingNudges, cancelOnboardingNudges, RESUME_NUDGE_IDS } from "./resume";
 
 export type ReminderStatus = {
   permission: "granted" | "denied" | "undetermined";

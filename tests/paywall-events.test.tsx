@@ -47,6 +47,8 @@ jest.mock("../src/db/client", () => {
 const tracked: { event: string; props?: Record<string, unknown> }[] = [];
 jest.mock("../src/analytics", () => ({
   track: (event: string, props?: Record<string, unknown>) => tracked.push({ event, props }),
+  trackStepViewed: (route: string, quizStep: number | null) =>
+    tracked.push({ event: "onboarding_step_viewed", props: { route, quiz_step: quizStep } }),
   trackStepAdvanced: () => {},
   trackStepBack: () => {},
 }));
