@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { View, Text, Pressable } from "react-native";
-import * as Haptics from "expo-haptics";
+import { useMemo, useRef, useState } from "react";
+import { View, Text } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { tokens } from "../../src/design/tokens";
 import { t } from "../../src/i18n";
-import { restore } from "../../src/purchases";
-import { buy, usePlans, type Plan } from "../../src/purchases/plans";
+import { usePlans, type Plan } from "../../src/purchases/plans";
+import { usePaywallShown, usePurchase } from "../../src/paywall/usePaywall";
+import { PaywallMessage, PlansPending } from "../../src/paywall/PlansPending";
 import { defaultPlan } from "../../src/paywall/PlanPicker";
 import { Button } from "../../src/design/Button";
 import { BuyFooter } from "../../src/paywall/BuyFooter";
@@ -78,8 +78,6 @@ export default function OnboardingOffer() {
         : offered,
     [offered]
   );
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
   // "What stopped you?", when it is open, and what opened it. Asked once per
   // install, on the first of the two ways a user says no here.
   const [asking, setAsking] = useState<ObjectionTrigger | null>(null);
@@ -93,14 +91,7 @@ export default function OnboardingOffer() {
     setAsking(trigger);
   }
 
-  const mounted = useRef(Date.now());
-
-  useEffect(() => {
-    track("paywall_shown", { offering: "discount" });
-  }, []);
-  useEffect(() => {
-    if (plans) track("paywall_presented", { offering: "discount", ms: Date.now() - mounted.current });
-  }, [plans]);
+  usePaywallShown("discount", plans);
 
   const chosen: Plan | null =
     plans?.find((p) => p.id === defaultPlan(plans)) ?? null;
@@ -119,31 +110,19 @@ export default function OnboardingOffer() {
     finish(exit);
   }
 
-  async function onBuy(plan: Plan | null = chosen) {
-    if (busy || !plan) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      // Labelled "discount" whichever plan it is: the sale came from this
-      // screen, and `plan` says which product it was.
-      const outcome = await buy(plan, "discount");
-      if (outcome === "purchased") {
-        // The receipt, felt: the same success the log gives a saved service,
-        // for the one tap in the app that cost money.
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        // A sale at a flat price. It was "trial" while the offering carried an
-        // introductory week; nothing on it trials now, and the exit reason
-        // says what was bought rather than what this screen used to sell.
-        paid("paid");
-        return;
-      }
-      if (outcome === "unavailable") setMsg(t("settings.store.error"));
-      // Backed out of Apple's sheet: wanted the deal, balked at the charge.
-      // The user stays on the offer either way.
-      if (outcome === "dismissed" && shouldAskObjection()) ask("sheet_cancelled");
-    } finally {
-      setBusy(false);
-    }
+  const { busy, msg, purchase, restore } = usePurchase({
+    // Labelled "discount" whichever plan it is: the sale came from this
+    // screen, and `plan` says which product it was.
+    offering: "discount",
+    restoreSource: "onboarding_offer",
+    onOwned: paid,
+  });
+
+  async function onBuy() {
+    const outcome = await purchase(chosen);
+    // Backed out of Apple's sheet: wanted the deal, balked at the charge.
+    // The user stays on the offer either way.
+    if (outcome === "dismissed" && shouldAskObjection()) ask("sheet_cancelled");
   }
 
   function onDecline() {
@@ -174,26 +153,6 @@ export default function OnboardingOffer() {
     router.back();
   }
 
-  async function onRestore() {
-    if (busy) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      const found = await restore();
-      track("restore_attempted", { source: "onboarding_offer", found });
-      if (found) {
-        paid("restored");
-        return;
-      }
-      setMsg(t("settings.restore.none"));
-    } catch {
-      track("restore_attempted", { source: "onboarding_offer", found: null });
-      setMsg(t("settings.store.error"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
   // Without a gap to show, the paywall's sentence under the plain title.
   const subtitle = hasDeal ? undefined : t("offer.paywall.subtitle");
 
@@ -212,21 +171,13 @@ export default function OnboardingOffer() {
       hideBack={relaunched}
       footer={
         <>
-          {msg !== null && (
-            <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>{msg}</Text>
-          )}
-          {plans === null ? (
-            <Pressable onPress={retry} disabled={loading} style={{ alignItems: "center", padding: tokens.space.md }}>
-              <Text style={{ ...tokens.text.caption, color: tokens.color.textMuted }}>
-                {loading ? t("paywall.loading") : t("paywall.retry")}
-              </Text>
-            </Pressable>
-          ) : null}
+          <PaywallMessage msg={msg} />
+          {plans === null ? <PlansPending loading={loading} retry={retry} /> : null}
           <BuyFooter
             plan={chosen}
             busy={busy}
             onBuy={() => void onBuy()}
-            onRestore={onRestore}
+            onRestore={restore}
             // Arm A spends one accent, and the claim is the page's primary
             // action: the black pill.
             variant={hasDeal && !isRedesign() ? "accent" : "primary"}

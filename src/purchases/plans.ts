@@ -7,6 +7,9 @@ import Purchases, {
 } from "react-native-purchases";
 import { track } from "../analytics";
 import { notePurchase } from "../review";
+import { offeringLabel, type OfferingId } from "./offerings";
+
+export type { OfferingId, OfferingLabel } from "./offerings";
 import { DISCOUNT_OFFERING, ENTITLEMENT, isPro, withStallWatch } from "./index";
 import { getLanguage } from "../i18n";
 
@@ -53,7 +56,6 @@ export type Plan = {
   compareAt?: { priceString: string; price: number; pct: number };
 };
 
-export type OfferingId = "default" | "discount";
 
 const WEEKS_PER_YEAR = 52;
 const WEEKS_PER_MONTH = WEEKS_PER_YEAR / 12;
@@ -154,11 +156,6 @@ export function shapePlans(
   return plans;
 }
 
-/** The event-property name for an offering, kept as the sheet reported it so
- *  the funnel keeps comparing to itself: "current" for the default. */
-function offeringLabel(offering: OfferingId): string {
-  return offering === "default" ? "current" : DISCOUNT_OFFERING;
-}
 
 /**
  * One fetch per process, shared by every paywall. `_layout` calls

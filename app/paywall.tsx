@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { View, Text, Pressable } from "react-native";
-import * as Haptics from "expo-haptics";
+import { View, Text } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
-import { restore } from "../src/purchases";
-import { buy, usePlans, type OfferingId, type Plan, type PurchaseResult } from "../src/purchases/plans";
+import { usePlans, type Plan, type PurchaseResult } from "../src/purchases/plans";
+import { offeringLabel, type OfferingId } from "../src/purchases/offerings";
+import { trackPaywallDeclined, usePaywallShown, usePurchase } from "../src/paywall/usePaywall";
+import { PaywallMessage, PlansPending } from "../src/paywall/PlansPending";
 import { PlanPicker, defaultPlan } from "../src/paywall/PlanPicker";
 import { BuyFooter } from "../src/paywall/BuyFooter";
 import { ReviewCard } from "../src/paywall/ReviewCard";
 import { IncludedStrip } from "../src/paywall/IncludedStrip";
 import { CloseButton } from "../src/paywall/CloseButton";
 import { settlePaywall } from "../src/paywall/present";
-import { track } from "../src/analytics";
 import { isRedesign } from "../src/design/theme";
 import { ConvoStage } from "../src/onboarding/Convo";
 
@@ -37,21 +37,11 @@ export default function PaywallRoute() {
   const router = useRouter();
   const params = useLocalSearchParams<{ offering?: string; source?: string }>();
   const offering: OfferingId = params.offering === "discount" ? "discount" : "default";
-  const label = offering === "default" ? "current" : "discount";
 
   const { plans, loading, retry } = usePlans(offering);
   const [selected, setSelected] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
   const answered = useRef(false);
-  const mounted = useRef(Date.now());
-
-  useEffect(() => {
-    track("paywall_shown", { offering: label });
-  }, [label]);
-  useEffect(() => {
-    if (plans) track("paywall_presented", { offering: label, ms: Date.now() - mounted.current });
-  }, [plans, label]);
+  usePaywallShown(offering, plans);
 
   function settle(result: PurchaseResult) {
     if (answered.current) return;
@@ -71,48 +61,15 @@ export default function PaywallRoute() {
     if (router.canGoBack()) router.back();
   }
 
+  const { busy, msg, purchase, restore } = usePurchase({
+    offering,
+    restoreSource: `paywall_${params.source ?? "unknown"}`,
+    onOwned: () => leave("purchased"),
+  });
+
   function onClose() {
-    track("paywall_closed", { offering: label, outcome: "dismissed", result: "DECLINED" });
+    trackPaywallDeclined(offering);
     leave("dismissed");
-  }
-
-  async function onBuy() {
-    if (busy || !chosen) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      const outcome = await buy(chosen, offering);
-      if (outcome === "purchased") {
-        // The receipt, felt: the same success the log gives a saved service,
-        // for the one tap in the app that cost money.
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        leave("purchased");
-        return;
-      }
-      if (outcome === "unavailable") setMsg(t("settings.store.error"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function onRestore() {
-    if (busy) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      const found = await restore();
-      track("restore_attempted", { source: `paywall_${params.source ?? "unknown"}`, found });
-      if (found) {
-        leave("purchased");
-        return;
-      }
-      setMsg(t("settings.restore.none"));
-    } catch {
-      track("restore_attempted", { source: `paywall_${params.source ?? "unknown"}`, found: null });
-      setMsg(t("settings.store.error"));
-    } finally {
-      setBusy(false);
-    }
   }
 
   // The plans ride in the footer with the button, under the glass, so the
@@ -127,19 +84,13 @@ export default function PaywallRoute() {
               plans={plans}
               selected={chosen?.id ?? defaultPlan(plans)}
               onSelect={setSelected}
-              offering={label}
+              offering={offeringLabel(offering)}
             />
           ) : (
-            <Pressable onPress={retry} disabled={loading} style={{ alignItems: "center", padding: tokens.space.md }}>
-              <Text style={{ ...tokens.text.caption, color: tokens.color.textMuted }}>
-                {loading ? t("paywall.loading") : t("paywall.retry")}
-              </Text>
-            </Pressable>
+            <PlansPending loading={loading} retry={retry} />
           )}
-          {msg !== null && (
-            <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>{msg}</Text>
-          )}
-          <BuyFooter plan={chosen} busy={busy} onBuy={onBuy} onRestore={onRestore} />
+          <PaywallMessage msg={msg} />
+          <BuyFooter plan={chosen} busy={busy} onBuy={() => void purchase(chosen)} onRestore={restore} />
         </>
       }
     >

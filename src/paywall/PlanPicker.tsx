@@ -6,6 +6,7 @@ import { isRedesign } from "../design/theme";
 import { t } from "../i18n";
 import { track } from "../analytics";
 import type { Plan } from "../purchases/plans";
+import type { OfferingLabel } from "../purchases/offerings";
 
 /**
  * The price list.
@@ -169,7 +170,7 @@ export function PlanPicker({
   onSelect: (id: string) => void;
   layout?: "cards" | "rows";
   /** For the event, in the sheet's vocabulary: "current" or "discount". */
-  offering: "current" | "discount";
+  offering: OfferingLabel;
 }) {
   const bestId = plans.some((p) => p.savePct !== undefined) ? defaultPlan(plans) : null;
 
