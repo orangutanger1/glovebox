@@ -1,6 +1,7 @@
 import { formatDate, formatDueIn, t } from "../i18n";
 import type { Interval } from "../schedule";
 import type { DueState } from "../schedule/due";
+import { intervalText } from "../schedule/names";
 import type { DistanceUnit } from "../units";
 import { formatDistance } from "../units/format";
 
@@ -72,19 +73,7 @@ export function explainStatus(state: DueState | undefined): ExplainStatus {
 
 /** "Every 6 months · 5,000 mi", or null when the owner tracks no interval. */
 export function intervalLine(interval: Interval | undefined, unit: DistanceUnit): string | null {
-  if (!interval) return null;
-  const { months, distance } = interval;
-  let every: string | null = null;
-  if (months !== undefined && distance !== undefined) {
-    every = t("intervals.monthsAndDistance", {
-      count: months,
-      distance: formatDistance(distance, unit),
-    });
-  } else if (months !== undefined) {
-    every = t("intervals.months", { count: months });
-  } else if (distance !== undefined) {
-    every = formatDistance(distance, unit);
-  }
+  const every = interval && intervalText(interval, unit);
   return every ? t("explain.every", { interval: every }) : null;
 }
 

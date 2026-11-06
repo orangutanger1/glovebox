@@ -1,5 +1,7 @@
 import { t } from "../i18n";
-import { SERVICE_TYPES } from "./index";
+import { formatDistance } from "../units/format";
+import type { DistanceUnit } from "../units";
+import { SERVICE_TYPES, type Interval } from "./index";
 
 /**
  * The reader's words for a service, from the app's stable identifier.
@@ -24,4 +26,19 @@ export function serviceName(type: string): string {
  *  what a picker or a chip row renders. */
 export function serviceOptions(): { type: string; label: string }[] {
   return SERVICE_TYPES.map((type) => ({ type, label: serviceName(type) }));
+}
+
+/**
+ * "6 months or 5,000 mi", "6 months", "5,000 mi", or null for an interval with
+ * neither. One message per shape rather than a joined list: the word order and
+ * separator belong to the translator.
+ */
+export function intervalText(interval: Interval, unit?: DistanceUnit): string | null {
+  const { months, distance } = interval;
+  if (months !== undefined && distance !== undefined) {
+    return t("intervals.monthsAndDistance", { count: months, distance: formatDistance(distance, unit) });
+  }
+  if (months !== undefined) return t("intervals.months", { count: months });
+  if (distance !== undefined) return formatDistance(distance, unit);
+  return null;
 }

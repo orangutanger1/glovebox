@@ -8,26 +8,14 @@ import { Button } from "../src/design/Button";
 import { ListRow } from "../src/design/ListRow";
 import { tokens } from "../src/design/tokens";
 import type { Interval } from "../src/schedule";
-import { serviceName, serviceOptions } from "../src/schedule/names";
+import { intervalText, serviceName, serviceOptions } from "../src/schedule/names";
 import { getIntervals, listIntervalOverrides, saveInterval, getDefaultIntervals } from "../src/db/intervals";
 import { parseNumber } from "../src/format";
 import { t } from "../src/i18n";
-import { formatDistance, distanceUnitLabel } from "../src/units/format";
+import { distanceUnitLabel } from "../src/units/format";
 
-/**
- * One message per shape of schedule rather than a joined list: "every 6 months
- * or 5,000 miles" is one sentence whose word order and separator belong to the
- * translator, and a distance is never a number the screen prints itself.
- */
 function describe(interval: Interval | undefined): string {
-  if (!interval) return t("intervals.untracked");
-  const { months, distance } = interval;
-  if (months !== undefined && distance !== undefined) {
-    return t("intervals.monthsAndDistance", { count: months, distance: formatDistance(distance) });
-  }
-  if (months !== undefined) return t("intervals.months", { count: months });
-  if (distance !== undefined) return formatDistance(distance);
-  return t("intervals.untracked");
+  return (interval && intervalText(interval)) || t("intervals.untracked");
 }
 
 export default function Intervals() {
