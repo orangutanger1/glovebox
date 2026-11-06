@@ -6,28 +6,13 @@ import { Button } from "../src/design/Button";
 import { ChipRow } from "../src/design/ChipRow";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
-import { addRecord } from "../src/db/records";
 import { useOnboardingFindings } from "../src/onboarding/usePlan";
-import { distancePerYearFor, odometerDaysAgo } from "../src/onboarding/plan";
-import {
-  CATCHUP_DAYS_AGO,
-  CATCHUP_WHEN,
-  catchupServices,
-  type CatchupWhen,
-} from "../src/onboarding/catchup";
+import { CATCHUP_WHEN, catchupServices, type CatchupWhen } from "../src/onboarding/catchup";
+import { WHEN_ANSWERS, fileRecordDaysAgo } from "../src/onboarding/when";
 import { serviceName } from "../src/schedule/names";
-import { getDistanceUnit } from "../src/units";
 import { track } from "../src/analytics";
 import { openVehicleOverGarage } from "../src/routes";
 import { t } from "../src/i18n";
-
-const WHEN_KEYS: Record<CatchupWhen, string> = {
-  "Last month": "onboardingB.service.ago.lastMonth",
-  "3 months ago": "onboardingB.service.ago.months3",
-  "6 months ago": "onboardingB.service.ago.months6",
-  "Over a year ago": "subscribed.catchup.overYear",
-  "Not sure": "onboardingB.service.ago.notSure",
-};
 
 /**
  * Right after the receipt: when was each of the common services last done?
@@ -54,7 +39,7 @@ export default function Catchup() {
   const [saving, setSaving] = useState(false);
 
   const whens = useMemo(
-    () => CATCHUP_WHEN.map((value) => ({ value, label: t(WHEN_KEYS[value]) })),
+    () => CATCHUP_WHEN.map((value) => ({ value, label: t(WHEN_ANSWERS[value].key) })),
     []
   );
 
@@ -67,24 +52,12 @@ export default function Catchup() {
     setSaving(true);
     let filed = 0;
     if (vehicle) {
-      const perYear = distancePerYearFor(answers, getDistanceUnit());
       for (const type of services) {
         const when = chosen[type];
-        const daysAgo = when ? CATCHUP_DAYS_AGO[when] : null;
+        const daysAgo = when ? WHEN_ANSWERS[when].daysAgo : null;
         if (daysAgo === null) continue;
-        const performed = new Date();
-        performed.setDate(performed.getDate() - daysAgo);
-        performed.setHours(12, 0, 0, 0);
         try {
-          addRecord({
-            vehicle_id: vehicle.id,
-            service_type: type,
-            performed_at: performed.toISOString(),
-            odometer:
-              vehicle.odometer === undefined
-                ? undefined
-                : odometerDaysAgo(vehicle.odometer, perYear, daysAgo),
-          });
+          fileRecordDaysAgo(vehicle, type, daysAgo, answers);
           filed += 1;
         } catch {
           // One row that would not save is not worth stopping the rest.

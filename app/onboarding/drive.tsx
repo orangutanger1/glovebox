@@ -3,8 +3,7 @@ import { Text } from "react-native";
 import { Button } from "../../src/design/Button";
 import { OptionCards } from "../../src/design/OptionCards";
 import { tokens } from "../../src/design/tokens";
-import { getAnswers, getOnboardingVehicleId, setAnswers } from "../../src/onboarding";
-import { getVehicle } from "../../src/db/vehicles";
+import { getAnswers, getOnboardingVehicle, setAnswers } from "../../src/onboarding";
 import { DISTANCE_PER_YEAR } from "../../src/onboarding/plan";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
@@ -33,10 +32,7 @@ export default function OnboardingDrive() {
     [unit]
   );
 
-  const vehicle = useMemo(() => {
-    const ownedId = getOnboardingVehicleId();
-    return ownedId ? getVehicle(ownedId) : null;
-  }, []);
+  const vehicle = useMemo(getOnboardingVehicle, []);
   const odometer = vehicle?.odometer;
 
   function onContinue() {

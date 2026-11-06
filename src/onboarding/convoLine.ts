@@ -1,7 +1,6 @@
 import type { Mood } from "../mascot/mood";
-import { getVehicle } from "../db/vehicles";
 import { t } from "../i18n";
-import { getOnboardingName, getOnboardingVehicleId } from ".";
+import { getOnboardingName, getOnboardingVehicle } from ".";
 import type { OnboardingRoute } from "./routes";
 
 /**
@@ -43,8 +42,7 @@ const MOOD: Partial<Record<OnboardingRoute, Mood>> = {
 export function convoLine(route: OnboardingRoute): Line {
   const mood = MOOD[route] ?? "happy";
   const name = getOnboardingName();
-  const vehicleId = getOnboardingVehicleId();
-  const car = vehicleId ? (getVehicle(vehicleId)?.name ?? null) : null;
+  const car = getOnboardingVehicle()?.name ?? null;
   const key = `redesign.convo.${route}`;
   const vars = { name: name ?? "", car: car ?? "" };
   // Each line exists plain, and where it reads something back, with the thing

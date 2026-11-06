@@ -1,21 +1,13 @@
-import { getDb } from "../db/client";
 import { getState, setState } from "../db/state";
+import { firstVehicleCreatedAt } from "../db/vehicles";
 import { dueRelease, RELEASES, WHATS_NEW_SEEN_KEY, type Release } from "./state";
-
-/** When this install made its first car, deleted cars included. */
-function installedAt(): string | null {
-  const row = getDb().getFirstSync<{ at: string | null }>(
-    "SELECT MIN(created_at) AS at FROM vehicles"
-  );
-  return row?.at ?? null;
-}
 
 /** The release to show on this launch, or null. Reads the database. */
 export function getDueRelease(): Release | null {
   return dueRelease({
     releases: RELEASES,
     seen: getState(WHATS_NEW_SEEN_KEY),
-    installedAt: installedAt(),
+    installedAt: firstVehicleCreatedAt(),
   });
 }
 

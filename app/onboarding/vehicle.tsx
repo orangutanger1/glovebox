@@ -8,11 +8,10 @@ import { Chip } from "../../src/design/Chip";
 import { tokens } from "../../src/design/tokens";
 import {
   createVehicle,
-  getVehicle,
   listVehicles,
   updateVehicleIdentity,
 } from "../../src/db/vehicles";
-import { getOnboardingVehicleId, setOnboardingVehicleId } from "../../src/onboarding";
+import { getOnboardingVehicle, setOnboardingVehicleId } from "../../src/onboarding";
 import { isGrandfathered } from "../../src/paywall";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
@@ -68,24 +67,14 @@ function adoptable() {
 export default function OnboardingVehicle() {
   const advance = useAdvance("vehicle");
 
-  /**
-   * The car this run of onboarding has already written, if the user is here a
-   * second time.
-   *
-   * Going back is a real move in this flow, and Continue pushes a fresh copy
-   * of the next screen rather than waking the old one, so nothing typed here
-   * survived in component state. The answer does survive in the database,
-   * which is the only copy that matters, so the fields are filled from it.
-   */
-  // The car this screen is describing: the one this run created, if it has
-  // stepped back here, otherwise the one a free-garage replay is about to
-  // re-describe (see `adoptable`). Prefilled from it either way — a replay
-  // that opened blank over an existing car rewrote its make, model and year
-  // with the drum's default and an empty field the moment Continue was tapped.
-  const saved = useMemo(() => {
-    const ownedId = getOnboardingVehicleId();
-    return (ownedId ? getVehicle(ownedId) : null) ?? adoptable();
-  }, []);
+  // The car this screen is describing: the one this run created, if the user
+  // stepped back here (Continue pushes a fresh copy of each screen, so only
+  // the database remembers what was typed), otherwise the one a free-garage
+  // replay is about to re-describe (see `adoptable`). Prefilled from it either
+  // way — a replay that opened blank over an existing car rewrote its make,
+  // model and year with the drum's default and an empty field the moment
+  // Continue was tapped.
+  const saved = useMemo(() => getOnboardingVehicle() ?? adoptable(), []);
 
   const years = useMemo(
     () => Array.from({ length: NEWEST_YEAR - OLDEST_YEAR + 1 }, (_, i) => NEWEST_YEAR - i),
@@ -159,8 +148,7 @@ export default function OnboardingVehicle() {
     // add a second one to the garage, but only the car this run of onboarding
     // created. Reaching for the first vehicle in the garage instead is how
     // "Replay onboarding" came to rename a car the user had owned for a year.
-    const ownedId = getOnboardingVehicleId();
-    const existing = ownedId ? getVehicle(ownedId) : null;
+    const existing = getOnboardingVehicle();
     if (existing) {
       updateVehicleIdentity(existing.id, identity);
       advance();
