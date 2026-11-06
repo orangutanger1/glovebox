@@ -9,14 +9,6 @@ import {
   type VolumeUnit,
 } from "./units";
 
-/**
- * A volume or an efficiency figure, formatted with its unit.
- *
- * One message per unit rather than a shared "{value} {unit}" template, for the
- * same reason src/units/format does it: the join is not universal. French puts
- * a non-breaking space before the unit and Japanese uses none, and a screen that
- * interpolated the halves itself would force English spacing on every reader.
- */
 let cached: VolumeUnit | null = null;
 
 /** The region's volume unit, read once — the region cannot change while the
@@ -44,6 +36,14 @@ function round(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+/**
+ * A volume or an efficiency figure, formatted with its unit.
+ *
+ * One message per unit rather than a shared "{value} {unit}" template, for the
+ * same reason src/units/format does it: the join is not universal. French puts
+ * a non-breaking space before the unit and Japanese uses none, and a screen that
+ * interpolated the halves itself would force English spacing on every reader.
+ */
 export function formatVolume(value: number, unit: VolumeUnit = currentFuelUnits().volume): string {
   return t(unit === "gal" ? "unit.gal" : "unit.litre", { value: round(value) });
 }
@@ -57,10 +57,4 @@ export function formatEfficiency(
   style: EfficiencyStyle = currentFuelUnits().style
 ): string {
   return t(style.startsWith("l_per_100km") ? "unit.l100km" : "unit.mpg", { value: round(value) });
-}
-
-export function efficiencyUnitLabel(
-  style: EfficiencyStyle = currentFuelUnits().style
-): string {
-  return t(style.startsWith("l_per_100km") ? "unit.l100km.label" : "unit.mpg.label");
 }

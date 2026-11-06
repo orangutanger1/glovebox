@@ -35,7 +35,7 @@ export type SpendBucket = Spend & { key: string };
 /** A cost that can be added up: present, finite, and not negative. A row whose
  *  cost never parsed is stored NULL, and SQLite hands back whatever was put in,
  *  so this is the one place that decides what counts. */
-function priced(r: CostedRecord): number | null {
+export function priced(r: { cost?: number }): number | null {
   const c = r.cost;
   if (c === undefined || c === null) return null;
   if (!Number.isFinite(c) || c < 0) return null;
