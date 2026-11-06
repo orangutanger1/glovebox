@@ -37,17 +37,26 @@ const REGIONS = new Set(["US", "PR"]);
 
 export const NHTSA_VIN_URL = "https://www.nhtsa.gov/recalls";
 
-type VehicleLike = { make?: string; model?: string; year?: number };
+export type RecallVehicle = { make?: string; model?: string; year?: number };
 
-function cacheKey(v: Required<VehicleLike>): string {
-  return `recalls:${v.make.trim().toLowerCase()}|${v.model.trim().toLowerCase()}|${v.year}`;
+type RecallQuery = Required<RecallVehicle>;
+
+/** The three fields NHTSA is asked with, or null when any is missing. */
+function recallQuery(v: RecallVehicle): RecallQuery | null {
+  if (!v.make || !v.model || !v.year) return null;
+  return { make: v.make, model: v.model, year: v.year };
+}
+
+function cacheKey(q: RecallQuery): string {
+  return `recalls:${q.make.trim().toLowerCase()}|${q.model.trim().toLowerCase()}|${q.year}`;
 }
 
 /** The cached answer for this vehicle, fresh or not, without asking anyone. */
-export function cachedRecalls(v: VehicleLike, now = Date.now()): { result: RecallResult; fresh: boolean } | null {
-  if (!v.make || !v.model || !v.year) return null;
+export function cachedRecalls(v: RecallVehicle, now = Date.now()): { result: RecallResult; fresh: boolean } | null {
+  const q = recallQuery(v);
+  if (!q) return null;
   try {
-    const raw = getState(cacheKey(v as Required<VehicleLike>));
+    const raw = getState(cacheKey(q));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { at: number; result: RecallResult };
     return { result: parsed.result, fresh: now - parsed.at < TTL_MS };
@@ -73,22 +82,23 @@ async function getJson<T>(path: string): Promise<T> {
  * otherwise NHTSA's. Throws only on a network failure with nothing cached —
  * the caller draws nothing then, and asks again next time.
  */
-export async function lookupRecalls(v: VehicleLike, region = deviceRegion()): Promise<RecallResult> {
-  if (!v.make || !v.model || !v.year) return { status: "unavailable" };
+export async function lookupRecalls(v: RecallVehicle, region = deviceRegion()): Promise<RecallResult> {
+  const q = recallQuery(v);
+  if (!q) return { status: "unavailable" };
   if (!region || !REGIONS.has(region)) return { status: "unavailable" };
 
-  const cached = cachedRecalls(v);
+  const cached = cachedRecalls(q);
   if (cached?.fresh) return cached.result;
 
-  const make = nhtsaMake(v.make);
-  const year = String(v.year);
+  const make = nhtsaMake(q.make);
+  const year = String(q.year);
   let result: RecallResult;
   try {
     const models = await getJson<{ results?: { model?: string }[] }>(
       `/products/vehicle/models?modelYear=${encodeURIComponent(year)}&make=${encodeURIComponent(make)}&issueType=r`
     );
     const model = matchModel(
-      v.model,
+      q.model,
       (models.results ?? []).map((r) => r.model ?? "").filter(Boolean)
     );
     if (!model) {
@@ -108,7 +118,7 @@ export async function lookupRecalls(v: VehicleLike, region = deviceRegion()): Pr
   }
 
   try {
-    setState(cacheKey(v as Required<VehicleLike>), JSON.stringify({ at: Date.now(), result }));
+    setState(cacheKey(q), JSON.stringify({ at: Date.now(), result }));
   } catch {
     // An uncached answer is still an answer.
   }
