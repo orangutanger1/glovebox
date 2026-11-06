@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { checkinHref } from "../../src/routes";
 import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
@@ -238,7 +239,7 @@ function VehicleDetail() {
                   </Text>
                   {vehicle ? (
                     <Pressable
-                      onPress={() => router.push(`/checkin?vehicle=${id}&source=vehicle`)}
+                      onPress={() => router.push(checkinHref(id, "vehicle"))}
                       accessibilityRole="button"
                       hitSlop={8}
                     >

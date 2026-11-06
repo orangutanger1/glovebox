@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { checkinHref } from "../routes";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
@@ -142,7 +143,7 @@ export function RedesignVehicle() {
 
   const updateOdometer = vehicle ? (
     <Pressable
-      onPress={() => router.push(`/checkin?vehicle=${id}&source=vehicle`)}
+      onPress={() => router.push(checkinHref(id, "vehicle"))}
       accessibilityRole="button"
       hitSlop={8}
       style={{ paddingTop: tokens.space.xs }}
@@ -338,7 +339,7 @@ export function RedesignVehicle() {
         disabled={!plan.gap}
         onPress={() =>
           plan.gap?.kind === "odometer"
-            ? router.push(`/checkin?vehicle=${id}&source=plan`)
+            ? router.push(checkinHref(id, "plan"))
             : plan.gap?.kind === "service"
               ? logType(plan.gap.type)
               : undefined
