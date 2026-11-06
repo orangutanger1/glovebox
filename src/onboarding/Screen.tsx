@@ -60,13 +60,10 @@ export function OnboardingScreen({
   title,
   overline,
   subtitle,
-  legend,
   footer,
   gateTimeoutMs,
   children,
   center = false,
-  tone = "housing",
-  onBack,
   hideBack = false,
   trailing,
   banner,
@@ -81,8 +78,6 @@ export function OnboardingScreen({
    *  further down the page. */
   overline?: ReactNode;
   subtitle?: string;
-  /** Overrides the quiz counter. Used by the paged symptoms screen. */
-  legend?: ReactNode;
   /** A function instead of a node gates the footer on reading: it is called
    *  with `atBottom`, which is false until the user has scrolled to the end of
    *  the content (and true from the start when there is nothing to scroll),
@@ -102,13 +97,6 @@ export function OnboardingScreen({
   /** Screens with nothing to fill the middle read better optically centred
    *  than pinned under the title. */
   center?: boolean;
-  /** `alarm` washes the housing red. Reserved for the symptoms screens, which
-   *  are the app's only sustained warning state. */
-  tone?: "housing" | "alarm";
-  /** Handles Back inside the screen instead of leaving it. The symptoms pager
-   *  is three cards on one route, and a Back that abandoned all three because
-   *  the user wanted to re-read the first is a Back the user stops pressing. */
-  onBack?: () => void;
   /** Takes the Back control off the header. For the one screen that becomes a
    *  wall: the ask behind it has already been refused, and a Back that walks
    *  the user into a refused ask is an exit that is not one. */
@@ -134,7 +122,7 @@ export function OnboardingScreen({
   const quiz = quizStep(route);
 
   // One event per screen arrival, emitted from the frame rather than from each
-  // of the eighteen screens: the funnel has to stay complete when a screen is
+  // screen: the funnel has to stay complete when a screen is
   // added, and it will not if adding one means remembering to instrument it.
   // `route` is the only identity a screen knows about itself, which is exactly
   // what the funnel needs to order its steps.
@@ -227,14 +215,6 @@ export function OnboardingScreen({
    * going back reopens the screen the user was actually looking at.
    */
   function goBack() {
-    if (onBack) {
-      // The symptoms pager, which moves between cards without leaving the
-      // route. Reported with the route it stayed on, so a page-back inside a
-      // screen is not counted as leaving it.
-      trackStepBack(route, route);
-      onBack();
-      return;
-    }
     if (!previous) return;
     trackStepBack(route, previous);
     setOnboardingStep(previous);
@@ -311,9 +291,8 @@ export function OnboardingScreen({
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
           <ConvoHeader
-            onBack={!hideBack && (previous || onBack) ? goBack : undefined}
+            onBack={!hideBack && previous ? goBack : undefined}
             progress={quiz}
-            legend={legend}
             trailing={trailing}
           />
           <ScrollView
@@ -412,11 +391,7 @@ export function OnboardingScreen({
           as depth rather than seen as a gradient. */}
       <LinearGradient
         pointerEvents="none"
-        colors={
-          tone === "alarm"
-            ? [tokens.color.redWash, "transparent"]
-            : ["rgba(255,255,255,0.035)", "transparent"]
-        }
+        colors={["rgba(255,255,255,0.035)", "transparent"]}
         style={{ position: "absolute", top: 0, left: 0, right: 0, height: 320 }}
       />
       <KeyboardAvoidingView
@@ -446,7 +421,7 @@ export function OnboardingScreen({
               minHeight: 28,
             }}
           >
-            {!hideBack && (previous || onBack) ? (
+            {!hideBack && previous ? (
               <Pressable onPress={goBack} hitSlop={12} accessibilityRole="button">
                 {({ pressed }) => (
                   <Text
@@ -460,16 +435,14 @@ export function OnboardingScreen({
                 )}
               </Pressable>
             ) : null}
-            {legend ?? (
-              quiz ? (
-                <>
-                  <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>
-                    {t("onboardingC.question", { step: quiz.step, total: quiz.total })}
-                  </Text>
-                  <StepLamps step={quiz.step} total={quiz.total} />
-                </>
-              ) : null
-            )}
+            {quiz ? (
+              <>
+                <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>
+                  {t("onboardingC.question", { step: quiz.step, total: quiz.total })}
+                </Text>
+                <StepLamps step={quiz.step} total={quiz.total} />
+              </>
+            ) : null}
             {trailing ? <View style={{ marginLeft: "auto" }}>{trailing}</View> : null}
           </View>
 

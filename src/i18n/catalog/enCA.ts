@@ -19,17 +19,12 @@ import type { Fragment } from "./types";
  *   renewal, so it is named as the renewal rather than as registering. "Plate
  *   Renewal" over "Registration Renewal" because it is what owners say ("my
  *   plates are due") and it stays chip-length.
- * - `pain.memory.body`: "a light on at 70" is a US mph cruising speed. On a
- *   km/h cluster 70 is a city arterial; 100 is the highway.
  * - `intervals.intro`: "the climate you drive in" is where a Canadian owner
  *   comes to add the seasonal tire changeover, so it names the winter directly.
  */
 export const enCA: Fragment = {
   "intervals.intro":
     "How often each service comes due. Change any of them to match your own car, the manual, the winters you drive through, or how hard you use it.",
-
-  "pain.memory.body":
-    "You said you go by memory. Memory holds up right until the question \u201cwhen exactly?\u201d is asked at the counter, at resale, or with a light on at 100.",
 
   "service.Registration": "Plate Renewal",
   "service.Inspection": "Safety Inspection",

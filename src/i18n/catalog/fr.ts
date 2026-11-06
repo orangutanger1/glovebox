@@ -323,30 +323,12 @@ export const fr: Fragment = {
   "onboardingC.back": "Retour",
   "onboardingC.question": "Question {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Un entretien, suivi dès aujourd’hui.",
-    other: "{count} entretiens, suivis dès aujourd’hui.",
-  },
-  "onboardingC.schedule.onWatch": "Suivis",
   "onboardingC.schedule.status.fresh": "Dès aujourd’hui",
   "onboardingC.schedule.line.fresh": "Suivi dès aujourd’hui",
-  "onboardingC.results.overdue": {
-    one: "Un entretien est déjà en retard.",
-    other: "{count} entretiens sont déjà en retard.",
-  },
-  "onboardingC.results.subtitle": "Votre {vehicle}, {distance} par an.",
-  "onboardingC.results.continue": "Continuer",
-  "onboardingC.results.onFile": "Au carnet",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "À faire",
   "onboardingC.results.status.soon": "Bientôt",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Aucun suivi",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Aujourd’hui",
-  "onboardingC.outlook.projected": "Dans un an",
   "onboardingC.cost.title": "{percent}% des voitures en circulation ont un entretien en retard.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Permutation des pneus en retard",
@@ -365,13 +347,6 @@ export const fr: Fragment = {
   "onboardingC.compare.source": "Compté à partir de vos réponses. Aucune moyenne, aucune estimation.",
   "onboardingC.compare.continue": "Continuer",
 
-  "onboardingC.symptoms.next": "Continuer",
-  "onboardingC.symptoms.last": "Alors je fais quoi",
-
-  "onboardingC.help.title": "Les trois, c'est le même problème.",
-  "onboardingC.help.subtitle": "Rien n'est écrit sous une forme capable de vous prévenir.",
-  "onboardingC.help.continue": "Continuer",
-
   "onboardingC.reviews.title": "Cette app existe à cause de ça.",
   "onboardingC.reviews.subtitle": {
     one: "{count} des {total} avis App Store sur les apps qui font déjà ça est noté une à trois étoiles.",
@@ -382,71 +357,6 @@ export const fr: Fragment = {
   "onboardingC.reviews.mentioning": "Avis qui mentionnent",
 
   // pain
-  "pain.overdue.legend": "En retard",
-  "pain.overdue.headline": {
-    one: "Un entretien est déjà en retard",
-    other: "{count} entretiens sont déjà en retard",
-  },
-  "pain.overdue.body": "Sur votre {vehicle}, aujourd'hui. Le voyant s'allume après les dégâts, pas avant.",
-  "pain.overdue.fix": "Décompté par date et par distance, signalé avant de passer dans le rouge.",
-
-  "pain.blind.legend": "Aucune trace",
-  "pain.blind.headline": {
-    one: "{count} entretien sur {total} n'a rien au carnet",
-    other: "{count} entretiens sur {total} n'ont rien au carnet",
-  },
-  "pain.blind.body": "Tant que rien ne dit le contraire, chacune d'elles est comptée comme due.",
-  "pain.blind.fix": "Enregistrez-en une et tout son calendrier démarre. Trente secondes, une fois.",
-
-  "pain.memory.legend": "De mémoire",
-  "pain.memory.headline": "La seule copie est dans votre tête",
-  "pain.memory.body": "La mémoire tient jusqu'à ce qu'on vous demande « c'était quand exactement ? » au comptoir.",
-  "pain.memory.fix": "Écrit sur ce téléphone et gardé là. Aucun compte derrière lequel le perdre.",
-
-  "pain.nothing.legend": "Non suivi",
-  "pain.nothing.headline": "Rien n'est écrit sur cette voiture",
-  "pain.nothing.body": "La voiture tient le seul relevé, et sa façon de vous le dire, c'est la panne.",
-  "pain.nothing.fix": "Un geste enregistre un entretien. L'historique existe alors ailleurs que dans la voiture.",
-
-  "pain.receipts.legend": "Dans la boîte à gants",
-  "pain.receipts.headline": "Une boîte à gants n'est pas un index",
-  "pain.receipts.body": "Les factures prouvent ce qui a été fait. Elles ne disent jamais ce qui vient ensuite.",
-  "pain.receipts.fix": "Les mêmes factures en lignes datées, à trier, chercher et exporter.",
-
-  "pain.spreadsheet.legend": "Dans un tableur",
-  "pain.spreadsheet.headline": "Un tableur ne peut pas vous tapoter l'épaule",
-  "pain.spreadsheet.body": "Il garde très bien l'historique. Il ne s'ouvre simplement jamais tout seul pour vous prévenir.",
-  "pain.spreadsheet.fix": "Les mêmes lignes, plus une notification le jour où un entretien tombe.",
-
-  "pain.dealer.legend": "Au garage",
-  "pain.dealer.headline": "Le carnet du garage appartient au garage",
-  "pain.dealer.body": "Complet jusqu'à ce que vous changiez de garage, déménagiez ou vendiez, et visible pour eux, pas pour vous.",
-  "pain.dealer.fix": "Votre propre copie, sur votre propre téléphone, exportable quand vous voulez.",
-
-  "pain.bills.legend": "La facture",
-  "pain.bills.headline": "Un entretien reporté n'est pas de l'argent économisé",
-  "pain.bills.body": "C'est le même argent plus tard, avec une dépanneuse devant.",
-  "pain.bills.fix": "Chaque intervalle décompté, pour que le petit travail reste un petit travail.",
-
-  "pain.missed.legend": "L'oubli",
-  "pain.missed.headline": "Rien ne vous prévient avant qu'il soit tard",
-  "pain.missed.body": "Personne ne saute un entretien exprès. On le saute un mardi ordinaire.",
-  "pain.missed.fix": "Une notification par entretien, le jour où il tombe. Rien d'autre.",
-
-  "pain.records.legend": "La preuve",
-  "pain.records.headline": "Un entretien non prouvé est un entretien non fait",
-  "pain.records.body": "Une garantie, une revente, un litige avec un garage : chacun réclame le relevé.",
-  "pain.records.fix": "Un carnet daté, et un tableur dès que vous en avez besoin.",
-
-  "pain.resale.legend": "Revente",
-  "pain.resale.headline": "Un historique complet vaut mieux qu'un historique propre",
-  "pain.resale.body": "L'acheteur décote ce que vous ne pouvez pas montrer. Le concessionnaire aussi.",
-  "pain.resale.fix": "Exportez tout l'historique et remettez-le.",
-
-  "pain.upsell.legend": "Le comptoir",
-  "pain.upsell.headline": "Ils connaissent votre historique. Vous, non.",
-  "pain.upsell.body": "Pas une question à deviner pendant qu'on vous fait un devis.",
-  "pain.upsell.fix": "La date et le kilométrage, sortis au comptoir en deux gestes.",
 
   "pain.vehicleFallback": "voiture",
 
@@ -483,7 +393,6 @@ export const fr: Fragment = {
   "settings.export.error": "Impossible d'ouvrir la feuille de partage. Votre carnet est inchangé.",
 
   "settings.intervals": "Intervalles d'entretien",
-
 
   // `{unit}`, `{from}` and `{to}` arrive as the literal abbreviations "mi"/"km",
   // so they are left alone; the 50 000 reading keeps its from-unit figure and

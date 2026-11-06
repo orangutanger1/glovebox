@@ -18,7 +18,7 @@ import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
 import { trackQuizAnswer, trackVehicleEntry } from "../../src/analytics";
 import { vehicleDisplayName } from "../../src/format";
-import { suggestMakes } from "../../src/vehicle/makes";
+import { suggestMakes } from "../../src/vehicles/makes";
 import { t } from "../../src/i18n";
 
 /**

@@ -1,10 +1,10 @@
 import type { Fragment } from "../types";
 
 /**
- * The back half of onboarding: the findings pager, the answer to it, the
- * reviews evidence, the computed results, and the frame all four are drawn in.
+ * The back half of onboarding: the outside figures, the reviews evidence, the
+ * plan rows the paywall previews, and the frame they are drawn in.
  *
- * The status badge on a results row is keyed rather than printed: `due` is a
+ * The status badge on a plan row is keyed rather than printed: `due` is a
  * plan state the code branches on, and a translated word cannot also be an
  * identifier. The two counts on the reviews subtitle are one sentence and one
  * key — the count that moves the verb is `count`, the total rides along as a
@@ -15,35 +15,14 @@ export const onboardingC: Fragment = {
   "onboardingC.back": "Back",
   "onboardingC.question": "Question {step} / {total}",
 
-  // The payoff page. On a fresh install the app has one record or none, and
-  // the honest headline is what it now watches, not what it has not been
-  // told. A row it starts from today says so instead of "No record".
-  "onboardingC.schedule.title": {
-    one: "One service, on watch from today.",
-    other: "{count} services, on watch from today.",
-  },
-  "onboardingC.schedule.onWatch": "On watch",
+  // A row with no history. On a fresh install that is every row, so it says
+  // the app watches it from today instead of "No record".
   "onboardingC.schedule.status.fresh": "From today",
   "onboardingC.schedule.line.fresh": "Watched from today",
 
-  "onboardingC.results.overdue": {
-    one: "One service is already overdue.",
-    other: "{count} services are already overdue.",
-  },
-  "onboardingC.results.subtitle": "Your {vehicle}, {distance} a year.",
-  "onboardingC.results.continue": "Continue",
-  "onboardingC.results.onFile": "On file",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Due",
   "onboardingC.results.status.soon": "Soon",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "No record",
-
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Today",
-  "onboardingC.outlook.projected": "In a year",
-
 
   // The only figure in the flow that is not the user's own. CARFAX's, counted
   // from service records, attributed on the glass. See src/onboarding/cost.ts.
@@ -70,13 +49,6 @@ export const onboardingC: Fragment = {
   "onboardingC.compare.ofTotal": "{count} of {total}",
   "onboardingC.compare.source": "Counted from your own answers. No averages, no estimates.",
   "onboardingC.compare.continue": "Continue",
-
-  "onboardingC.symptoms.next": "Continue",
-  "onboardingC.symptoms.last": "So what do I do",
-
-  "onboardingC.help.title": "All three are the same problem.",
-  "onboardingC.help.subtitle": "Nothing is written down where it can warn you.",
-  "onboardingC.help.continue": "Continue",
 
   "onboardingC.reviews.title": "This app exists because of these.",
   "onboardingC.reviews.subtitle": {

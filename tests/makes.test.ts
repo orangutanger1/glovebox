@@ -1,4 +1,4 @@
-import { MAKES, suggestMakes } from "../src/vehicle/makes";
+import { MAKES, suggestMakes } from "../src/vehicles/makes";
 
 /**
  * The make field stays free text; these are the two-tap path through it, so

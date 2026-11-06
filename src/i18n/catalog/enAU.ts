@@ -35,20 +35,10 @@ export const enAU: Fragment = {
 
   // A workshop, or your mechanic — never a "shop".
   "onboardingB.tracking.dealer": "My mechanic keeps it",
-  "pain.dealer.legend": "At the workshop",
-  "pain.dealer.headline": "The workshop\u2019s records are the workshop\u2019s",
-  "pain.dealer.body":
-    "Complete right up until you change workshops, move, or sell the car, and visible to the person writing your quote rather than to you.",
-  "pain.records.body":
-    "A warranty claim, a resale, an argument with a workshop: every one of them asks for the record, not for your recollection of it.",
 
   // 70 mph is an American motorway. 110 km/h is the open-road limit here.
-  "pain.memory.body":
-    "You said you go by memory. Memory holds up right until the question \u201cwhen exactly?\u201d is asked at the counter, at resale, or with a light on at 110.",
 
   // "In trade" is American dealer-speak; here a car is taken as a trade-in.
-  "pain.resale.body":
-    "The buyer discounts what you cannot show them, and so does the dealer taking it as a trade-in.",
 
   "service.Tire Rotation": "Tyre Rotation",
   "service.Registration": "Rego",

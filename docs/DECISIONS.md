@@ -163,7 +163,7 @@ All experiments are coin flips on the device at fresh install (`src/experiments/
 | `onboarding_symptoms` | control 10/394 (2.5%), **no_symptoms 16/394 (4.1%)** | 0.32 | 7/323 vs 9/315 (p 0.62) |
 | `onboarding_payoff` | condensed 10/369 (2.7%), **none 14/396 (3.5%)** | 0.54 | 7/312 vs 9/326 (p 0.80) |
 
-- **Decided:** ship both shorter arms to everyone. The flow no longer shows `symptoms`, `help` or `schedule`; the loader goes straight to `compare` (`HIDDEN` in `src/onboarding/flow.ts`). The screens are kept but not used.
+- **Decided:** ship both shorter arms to everyone. The flow no longer shows `symptoms`, `help` or `schedule`; the loader goes straight to `compare`. The screens were kept unused until 2026-11-05, then deleted with their copy (user's call); a persisted step on one still resumes on the next screen (`RETIRED` in `src/onboarding/flow.ts`). Bringing one back means rebuilding it from the commit history.
 - **Why we stopped early:** each arm had ~390 people, about 5× the 80 that were planned. Proving a 2.5% vs 4% gap would take ~1,700 per arm, which is months at ~40 installs a day. Two more days could not decide it. Neither result is significant; the shorter arm led both the whole way, and fewer screens wins a tie.
 - **What we learned:** at this volume, paid-per-install can only detect very large effects. Judge future tests on an earlier step with more events (buy taps, or taps → paid), as `paywall_preview` was.
 - *Reopen if:* the pain beat or the plan page comes back in a different form. Don't restore the old screens as they were.

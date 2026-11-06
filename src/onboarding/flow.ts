@@ -7,9 +7,9 @@
  * having never once told the user what the money was for.
  *
  * The shape here is the conversion structure the product was modelled on:
- * quiz, then a computed result, then the gap the app closes, then the answer
- * to it, then evidence, then the plan, then the offer. Every screen after the
- * quiz is built from the user's own answers, so none of it is a feature tour.
+ * quiz, then a computed result, then the gap the app closes, then evidence,
+ * then the offer. Every screen after the quiz is built from the user's own
+ * answers, so none of it is a feature tour.
  *
  * The tail is a ladder, and the order of it is the whole conversion argument.
  * "paywall" asks for money and offers no way past itself except the sheet.
@@ -23,7 +23,7 @@
  *
  * One ordered array is the whole navigation model: Back is the entry before
  * you, Continue is the entry after you, and no screen hard-codes the name of
- * its neighbour. Inserting or removing a screen is a one-line edit here.
+ * its neighbour. Inserting or removing a screen is a one-line edit to FLOW.
  */
 export {
   FLOW,
@@ -34,25 +34,8 @@ export {
 } from "./routes";
 import { FLOW, QUIZ, isOnboardingRoute, type OnboardingRoute } from "./routes";
 
-/**
- * Screens in FLOW that no install is shown. Both onboarding experiments ended
- * on 2026-10-01 and their shorter arms shipped to everyone:
- * `onboarding_symptoms` → no_symptoms (16/394 paid vs 10/394) hides the pain
- * beat, "symptoms" and "help"; `onboarding_payoff` → none (14/396 vs 10/369)
- * hides the "schedule" page, so the loader goes straight to "compare". Neither
- * gap was significant; the shorter flow won the tie. The screens stay in FLOW
- * and on disk, unreached, so a later test can bring one back with a line here.
- * See docs/DECISIONS.md.
- */
-export const HIDDEN: readonly OnboardingRoute[] = ["schedule", "symptoms", "help"];
-
-export function nextRoute(
-  route: OnboardingRoute,
-  hidden: readonly OnboardingRoute[] = HIDDEN
-): OnboardingRoute | null {
-  let i = FLOW.indexOf(route) + 1;
-  while (i < FLOW.length && hidden.includes(FLOW[i])) i += 1;
-  return FLOW[i] ?? null;
+export function nextRoute(route: OnboardingRoute): OnboardingRoute | null {
+  return FLOW[FLOW.indexOf(route) + 1] ?? null;
 }
 
 /**
@@ -63,12 +46,9 @@ export function nextRoute(
  */
 const TRANSIENT: readonly OnboardingRoute[] = ["analyzing"];
 
-export function previousRoute(
-  route: OnboardingRoute,
-  hidden: readonly OnboardingRoute[] = HIDDEN
-): OnboardingRoute | null {
+export function previousRoute(route: OnboardingRoute): OnboardingRoute | null {
   let i = FLOW.indexOf(route) - 1;
-  while (i >= 0 && (TRANSIENT.includes(FLOW[i]) || hidden.includes(FLOW[i]))) i -= 1;
+  while (i >= 0 && TRANSIENT.includes(FLOW[i])) i -= 1;
   return i >= 0 ? FLOW[i] : null;
 }
 
@@ -103,20 +83,21 @@ const RETIRED: Record<string, OnboardingRoute> = {
   // resumes on the paywall, which now carries the plan it used to lead to; the
   // rows it was showing are two screens behind and were read on the way.
   features: "paywall",
-  // The two payoff screens, folded into one. An install parked on either
-  // resumes on the page that replaced them.
-  results: "schedule",
-  outlook: "schedule",
+  // The payoff page ("schedule", which had replaced "results" and "outlook")
+  // and the pain beat ("symptoms", then its answer "help"). Hidden when the
+  // onboarding_payoff and onboarding_symptoms experiments ended on 2026-10-01
+  // with their shorter arms shipped (docs/DECISIONS.md), then deleted. An
+  // install parked on one resumes where it did while they were hidden: on the
+  // next screen still in the flow.
+  schedule: "compare",
+  results: "compare",
+  outlook: "compare",
+  symptoms: "compare",
+  help: "reviews",
 };
 
-/** Where a relaunch resumes. Anything unrecognised restarts the flow; a step
- *  this install's variant does not show resumes on the next screen it does. */
-export function resumeRoute(
-  step: string | null,
-  hidden: readonly OnboardingRoute[] = HIDDEN
-): OnboardingRoute {
+/** Where a relaunch resumes. Anything unrecognised restarts the flow. */
+export function resumeRoute(step: string | null): OnboardingRoute {
   if (!step) return "welcome";
-  const route = isOnboardingRoute(step) ? step : RETIRED[step];
-  if (!route) return "welcome";
-  return hidden.includes(route) ? (nextRoute(route, hidden) ?? "welcome") : route;
+  return (isOnboardingRoute(step) ? step : RETIRED[step]) ?? "welcome";
 }

@@ -290,26 +290,12 @@ export const ja: Fragment = {
   "onboardingC.back": "戻る",
   "onboardingC.question": "質問 {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    other: "{count}件の整備を今日から見守ります。",
-  },
-  "onboardingC.schedule.onWatch": "見守り中",
   "onboardingC.schedule.status.fresh": "今日から",
   "onboardingC.schedule.line.fresh": "今日から見守ります",
-  "onboardingC.results.overdue": { other: "{count}件の整備がすでに期限切れです。" },
-  "onboardingC.results.subtitle": "{vehicle}、年間{distance}。",
-  "onboardingC.results.continue": "続ける",
-  "onboardingC.results.onFile": "記録あり",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "期限",
   "onboardingC.results.status.soon": "まもなく",
   "onboardingC.results.status.ok": "問題なし",
-  "onboardingC.results.status.noRecord": "記録なし",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "現在",
-  "onboardingC.outlook.projected": "1年後",
   "onboardingC.cost.title": "走っている車の{percent}%が、整備の時期を過ぎています。",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "タイヤローテーション遅れ",
@@ -328,13 +314,6 @@ export const ja: Fragment = {
   "onboardingC.compare.source": "あなたの回答から数えた数字です。平均値も推計もありません。",
   "onboardingC.compare.continue": "続ける",
 
-  "onboardingC.symptoms.next": "続ける",
-  "onboardingC.symptoms.last": "では、どうすればいいか",
-
-  "onboardingC.help.title": "3つとも同じ問題です。",
-  "onboardingC.help.subtitle": "警告できる形で、どこにも記録されていません。",
-  "onboardingC.help.continue": "続ける",
-
   "onboardingC.reviews.title": "このアプリは、これらがあって生まれました。",
   "onboardingC.reviews.subtitle": {
     other:
@@ -344,65 +323,6 @@ export const ja: Fragment = {
   "onboardingC.reviews.mentioning": "言及しているレビュー",
 
   // pain
-  "pain.overdue.legend": "期限超過",
-  "pain.overdue.headline": { other: "{count}件の整備がすでに期限切れです" },
-  "pain.overdue.body": "{vehicle}で、今日の時点です。警告灯は傷んだ後に点くもので、その前には点きません。",
-  "pain.overdue.fix": "日付と距離の両方で数え、マイナスになる前に知らせます。",
-
-  "pain.blind.legend": "記録なし",
-  "pain.blind.headline": { other: "{total}件中{count}件の整備に記録がありません" },
-  "pain.blind.body": "記録が出てこないかぎり、そのすべてが「期限切れ」の扱いになります。",
-  "pain.blind.fix": "ひとつ記録すれば、その予定がまるごと動き出します。三十秒、一度だけ。",
-
-  "pain.memory.legend": "記憶頼り",
-  "pain.memory.headline": "控えは頭の中にしかありません",
-  "pain.memory.body": "記憶は、窓口で「正確にいつ？」と聞かれるまでは持ちます。",
-  "pain.memory.fix": "この端末に書き込まれ、そこに残ります。失う先のアカウントはありません。",
-
-  "pain.nothing.legend": "未管理",
-  "pain.nothing.headline": "この車について何も書き留められていません",
-  "pain.nothing.body": "唯一の記録を持っているのは車で、その伝え方は故障することです。",
-  "pain.nothing.fix": "一度のタップで整備を記録。以後、履歴は車の外にも存在します。",
-
-  "pain.receipts.legend": "グローブボックスの中",
-  "pain.receipts.headline": "グローブボックスは索引になりません",
-  "pain.receipts.body": "領収書は済んだことを証明します。次に何が来るかは決して教えません。",
-  "pain.receipts.fix": "同じ領収書を日付つきの行に。並べ替え、検索、書き出しができます。",
-
-  "pain.spreadsheet.legend": "表計算ソフトの中",
-  "pain.spreadsheet.headline": "表計算ソフトは肩を叩いてくれません",
-  "pain.spreadsheet.body": "履歴の保管は問題ありません。ただ、警告のために自分から開くことはありません。",
-  "pain.spreadsheet.fix": "同じ行に加えて、整備が来る日に通知をひとつ。",
-
-  "pain.dealer.legend": "整備工場任せ",
-  "pain.dealer.headline": "工場の記録は工場のものです",
-  "pain.dealer.body": "工場を変える、引っ越す、車を売る、そのときまでは完全です。しかも見えているのは相手であって、あなたではありません。",
-  "pain.dealer.fix": "自分の控えを、自分の端末に。いつでも書き出せます。",
-
-  "pain.bills.legend": "請求書",
-  "pain.bills.headline": "整備の先送りは節約ではありません",
-  "pain.bills.body": "同じ金額が後から来ます。しかもレッカーつきで。",
-  "pain.bills.fix": "すべての間隔を数え続けるので、安い作業が安いままで済みます。",
-
-  "pain.missed.legend": "見落とし",
-  "pain.missed.headline": "遅れるまで何も教えてくれません",
-  "pain.missed.body": "整備をわざと飛ばす人はいません。飛ぶのはいつも、なんでもない火曜日です。",
-  "pain.missed.fix": "整備ごとに通知はひとつ、期限の当日に。ほかには何もありません。",
-
-  "pain.records.legend": "証拠",
-  "pain.records.headline": "証明できない整備は、やっていない整備です",
-  "pain.records.body": "保証の請求、売却、工場との言い分の食い違い。どれも求めるのは記録です。",
-  "pain.records.fix": "日付の入った記録と、必要なときに出せる表計算ファイル。",
-
-  "pain.resale.legend": "売却",
-  "pain.resale.headline": "きれいな履歴より、そろった履歴のほうが高く付きます",
-  "pain.resale.body": "買い手は見せられない分を値引きします。買取店も同じです。",
-  "pain.resale.fix": "履歴をまるごと書き出して渡せます。",
-
-  "pain.upsell.legend": "受付カウンター",
-  "pain.upsell.headline": "履歴を知っているのは相手で、あなたではありません。",
-  "pain.upsell.body": "見積もりを出されている最中に、当て推量で答える質問ではありません。",
-  "pain.upsell.fix": "日付と走行距離を、窓口で二タップで表示。",
 
   "pain.vehicleFallback": "車",
 
@@ -439,7 +359,6 @@ export const ja: Fragment = {
   "settings.export.error": "共有シートを開けませんでした。記録はそのままです。",
 
   "settings.intervals": "整備間隔",
-
 
   "settings.language": "言語：{language}",
   "settings.units": "単位：{unit}",

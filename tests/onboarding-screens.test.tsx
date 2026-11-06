@@ -122,11 +122,8 @@ import OnboardingAnalyzing from "../app/onboarding/analyzing";
 import OnboardingService from "../app/onboarding/service";
 import OnboardingTracking from "../app/onboarding/tracking";
 import OnboardingWorry from "../app/onboarding/worry";
-import OnboardingSchedule from "../app/onboarding/schedule";
 import OnboardingCost from "../app/onboarding/cost";
 import OnboardingCompare from "../app/onboarding/compare";
-import OnboardingSymptoms from "../app/onboarding/symptoms";
-import OnboardingHelp from "../app/onboarding/help";
 import OnboardingNotify from "../app/onboarding/notify";
 import OnboardingPaywall from "../app/onboarding/paywall";
 import OnboardingOffer from "../app/onboarding/offer";
@@ -470,11 +467,8 @@ test("no screen in the flow prints an em or en dash", async () => {
     OnboardingService,
     OnboardingTracking,
     OnboardingWorry,
-    OnboardingSchedule,
-    OnboardingSymptoms,
     OnboardingCost,
     OnboardingCompare,
-    OnboardingHelp,
     OnboardingReviews,
     OnboardingNotify,
     OnboardingPaywall,
@@ -560,7 +554,7 @@ test("the quiz costs one typed number, and still yields a populated payoff", () 
 
   // The payoff screen is the whole argument for the paywall, so the walk has
   // to arrive at a populated one rather than an empty state.
-  const printed = texts(render(OnboardingSchedule)).join(" ");
+  const printed = texts(render(OnboardingCompare)).join(" ");
   // A car with no make is named "My car" on a garage row, and a sentence that
   // already says "Your" needs the common noun instead — "Your My car" was the
   // string bug this asserts against.
@@ -766,33 +760,6 @@ test("the evidence gate nudges rather than blocks", () => {
   jest.useRealTimers();
 });
 
-test("each symptoms card holds Continue briefly, and holds it again on the next card", () => {
-  jest.useFakeTimers();
-  const tree = render(OnboardingSymptoms);
-  const button = () => tree.root.findAll((n) => n.props.label !== undefined)[0];
-  const headline = () => texts(tree).join(" ");
-
-  // The whole point: three fast taps used to skip two of the three findings,
-  // because all three share one route and one button position. `disabled` is
-  // asserted rather than a bypassed `onPress`, which Pressable would refuse to
-  // deliver but a direct props call happily fires.
-  expect(button().props.disabled).toBe(true);
-  const first = headline();
-
-  act(() => {
-    jest.advanceTimersByTime(1200);
-  });
-  expect(button().props.disabled).toBe(false);
-
-  act(() => {
-    button().props.onPress();
-  });
-  expect(headline()).not.toBe(first);
-  // The dwell restarts per card rather than per mount.
-  expect(button().props.disabled).toBe(true);
-  jest.useRealTimers();
-});
-
 test("the loader draws a bar and holds the screen for the whole readout", () => {
   jest.useFakeTimers();
   const tree = render(OnboardingAnalyzing);
@@ -871,9 +838,7 @@ test("the last question requires an answer, like every other one", () => {
   setAnswers({ tracking: "memory" });
 
   const tree = render(OnboardingWorry);
-  // It decides which three findings the flow shows next, so an empty answer
-  // was the weakest version of the argument available. Multi-select, so the
-  // whole cost of the requirement is one tap.
+  // Multi-select, so the whole cost of the requirement is one tap.
   // Re-queried after the tap rather than held in a variable: the press
   // re-renders, and the node captured before it is not the node carrying the
   // new prop.
@@ -887,37 +852,6 @@ test("the last question requires an answer, like every other one", () => {
   ).toBe(false);
   press(tree, "Continue");
   expect(navigated).toContain("/onboarding/source");
-
-  // And the screens that read the answer still have three true cards to draw.
-  const symptoms = texts(render(OnboardingSymptoms)).join(" ");
-  expect(symptoms.length).toBeGreaterThan(0);
-  expect(texts(render(OnboardingHelp)).join(" ").length).toBeGreaterThan(0);
-});
-
-test("the price boundary is never drawn before the paywall", () => {
-  const car = createVehicle({
-    name: "2014 Ford F-150",
-    year: 2014,
-    odometer: 96500,
-  });
-  setOnboardingVehicleId(car.id);
-  setAnswers({
-    drive: "average",
-    tracking: "dealer",
-    worries: ["records", "upsell"],
-  });
-
-  // The Free/Pro grid used to live here, and this test used to require it. It
-  // was removed on purpose: a user who has not yet seen a price learns from
-  // that grid that there is one to avoid, and reads the free column as a place
-  // to settle. The split belongs to the paywall, so the assertion is inverted
-  // rather than deleted — the screen is the reply to the three complaints and
-  // nothing else, and a badge reappearing here is the regression.
-  const printed = texts(render(OnboardingHelp));
-  expect(printed.length).toBeGreaterThan(0);
-  expect(printed).not.toContain("Free");
-  expect(printed).not.toContain("Pro");
-  expect(printed.join(" ")).not.toContain("What you are getting.");
 });
 
 test("the notify screen asks over a picture of the reminder itself", async () => {
@@ -1273,51 +1207,6 @@ test("both asks address the driver by name, and neither breaks without one", () 
   const offer = texts(render(OnboardingOffer)).join(" ");
   expect(offer).not.toContain("Alex");
   expect(offer).not.toMatch(/\{\w+\}/);
-});
-
-test("the schedule page says what is watched, not what is missing", () => {
-  // A fresh install: one record, eleven services with none. The old results
-  // screen headlined "11 services have no record yet" and stamped "No record"
-  // down the list, which is the app telling the user what they just did not
-  // type. The page now leads on what it watches from today.
-  const car = createVehicle({ name: "2016 Subaru Outback", year: 2016, odometer: 112000 });
-  setOnboardingVehicleId(car.id);
-  addRecord({
-    vehicle_id: car.id,
-    service_type: "Oil Change",
-    performed_at: new Date().toISOString(),
-    odometer: 112000,
-  });
-  setAnswers({ drive: "high" });
-
-  const printed = texts(render(OnboardingSchedule)).join(" ");
-  expect(printed).toMatch(/on watch from today/);
-  expect(printed).not.toMatch(/no record/i);
-  expect(printed).not.toMatch(/nothing on file/i);
-  expect(printed).toContain(t("onboardingC.schedule.onWatch"));
-  expect(printed).toContain(t("onboardingC.schedule.status.fresh"));
-  // The one projection, and it is a distance off the user's own reading, not
-  // a score: a stray percentage here would be the only invented figure in the
-  // flow.
-  expect(printed).toContain(t("onboardingC.outlook.projected"));
-  expect(printed).not.toMatch(/\d+\s*%/);
-  expect(printed).not.toMatch(/\{\w+\}/);
-});
-
-test("the schedule page still leads on the overdue count when there is one", () => {
-  const car = createVehicle({ name: "2016 Subaru Outback", year: 2016, odometer: 112000 });
-  setOnboardingVehicleId(car.id);
-  // Logged long ago and far back: genuinely past its interval.
-  addRecord({
-    vehicle_id: car.id,
-    service_type: "Oil Change",
-    performed_at: new Date(Date.now() - 400 * 86400000).toISOString(),
-    odometer: 60000,
-  });
-  setAnswers({ drive: "high" });
-
-  const printed = texts(render(OnboardingSchedule)).join(" ");
-  expect(printed).toContain(t("onboardingC.results.overdue", { count: 1 }));
 });
 
 test("the cited screen leads on the overdue figure and says whose it is", () => {

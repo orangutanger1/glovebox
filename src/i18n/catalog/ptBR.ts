@@ -142,7 +142,6 @@ export const ptBR: Fragment = {
   "layout.fatal.body":
     "Nada foi apagado, e o banco de dados voltou ao último estado bom. Abra o app de novo. Se continuar acontecendo, fale com o suporte antes de reinstalar, porque é a reinstalação que perderia os registros de verdade.",
 
-
   "offer.features.title": "O que você leva.",
 
   "offer.plan.title": "Este é o plano.",
@@ -303,30 +302,12 @@ export const ptBR: Fragment = {
   "onboardingC.back": "Voltar",
   "onboardingC.question": "Pergunta {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Um serviço, acompanhado a partir de hoje.",
-    other: "{count} serviços, acompanhados a partir de hoje.",
-  },
-  "onboardingC.schedule.onWatch": "Acompanhados",
   "onboardingC.schedule.status.fresh": "A partir de hoje",
   "onboardingC.schedule.line.fresh": "Acompanhado a partir de hoje",
-  "onboardingC.results.overdue": {
-    one: "Um serviço já está atrasado.",
-    other: "{count} serviços já estão atrasados.",
-  },
-  "onboardingC.results.subtitle": "Seu {vehicle}, {distance} por ano.",
-  "onboardingC.results.continue": "Continuar",
-  "onboardingC.results.onFile": "Registrados",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Vencido",
   "onboardingC.results.status.soon": "Logo",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Sem registro",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Hoje",
-  "onboardingC.outlook.projected": "Daqui a um ano",
   "onboardingC.cost.title": "{percent}% dos carros na rua estão com uma revisão atrasada.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Rodízio de pneus atrasado",
@@ -345,13 +326,6 @@ export const ptBR: Fragment = {
   "onboardingC.compare.source": "Contado a partir das suas respostas. Sem médias, sem estimativas.",
   "onboardingC.compare.continue": "Continuar",
 
-  "onboardingC.symptoms.next": "Continuar",
-  "onboardingC.symptoms.last": "E o que eu faço",
-
-  "onboardingC.help.title": "Os três são o mesmo problema.",
-  "onboardingC.help.subtitle": "Nada está anotado de um jeito que possa te avisar.",
-  "onboardingC.help.continue": "Continuar",
-
   "onboardingC.reviews.title": "Este app existe por causa destas avaliações.",
   "onboardingC.reviews.subtitle": {
     one: "{count} das {total} avaliações na App Store de apps que já fazem isso é de uma a três estrelas.",
@@ -359,72 +333,6 @@ export const ptBR: Fragment = {
   },
   "onboardingC.reviews.continue": "Continuar",
   "onboardingC.reviews.mentioning": "Avaliações citando",
-
-  "pain.overdue.legend": "Atrasado",
-  "pain.overdue.headline": {
-    one: "Um serviço já está atrasado",
-    other: "{count} serviços já estão atrasados",
-  },
-  "pain.overdue.body": "No seu {vehicle}, hoje. A luz acende depois do estrago, não antes.",
-  "pain.overdue.fix": "Contado por data e por distância, avisado antes de ficar negativo.",
-
-  "pain.blind.legend": "Sem registro",
-  "pain.blind.headline": {
-    one: "{count} de {total} serviços não tem nada registrado",
-    other: "{count} de {total} serviços não têm nada registrado",
-  },
-  "pain.blind.body": "Enquanto nada disser o contrário, cada um deles conta como vencido.",
-  "pain.blind.fix": "Registre um e todo o calendário dele começa. Trinta segundos, uma vez.",
-
-  "pain.memory.legend": "De cabeça",
-  "pain.memory.headline": "A única cópia está na sua cabeça",
-  "pain.memory.body": "A memória aguenta até alguém perguntar «quando exatamente?» no balcão.",
-  "pain.memory.fix": "Gravado neste telefone e fica aqui. Sem conta para perder isso atrás.",
-
-  "pain.nothing.legend": "Sem controle",
-  "pain.nothing.headline": "Nada sobre este carro está anotado",
-  "pain.nothing.body": "O único registro quem faz é o carro, e o jeito dele avisar é quebrando.",
-  "pain.nothing.fix": "Um toque registra uma revisão. A partir daí o histórico existe fora do carro.",
-
-  "pain.receipts.legend": "No porta-luvas",
-  "pain.receipts.headline": "Porta-luvas não é índice",
-  "pain.receipts.body": "As notas provam o que foi feito. Nunca dizem o que vem a seguir.",
-  "pain.receipts.fix": "As mesmas notas como linhas datadas para ordenar, buscar e exportar.",
-
-  "pain.spreadsheet.legend": "Em uma planilha",
-  "pain.spreadsheet.headline": "Planilha não te dá um toque no ombro",
-  "pain.spreadsheet.body": "Ela guarda o histórico direitinho. Só nunca se abre sozinha para avisar.",
-  "pain.spreadsheet.fix": "As mesmas linhas, mais uma notificação no dia em que a revisão vence.",
-
-  "pain.dealer.legend": "Na oficina",
-  "pain.dealer.headline": "O histórico da oficina é da oficina",
-  "pain.dealer.body": "Completo até você trocar de oficina, mudar de cidade ou vender, e visível para eles, não para você.",
-  "pain.dealer.fix": "Sua própria cópia, no seu próprio telefone, exportável quando quiser.",
-
-  "pain.bills.legend": "A conta",
-  "pain.bills.headline": "Manutenção adiada não é dinheiro economizado",
-  "pain.bills.body": "É o mesmo dinheiro mais tarde, com um guincho na frente.",
-  "pain.bills.fix": "Cada intervalo contado, para o serviço barato continuar barato.",
-
-  "pain.missed.legend": "O esquecimento",
-  "pain.missed.headline": "Nada te lembra até já estar tarde",
-  "pain.missed.body": "Ninguém pula uma revisão de propósito. Pula numa terça-feira comum.",
-  "pain.missed.fix": "Uma notificação por serviço, no dia em que vence. Nada além disso.",
-
-  "pain.records.legend": "A prova",
-  "pain.records.headline": "Serviço sem comprovação é serviço não feito",
-  "pain.records.body": "Uma garantia, uma venda, uma discussão com a oficina: todas pedem o registro.",
-  "pain.records.fix": "Um histórico datado, e uma planilha dele sempre que precisar.",
-
-  "pain.resale.legend": "Revenda",
-  "pain.resale.headline": "Histórico completo vale mais que histórico limpo",
-  "pain.resale.body": "O comprador desconta o que você não consegue mostrar. A loja também.",
-  "pain.resale.fix": "Exporte todo o histórico e entregue.",
-
-  "pain.upsell.legend": "O balcão",
-  "pain.upsell.headline": "Eles sabem o seu histórico. Você não.",
-  "pain.upsell.body": "Não é pergunta para chutar enquanto alguém te passa o orçamento.",
-  "pain.upsell.fix": "A data e a quilometragem, abertas no balcão em dois toques.",
 
   "pain.vehicleFallback": "carro",
 
@@ -459,7 +367,6 @@ export const ptBR: Fragment = {
     "Não foi possível abrir o compartilhamento. Os seus registros não mudaram.",
 
   "settings.intervals": "Intervalos de revisão",
-
 
   "settings.language": "Idioma: {language}",
   "settings.units": "Unidade: {unit}",

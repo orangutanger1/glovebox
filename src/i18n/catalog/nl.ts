@@ -264,7 +264,6 @@ export const nl: Fragment = {
 
   "settings.intervals": "Onderhoudsintervallen",
 
-
   "settings.language": "Taal: {language}",
   "settings.units": "Eenheden: {unit}",
   "settings.units.title": "Overschakelen naar {unit}?",
@@ -470,30 +469,12 @@ export const nl: Fragment = {
   "onboardingC.back": "Terug",
   "onboardingC.question": "Vraag {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Eén beurt, vanaf vandaag in de gaten.",
-    other: "{count} beurten, vanaf vandaag in de gaten.",
-  },
-  "onboardingC.schedule.onWatch": "In de gaten",
   "onboardingC.schedule.status.fresh": "Vanaf vandaag",
   "onboardingC.schedule.line.fresh": "Vanaf vandaag in de gaten",
-  "onboardingC.results.overdue": {
-    one: "Eén onderhoudsbeurt is al te laat.",
-    other: "{count} onderhoudsbeurten zijn al te laat.",
-  },
-  "onboardingC.results.subtitle": "Je {vehicle}, {distance} per jaar.",
-  "onboardingC.results.continue": "Verder",
-  "onboardingC.results.onFile": "Vastgelegd",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Nu",
   "onboardingC.results.status.soon": "Binnenkort",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Geen gegevens",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Vandaag",
-  "onboardingC.outlook.projected": "Over een jaar",
   "onboardingC.cost.title": "{percent}% van de auto's op de weg is te laat voor een beurt.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Bandenwissel te laat",
@@ -512,13 +493,6 @@ export const nl: Fragment = {
   "onboardingC.compare.source": "Geteld uit je eigen antwoorden. Geen gemiddelden, geen schattingen.",
   "onboardingC.compare.continue": "Verder",
 
-  "onboardingC.symptoms.next": "Verder",
-  "onboardingC.symptoms.last": "En wat doe ik daaraan",
-
-  "onboardingC.help.title": "Alle drie zijn hetzelfde probleem.",
-  "onboardingC.help.subtitle": "Niets staat opgeschreven waar het je kan waarschuwen.",
-  "onboardingC.help.continue": "Verder",
-
   "onboardingC.reviews.title": "Deze app bestaat vanwege deze reviews.",
   "onboardingC.reviews.subtitle": {
     one:
@@ -530,72 +504,6 @@ export const nl: Fragment = {
   "onboardingC.reviews.mentioning": "Reviews over",
 
   // pain
-  "pain.overdue.legend": "Te laat",
-  "pain.overdue.headline": {
-    one: "Eén onderhoudsbeurt is al te laat",
-    other: "{count} onderhoudsbeurten zijn al te laat",
-  },
-  "pain.overdue.body": "Op je {vehicle}, vandaag. Het lampje gaat pas branden ná de schade, niet ervoor.",
-  "pain.overdue.fix": "Afgeteld op datum en op afstand, gemeld voordat het onder nul gaat.",
-
-  "pain.blind.legend": "Geen historie",
-  "pain.blind.headline": {
-    one: "Van {count} van de {total} onderhoudsbeurten is niets vastgelegd",
-    other: "Van {count} van de {total} onderhoudsbeurten is niets vastgelegd",
-  },
-  "pain.blind.body": "Tot iets anders blijkt, geldt elk daarvan als openstaand.",
-  "pain.blind.fix": "Leg er één vast en het hele schema begint. Dertig seconden, eenmalig.",
-
-  "pain.memory.legend": "Uit je hoofd",
-  "pain.memory.headline": "De enige kopie zit in je hoofd",
-  "pain.memory.body": "Je geheugen houdt stand tot iemand aan de balie vraagt: wanneer precies?",
-  "pain.memory.fix": "Op deze telefoon geschreven en daar gebleven. Geen account om het achter kwijt te raken.",
-
-  "pain.nothing.legend": "Niet bijgehouden",
-  "pain.nothing.headline": "Over deze auto is niets vastgelegd",
-  "pain.nothing.body": "De auto houdt als enige de administratie bij, en hij vertelt het je door stuk te gaan.",
-  "pain.nothing.fix": "Eén tik legt een beurt vast. Daarna bestaat de historie buiten de auto.",
-
-  "pain.receipts.legend": "In het dashboardkastje",
-  "pain.receipts.headline": "Een dashboardkastje is geen register",
-  "pain.receipts.body": "Bonnen bewijzen wat er is gedaan. Wat er nu aankomt zeggen ze nooit.",
-  "pain.receipts.fix": "Dezelfde bonnen als regels met datum, te sorteren, te zoeken en te exporteren.",
-
-  "pain.spreadsheet.legend": "In een spreadsheet",
-  "pain.spreadsheet.headline": "Een spreadsheet tikt je niet op de schouder",
-  "pain.spreadsheet.body": "Hij bewaart de historie prima. Hij gaat alleen nooit zelf open om je te waarschuwen.",
-  "pain.spreadsheet.fix": "Dezelfde regels, plus een melding op de dag dat een beurt valt.",
-
-  "pain.dealer.legend": "Bij de garage",
-  "pain.dealer.headline": "De administratie van de garage is van de garage",
-  "pain.dealer.body": "Compleet tot je van garage wisselt, verhuist of verkoopt, en zichtbaar voor hen, niet voor jou.",
-  "pain.dealer.fix": "Je eigen kopie, op je eigen telefoon, altijd te exporteren.",
-
-  "pain.bills.legend": "De rekening",
-  "pain.bills.headline": "Achterstallig onderhoud is geen bespaard geld",
-  "pain.bills.body": "Het is hetzelfde geld later, met een sleepwagen ervoor.",
-  "pain.bills.fix": "Elk interval afgeteld, zodat de goedkope klus goedkoop blijft.",
-
-  "pain.missed.legend": "De misser",
-  "pain.missed.headline": "Niets herinnert je eraan tot het te laat is",
-  "pain.missed.body": "Niemand slaat een beurt met opzet over. Je slaat hem over op een gewone dinsdag.",
-  "pain.missed.fix": "Eén melding per beurt, op de dag dat hij valt. Verder niets.",
-
-  "pain.records.legend": "Het bewijs",
-  "pain.records.headline": "Onbewezen onderhoud is niet-uitgevoerd onderhoud",
-  "pain.records.body": "Een garantieclaim, een verkoop, een discussie met de garage: elk vraagt om het bewijs.",
-  "pain.records.fix":
-    "Een gedateerd logboek, en een spreadsheet zodra je die nodig hebt.",
-
-  "pain.resale.legend": "Verkoop",
-  "pain.resale.headline": "Een volledige historie is meer waard dan een schone",
-  "pain.resale.body": "De koper trekt af wat je niet kunt laten zien. De dealer ook.",
-  "pain.resale.fix": "Exporteer de hele historie en geef hem mee.",
-
-  "pain.upsell.legend": "De balie",
-  "pain.upsell.headline": "Zij kennen je historie. Jij niet.",
-  "pain.upsell.body": "Geen vraag om naar te gissen terwijl iemand je er een offerte voor geeft.",
-  "pain.upsell.fix": "De datum en de kilometerstand, aan de balie in twee tikken.",
 
   "pain.vehicleFallback": "auto",
 

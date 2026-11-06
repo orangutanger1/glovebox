@@ -53,9 +53,8 @@ describe("on a runtime with no Intl.PluralRules, which is every iPhone", () => {
   test("the screen that crashed in review renders its sentence", () => {
     setLanguage("en");
     resetFormatters();
-    // pain.overdue.headline is the first plural the onboarding flow reaches:
-    // question six, and every relaunch after it, because the flow resumes there.
-    const headline = t("pain.overdue.headline", { count: 3 });
+    // The loader's interval count is the first plural the onboarding flow reaches.
+    const headline = t("onboardingB.analyzing.intervals", { count: 3 });
     expect(headline).toContain("3");
     expect(headline).not.toContain("{");
   });
@@ -63,8 +62,8 @@ describe("on a runtime with no Intl.PluralRules, which is every iPhone", () => {
   test("and Polish still gets the ending its grammar needs", () => {
     setLanguage("pl");
     resetFormatters();
-    const few = t("onboardingC.results.overdue", { count: 2 });
-    const many = t("onboardingC.results.overdue", { count: 5 });
+    const few = t("onboardingB.analyzing.intervals", { count: 2 });
+    const many = t("onboardingB.analyzing.intervals", { count: 5 });
     expect(few).not.toEqual(many);
     expect(few).not.toContain("{");
     expect(many).not.toContain("{");

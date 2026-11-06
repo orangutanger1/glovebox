@@ -117,11 +117,10 @@ export function parseNudgeState(raw: string | null): NudgeState | null {
  * Year, make, model, mileage and the last service all land in `vehicles` and
  * `service_records`, where the rest of the app can see them. These three
  * cannot: how far the user drives, how they track service today, and what they
- * are trying to avoid describe the owner, not the car. They are still real
- * inputs — annual mileage turns a mileage-only interval into a date, and the
- * other two pick which findings the flow puts in front of the user — so they
- * are persisted rather than held in navigation state, and a force-quit
- * mid-flow does not lose them.
+ * are trying to avoid describe the owner, not the car. Annual mileage is a
+ * real input — it turns a mileage-only interval into a date — and all three
+ * pre-fill their question when it is revisited, so they are persisted rather
+ * than held in navigation state, and a force-quit mid-flow does not lose them.
  */
 export const ONBOARDING_ANSWERS_KEY = "onboarding_answers";
 
