@@ -8,11 +8,12 @@ import { CAR_PICTURES } from "./flag";
  * request names only the picture (e.g. `civic-g10`); the make, model and year
  * stay on the phone. Nothing is fetched while the feature flag is off.
  */
-export const LAYERS = ["base", "shade", "gloss"] as const;
-export type Layer = (typeof LAYERS)[number];
+const LAYERS = ["base", "shade", "gloss"] as const;
+type Layer = (typeof LAYERS)[number];
 export type LayerUris = Record<Layer, string>;
 
-const VERSION = "v1"; // matches CAR_BASE; new pictures ship under a new version, never over these
+/** CAR_BASE's last segment. New pictures ship under a new version, never over these. */
+const VERSION = CAR_BASE.slice(CAR_BASE.lastIndexOf("/") + 1);
 
 function dir(id: string): Directory {
   return new Directory(Paths.document, "cars", VERSION, id);
