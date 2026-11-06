@@ -11,6 +11,7 @@
  * Pure, so it can be tested in Node. The anchor it counts from is read in
  * `../db/checkin`.
  */
+import { ACTION_HOUR } from "../schedule";
 
 /** A month, near enough. Long enough not to nag, short enough that an oil
  *  change on a 5,000 mi interval cannot come and go between two readings. */
@@ -21,7 +22,7 @@ export const CHECKIN_DAYS = 30;
 export const MAX_CHECKINS = 5;
 
 /**
- * When to ask next: 10:00 local, a month after the last reading — and if that
+ * When to ask next: `ACTION_HOUR` local, a month after the last reading — and if that
  * month has already passed, the next month-step after now.
  *
  * Stepping rather than "tomorrow" is the point. The schedule is rebuilt on
@@ -31,15 +32,15 @@ export const MAX_CHECKINS = 5;
  */
 export function nextCheckinAt(anchor: string, now: number): string {
   const base = new Date(anchor);
-  if (Number.isNaN(base.getTime())) return atTen(new Date(now), CHECKIN_DAYS).toISOString();
+  if (Number.isNaN(base.getTime())) return atActionHour(new Date(now), CHECKIN_DAYS).toISOString();
   for (let step = 1; ; step++) {
-    const at = atTen(base, CHECKIN_DAYS * step);
+    const at = atActionHour(base, CHECKIN_DAYS * step);
     if (at.getTime() > now) return at.toISOString();
   }
 }
 
-function atTen(from: Date, days: number): Date {
-  return new Date(from.getFullYear(), from.getMonth(), from.getDate() + days, 10, 0, 0, 0);
+function atActionHour(from: Date, days: number): Date {
+  return new Date(from.getFullYear(), from.getMonth(), from.getDate() + days, ACTION_HOUR, 0, 0, 0);
 }
 
 /** The latest of several ISO timestamps, ignoring the missing ones. */

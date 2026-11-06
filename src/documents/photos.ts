@@ -11,14 +11,19 @@ import { Directory, File, Paths } from "expo-file-system";
  */
 export const MAX_PHOTOS = 2;
 
-function dir(): Directory {
-  const d = new Directory(Paths.document, "glovebox");
+const DIR = "glovebox";
+
+function photoFile(name: string): File {
+  return new File(Paths.document, DIR, name);
+}
+
+function ensureDir(): void {
+  const d = new Directory(Paths.document, DIR);
   if (!d.exists) d.create({ idempotent: true });
-  return d;
 }
 
 export function photoUri(name: string): string {
-  return new File(Paths.document, "glovebox", name).uri;
+  return photoFile(name).uri;
 }
 
 type Picker = typeof import("expo-image-picker");
@@ -54,14 +59,15 @@ export async function addPhoto(source: "camera" | "library"): Promise<string | n
   // A file name, not a row id, so not `newId`: six random characters, the
   // length every photo already on disk was named with.
   const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-  new File(result.assets[0].uri).copy(new File(dir(), name));
+  ensureDir();
+  new File(result.assets[0].uri).copy(photoFile(name));
   return name;
 }
 
 /** Best effort: a file that is already gone is the outcome wanted. */
 export function deletePhoto(name: string): void {
   try {
-    const f = new File(Paths.document, "glovebox", name);
+    const f = photoFile(name);
     if (f.exists) f.delete();
   } catch {
     // Nothing to do.

@@ -1,4 +1,5 @@
-import { formatTread, latestTread, parseTread, treadStatus } from "../src/tires/tread";
+import { TREAD_SERVICE, formatTread, latestTread, parseTread, treadStatus } from "../src/tires/tread";
+import { SERVICE_TYPES } from "../src/schedule";
 
 test("32nds where the app counts miles, millimetres where it counts kilometres", () => {
   expect(parseTread("4", "mi")).toBeCloseTo(3.18, 2);
@@ -20,6 +21,12 @@ test("4/32 is replace soon, 2/32 is replace now", () => {
   expect(treadStatus(parseTread("2", "mi")!)).toBe("due");
   expect(treadStatus(3)).toBe("soon");
   expect(treadStatus(1.6)).toBe("due");
+  expect(treadStatus(parseTread("1.6", "km")!)).toBe("due");
+  expect(treadStatus(parseTread("3.2", "km")!)).toBe("soon");
+});
+
+test("readings are logged under a service the schedule ships", () => {
+  expect(SERVICE_TYPES).toContain(TREAD_SERVICE);
 });
 
 test("the newest reading wins, and records without one are ignored", () => {

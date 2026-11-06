@@ -161,6 +161,10 @@ export function mergeIntervals(
  *  anyone. */
 export const DUE_HOUR = 9;
 
+/** The local hour for a reminder to *do* something — renew a paper, read the
+ *  odometer: the morning, when there is a day left to act in. */
+export const ACTION_HOUR = 10;
+
 /**
  * Walks forward whole months on the *local* calendar and lands at 9am local.
  *
