@@ -8,7 +8,6 @@ import { ListRow } from "../src/design/ListRow";
 import { tokens } from "../src/design/tokens";
 import { t, formatShortDate, getLanguage } from "../src/i18n";
 import { LANGUAGE_NAMES } from "../src/i18n/names";
-import { notifyLocaleChanged } from "../src/i18n/epoch";
 import {
   changeDistanceUnit,
   convertDistance,
@@ -264,9 +263,6 @@ export default function Settings() {
           onPress: () => {
             changeDistanceUnit(to);
             track("settings_action", { action: "units", to });
-            // Every gauge, chip and due line on the stack was formatted in the
-            // old unit; the remount is what rebuilds them.
-            notifyLocaleChanged();
           },
         },
       ]

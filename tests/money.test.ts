@@ -20,16 +20,21 @@ import {
   formatMoney,
   getCurrency,
   initCurrency,
-  resetCurrency,
   resetMoneyFormats,
-  setCurrency,
 } from "../src/money";
 import { setLanguage } from "../src/i18n";
-import { getState } from "../src/db/state";
+import { getState, setState } from "../src/db/state";
+import { resetSettings } from "../src/db/setting";
+
+/** What `initCurrency` writes on first launch, without a device region. */
+function setCurrency(currency: string): void {
+  setState("currency", currency);
+  resetSettings();
+}
 
 afterEach(() => {
   setLanguage("en");
-  resetCurrency();
+  resetSettings();
   resetMoneyFormats();
 });
 
@@ -57,14 +62,14 @@ describe("the stored currency", () => {
     // Every build before src/money rendered `$${cost}` in every language, so a
     // missing row means dollars were on the glass. Inferring from the region
     // here would relabel those numbers on first launch abroad.
-    resetCurrency();
+    resetSettings();
     expect(getState("currency")).toBeNull();
     expect(getCurrency()).toBe("USD");
   });
 
   test("a written choice survives, and initCurrency does not overwrite it", () => {
     setCurrency("SEK");
-    resetCurrency();
+    resetSettings();
     expect(initCurrency()).toBe("SEK");
   });
 });
