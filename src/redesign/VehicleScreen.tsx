@@ -26,7 +26,6 @@ import { listFuelEntries, type FuelRow } from "../db/fuel";
 import { listDocuments, type GloveboxDocument } from "../db/documents";
 import { getIntervals } from "../db/intervals";
 import { formatVolume } from "../fuel/format";
-import { rescheduleAll } from "../notify";
 import { t, formatDate, formatDueIn } from "../i18n";
 import { getDistanceUnit } from "../units";
 import { distanceUnitLabel } from "../units/format";
@@ -135,7 +134,6 @@ export function RedesignVehicle() {
   function onDelete(recordId: string) {
     softDeleteRecord(recordId);
     refresh();
-    rescheduleAll().catch(() => {});
     setUndoId(recordId);
     if (undoTimer.current) clearTimeout(undoTimer.current);
     undoTimer.current = setTimeout(() => setUndoId(null), UNDO_WINDOW_MS);
@@ -147,7 +145,6 @@ export function RedesignVehicle() {
     if (undoTimer.current) clearTimeout(undoTimer.current);
     setUndoId(null);
     refresh();
-    rescheduleAll().catch(() => {});
   }
 
   function onDeleteVehicle() {
@@ -162,7 +159,6 @@ export function RedesignVehicle() {
           style: "destructive",
           onPress: () => {
             softDeleteVehicle(vehicle.id);
-            rescheduleAll().catch(() => {});
             if (router.canGoBack()) router.back();
             else router.replace("/");
           },

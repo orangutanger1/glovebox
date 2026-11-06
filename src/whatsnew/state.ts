@@ -1,3 +1,5 @@
+import { DAY_MS } from "../time";
+
 export const WHATS_NEW_SEEN_KEY = "whats_new_seen";
 /** When the rate screen's Rate button was last tapped. */
 export const RATE_SCREEN_RATED_KEY = "rate_screen_rated_at";
@@ -42,8 +44,6 @@ export const RATE_COOLDOWN_DAYS = 365;
 /** Below this, a rating count is not proof of anything, and showing "16
  *  ratings" argues the other way. */
 export const PROOF_MIN_RATINGS = 50;
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * The release this launch should show, or null.

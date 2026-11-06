@@ -11,7 +11,6 @@ import { DateWheel } from "../../../../src/design/DateWheel";
 import { tokens } from "../../../../src/design/tokens";
 import { getVehicle } from "../../../../src/db/vehicles";
 import { addFuelEntry, listFuelEntries } from "../../../../src/db/fuel";
-import { rescheduleAll } from "../../../../src/notify";
 import { requestReviewAfterLog } from "../../../../src/review";
 import { track } from "../../../../src/analytics";
 import { parseNumber, dateFromParts, partsFromDate } from "../../../../src/format";
@@ -133,18 +132,11 @@ export default function LogFuel() {
       return;
     }
 
-    // The row is committed. Everything past this point is a nicety, and a
-    // notification that failed to schedule must never be reported to the user
-    // as a lost fill-up.
-    //
     // `full` rides along as a property: the partial rate is the only way to
     // find out whether the toggle is understood at all, and a toggle nobody
     // understands quietly poisons every figure the feature draws.
     track("fuel_logged", { full, priced: price !== undefined });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    // A fill moves the odometer, and every mileage-based reminder is derived
-    // from it — the same reason logging a service reschedules.
-    rescheduleAll().catch(() => {});
     router.back();
 
     // Deferred past the pop so StoreKit presents onto a screen that has settled

@@ -20,7 +20,6 @@ import { takeLogged } from "../mascot/celebrate";
 import { listVehicles, softDeleteVehicle, type Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
-import { rescheduleAll } from "../notify";
 import { presentPaywall } from "../purchases";
 import { track } from "../analytics";
 import { isOnboarded, getOnboardingName } from "../onboarding";
@@ -233,7 +232,6 @@ export function RedesignHome() {
           style: "destructive",
           onPress: () => {
             softDeleteVehicle(vehicle.id);
-            rescheduleAll().catch(() => {});
             setVehicles(listVehicles());
           },
         },

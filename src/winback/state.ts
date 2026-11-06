@@ -1,3 +1,5 @@
+import { DAY_MS } from "../time";
+
 export const LAST_OPEN_KEY = "last_open_at";
 export const WINBACK_SHOWN_KEY = "winback_shown_at";
 
@@ -11,8 +13,6 @@ export const AWAY_DAYS = 14;
 /** Asked once, then left alone for half a year. A win-back that reappears is
  *  an advert, and this app does not have those. */
 export const COOLDOWN_DAYS = 180;
-
-const DAY_MS = 86400000;
 
 /**
  * Whether a returning user gets the churn screen.

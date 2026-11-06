@@ -1,3 +1,5 @@
+import { DAY_MS } from "../time";
+
 export const REVIEW_LAST_ASKED_KEY = "review_last_asked_at";
 export const REVIEW_ASK_COUNT_KEY = "review_ask_count";
 /** Set once the subscriber's first-record ask has been spent. The key keeps
@@ -21,8 +23,6 @@ export const MAX_ASKS = 3;
  *  install: a user asked three times in their first month was never asked
  *  again, for as long as they kept the app. */
 export const ASK_WINDOW_DAYS = 365;
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * How many of the year's asks are spent. One timestamp rather than three: the

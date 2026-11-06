@@ -70,8 +70,8 @@ test("a rebuild holds one heads-up per dated service", async () => {
 });
 
 test("two rebuilds started together still leave one copy of each reminder", async () => {
-  // Fifteen call sites fire this without awaiting it — a delete and a Back
-  // and another delete, Settings mounting while its row is tapped. Two runs
+  // Rebuilds start without waiting on each other — a delete and a Back and
+  // another delete, Settings mounting while its row is tapped. Two runs
   // interleaved as clear, clear, schedule, schedule, and iOS ended up holding
   // every reminder twice.
   await Promise.all([rescheduleAll(), rescheduleAll()]);
@@ -139,4 +139,20 @@ test("an unfinished setup gets no service banner in its first week", async () =>
   for (const h of overdue) {
     expect(new Date(h.content.data?.dueAt as string).getTime() - Date.now()).toBeGreaterThan(8 * 86400000);
   }
+});
+
+test("the resume nudges count against the queue, so iOS's 64 are never exceeded", async () => {
+  const { resetOnboarding } = jest.requireActual("../src/onboarding");
+  const { MAX_SCHEDULED, RESUME_NUDGE_IDS } = jest.requireActual("../src/notify");
+  resetOnboarding?.();
+  for (let i = 0; i < 20; i++) {
+    const v = createVehicle({ name: `Car ${i}` });
+    for (const type of TYPES) {
+      addRecord({ vehicle_id: v.id, service_type: type, performed_at: new Date().toISOString() });
+    }
+  }
+  await rescheduleAll();
+  const nudges = held.filter((h) => RESUME_NUDGE_IDS.includes((h as { identifier?: string }).identifier));
+  expect(nudges.length).toBeGreaterThan(0);
+  expect(held.length).toBeLessThanOrEqual(MAX_SCHEDULED);
 });

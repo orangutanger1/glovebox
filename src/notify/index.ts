@@ -6,10 +6,11 @@ import { vehicleSentenceName } from "../format";
 import { isOnboarded, tNamed } from "../onboarding";
 import { collectCheckins, collectDocumentAlerts, collectServiceAlerts, nextDueFor } from "./collect";
 import { documentName } from "../documents/names";
-import { MAX_SCHEDULED, scheduledAt } from "./select";
+import { MAX_SCHEDULED, scheduledAt, type NotificationData } from "./select";
 import { groupAlerts, type AlertGroup } from "./plan";
 import { explainPath, hasExplainer } from "../explain";
 import { scheduleOnboardingNudges } from "./resume";
+import { DAY_MS } from "../time";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -20,7 +21,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export { MAX_SCHEDULED, selectReminders, type Reminder } from "./select";
+export { MAX_SCHEDULED, selectReminders, type Reminder, type NotificationData } from "./select";
 export {
   collectReminders,
   collectCheckins,
@@ -64,13 +65,13 @@ export async function canAskPermission(): Promise<boolean> {
 /**
  * The rebuild in progress, if any. Each call queues behind the previous one.
  *
- * Fifteen call sites fire `rescheduleAll` without awaiting it — a logged
- * service and a Back, a delete and another delete, Settings mounting while
- * its reminder row is tapped. Two rebuilds in flight at once interleaved as
- * clear, clear, schedule, schedule: the second clear wiped the first run's
- * half-built queue and then both runs scheduled the rest, so iOS ended up
- * holding every reminder twice. Service reminders carry no identifier, so
- * nothing on the OS side collapsed the copies.
+ * Rebuilds start without waiting on each other — a write and a Back, a delete
+ * and another delete, Settings mounting while its reminder row is tapped. Two
+ * rebuilds in flight at once interleaved as clear, clear, schedule, schedule:
+ * the second clear wiped the first run's half-built queue and then both runs
+ * scheduled the rest, so iOS ended up holding every reminder twice. Service
+ * reminders carry no identifier, so nothing on the OS side collapsed the
+ * copies.
  *
  * Queued rather than coalesced: the later call was made after a later write,
  * and it must run against those rows. A run that fails does not poison the
@@ -80,20 +81,10 @@ let queue: Promise<void> = Promise.resolve();
 
 /**
  * Clears and rebuilds every scheduled notification from the current records.
- * Cheap enough to call after any write; avoids drift between DB and OS state.
- * Runs are serialised; see `queue`.
+ * The root layout runs it on launch and on every data or locale change; the
+ * permission screens await it directly. Runs are serialised; see `queue`.
  */
 export function rescheduleAll(): Promise<void> {
-  // The widget reads the same records and goes stale on the same writes, so
-  // it is refreshed from here, ahead of the permission check that ends the
-  // rebuild early: a user who said no to notifications can still have the
-  // widget. Required here rather than imported: the widget module pulls in
-  // react-native and the database, which the notification tests run without.
-  try {
-    (require("../widget") as typeof import("../widget")).syncWidget();
-  } catch {
-    // Never let the widget block a reminder rebuild.
-  }
   const run = queue.then(rebuild);
   queue = run.catch(() => {});
   return run;
@@ -109,7 +100,7 @@ async function rebuild(): Promise<void> {
   // this function clears the queue: any other caller — a logged service, a cold
   // start — would otherwise silently delete the nudges an unfinished flow is
   // relying on. A no-op once onboarding is done.
-  await scheduleOnboardingNudges();
+  const nudges = await scheduleOnboardingNudges();
 
   const now = Date.now();
 
@@ -133,7 +124,7 @@ async function rebuild(): Promise<void> {
           documentKind: d.kind,
           daysLeft: d.daysLeft,
           url: `/vehicle/${d.vehicleId}/document?doc=${d.documentId}`,
-        },
+        } satisfies NotificationData,
       },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(d.at) },
     });
@@ -149,16 +140,18 @@ async function rebuild(): Promise<void> {
           dueAt: c.at,
           kind: "checkin",
           url: `/checkin?vehicle=${c.vehicleId}&source=notification`,
-        },
+        } satisfies NotificationData,
       },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(c.at) },
     });
   }
 
-  const room = Math.max(0, MAX_SCHEDULED - documents.length - checkins.length);
+  const room = Math.max(0, MAX_SCHEDULED - nudges - documents.length - checkins.length);
   // While a setup is unfinished the resume nudges own the first week; a
   // service banner landing among them is the fourth notification in a day.
-  const quietUntil = isOnboarded() ? now : now + 8 * 86400000;
+  // Not derived from the nudge schedule, which runs to a month: the window
+  // covers its first week, through the nudge at seven days.
+  const quietUntil = isOnboarded() ? now : now + 8 * DAY_MS;
   const alerts = collectServiceAlerts(now).filter((a) => new Date(a.at).getTime() > quietUntil);
   for (const group of groupAlerts(alerts).slice(0, room)) {
     await Notifications.scheduleNotificationAsync({
@@ -191,7 +184,7 @@ function serviceContent(group: AlertGroup): Notifications.NotificationContentInp
     dueAt: group.at,
     alert: group.kind,
     serviceTypes: group.alerts.map((a) => a.serviceType),
-  };
+  } satisfies NotificationData;
   if (group.alerts.length === 1) {
     const service = serviceName(first.serviceType);
     return {
@@ -210,7 +203,7 @@ function serviceContent(group: AlertGroup): Notifications.NotificationContentInp
         ...(hasExplainer(first.serviceType)
           ? { url: explainPath(first.serviceType, "notification", first.vehicleId) }
           : {}),
-      },
+      } satisfies NotificationData,
     };
   }
   const count = group.alerts.length;
@@ -223,7 +216,7 @@ function serviceContent(group: AlertGroup): Notifications.NotificationContentInp
       vehicle,
       services: group.alerts.map((a) => serviceName(a.serviceType)).join(", "),
     }),
-    data: { ...data, url: `/vehicle/${group.vehicleId}` },
+    data: { ...data, url: `/vehicle/${group.vehicleId}` } satisfies NotificationData,
   };
 }
 

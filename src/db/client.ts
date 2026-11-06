@@ -9,10 +9,6 @@ function dbFile(suffix = "") {
   return new File(Paths.document, "SQLite", `${DB_NAME}${suffix}`);
 }
 
-function backupPath() {
-  return new File(Paths.document, "SQLite", `${DB_NAME}.premigration`);
-}
-
 /**
  * expo-sqlite runs in WAL mode, which means committed pages can live in the
  * `-wal` sidecar rather than in the main file. Copying only `carlog.db` would
@@ -45,7 +41,7 @@ export function getDb(): SQLite.SQLiteDatabase {
 
   if (current < MIGRATIONS.length) {
     const live = dbFile();
-    const backup = backupPath();
+    const backup = dbFile(".premigration");
     let backedUp = false;
 
     if (live.exists) {

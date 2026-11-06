@@ -1,5 +1,7 @@
 import { getDb } from "./client";
 import { row, rows } from "./row";
+import { newId } from "./id";
+import { dataChanged } from "./changes";
 import type { DocumentKind } from "../documents";
 
 export type GloveboxDocument = {
@@ -38,10 +40,6 @@ export function documentPhotos(doc: Pick<GloveboxDocument, "photos"> | null): st
 
 function photosColumn(photos: string[] | undefined): string | null {
   return photos && photos.length > 0 ? JSON.stringify(photos) : null;
-}
-
-function id() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 /** Soonest to lapse first, then the ones that never do, in the order they were
@@ -83,7 +81,7 @@ export function datedDocuments(): (GloveboxDocument & { vehicle_name: string })[
 export function addDocument(vehicleId: string, input: DocumentInput): GloveboxDocument {
   const { photos, ...fields } = clean(input);
   const doc: GloveboxDocument = {
-    id: id(),
+    id: newId(),
     vehicle_id: vehicleId,
     ...fields,
     photos: photosColumn(photos) ?? undefined,
@@ -104,6 +102,7 @@ export function addDocument(vehicleId: string, input: DocumentInput): GloveboxDo
       doc.created_at,
     ]
   );
+  dataChanged();
   return doc;
 }
 
@@ -124,6 +123,7 @@ export function updateDocument(documentId: string, input: DocumentInput): void {
       documentId,
     ]
   );
+  dataChanged();
 }
 
 /** Tombstoned, never dropped, the same as every other row the owner typed. */
@@ -132,6 +132,7 @@ export function softDeleteDocument(documentId: string): void {
     new Date().toISOString(),
     documentId,
   ]);
+  dataChanged();
 }
 
 /** Includes soft-deleted rows: export must never lose anything. */

@@ -1,3 +1,4 @@
+import { DAY_MS } from "../time";
 import { getState, setState } from "../db/state";
 import { deviceRegion } from "../i18n/device";
 import { track } from "../analytics";
@@ -30,7 +31,7 @@ export type RecallResult =
   | { status: "unavailable" };
 
 const API = "https://api.nhtsa.gov";
-const TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const TTL_MS = 7 * DAY_MS;
 const TIMEOUT_MS = 8000;
 const REGIONS = new Set(["US", "PR"]);
 

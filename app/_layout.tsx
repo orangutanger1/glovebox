@@ -26,6 +26,8 @@ import {
 } from "../src/analytics";
 import { flushCrashes, initCrashReporting, reportCrash } from "../src/crash";
 import { rescheduleAll } from "../src/notify";
+import { syncWidget } from "../src/widget";
+import { onDataChanged } from "../src/db/changes";
 import { watchNotificationOpens } from "../src/notify/opened";
 import { isOnboarded, getOnboardingStep } from "../src/onboarding";
 import { assignExperiments } from "../src/experiments";
@@ -243,7 +245,24 @@ export default function RootLayout() {
     // fetched on the tap and took a median 3.5 s to appear.
     boot("plans", prefetchPlans);
     boot("identify", () => void identifyFromPurchases().catch(() => {}));
-    boot("notifications", () => void rescheduleAll().catch(() => {}));
+    // The reminders and the widget are both derived from the records, so both
+    // are rebuilt on launch and after every write. Not on a write mid-onboarding:
+    // a rebuild re-arms the resume nudges from the step the user is on, and
+    // their clock is set by the permission grant, the ask screen and launches.
+    // A locale or unit change rebuilds because the text is baked in when iOS
+    // is handed it.
+    boot("notifications", () => {
+      const refresh = () => {
+        syncWidget();
+        rescheduleAll().catch((e) => reportCrash("notifications", e));
+      };
+      refresh();
+      onDataChanged(() => {
+        if (isOnboarded()) refresh();
+        else syncWidget();
+      });
+      subscribeLocaleChanged(refresh);
+    });
     // Taps on reminders and resume nudges, including the one that launched us.
     // Never unsubscribed: the root layout lives as long as the process.
     //

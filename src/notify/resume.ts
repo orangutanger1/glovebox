@@ -110,7 +110,8 @@ async function adoptLegacyRun(step: string | null, now: number): Promise<NudgeSt
 }
 
 /**
- * Arms the resume nudges, at most twice per run of onboarding.
+ * Arms the resume nudges, at most twice per run of onboarding, and resolves to
+ * how many it put in the queue — they share iOS's 64 slots with the reminders.
  *
  * A no-op once onboarding is finished, which is what makes this safe to call
  * from `rescheduleAll` on every launch and after every write.
@@ -136,11 +137,11 @@ async function adoptLegacyRun(step: string | null, now: number): Promise<NudgeSt
  * further and quits again should be nudged from the second exit. What they get
  * then is the remainder of the two, not two more.
  */
-export async function scheduleOnboardingNudges(now: number = Date.now()): Promise<void> {
+export async function scheduleOnboardingNudges(now: number = Date.now()): Promise<number> {
   if (isOnboarded()) {
     await cancelOnboardingNudges();
     clearNudgeState();
-    return;
+    return 0;
   }
 
   const step = getOnboardingStep();
@@ -157,7 +158,7 @@ export async function scheduleOnboardingNudges(now: number = Date.now()): Promis
     // minutes ago on a stale step would otherwise deliver a third.
     await cancelOnboardingNudges();
     setNudgeState({ armedAt: now, step, before: LIFETIME });
-    return;
+    return 0;
   }
 
   // Armed already, and the user has not moved since. The pair is still the
@@ -169,13 +170,13 @@ export async function scheduleOnboardingNudges(now: number = Date.now()): Promis
   // identifiers are fixed, so re-arming one that is still pending replaces it
   // rather than doubling it.
   if (previous && previous.step === step) {
-    await arm(previous.armedAt, previous.before, now);
-    return;
+    return arm(previous.armedAt, previous.before, now);
   }
 
   await cancelOnboardingNudges();
-  await arm(now, delivered, now);
+  const armed = await arm(now, delivered, now);
   setNudgeState({ armedAt: now, step, before: delivered });
+  return armed;
 }
 
 /**
@@ -187,9 +188,9 @@ export async function scheduleOnboardingNudges(now: number = Date.now()): Promis
  * relaunch on the same step is owed the ones still ahead of it at the moments
  * they were already promised for.
  */
-async function arm(armedAt: number, skip: number, now: number): Promise<void> {
+async function arm(armedAt: number, skip: number, now: number): Promise<number> {
   const remaining = NUDGES.slice(skip).filter((n) => armedAt + n.afterHours * 60 * 60 * 1000 > now);
-  if (remaining.length === 0) return;
+  if (remaining.length === 0) return 0;
   // Which of the two message sets depends on where the run stopped. A user parked
   // at the ask has answered everything and the plan is built; "finish setting
   // up your car" is untrue of them, and the message that brings them back is
@@ -199,10 +200,14 @@ async function arm(armedAt: number, skip: number, now: number): Promise<void> {
     const at = armedAt + nudge.afterHours * 60 * 60 * 1000;
     await Notifications.scheduleNotificationAsync({
       identifier: nudge.id,
-      content: { ...content[nudge.key], data: { dueAt: new Date(at).toISOString() } },
+      content: {
+        ...content[nudge.key],
+        data: { dueAt: new Date(at).toISOString() } satisfies import("./select").NotificationData,
+      },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(at) },
     });
   }
+  return remaining.length;
 }
 
 type Copy = Record<NudgeKey, { title: string; body: string }>;

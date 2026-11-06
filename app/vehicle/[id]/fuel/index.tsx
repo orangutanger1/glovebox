@@ -64,17 +64,6 @@ export default function FuelHistory() {
     };
   }, []);
 
-  /**
-   * No `rescheduleAll` here, unlike the service history's delete.
-   *
-   * Deleting a fill can lower the vehicle's reading (`rewindOdometer`), but
-   * no scheduled notification reads that reading: a reminder is a date, and
-   * a mileage-only interval never schedules one (see `collectReminders`).
-   * Only a service row carries a date, and only its delete rebuilds the
-   * queue. What the delete does change is the next full tank's figure, which
-   * is inherent to the math and needs no invalidation: nothing is cached, so
-   * the next render recomputes it.
-   */
   function onDelete(entryId: string) {
     softDeleteFuelEntry(entryId);
     refresh();

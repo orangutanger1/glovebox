@@ -14,6 +14,31 @@
  */
 export const MAX_SCHEDULED = 60;
 
+/**
+ * The `content.data` every scheduled notification carries. `dueAt` is on all
+ * of them; see `scheduledAt` for why.
+ */
+type Fields = {
+  dueAt: string;
+  kind: "document" | "checkin";
+  documentKind: string;
+  daysLeft: number;
+  url: string;
+  alert: "soon" | "overdue";
+  serviceType: string;
+  serviceTypes: string[];
+};
+
+export type NotificationData =
+  | Pick<Fields, "dueAt">
+  | (Pick<Fields, "dueAt" | "documentKind" | "daysLeft" | "url"> & { kind: "document" })
+  | (Pick<Fields, "dueAt" | "url"> & { kind: "checkin" })
+  | (Pick<Fields, "dueAt" | "alert" | "serviceTypes"> & Partial<Pick<Fields, "serviceType" | "url">>);
+
+/** What a reader gets back from iOS: any field may be missing, or in the shape
+ *  an older build wrote it. */
+export type StoredNotificationData = { [K in keyof Fields]?: unknown };
+
 export type Reminder = {
   /** Absent only on reminders built by hand in tests. */
   vehicleId?: string;
@@ -51,7 +76,8 @@ export function scheduledAt(request: {
   content?: { data?: Record<string, unknown> | null } | null;
   trigger?: unknown;
 }): number | undefined {
-  const due = request.content?.data?.dueAt;
+  const data: StoredNotificationData | null | undefined = request.content?.data;
+  const due = data?.dueAt;
   if (typeof due === "string" || typeof due === "number") {
     const at = new Date(due).getTime();
     if (!Number.isNaN(at)) return at;

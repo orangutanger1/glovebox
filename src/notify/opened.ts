@@ -1,6 +1,7 @@
 import * as Notifications from "expo-notifications";
 import { track } from "../analytics";
 import { RESUME_NUDGE_IDS } from "./resume";
+import type { StoredNotificationData } from "./select";
 
 /**
  * Reports every notification the user tapped, as `notification_opened`.
@@ -34,7 +35,7 @@ export function watchNotificationOpens(onOpen?: (url: string) => void): () => vo
     if (seen.has(key)) return;
     seen.add(key);
     track("notification_opened", { ...describe(request), cold });
-    const url = request.content.data?.url;
+    const url = (request.content.data as StoredNotificationData | null)?.url;
     if (onOpen && typeof url === "string" && url.startsWith("/")) {
       try {
         onOpen(url);
@@ -66,7 +67,7 @@ export function watchNotificationOpens(onOpen?: (url: string) => void): () => vo
 function describe(request: Notifications.NotificationRequest): Record<string, string | number | null> {
   const nudge = RESUME_NUDGE_IDS.indexOf(request.identifier as (typeof RESUME_NUDGE_IDS)[number]);
   if (nudge >= 0) return { kind: "onboarding_nudge", nudge: nudge + 1 };
-  const data = request.content.data ?? {};
+  const data: StoredNotificationData = request.content.data ?? {};
   if (data.kind === "checkin") return { kind: "checkin" };
   if (data.kind === "document") {
     return {

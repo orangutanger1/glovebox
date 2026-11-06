@@ -100,19 +100,8 @@ export function parseNumber(
  * nowhere — `name` is the only field the garage list and the vehicle header
  * ever render. The parts now produce the name, so the three fields that were
  * write-only become the thing you actually see.
- *
- * A nickname, once one exists, wins outright: someone who called it "the
- * truck" does not want it renamed to "2014 Ford F-150" behind their back.
  */
-export function vehicleDisplayName(v: {
-  nickname?: string;
-  year?: number;
-  make?: string;
-  model?: string;
-}): string {
-  const nickname = v.nickname?.trim();
-  if (nickname) return nickname;
-
+export function vehicleDisplayName(v: { year?: number; make?: string; model?: string }): string {
   const parts = [v.year?.toString(), v.make?.trim(), v.model?.trim()].filter(
     (p): p is string => Boolean(p)
   );
@@ -165,11 +154,6 @@ export function clampDateParts(p: DateParts, max: Date = new Date()): DateParts 
 export function dateFromParts(p: DateParts): Date {
   return new Date(p.year, p.month - 1, p.day, 12, 0, 0, 0);
 }
-
-/** "Sep 14" — for dates shown beside a label rather than in a record. The name
- *  stays here because screens already import it from this module; the date logic
- *  lives with the rest of the locale formatting. */
-export { formatShortDate as shortDate } from "../i18n";
 
 export function partsFromDate(d: Date): DateParts {
   return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };

@@ -51,6 +51,8 @@ export async function addPhoto(source: "camera" | "library"): Promise<string | n
   const result =
     source === "camera" ? await p.launchCameraAsync(options) : await p.launchImageLibraryAsync(options);
   if (result.canceled || !result.assets?.[0]) return null;
+  // A file name, not a row id, so not `newId`: six random characters, the
+  // length every photo already on disk was named with.
   const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;
   new File(result.assets[0].uri).copy(new File(dir(), name));
   return name;

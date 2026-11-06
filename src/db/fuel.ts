@@ -1,13 +1,11 @@
 import { getDb } from "./client";
 import { row, rows } from "./row";
 import { rewindOdometer, setOdometerIfHigher } from "./vehicles";
+import { newId } from "./id";
+import { dataChanged } from "./changes";
 import type { FuelEntry } from "../fuel";
 
 export type FuelRow = FuelEntry & { deleted_at?: string; created_at: string };
-
-function id() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
 
 /** Newest first, by odometer — the order the history is read in. Date order
  *  would put a fill logged late above the one that came after it on the road. */
@@ -60,7 +58,7 @@ export function addFuelEntry(e: {
   full: boolean;
 }): FuelRow {
   const row: FuelRow = {
-    id: id(),
+    id: newId(),
     vehicle_id: e.vehicle_id,
     filled_at: e.filled_at,
     odometer: e.odometer,
@@ -78,13 +76,9 @@ export function addFuelEntry(e: {
   );
   // The reason fuel earns its place in the rest of the app: services are logged
   // yearly and fills weekly, so this is what keeps every mileage-based due date
-  // honest in between. Guarded the way addRecord guards it — a fill logged for
-  // an older date must never walk the odometer backwards.
-  getDb().runSync(
-    `UPDATE vehicles SET odometer = ?
-     WHERE id = ? AND (odometer IS NULL OR odometer < ?)`,
-    [row.odometer, row.vehicle_id, row.odometer]
-  );
+  // honest in between.
+  setOdometerIfHigher(row.vehicle_id, row.odometer);
+  dataChanged();
   return row;
 }
 
@@ -107,12 +101,14 @@ export function softDeleteFuelEntry(entryId: string): void {
     entryId,
   ]);
   if (e) rewindOdometer(e.vehicle_id, e.odometer);
+  dataChanged();
 }
 
 export function undoDeleteFuelEntry(entryId: string): void {
   getDb().runSync("UPDATE fuel_entries SET deleted_at = NULL WHERE id = ?", [entryId]);
   const e = odometerOf(entryId);
   if (e) setOdometerIfHigher(e.vehicle_id, e.odometer);
+  dataChanged();
 }
 
 /** Includes soft-deleted rows: export must never lose anything. */

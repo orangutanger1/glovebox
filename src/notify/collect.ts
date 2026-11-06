@@ -2,12 +2,12 @@ import { listVehicles } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
 import { dueStates } from "../schedule/due";
+import type { Interval } from "../schedule";
 import { selectReminders, type Reminder } from "./select";
 import { lastReadingAt } from "../db/checkin";
 import { datedDocuments } from "../db/documents";
 import { MAX_CHECKINS, nextCheckinAt } from "../checkin";
 import { expiryAlerts, type DocumentKind } from "../documents";
-import { nextDue } from "../schedule";
 import { getDistanceUnit } from "../units";
 import { getAnswers } from "../onboarding";
 import { distancePerYearFor } from "../onboarding/plan";
@@ -141,24 +141,17 @@ export function collectServiceAlerts(now: number = Date.now()): ServiceAlert[] {
   const out: ServiceAlert[] = [];
   for (const vehicle of listVehicles()) {
     const odometer = odometerOf(vehicle, perYear);
-    for (const last of latestPerType(vehicle.id).values()) {
-      const interval = intervals[last.service_type];
-      if (!interval || (interval.months === undefined && interval.distance === undefined)) continue;
-      const due = nextDue({
-        lastPerformedAt: last.performed_at,
-        lastOdometer: last.odometer ?? undefined,
-        interval,
-      });
+    for (const s of latestDue(vehicle.id, intervals)) {
       out.push(
         ...serviceAlerts(
           {
             vehicleId: vehicle.id,
             vehicleName: vehicle.name,
-            serviceType: last.service_type,
-            dueAt: due.dueAt,
-            dueOdometer: due.dueOdometer,
-            lastPerformedAt: last.performed_at,
-            filedAt: last.created_at ?? last.performed_at,
+            serviceType: s.type,
+            dueAt: s.dueAt,
+            dueOdometer: s.dueOdometer,
+            lastPerformedAt: s.last.performed_at,
+            filedAt: s.last.created_at ?? s.last.performed_at,
           },
           now,
           odometer,
@@ -179,30 +172,34 @@ export function nextDueFor(
 ): { serviceType: string; dueAt: string } | undefined {
   const vehicle = listVehicles().find((v) => v.id === vehicleId);
   if (!vehicle) return undefined;
-  const intervals = getIntervals();
   const odometer = odometerOf(vehicle, distancePerYearFor(getAnswers(), getDistanceUnit()));
   let best: { serviceType: string; dueAt: string } | undefined;
-  for (const last of latestPerType(vehicle.id).values()) {
-    const interval = intervals[last.service_type];
-    if (!interval) continue;
-    const due = nextDue({ lastPerformedAt: last.performed_at, lastOdometer: last.odometer ?? undefined, interval });
+  for (const s of latestDue(vehicle.id, getIntervals())) {
     const at = effectiveDueAt(
-      { vehicleId, vehicleName: vehicle.name, serviceType: last.service_type, ...due, lastPerformedAt: last.performed_at, filedAt: last.created_at },
+      {
+        vehicleId,
+        vehicleName: vehicle.name,
+        serviceType: s.type,
+        dueAt: s.dueAt,
+        dueOdometer: s.dueOdometer,
+        lastPerformedAt: s.last.performed_at,
+        filedAt: s.last.created_at,
+      },
       odometer,
     );
     if (!at || new Date(at).getTime() <= now) continue;
-    if (!best || at < best.dueAt) best = { serviceType: last.service_type, dueAt: at };
+    if (!best || at < best.dueAt) best = { serviceType: s.type, dueAt: at };
   }
   return best;
 }
 
-function latestPerType(vehicleId: string) {
-  const latest = new Map<string, ReturnType<typeof listRecords>[number]>();
-  for (const r of listRecords(vehicleId)) {
-    const seen = latest.get(r.service_type);
-    if (!seen || r.performed_at > seen.performed_at) latest.set(r.service_type, r);
-  }
-  return latest;
+function latestDue(vehicleId: string, intervals: Record<string, Interval>) {
+  return dueStates({
+    records: listRecords(vehicleId),
+    intervals,
+    unit: getDistanceUnit(),
+    now: new Date().toISOString(),
+  });
 }
 
 function odometerOf(

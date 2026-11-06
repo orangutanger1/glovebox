@@ -1,3 +1,4 @@
+import { DAY_MS } from "../time";
 import { deviceLanguageTags } from "./device";
 import { en } from "./catalog/en";
 import { CATALOGS } from "./catalog";
@@ -121,9 +122,9 @@ function fill(template: string, vars?: Vars): string {
 }
 
 export function t(key: string, vars?: Vars): string {
-  const entry = merged[key] ?? en[key];
+  const entry = merged[key];
 
-  // A key that exists in neither catalog is a bug in the caller, and rendering
+  // A key that exists in no catalog is a bug in the caller, and rendering
   // the key is how it gets noticed in review instead of shipping a blank row.
   if (entry === undefined) return key;
 
@@ -182,7 +183,7 @@ export function formatDueIn(iso: string, now: number = Date.now()): string {
   const days = Math.round(
     (Date.UTC(due.getFullYear(), due.getMonth(), due.getDate()) -
       Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) /
-      86_400_000,
+      DAY_MS,
   );
 
   if (days <= 0) return t("system.notify.when.today");
@@ -199,5 +200,3 @@ export function resetFormatters(): void {
     for (const key of Object.keys(map)) delete map[key];
   }
 }
-
-export type { Language as AppLanguage };

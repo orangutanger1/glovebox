@@ -1,3 +1,4 @@
+import { DAY_MS } from "../time";
 import type { DistanceUnit } from "../units";
 
 export type Interval = { months?: number; distance?: number };
@@ -212,7 +213,7 @@ export function dueStatus(input: {
   const states: ("due" | "soon" | "ok")[] = [];
 
   if (input.dueAt) {
-    const days = (new Date(input.dueAt).getTime() - new Date(input.now).getTime()) / 86400000;
+    const days = (new Date(input.dueAt).getTime() - new Date(input.now).getTime()) / DAY_MS;
     states.push(days <= 0 ? "due" : days <= SOON_DAYS ? "soon" : "ok");
   }
   if (input.dueOdometer !== undefined && input.odometer !== undefined) {

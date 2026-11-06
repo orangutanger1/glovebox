@@ -18,7 +18,6 @@ import {
 } from "../../../src/db/documents";
 import { DOCUMENT_KINDS, type DocumentKind } from "../../../src/documents";
 import { MAX_PHOTOS, addPhoto, canTakePhotos, deletePhoto, photoUri } from "../../../src/documents/photos";
-import { rescheduleAll } from "../../../src/notify";
 import { track } from "../../../src/analytics";
 import { dateFromParts, partsFromDate } from "../../../src/format";
 import { t } from "../../../src/i18n";
@@ -105,7 +104,6 @@ export default function DocumentForm() {
     });
     for (const old of documentPhotos(existing)) if (!photos.includes(old)) deletePhoto(old);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    rescheduleAll().catch(() => {});
     router.back();
   }
 
@@ -119,7 +117,6 @@ export default function DocumentForm() {
         onPress: () => {
           softDeleteDocument(existing.id);
           track("document_deleted", { kind: existing.kind });
-          rescheduleAll().catch(() => {});
           router.back();
         },
       },

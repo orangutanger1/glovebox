@@ -1,6 +1,8 @@
 import { getDb } from "./client";
 import { row, rows } from "./row";
 import { rewindOdometer, setOdometerIfHigher } from "./vehicles";
+import { newId } from "./id";
+import { dataChanged } from "./changes";
 import type { CostedRecord } from "../insights";
 
 export type ServiceRecord = {
@@ -18,10 +20,6 @@ export type ServiceRecord = {
   deleted_at?: string;
   created_at: string;
 };
-
-function id() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
 
 export function listRecords(vehicleId: string): ServiceRecord[] {
   return rows(
@@ -44,7 +42,7 @@ export function addRecord(r: {
   tread_mm?: number;
 }): ServiceRecord {
   const row: ServiceRecord = {
-    id: id(),
+    id: newId(),
     revision: 1,
     created_at: new Date().toISOString(),
     ...r,
@@ -56,13 +54,8 @@ export function addRecord(r: {
     [row.id, row.vehicle_id, row.service_type, row.performed_at, row.odometer ?? null,
      row.cost ?? null, row.notes ?? null, row.tread_mm ?? null, row.revision, row.created_at]
   );
-  if (r.odometer !== undefined) {
-    getDb().runSync(
-      `UPDATE vehicles SET odometer = ?
-       WHERE id = ? AND (odometer IS NULL OR odometer < ?)`,
-      [r.odometer, r.vehicle_id, r.odometer]
-    );
-  }
+  if (r.odometer !== undefined) setOdometerIfHigher(r.vehicle_id, r.odometer);
+  dataChanged();
   return row;
 }
 
@@ -84,12 +77,14 @@ export function softDeleteRecord(recordId: string): void {
     recordId,
   ]);
   if (r?.odometer !== undefined) rewindOdometer(r.vehicle_id, r.odometer);
+  dataChanged();
 }
 
 export function undoDelete(recordId: string): void {
   getDb().runSync("UPDATE service_records SET deleted_at = NULL WHERE id = ?", [recordId]);
   const r = odometerOf(recordId);
   if (r?.odometer !== undefined) setOdometerIfHigher(r.vehicle_id, r.odometer);
+  dataChanged();
 }
 
 /** Includes soft-deleted rows: export must never lose anything. */

@@ -5,11 +5,10 @@ import {
   clampDateParts,
   dateFromParts,
   daysInMonth,
-  shortDate,
 } from "../src/format";
-import { setLanguage } from "../src/i18n";
+import { formatShortDate, setLanguage } from "../src/i18n";
 
-// `vehicleDisplayName`'s fallback and `shortDate` both read the catalog now,
+// `vehicleDisplayName`'s fallback and `formatShortDate` both read the catalog now,
 // so the English strings asserted below are only right with English in force.
 beforeAll(() => setLanguage("en"));
 
@@ -119,16 +118,6 @@ describe("vehicleDisplayName", () => {
     expect(vehicleDisplayName({})).toBe("My car");
     expect(vehicleDisplayName({ make: "  ", model: "" })).toBe("My car");
   });
-
-  it("lets a nickname win — a second car is 'the truck', not its spec sheet", () => {
-    expect(vehicleDisplayName({ nickname: "The truck", year: 2014, make: "Ford" })).toBe(
-      "The truck"
-    );
-  });
-
-  it("ignores a nickname that is only whitespace", () => {
-    expect(vehicleDisplayName({ nickname: "   ", make: "Honda" })).toBe("Honda");
-  });
 });
 
 describe("clampDateParts", () => {
@@ -183,13 +172,11 @@ describe("dateFromParts", () => {
   });
 });
 
-describe("shortDate", () => {
+describe("formatShortDate", () => {
   it("is the locale formatter, not a slice of the ISO string", () => {
     // Three screens used to print `2026-09-14`, which reads as a date in no
-    // country and as a database column in every one. The name still lives here
-    // because the screens import it from this module; the implementation is the
-    // i18n one.
-    expect(shortDate("2026-09-14T12:00:00.000Z")).toBe("Sep 14");
+    // country and as a database column in every one.
+    expect(formatShortDate("2026-09-14T12:00:00.000Z")).toBe("Sep 14");
   });
 });
 

@@ -10,7 +10,6 @@ import { tokens } from "../src/design/tokens";
 import type { Interval } from "../src/schedule";
 import { serviceName, serviceOptions } from "../src/schedule/names";
 import { getIntervals, listIntervalOverrides, saveInterval, getDefaultIntervals } from "../src/db/intervals";
-import { rescheduleAll } from "../src/notify";
 import { parseNumber } from "../src/format";
 import { t } from "../src/i18n";
 import { formatDistance, distanceUnitLabel } from "../src/units/format";
@@ -77,10 +76,6 @@ export default function Intervals() {
       months: m === undefined ? undefined : Math.max(1, Math.round(m)),
       distance: d === undefined ? undefined : Math.max(1, Math.round(d)),
     });
-    // Reminders were scheduled against the old numbers. Not rescheduling here
-    // is how a user changes their oil interval to 10,000 miles and keeps being
-    // told it is due at 5,000.
-    rescheduleAll().catch(() => {});
     setEditing(null);
     refresh();
   }
