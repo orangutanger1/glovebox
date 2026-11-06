@@ -1,3 +1,4 @@
+import { FormError } from "../../../src/design/FormError";
 import { useState } from "react";
 import { Pressable, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
@@ -150,9 +151,7 @@ export default function LogService() {
       title={t("vehicleForms.log.title")}
       footer={
         <>
-          {error ? (
-            <Text style={{ ...tokens.text.body, color: tokens.color.red }}>{error}</Text>
-          ) : null}
+          <FormError message={error} />
           <Button label={t("vehicleForms.log.save")} onPress={onSave} disabled={saving} />
         </>
       }

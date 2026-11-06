@@ -1,3 +1,4 @@
+import { FormError } from "../../../src/design/FormError";
 import { useMemo, useState } from "react";
 import { Text } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
@@ -81,9 +82,7 @@ export default function EditVehicle() {
       title={t("vehicle.edit.title")}
       footer={
         <>
-          {error ? (
-            <Text style={{ ...tokens.text.body, color: tokens.color.red }}>{error}</Text>
-          ) : null}
+          <FormError message={error} />
           <Button label={t("vehicleForms.new.save")} onPress={onSave} disabled={!trimmed} />
         </>
       }

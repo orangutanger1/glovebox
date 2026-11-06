@@ -1,3 +1,4 @@
+import { FormError } from "../../../src/design/FormError";
 import { useMemo, useState } from "react";
 import { Alert, Image, Modal, Pressable, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
@@ -128,9 +129,7 @@ export default function DocumentForm() {
       title={existing ? t("documents.form.editTitle") : t("documents.form.title")}
       footer={
         <>
-          {error ? (
-            <Text style={{ ...tokens.text.body, color: tokens.color.red }}>{error}</Text>
-          ) : null}
+          <FormError message={error} />
           <Button label={t("documents.form.save")} onPress={onSave} />
         </>
       }

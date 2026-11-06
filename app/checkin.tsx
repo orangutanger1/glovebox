@@ -1,3 +1,4 @@
+import { FormError } from "../src/design/FormError";
 import { useMemo, useState } from "react";
 import { Text } from "react-native";
 import * as Haptics from "expo-haptics";
@@ -105,9 +106,7 @@ export default function Checkin() {
       title={t("checkin.title")}
       footer={
         <>
-          {error ? (
-            <Text style={{ ...tokens.text.body, color: tokens.color.red }}>{error}</Text>
-          ) : null}
+          <FormError message={error} />
           <Button label={t("checkin.save")} onPress={onSave} disabled={!reading.trim()} />
           {hasReading ? (
             <Button label={t("checkin.same")} variant="secondary" onPress={() => done(false)} />

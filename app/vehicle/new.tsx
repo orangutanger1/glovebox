@@ -1,11 +1,10 @@
+import { FormError } from "../../src/design/FormError";
 import { useState } from "react";
-import { Text } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "../../src/design/Screen";
 import { Card } from "../../src/design/Card";
 import { Field } from "../../src/design/Field";
 import { Button } from "../../src/design/Button";
-import { tokens } from "../../src/design/tokens";
 import { createVehicle } from "../../src/db/vehicles";
 import { track } from "../../src/analytics";
 import { parseNumber } from "../../src/format";
@@ -44,9 +43,7 @@ export default function NewVehicle() {
       title={t("vehicleForms.new.title")}
       footer={
         <>
-          {error ? (
-            <Text style={{ ...tokens.text.body, color: tokens.color.red }}>{error}</Text>
-          ) : null}
+          <FormError message={error} />
           <Button label={t("vehicleForms.new.save")} onPress={onSave} disabled={!name.trim()} />
         </>
       }
