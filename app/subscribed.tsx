@@ -39,7 +39,7 @@ import { formatDate, formatNumber, t } from "../src/i18n";
  * already accounted for: the same gauges the paywall argued from, now stated as
  * facts about a car that is being watched.
  *
- * The action is the car, not the garage. A free garage holds one vehicle, so
+ * The action is the car, not the garage. A new subscriber has one car, so
  * "open the garage" is a list of one, and the schedule the user just paid to be
  * warned about lives one level down from it.
  */

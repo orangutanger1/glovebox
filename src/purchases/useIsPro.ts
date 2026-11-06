@@ -25,8 +25,9 @@ export function useIsPro(): boolean | null {
       .then((info) => {
         if (live) setPro(proFrom(info));
       })
-      // No store, no key, no network. Treating that as "not Pro" matches
-      // `isPro` and keeps the paid features gated rather than given away.
+      // No store, no key, no network. Unlike `isPro`, which answers null, the
+      // hook reads that as "not Pro": paid features stay gated rather than
+      // given away.
       .catch(() => {
         if (live) setPro(false);
       });

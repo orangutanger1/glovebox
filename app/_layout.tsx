@@ -470,9 +470,7 @@ function FatalNotice({ detail }: { detail: string }) {
 /**
  * The stack and its header chrome.
  *
- * `localeEpoch` is passed down because it is the tree's key; the router is
- * re-read rather than threaded, since `useRouter` is a hook and this is a
- * component.
+ * `localeEpoch` is passed down because it is the tree's key.
  *
  * `fatal` is drawn over the stack rather than in place of it. See the note in
  * `RootLayout` for why nothing may take the navigator's place.
@@ -512,7 +510,12 @@ function Chrome({
             so the header title is blanked rather than repeating it two lines
             up. Every screen still gets a `title` for the accessibility label —
             without one the route pattern shows through, which is where
-            "vehicle/[id]" was coming from. */}
+            "vehicle/[id]" and "vehicle/[id]/fuel/new" were coming from.
+
+            Where a screen's own fragment already has its h1 (insights.title,
+            vehicle.edit.title, fuel.*), the title comes from there rather than
+            a `layout.*` twin: the same words under a second key are a second
+            thing to translate and to let drift. */}
         <Stack.Screen
           name="index"
           options={{
@@ -560,9 +563,6 @@ function Chrome({
         <Stack.Screen name="catchup" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="settings" options={{ title: t("layout.settings"), headerTitle: "" }} />
         <Stack.Screen name="intervals" options={{ title: t("layout.intervals"), headerTitle: "" }} />
-        {/* Titled from the screen's own fragment rather than a `layout.*` key:
-            the header and the h1 are the same word, and a second key for it is
-            a second thing to translate and to let drift. */}
         <Stack.Screen name="insights" options={{ title: t("insights.title"), headerTitle: "" }} />
         <Stack.Screen name="language" options={{ title: t("language.title"), headerTitle: "" }} />
         <Stack.Screen name="vehicle/new" options={{ title: t("layout.addVehicle"), headerTitle: "" }} />
@@ -573,23 +573,11 @@ function Chrome({
           name="vehicle/[id]/log"
           options={{ title: t("layout.logService"), headerTitle: "" }}
         />
-        {/* Titled from the vehicle fragment for the same reason the fuel
-            routes are: the header and the screen's own h1 say the same three
-            words, and a `layout.*` twin of each is a second thing to keep in
-            eleven languages. Blank header title because the body prints one. */}
         <Stack.Screen
           name="vehicle/[id]/edit"
           options={{ title: t("vehicle.edit.title"), headerTitle: "" }}
         />
-        {/* Both fuel routes were missing from this list, and a route with no
-            entry here gets no title at all — so the header printed the route
-            pattern instead, which is how "vehicle/[id]/fuel/new" came to be the
-            heading over Log fuel. Titled from the fuel fragment rather than new
-            `layout.*` keys: the header and the screen's own h1 are the same
-            words, and a second key for each is a second thing to translate.
-
-            The form blanks its header title because it prints one in the body;
-            the history does not print one, so its header keeps the text. */}
+        {/* The history prints no body title, so its header keeps the text. */}
         <Stack.Screen
           name="vehicle/[id]/fuel/index"
           options={{ title: t("fuel.history.title") }}

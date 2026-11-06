@@ -16,7 +16,7 @@ export type FeatureId = (typeof ROWS)[number]["id"];
 export type Feature = { id: FeatureId; title: string; subtitle: string; line: string };
 
 /**
- * The gating, which is a product decision, kept here; the words, which are a
+ * The list and its order, kept here; the words, which are a
  * translation, kept in the catalog under each id. Reading them at call time
  * rather than at import is what lets a row be written in the language the
  * screen is actually rendering in.

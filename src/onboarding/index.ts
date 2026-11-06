@@ -161,8 +161,8 @@ export function resetOnboarding(): void {
   // already answered about the previous car.
   //
   // The nudge record goes with them: a replay is a fresh run of the flow, and
-  // the two resume nudges are counted per run. Left behind, a user who had
-  // already been nudged twice would start the replay with the quota spent.
+  // the resume nudges are counted per run. Left behind, a user who had
+  // already been nudged would start the replay with the quota spent.
   deleteState(
     ONBOARDING_VEHICLE_KEY,
     ONBOARDING_ANSWERS_KEY,

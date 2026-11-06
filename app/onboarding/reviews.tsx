@@ -24,12 +24,13 @@ const NUDGE_MS = 2000;
 /**
  * The social-proof beat, with no social proof.
  *
- * Wrenchy has not shipped, so it has no ratings, no user count and no
- * testimonials, and the version of this screen that invents them is the one
- * thing the product cannot come back from: every other screen in this flow is
- * asking the user to believe a number. What it does have is the reason it was
- * built, which is 1,715 real reviews of the apps they would otherwise be
- * using, pulled from the App Store and still sitting in the repo.
+ * Wrenchy had not shipped when this screen was written, so it had no ratings,
+ * no user count and no testimonials, and the version of this screen that
+ * invents them is the one thing the product cannot come back from: every other
+ * screen in this flow is asking the user to believe a number. What it does
+ * have is the reason it was built, which is 1,715 real reviews of the apps
+ * they would otherwise be using, pulled from the App Store and still sitting
+ * in the repo.
  *
  * Nothing is quoted. Those reviews were written about somebody else's app, and
  * printing the words would be borrowing the reviewer as much as the evidence.

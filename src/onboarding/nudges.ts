@@ -63,9 +63,9 @@ const LIFETIME = NUDGES.length;
  *  are the closest thing to a record of it.
  *
  *  Only the nudges that were actually armed are counted — `arm` skips the
- *  `before` already delivered, so a pair re-armed after the first fired holds
- *  the day-out one alone. Counting the two-hour offset against that arming
- *  read "both delivered" two hours in and cancelled the one still pending. */
+ *  `before` already delivered, so a set re-armed after the first fired holds
+ *  only the later ones. Counting the earlier offsets against that arming read
+ *  them as delivered and cancelled ones still pending. */
 function elapsed(armedAt: number, before: number, now: number): number {
   return NUDGES.slice(before).filter((n) => armedAt + n.afterHours * HOUR_MS <= now)
     .length;
@@ -111,7 +111,7 @@ async function adoptLegacyRun(step: string | null, now: number): Promise<NudgeSt
 }
 
 /**
- * Arms the resume nudges, at most twice per run of onboarding, and resolves to
+ * Arms the resume nudges, at most `LIFETIME` per run of onboarding, and resolves to
  * how many it put in the queue — they share iOS's 64 slots with the reminders.
  *
  * A no-op once onboarding is finished, which is what makes this safe to call
@@ -121,10 +121,8 @@ async function adoptLegacyRun(step: string | null, now: number): Promise<NudgeSt
  * This used to cancel and re-arm from the current moment unconditionally, and
  * `rescheduleAll` runs at every cold start — so an abandoned flow was nudged at
  * two hours, opened by the notification it sent, re-armed by that very launch,
- * and nudged again two hours later, forever. Two pending at a time and no limit
- * at all on how many were delivered. The module doc above explains why the
- * third ask is the one that gets notifications turned off; nothing in the code
- * was enforcing it.
+ * and nudged again two hours later, forever, with no limit at all on how many
+ * were delivered.
  *
  * So two things are checked before anything is scheduled. The lifetime count —
  * the nudges already delivered plus the ones this set has had time to deliver —
@@ -136,7 +134,7 @@ async function adoptLegacyRun(step: string | null, now: number): Promise<NudgeSt
  * Re-arming on a *changed* step is kept, because that was the original intent
  * and it is still right: a user who quits, comes back, gets three screens
  * further and quits again should be nudged from the second exit. What they get
- * then is the remainder of the two, not two more.
+ * then is the remainder of the set, not a fresh one.
  */
 export async function scheduleOnboardingNudges(now: number = Date.now()): Promise<number> {
   if (isOnboarded()) {

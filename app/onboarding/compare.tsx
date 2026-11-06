@@ -15,7 +15,7 @@ import { useAdvance } from "../../src/onboarding/nav";
  * This is its counterpart and it is the opposite kind of screen: not one
  * outside number on it. Every mark is counted from this user's own car — the
  * twelve services the app tracks, and how many of them they were able to put a
- * date on when asked four screens ago.
+ * date on at the service question.
  *
  * That is what makes the comparison sayable at all. "You will save $400 a year"
  * is the sentence this screen is structurally asking for, and the app cannot

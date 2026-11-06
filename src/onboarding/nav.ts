@@ -60,7 +60,7 @@ export function useFinish(): (exit: OnboardingExit) => void {
       // reached the garage at all, now split by what they agreed to on the way.
       track("onboarding_completed", { exit });
       completeOnboarding();
-      // Before anything routes. The two "finish setting up your car" nudges are
+      // Before anything routes. The "finish setting up your car" nudges are
       // scheduled from inside the flow, and the flow has just been finished —
       // a user who subscribes and is told two hours later to go and set up the
       // car they set up reads the app as not knowing what it did.
