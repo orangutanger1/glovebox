@@ -1,5 +1,5 @@
 import type { DistanceUnit } from "../units";
-import { dueStatus, nextDue, type Interval } from "./index";
+import { dueStatus, isTracked, nextDue, type Interval } from "./index";
 
 type DueRecord = { service_type: string; performed_at: string; odometer?: number };
 
@@ -45,23 +45,36 @@ export function dueStates<R extends DueRecord>(input: {
   unit: DistanceUnit;
   now: string;
 }): DueState<R>[] {
-  const latest = new Map<string, R>();
-  for (const r of input.records) {
-    const seen = latest.get(r.service_type);
-    if (!seen || r.performed_at > seen.performed_at) latest.set(r.service_type, r);
-  }
-
-  const out: DueState<R>[] = [];
-  for (const [type, last] of latest) {
-    const interval = input.intervals[type];
-    if (!interval || (interval.months === undefined && interval.distance === undefined)) continue;
-    const due = nextDue({ lastPerformedAt: last.performed_at, lastOdometer: last.odometer, interval });
+  return dueDates(input.records, input.intervals).map((due) => {
     const status = dueStatus({ ...due, now: input.now, odometer: input.odometer, unit: input.unit });
     const overBy =
       due.dueOdometer !== undefined && input.odometer !== undefined && input.odometer > due.dueOdometer
         ? input.odometer - due.dueOdometer
         : undefined;
-    out.push({ type, status, dueAt: due.dueAt, dueOdometer: due.dueOdometer, overBy, last });
+    return { type: due.type, status, dueAt: due.dueAt, dueOdometer: due.dueOdometer, overBy, last: due.last };
+  });
+}
+
+export type DueDate<R> = { type: string; dueAt?: string; dueOdometer?: number; last: R };
+
+/** The due points alone, before any reading or clock decides a status — what
+ *  the reminder collector needs. Same filtering and order as `dueStates`. */
+export function dueDates<R extends DueRecord>(
+  records: R[],
+  intervals: Record<string, Interval>,
+): DueDate<R>[] {
+  const latest = new Map<string, R>();
+  for (const r of records) {
+    const seen = latest.get(r.service_type);
+    if (!seen || r.performed_at > seen.performed_at) latest.set(r.service_type, r);
+  }
+
+  const out: DueDate<R>[] = [];
+  for (const [type, last] of latest) {
+    const interval = intervals[type];
+    if (!isTracked(interval)) continue;
+    const due = nextDue({ lastPerformedAt: last.performed_at, lastOdometer: last.odometer, interval });
+    out.push({ type, dueAt: due.dueAt, dueOdometer: due.dueOdometer, last });
   }
   return out;
 }

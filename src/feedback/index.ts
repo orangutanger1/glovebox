@@ -10,7 +10,7 @@ import { Linking } from "react-native";
  * The `usp=dialog` query the share sheet appends is dropped — it only tells
  * Google how the link was copied.
  */
-export const FEEDBACK_URL =
+const FEEDBACK_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdexUO3CC7gRVfWoTn4ENPryIUFjvagXetQ0hlAK4lc61qOEA/viewform";
 
 /**
@@ -19,9 +19,9 @@ export const FEEDBACK_URL =
  * it. There is no in-app browser here on purpose — `expo-web-browser` would be
  * a native dependency and a new build for one link.
  */
-export async function openFeedback(url: string = FEEDBACK_URL): Promise<void> {
+export async function openFeedback(): Promise<void> {
   try {
-    await Linking.openURL(url);
+    await Linking.openURL(FEEDBACK_URL);
   } catch {
     // No handler for the scheme, or the URL is malformed.
   }

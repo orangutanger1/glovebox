@@ -11,7 +11,7 @@ import { Chip } from "../src/design/Chip";
 import { ListRow } from "../src/design/ListRow";
 import { PressableScale } from "../src/design/PressableScale";
 import { Panel } from "../src/design/Surface";
-import { nextReminders } from "../src/notify/collect";
+import { upcomingDueDates } from "../src/notify/collect";
 import { tokens } from "../src/design/tokens";
 import { listVehicles, type Vehicle } from "../src/db/vehicles";
 import { listRecords } from "../src/db/records";
@@ -158,7 +158,7 @@ function Garage() {
    * Only for a one-car garage. With several, "coming up" has to say which car
    * on every row, and that list is the vehicle screen.
    */
-  const upcoming = single ? nextReminders(vehicles[0].id, UPCOMING) : [];
+  const upcoming = single ? upcomingDueDates(vehicles[0].id, UPCOMING) : [];
 
   return (
     <Screen

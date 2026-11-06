@@ -4,7 +4,7 @@ import Database from "better-sqlite3";
  * A walk through the whole flow's data path.
  *
  * The screens are JSX over these calls and nothing else: the vehicle question
- * runs `createVehicle`, the odometer question runs `setOdometerIfHigher`, the
+ * runs `createVehicle`, the odometer question runs `setOdometerReading`, the
  * service question writes a record, the two attitude questions write answers,
  * and every screen after them renders `readFindings()`. Driving those in order
  * against a real SQLite file is the closest thing to launching the app that
@@ -27,11 +27,11 @@ jest.mock("../src/db/client", () => {
 import {
   createVehicle,
   getVehicle,
-  setBodyStyle,
   setOdometerReading,
   updateVehicleIdentity,
 } from "../src/db/vehicles";
 import { addRecord, listRecords, softDeleteRecord } from "../src/db/records";
+import { getDb } from "../src/db/client";
 import {
   getAnswers,
   getOnboardingVehicleId,
@@ -158,7 +158,7 @@ test("a body style survives stepping back to the car and forward again", () => {
   // path where the user corrected a typo.
   answerVehicle("2019 Honda Civic", 2019);
   const id = getOnboardingVehicleId()!;
-  setBodyStyle(id, "pickup");
+  getDb().runSync("UPDATE vehicles SET body_style = ? WHERE id = ?", ["pickup", id]);
 
   answerVehicle("2018 Honda Civic", 2018);
 

@@ -3,6 +3,12 @@ import type { DistanceUnit } from "../units";
 
 export type Interval = { months?: number; distance?: number };
 
+/** An interval with a month or a distance figure. One with neither is how a
+ *  service is left off the schedule ("Other", a market with no inspection). */
+export function isTracked(interval: Interval | undefined): interval is Interval {
+  return interval !== undefined && (interval.months !== undefined || interval.distance !== undefined);
+}
+
 /**
  * How often a car is legally inspected, by storefront region.
  *
@@ -144,7 +150,7 @@ export function mergeIntervals(
 ): Record<string, Interval> {
   const out: Record<string, Interval> = { ...defaults };
   for (const [type, interval] of Object.entries(overrides)) {
-    if (interval.months === undefined && interval.distance === undefined) continue;
+    if (!isTracked(interval)) continue;
     out[type] = interval;
   }
   return out;
@@ -154,6 +160,10 @@ export function mergeIntervals(
  *  it fires. Early enough that the day is still useful, late enough not to wake
  *  anyone. */
 export const DUE_HOUR = 9;
+
+/** The local hour for a reminder to *do* something — renew a paper, read the
+ *  odometer: the morning, when there is a day left to act in. */
+export const ACTION_HOUR = 10;
 
 /**
  * Walks forward whole months on the *local* calendar and lands at 9am local.

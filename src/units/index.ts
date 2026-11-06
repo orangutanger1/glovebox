@@ -1,9 +1,7 @@
-import { getState, setState } from "../db/state";
+import { cachedSetting } from "../db/setting";
 import { convertStoredDistances } from "../db/readings";
 import { deviceRegion } from "../i18n/device";
-
-export const DISTANCE_UNIT_KEY = "distance_unit";
-
+import { notifyLocaleChanged } from "../i18n/epoch";
 import { defaultUnitFor, type DistanceUnit } from "./regions";
 
 export { defaultUnitFor, type DistanceUnit } from "./regions";
@@ -28,26 +26,22 @@ export const KM_PER_MILE = 1.609344;
  * one day after the first store build, so the readings such an install holds
  * were collected as miles and must not be relabelled on the way past.
  */
-let cached: DistanceUnit | null = null;
+const setting = cachedSetting<DistanceUnit>("distance_unit", (stored) =>
+  stored === "km" ? "km" : "mi"
+);
 
 export function getDistanceUnit(): DistanceUnit {
-  // Read once, then answer from memory: this is called by every gauge, every
-  // history row and every due line, and a SQLite round trip per rendered row is
-  // a cost the garage screen pays on every scroll. The only writer is the
-  // settings row, and it remounts the tree, so the cache cannot go stale.
-  cached ??= getState(DISTANCE_UNIT_KEY) === "km" ? "km" : "mi";
-  return cached;
+  return setting.get();
 }
 
 export function setDistanceUnit(unit: DistanceUnit): void {
-  setState(DISTANCE_UNIT_KEY, unit);
-  cached = unit;
+  setting.set(unit);
 }
 
 /** First launch picks a unit from the phone's region; every launch after that
  *  reads what is already stored, so a user who changed it keeps their choice. */
 export function initDistanceUnit(): DistanceUnit {
-  if (getState(DISTANCE_UNIT_KEY) === null) setDistanceUnit(defaultUnitFor(deviceRegion()));
+  if (!setting.stored()) setDistanceUnit(defaultUnitFor(deviceRegion()));
   return getDistanceUnit();
 }
 
@@ -70,10 +64,14 @@ export function convertDistance(value: number, from: DistanceUnit, to: DistanceU
  * holds, but a value ending in an odd digit can land a unit off), which is the
  * cost of storing whole numbers and is why the settings row says out loud that
  * the readings are being converted.
+ *
+ * Every gauge, chip and due line on the stack was formatted in the old unit;
+ * the locale signal is what remounts the tree and rebuilds them.
  */
 export function changeDistanceUnit(to: DistanceUnit): void {
   const from = getDistanceUnit();
   if (from === to) return;
 
   convertStoredDistances(to === "km" ? KM_PER_MILE : 1 / KM_PER_MILE, () => setDistanceUnit(to));
+  notifyLocaleChanged();
 }

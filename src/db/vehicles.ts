@@ -3,7 +3,6 @@ import type { BodyStyle } from "../vehicles/bodyStyles";
 import { row, rows } from "./row";
 import { newId } from "./id";
 import { dataChanged } from "./changes";
-import { READING_TABLES } from "./readings";
 
 export type Vehicle = {
   id: string;
@@ -112,85 +111,20 @@ export function renameVehicle(vehicleId: string, name: string): void {
   dataChanged();
 }
 
-/** Separate from updateVehicleIdentity because onboarding sets the body style
- *  without touching the name, make, model or year the previous step wrote. */
-export function setBodyStyle(vehicleId: string, style: BodyStyle): void {
-  getDb().runSync("UPDATE vehicles SET body_style = ? WHERE id = ?", [style, vehicleId]);
-  dataChanged();
-}
-
 /**
  * Never deletes, same as softDeleteRecord: a tombstone hides the vehicle from
  * the garage and from getVehicle, while the rows stay on disk and keep showing
  * up in the CSV export. Losing a car's whole history to one mis-tap is the
  * worst outcome this app has, so the data survives the gesture.
  *
- * The service records are left untouched. They are already unreachable through
- * a hidden vehicle, and leaving them intact is what makes an undelete a single
- * UPDATE rather than a reconstruction.
+ * The service records are left untouched: they are already unreachable through
+ * a hidden vehicle.
  */
 export function softDeleteVehicle(vehicleId: string): void {
   getDb().runSync("UPDATE vehicles SET deleted_at = ? WHERE id = ?", [
     new Date().toISOString(),
     vehicleId,
   ]);
-  dataChanged();
-}
-
-export function undoDeleteVehicle(vehicleId: string): void {
-  getDb().runSync("UPDATE vehicles SET deleted_at = NULL WHERE id = ?", [vehicleId]);
-  dataChanged();
-}
-
-/** The high-water mark: a reading attached to a row never lowers the car's,
- *  so a job or fill logged for an older date cannot walk the odometer back. */
-export function setOdometerIfHigher(vehicleId: string, odometer: number): void {
-  getDb().runSync(
-    `UPDATE vehicles SET odometer = ?
-     WHERE id = ? AND (odometer IS NULL OR odometer < ?)`,
-    [odometer, vehicleId, odometer]
-  );
-  dataChanged();
-}
-
-/**
- * The other half of the high-water rule: a row that raised the reading and is
- * then deleted takes the reading back down with it.
- *
- * Until this existed the mark only ever went up. A fill fat-fingered at
- * 842,100 put 842,100 on the dash, every distance-based service went "due",
- * and deleting the fill changed nothing — the only way the number came off
- * was deleting the car and its whole history with it.
- *
- * Only a delete of a row at the mark moves it: a deleted row below the
- * reading was never what the reading was based on. It lands on the highest
- * surviving reading across the services, the fills and the reading the owner
- * typed themselves (`odometer_dash`), or on "not set" when none of those
- * exist — the app no longer knows a reading, and saying so is better than
- * keeping the number the user just said was wrong.
- *
- * The typed reading is in the set because a row can *equal* the mark without
- * having raised it: the log form prefills the dash reading, so the first
- * service logged after onboarding sits exactly on it. Without the floor,
- * deleting that row took the owner's own number off the dash.
- */
-export function rewindOdometer(vehicleId: string, removed: number): void {
-  const surviving = [
-    ...READING_TABLES.map(
-      ({ table }) =>
-        `SELECT odometer AS o FROM ${table}
-          WHERE vehicle_id = ? AND deleted_at IS NULL AND odometer IS NOT NULL`
-    ),
-    `SELECT odometer_dash AS o FROM vehicles
-      WHERE id = ? AND odometer_dash IS NOT NULL`,
-  ];
-  getDb().runSync(
-    `UPDATE vehicles SET odometer = (
-       SELECT MAX(o) FROM (${surviving.join(" UNION ALL ")})
-     )
-     WHERE id = ? AND odometer IS NOT NULL AND odometer <= ?`,
-    [...READING_TABLES.map(() => vehicleId), vehicleId, vehicleId, removed]
-  );
   dataChanged();
 }
 

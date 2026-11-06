@@ -1,10 +1,8 @@
-import { getState, setState } from "../db/state";
+import { cachedSetting } from "../db/setting";
 import { deviceRegion } from "../i18n/device";
 import { getLanguage } from "../i18n";
 
-export const CURRENCY_KEY = "currency";
-
-/**
+/*
  * The currency every cost in the app is read in.
  *
  * `service_records.cost` is a bare REAL: nothing has ever been stored beside it
@@ -16,7 +14,6 @@ export const CURRENCY_KEY = "currency";
  * (see src/units): totals across the garage have to add up, and two vehicles
  * priced in different currencies have no honest sum.
  */
-export type Currency = string;
 
 /**
  * The storefronts the app ships a catalog for, plus the rest of the euro zone —
@@ -37,11 +34,11 @@ const REGION_CURRENCY: Record<string, string> = {
   LT: "EUR", LU: "EUR", CY: "EUR", MT: "EUR", HR: "EUR",
 };
 
-export function defaultCurrencyFor(region: string | null | undefined): Currency {
+export function defaultCurrencyFor(region: string | null | undefined): string {
   return (region && REGION_CURRENCY[region.toUpperCase()]) || "USD";
 }
 
-let cached: Currency | null = null;
+const setting = cachedSetting<string>("currency", (stored) => stored ?? "USD");
 
 /**
  * The row is written once, at boot, by `initCurrency`: the first launch that
@@ -59,27 +56,15 @@ let cached: Currency | null = null;
  * A missing row read before that stamp — the fatal-database path, the tests —
  * falls back to USD rather than to a guess.
  */
-export function getCurrency(): Currency {
-  cached ??= getState(CURRENCY_KEY) ?? "USD";
-  return cached;
-}
-
-export function setCurrency(currency: Currency): void {
-  setState(CURRENCY_KEY, currency);
-  cached = currency;
+export function getCurrency(): string {
+  return setting.get();
 }
 
 /** First launch picks a currency from the phone's region; every launch after
- *  that reads what is stored, so a user who changed it keeps their choice. */
-export function initCurrency(): Currency {
-  if (getState(CURRENCY_KEY) === null) setCurrency(defaultCurrencyFor(deviceRegion()));
+ *  that reads what is stored. Nothing in the app changes it afterwards. */
+export function initCurrency(): string {
+  if (!setting.stored()) setting.set(defaultCurrencyFor(deviceRegion()));
   return getCurrency();
-}
-
-/** Test seam, matching `resetFormatters`: the cache outlives a database that
- *  a test rebuilds between cases. */
-export function resetCurrency(): void {
-  cached = null;
 }
 
 const moneyFormats: Record<string, Intl.NumberFormat> = {};
@@ -103,7 +88,7 @@ const moneyFormats: Record<string, Intl.NumberFormat> = {};
  * no currency data for the pair — Hermes ships a reduced ICU, and a total that
  * renders as "1,240 SEK" is worth more than one that throws.
  */
-export function formatMoney(value: number, currency: Currency = getCurrency()): string {
+export function formatMoney(value: number, currency: string = getCurrency()): string {
   const language = getLanguage();
   const key = `${language}:${currency}`;
   try {

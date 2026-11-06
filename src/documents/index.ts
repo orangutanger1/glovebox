@@ -1,4 +1,5 @@
 import { DAY_MS } from "../time";
+import { ACTION_HOUR } from "../schedule";
 
 /**
  * The glovebox: the papers a car carries and when each one lapses.
@@ -22,13 +23,13 @@ export const DOCUMENT_KINDS = [
 
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
-/** How far ahead a lapse starts to show as "soon", on the car screen and in
- *  the first reminder. A month is the lead a renewal by post needs. */
-export const EXPIRY_SOON_DAYS = 30;
-
 /** The reminders a dated document earns: a month out, while there is still
  *  time to shop around, and a week out, for the one that was put off. */
 export const EXPIRY_ALERT_DAYS = [30, 7] as const;
+
+/** How far ahead a lapse starts to show as "soon", on the car screen and in
+ *  the first reminder. A month is the lead a renewal by post needs. */
+export const EXPIRY_SOON_DAYS = EXPIRY_ALERT_DAYS[0];
 
 
 export type ExpiryStatus = "expired" | "soon" | "ok";
@@ -46,10 +47,9 @@ export function expiryStatus(expiresAt: string | undefined, now: number): Expiry
 export type ExpiryAlert = { at: string; daysLeft: number };
 
 /**
- * When to remind about one document: 10:00 local, 30 and 7 days before it
- * lapses, dropping any that are already past. 10am rather than the time of
- * day the expiry happens to be stored at (noon): a reminder about paperwork is
- * one to act on, and the morning is when there is a day left to act in.
+ * When to remind about one document: `ACTION_HOUR` local, 30 and 7 days
+ * before it lapses, dropping any that are already past — not the time of day
+ * the expiry happens to be stored at (noon).
  */
 export function expiryAlerts(expiresAt: string | undefined, now: number): ExpiryAlert[] {
   if (!expiresAt) return [];
@@ -57,7 +57,7 @@ export function expiryAlerts(expiresAt: string | undefined, now: number): Expiry
   if (Number.isNaN(expiry.getTime())) return [];
   const out: ExpiryAlert[] = [];
   for (const days of EXPIRY_ALERT_DAYS) {
-    const at = new Date(expiry.getFullYear(), expiry.getMonth(), expiry.getDate() - days, 10, 0, 0, 0);
+    const at = new Date(expiry.getFullYear(), expiry.getMonth(), expiry.getDate() - days, ACTION_HOUR, 0, 0, 0);
     if (at.getTime() > now) out.push({ at: at.toISOString(), daysLeft: days });
   }
   return out;

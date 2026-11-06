@@ -1,7 +1,7 @@
-import { listVehicles } from "../db/vehicles";
+import { getVehicle, listVehicles, type Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
-import { dueStates } from "../schedule/due";
+import { dueDates } from "../schedule/due";
 import type { Interval } from "../schedule";
 import { selectReminders, type Reminder } from "./select";
 import { lastReadingAt } from "../db/checkin";
@@ -11,7 +11,13 @@ import { expiryAlerts, type DocumentKind } from "../documents";
 import { getDistanceUnit } from "../units";
 import { getAnswers } from "../onboarding";
 import { distancePerYearFor } from "../onboarding/plan";
-import { effectiveDueAt, serviceAlerts, type Odometer, type ServiceAlert } from "./plan";
+import {
+  effectiveDueAt,
+  serviceAlerts,
+  type Odometer,
+  type ServiceAlert,
+  type ServiceDue,
+} from "./plan";
 
 /**
  * What the app would schedule right now, read from the records.
@@ -23,28 +29,20 @@ import { effectiveDueAt, serviceAlerts, type Odometer, type ServiceAlert } from 
  */
 
 /**
- * Every service that has a due date, across every vehicle — or across one,
- * which is what the onboarding preview needs: a replay runs in a garage that
- * already holds other cars, and the soonest reminder in the whole garage is
- * frequently not about the car the flow is talking about.
+ * Due dates, not the schedule: month intervals only, so a distance-only
+ * service has none here though `collectServiceAlerts` may still fire for it.
+ * The onboarding preview and the garage card show these, and the
+ * `app_design` test is reading both screens, so they stay as they are.
+ *
+ * Across every vehicle, or across one, which is what the onboarding preview
+ * needs: a replay runs in a garage that already holds other cars.
  */
-export function collectReminders(vehicleId?: string): Reminder[] {
+function allDueDates(vehicleId?: string): Reminder[] {
   const intervals = getIntervals();
-  const now = new Date().toISOString();
   const out: Reminder[] = [];
-
   for (const vehicle of listVehicles()) {
     if (vehicleId && vehicle.id !== vehicleId) continue;
-    // A service with only a mileage interval produces no dueAt and so never
-    // notifies. There is no live odometer to trigger from; its due state is
-    // shown in the app instead. The unit and odometer are not passed for the
-    // same reason: nothing here reads the distance status.
-    for (const s of dueStates({
-      records: listRecords(vehicle.id),
-      intervals,
-      unit: "mi",
-      now,
-    })) {
+    for (const s of dueDates(listRecords(vehicle.id), intervals)) {
       if (!s.dueAt) continue;
       out.push({
         vehicleId: vehicle.id,
@@ -55,32 +53,23 @@ export function collectReminders(vehicleId?: string): Reminder[] {
       });
     }
   }
-
   return out;
 }
 
-/**
- * The ones that would fire first, soonest first, or an empty list.
- *
- * Empty is a real answer and the only honest one on a car whose services all
- * have mileage-only intervals: there is no next notification, and a screen
- * that showed a specimen one anyway would be advertising a message the app has
- * no intention of sending.
- */
-export function nextReminders(
+/** The future month-interval due dates, soonest first, or an empty list. */
+export function upcomingDueDates(
   vehicleId?: string,
   limit: number = 1,
   now: number = Date.now(),
 ): Reminder[] {
-  return selectReminders(collectReminders(vehicleId), now, limit);
+  return selectReminders(allDueDates(vehicleId), now, limit);
 }
 
-/** The single soonest, which is what a preview of one message needs. */
-export function nextReminder(
+export function nextDueDate(
   vehicleId?: string,
   now: number = Date.now(),
 ): Reminder | undefined {
-  return nextReminders(vehicleId, 1, now)[0];
+  return upcomingDueDates(vehicleId, 1, now)[0];
 }
 
 export type CheckinReminder = { vehicleId: string; vehicleName: string; at: string };
@@ -130,33 +119,15 @@ export function collectDocumentAlerts(now: number = Date.now()): DocumentReminde
 /**
  * Every future service reminder across the garage, soonest first: the
  * week-ahead heads-up, then the overdue run. See `./plan` for the rules.
- *
- * Distance due points become dates at the rate the owner stated in the quiz,
- * from the car's latest reading. One rate for the whole garage, because it is
- * the only one the app was ever told; a car with no reading counts by months.
  */
 export function collectServiceAlerts(now: number = Date.now()): ServiceAlert[] {
   const intervals = getIntervals();
-  const perYear = distancePerYearFor(getAnswers(), getDistanceUnit());
+  const perYear = statedPerYear();
   const out: ServiceAlert[] = [];
   for (const vehicle of listVehicles()) {
     const odometer = odometerOf(vehicle, perYear);
-    for (const s of latestDue(vehicle.id, intervals)) {
-      out.push(
-        ...serviceAlerts(
-          {
-            vehicleId: vehicle.id,
-            vehicleName: vehicle.name,
-            serviceType: s.type,
-            dueAt: s.dueAt,
-            dueOdometer: s.dueOdometer,
-            lastPerformedAt: s.last.performed_at,
-            filedAt: s.last.created_at ?? s.last.performed_at,
-          },
-          now,
-          odometer,
-        ),
-      );
+    for (const due of servicesDue(vehicle, intervals)) {
+      out.push(...serviceAlerts(due, now, odometer));
     }
   }
   return out.sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime());
@@ -170,42 +141,40 @@ export function nextDueFor(
   vehicleId: string,
   now: number = Date.now(),
 ): { serviceType: string; dueAt: string } | undefined {
-  const vehicle = listVehicles().find((v) => v.id === vehicleId);
+  const vehicle = getVehicle(vehicleId);
   if (!vehicle) return undefined;
-  const odometer = odometerOf(vehicle, distancePerYearFor(getAnswers(), getDistanceUnit()));
+  const odometer = odometerOf(vehicle, statedPerYear());
   let best: { serviceType: string; dueAt: string } | undefined;
-  for (const s of latestDue(vehicle.id, getIntervals())) {
-    const at = effectiveDueAt(
-      {
-        vehicleId,
-        vehicleName: vehicle.name,
-        serviceType: s.type,
-        dueAt: s.dueAt,
-        dueOdometer: s.dueOdometer,
-        lastPerformedAt: s.last.performed_at,
-        filedAt: s.last.created_at,
-      },
-      odometer,
-    );
+  for (const due of servicesDue(vehicle, getIntervals())) {
+    const at = effectiveDueAt(due, odometer);
     if (!at || new Date(at).getTime() <= now) continue;
-    if (!best || at < best.dueAt) best = { serviceType: s.type, dueAt: at };
+    if (!best || at < best.dueAt) best = { serviceType: due.serviceType, dueAt: at };
   }
   return best;
 }
 
-function latestDue(vehicleId: string, intervals: Record<string, Interval>) {
-  return dueStates({
-    records: listRecords(vehicleId),
-    intervals,
-    unit: getDistanceUnit(),
-    now: new Date().toISOString(),
-  });
+function servicesDue(vehicle: Vehicle, intervals: Record<string, Interval>): ServiceDue[] {
+  return dueDates(listRecords(vehicle.id), intervals).map((s) => ({
+    vehicleId: vehicle.id,
+    vehicleName: vehicle.name,
+    serviceType: s.type,
+    dueAt: s.dueAt,
+    dueOdometer: s.dueOdometer,
+    lastPerformedAt: s.last.performed_at,
+    filedAt: s.last.created_at,
+  }));
 }
 
-function odometerOf(
-  vehicle: ReturnType<typeof listVehicles>[number],
-  perYear: number,
-): Odometer | undefined {
-  if (vehicle.odometer === undefined || vehicle.odometer === null) return undefined;
+/**
+ * Distance due points become dates at the rate the owner stated in the quiz,
+ * from the car's latest reading. One rate for the whole garage, because it is
+ * the only one the app was ever told; a car with no reading counts by months.
+ */
+function statedPerYear(): number {
+  return distancePerYearFor(getAnswers(), getDistanceUnit());
+}
+
+function odometerOf(vehicle: Vehicle, perYear: number): Odometer | undefined {
+  if (vehicle.odometer === undefined) return undefined;
   return { reading: vehicle.odometer, readAt: lastReadingAt(vehicle), perYear };
 }

@@ -1,4 +1,4 @@
-import { spendByMonth, spendOf, type Spend, type SpendBucket } from "../insights";
+import { priced, spendByMonth, spendOf, type Spend, type SpendBucket } from "../insights";
 import { efficiencyOf, type EfficiencyStyle } from "./units";
 
 /**
@@ -68,13 +68,40 @@ function usable(entry: FuelEntry): boolean {
   return Number.isFinite(entry.volume) && entry.volume > 0 && Number.isFinite(entry.odometer);
 }
 
-/** A cost that can be added up: present, finite, and not negative — the same
- *  test src/insights applies, because the two totals answer to the same rule. */
-function priced(entry: FuelEntry): number | null {
-  const c = entry.cost;
-  if (c === undefined || c === null) return null;
-  if (!Number.isFinite(c) || c < 0) return null;
-  return c;
+/** One measured tank: the full fill that closes it, the distance since the
+ *  full fill before, and every fill that went into that distance. */
+type Tank = { closing: FuelEntry; distance: number; fills: FuelEntry[] };
+
+/** One car's fills, in odometer order, cut into tanks. */
+function tanks(entries: readonly FuelEntry[]): Tank[] {
+  const out: Tank[] = [];
+  // The last full fill we trust, and the fills since it — partials included,
+  // because they went into the same distance.
+  let previousFull: FuelEntry | null = null;
+  let fills: FuelEntry[] = [];
+
+  for (const entry of entries.filter(usable)) {
+    fills.push(entry);
+    if (entry.full !== 1) continue;
+
+    if (!previousFull) {
+      // The first full fill anchors the series and yields nothing itself:
+      // nobody knows how full the tank was before it.
+      previousFull = entry;
+      fills = [];
+      continue;
+    }
+
+    const distance = entry.odometer - previousFull.odometer;
+    // A non-advancing odometer — a typo, or another car's number — yields
+    // nothing rather than a zero or a negative. Its fills are not thrown away:
+    // they carry into the next tank that does advance.
+    if (distance <= 0) continue;
+    out.push({ closing: entry, distance, fills });
+    previousFull = entry;
+    fills = [];
+  }
+  return out;
 }
 
 export function mpgSeries(
@@ -85,38 +112,15 @@ export function mpgSeries(
 }
 
 function vehicleSeries(entries: readonly FuelEntry[], style: EfficiencyStyle): TankFigure[] {
-  const sorted = entries.filter(usable);
   const figures: TankFigure[] = [];
-
-  // The last full fill we trust, and the fuel put in since it — partials
-  // included, because they went into the same distance.
-  let previousFull: FuelEntry | null = null;
-  let volumeSince = 0;
-
-  for (const entry of sorted) {
-    volumeSince += entry.volume;
-    if (entry.full !== 1) continue;
-
-    if (previousFull) {
-      const distance = entry.odometer - previousFull.odometer;
-      const efficiency = efficiencyOf(distance, volumeSince, style);
-      // A non-advancing odometer — a typo, or another car's number — yields
-      // nothing rather than a zero or a negative. The volume is not thrown
-      // away: it stays in `volumeSince` for the next tank that does advance.
-      if (efficiency !== null) {
-        figures.push({ entryId: entry.id, distance, volume: volumeSince, efficiency });
-        previousFull = entry;
-        volumeSince = 0;
-      }
-      continue;
+  for (const tank of tanks(entries)) {
+    let volume = 0;
+    for (const f of tank.fills) volume += f.volume;
+    const efficiency = efficiencyOf(tank.distance, volume, style);
+    if (efficiency !== null) {
+      figures.push({ entryId: tank.closing.id, distance: tank.distance, volume, efficiency });
     }
-
-    // The first full fill anchors the series and yields nothing itself: nobody
-    // knows how full the tank was before it, so any figure would be invented.
-    previousFull = entry;
-    volumeSince = 0;
   }
-
   return figures;
 }
 
@@ -208,37 +212,19 @@ export function costPerDistance(entries: readonly FuelEntry[]): number | null {
 }
 
 function vehicleCostLegs(entries: readonly FuelEntry[]): { distance: number; cost: number } {
-  const sorted = entries.filter(usable);
-  let previousFull: FuelEntry | null = null;
-  let costSince = 0;
-  let pricedSince = true;
   let distance = 0;
   let cost = 0;
-
-  for (const entry of sorted) {
-    const c = priced(entry);
-    if (c === null) pricedSince = false;
-    else costSince += c;
-
-    if (entry.full !== 1) continue;
-
-    if (previousFull) {
-      const d = entry.odometer - previousFull.odometer;
-      if (d > 0) {
-        if (pricedSince) {
-          distance += d;
-          cost += costSince;
-        }
-        previousFull = entry;
-        costSince = 0;
-        pricedSince = true;
-      }
-      continue;
+  for (const tank of tanks(entries)) {
+    let tankCost = 0;
+    let allPriced = true;
+    for (const f of tank.fills) {
+      const c = priced(f);
+      if (c === null) allPriced = false;
+      else tankCost += c;
     }
-    previousFull = entry;
-    costSince = 0;
-    pricedSince = true;
+    if (!allPriced) continue;
+    distance += tank.distance;
+    cost += tankCost;
   }
-
   return { distance, cost };
 }

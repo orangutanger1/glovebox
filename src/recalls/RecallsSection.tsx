@@ -6,9 +6,14 @@ import { tokens } from "../design/tokens";
 import { formatDate, t } from "../i18n";
 import { track } from "../analytics";
 import { vehicleSpec } from "../vehicles/actions";
-import { cachedRecalls, lookupRecalls, NHTSA_VIN_URL, type Recall, type RecallResult } from "./index";
-
-type VehicleLike = { id: string; make?: string; model?: string; year?: number };
+import {
+  cachedRecalls,
+  lookupRecalls,
+  NHTSA_VIN_URL,
+  type Recall,
+  type RecallResult,
+  type RecallVehicle,
+} from "./index";
 
 /**
  * The vehicle screen's recall section. Draws the cached answer at once and
@@ -16,7 +21,7 @@ type VehicleLike = { id: string; make?: string; model?: string; year?: number };
  * with, the phone is outside the US, NHTSA does not list the model, or the
  * lookup failed with nothing cached.
  */
-export function RecallsSection({ vehicle }: { vehicle: VehicleLike }) {
+export function RecallsSection({ vehicle }: { vehicle: RecallVehicle }) {
   const [result, setResult] = useState<RecallResult | null>(
     () => cachedRecalls(vehicle)?.result ?? null
   );

@@ -1,6 +1,6 @@
 import { formatDate, t } from "../i18n";
 import { formatDistance } from "../units/format";
-import { DUE_HOUR, type Interval } from "../schedule";
+import { DUE_HOUR, isTracked, type Interval } from "../schedule";
 import { dueStates } from "../schedule/due";
 import type { DistanceUnit } from "../units";
 import type { Answers, DriveAnswer } from "./state";
@@ -136,7 +136,7 @@ export function buildPlan(input: {
     // no periodic test — is not due, logged or not. Listing it as "nothing
     // logged" told every Canadian and Brazilian driver they were behind on a
     // test their province never asks for.
-    if (interval.months === undefined && interval.distance === undefined) continue;
+    if (!isTracked(interval)) continue;
 
     const due = states.get(type);
     if (!due) {

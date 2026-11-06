@@ -68,7 +68,7 @@ jest.mock("expo-haptics", () => ({ selectionAsync: jest.fn(async () => {}) }));
 import Garage from "../app/index";
 import { createVehicle, listVehicles } from "../src/db/vehicles";
 import { addRecord } from "../src/db/records";
-import { nextReminders } from "../src/notify/collect";
+import { upcomingDueDates } from "../src/notify/collect";
 import { serviceName } from "../src/schedule/names";
 import { tokens } from "../src/design/tokens";
 import { formatDate, t, setLanguage } from "../src/i18n";
@@ -203,7 +203,7 @@ test("coming up lists the reminders this car would actually get", () => {
   expect(printed).toContain(t("garage.comingUp"));
   // The row is the scheduled reminder, so the home screen and the notification
   // cannot disagree about what is next.
-  expect(printed).toContain(formatDate(nextReminders(car.id, 1)[0].dueAt));
+  expect(printed).toContain(formatDate(upcomingDueDates(car.id, 1)[0].dueAt));
 });
 
 test("a catch-all service is logged, not scheduled", () => {
@@ -215,7 +215,7 @@ test("a catch-all service is logged, not scheduled", () => {
     service_type: "Other",
     performed_at: new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString(),
   });
-  expect(nextReminders(car.id, 10).map((r) => r.serviceType)).not.toContain("Other");
+  expect(upcomingDueDates(car.id, 10).map((r) => r.serviceType)).not.toContain("Other");
   expect(texts(render().root)).not.toContain(serviceName("Other"));
 });
 

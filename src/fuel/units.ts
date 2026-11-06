@@ -1,4 +1,4 @@
-import { defaultUnitFor, type DistanceUnit } from "../units/regions";
+import type { DistanceUnit } from "../units/regions";
 
 /**
  * Which units a fill-up is entered and read in, derived from the phone's region
@@ -40,14 +40,6 @@ export function efficiencyStyleFor(volume: VolumeUnit, distance: DistanceUnit): 
   return volume === "gal" ? "l_per_100km_gal" : "l_per_100km";
 }
 
-export function fuelUnitsFor(
-  region: string | null | undefined,
-  distance: DistanceUnit = defaultUnitFor(region)
-): FuelUnits {
-  const volume = volumeUnitFor(region);
-  return { volume, style: efficiencyStyleFor(volume, distance), distance };
-}
-
 /**
  * A figure, or nothing.
  *
@@ -67,12 +59,4 @@ export function efficiencyOf(
   if (style === "mpg_imp") return distance / (volume / LITRES_PER_IMPERIAL_GALLON);
   if (style === "l_per_100km_gal") return (volume * LITRES_PER_US_GALLON * 100) / distance;
   return (volume * 100) / distance;
-}
-
-/**
- * Which way is good. L/100km inverts — 6 beats 9 — so anything comparing a tank
- * against the average has to ask rather than assume the bigger number wins.
- */
-export function betterEfficiency(style: EfficiencyStyle): "higher" | "lower" {
-  return style === "l_per_100km" || style === "l_per_100km_gal" ? "lower" : "higher";
 }

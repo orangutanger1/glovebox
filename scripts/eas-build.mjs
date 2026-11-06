@@ -15,6 +15,7 @@
  * byte-exact and survives a hard kill.
  */
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { assertAppleAuthUsable, loadAscEnv } from "./asc-auth.mjs";
@@ -24,6 +25,7 @@ import {
   isEligible,
   list,
   markExhausted,
+  pick,
   quota,
   REGISTRY_FILE,
 } from "./eas-accounts.mjs";
@@ -97,7 +99,17 @@ function which(bin) {
  */
 export function buildCommand({ profile, platform, rawEas }) {
   const ship = rawEas ? null : which("ship");
-  if (ship) return { command: ship, args: ["build", "--profile", profile], via: "ship" };
+  if (ship) {
+    // `ship build` has no --platform flag: it builds ship.config.json's
+    // eas.platform. Building another one through it would meter one platform
+    // and build a different one.
+    const shipPlatform = JSON.parse(readFileSync(join(ROOT, "ship.config.json"), "utf8")).eas.platform;
+    if (platform !== shipPlatform)
+      throw new Error(
+        `ship build always builds ${shipPlatform} (ship.config.json eas.platform); use --raw-eas to build ${platform}`,
+      );
+    return { command: ship, args: ["build", "--profile", profile], via: "ship" };
+  }
   const spec = easCommand([
     "build",
     "--platform",
@@ -215,11 +227,17 @@ async function main(argv) {
     return 0;
   }
 
-  const spec = buildCommand(opts);
+  let spec;
+  try {
+    spec = buildCommand(opts);
+  } catch (err) {
+    process.stderr.write(`${err.message}\n`);
+    return 2;
+  }
 
   if (opts.dryRun) {
     const accounts = list();
-    const chosen = accounts.find((a) => isEligible(a));
+    const chosen = pick();
     if (!chosen) {
       process.stdout.write(
         `dry-run — nothing was changed and nothing was queued\n\n` +
@@ -270,7 +288,7 @@ async function main(argv) {
   const attempted = [];
   try {
     for (;;) {
-      const account = list().find((a) => isEligible(a) && !attempted.includes(a.name));
+      const account = pick({ skip: attempted });
       if (!account) break;
       attempted.push(account.name);
 
@@ -320,7 +338,6 @@ async function main(argv) {
       }
 
       markExhausted(account.name, blocked.resetISO);
-      restore();
       process.stdout.write(
         `\n${account.name} is out of ${opts.platform} builds: ${blocked.evidence ?? "free-tier limit reached"}\n` +
           `marked exhausted until ${fmtDate(blocked.resetISO)} — trying the next account\n`,
@@ -358,7 +375,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (err) => {
-      restore();
       process.stderr.write(`${err?.stack ?? err}\n`);
       process.exit(1);
     },

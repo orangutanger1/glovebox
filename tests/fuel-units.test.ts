@@ -17,22 +17,27 @@ jest.mock("../src/db/client", () => {
 });
 
 import {
-  betterEfficiency,
   efficiencyOf,
-  fuelUnitsFor,
+  efficiencyStyleFor,
+  volumeUnitFor,
   LITRES_PER_IMPERIAL_GALLON,
   LITRES_PER_US_GALLON,
 } from "../src/fuel/units";
+import { defaultUnitFor, type DistanceUnit } from "../src/units/regions";
 import { setLanguage } from "../src/i18n";
 import {
-  efficiencyUnitLabel,
   formatEfficiency,
   formatVolume,
   volumeUnitLabel,
 } from "../src/fuel/format";
 
+/** The units a phone in `region` reads a fill in, as `currentFuelUnits` builds them. */
+function fuelUnitsFor(region: string | null, distance: DistanceUnit = defaultUnitFor(region)) {
+  const volume = volumeUnitFor(region);
+  return { volume, style: efficiencyStyleFor(volume, distance), distance };
+}
 
-describe("fuelUnitsFor", () => {
+describe("fuel units by region", () => {
   test("the US pumps gallons and quotes MPG", () => {
     expect(fuelUnitsFor("US")).toEqual({ volume: "gal", style: "mpg_us", distance: "mi" });
   });
@@ -84,7 +89,6 @@ describe("the style follows the units, not the region alone", () => {
     });
     // 500 km on 10 US gallons (37.85 L) is 7.57 L/100km.
     expect(efficiencyOf(500, 10, "l_per_100km_gal")).toBeCloseTo(7.5708, 3);
-    expect(betterEfficiency("l_per_100km_gal")).toBe("lower");
   });
 
   test("a German driver on miles is quoted in imperial mpg over the litres bought", () => {
@@ -98,19 +102,12 @@ describe("the style follows the units, not the region alone", () => {
   test("the gallon variant prints as L/100km", () => {
     setLanguage("en");
     expect(formatEfficiency(7.57, "l_per_100km_gal")).toBe("7.6 L/100km");
-    expect(efficiencyUnitLabel("l_per_100km_gal")).toBe("L/100km");
   });
 });
 
 test("a US gallon is not an imperial one, and the app knows both", () => {
   expect(LITRES_PER_US_GALLON).toBeCloseTo(3.785411784, 9);
   expect(LITRES_PER_IMPERIAL_GALLON).toBeCloseTo(4.54609, 9);
-});
-
-test("which direction is good depends on the convention", () => {
-  expect(betterEfficiency("mpg_us")).toBe("higher");
-  expect(betterEfficiency("mpg_imp")).toBe("higher");
-  expect(betterEfficiency("l_per_100km")).toBe("lower");
 });
 
 describe("formatting a fill", () => {
@@ -127,7 +124,6 @@ describe("formatting a fill", () => {
     // odometer and a pump that stops on a round number do not have.
     expect(formatEfficiency(32.456, "mpg_us")).toBe("32.5 mpg");
     expect(formatEfficiency(7.8123, "l_per_100km")).toBe("7.8 L/100km");
-    expect(efficiencyUnitLabel("l_per_100km")).toBe("L/100km");
   });
 
   test("the figure is grouped and pointed for the reader's language", () => {

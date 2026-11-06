@@ -166,9 +166,8 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     `,
   },
   // The glovebox: insurance, registration and the other papers a car carries,
-  // kept as the facts on them (who issued it, its number, when it lapses)
-  // rather than as a photo — a picture needs a camera module this binary does
-  // not ship. `expires_at` is nullable because a warranty booklet or a
+  // kept as the facts on them (who issued it, its number, when it lapses);
+  // photos came later, in migration 11. `expires_at` is nullable because a warranty booklet or a
   // roadside card may simply not lapse, and a guessed date would fire a
   // reminder about a deadline that does not exist. `vehicle_id` is required:
   // every kind here belongs to one car, and a document with no car would have

@@ -1,7 +1,5 @@
-import { getState, setState } from "../db/state";
+import { cachedSetting } from "../db/setting";
 import { LANGUAGES, initLanguage, type Language } from "./index";
-
-export const LANGUAGE_KEY = "app_language";
 
 /**
  * The language the user picked, or null for "follow the phone".
@@ -17,13 +15,17 @@ export const LANGUAGE_KEY = "app_language";
  * outlives the release that wrote it, and a language we have since dropped must
  * degrade to the phone's choice instead of to the key `garage.title`.
  */
+const setting = cachedSetting<Language | null, Language | "system">(
+  "app_language",
+  (stored) => LANGUAGES.find((l) => l === stored) ?? null
+);
+
 export function getLanguagePreference(): Language | null {
-  const stored = getState(LANGUAGE_KEY);
-  return LANGUAGES.find((l) => l === stored) ?? null;
+  return setting.get();
 }
 
 export function setLanguagePreference(language: Language | "system"): void {
-  setState(LANGUAGE_KEY, language);
+  setting.set(language);
 }
 
 /** Boot: the stored choice if there is one, otherwise whatever the phone asks

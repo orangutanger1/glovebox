@@ -13,6 +13,7 @@ const MM_PER_32ND = 25.4 / 32;
 export const TREAD_SOON_MM = 3.2;
 export const TREAD_DUE_MM = 1.6;
 
+/** The service type a reading is logged under; a key of `SERVICE_TYPES`. */
 export const TREAD_SERVICE = "Tire Rotation";
 
 /** The typed figure, in the owner's unit, as millimetres. Blank or nonsense
@@ -33,8 +34,8 @@ export function formatTread(mm: number, unit: DistanceUnit): string {
 }
 
 export function treadStatus(mm: number): "due" | "soon" | "ok" {
-  if (mm <= TREAD_DUE_MM + 0.01) return "due";
-  if (mm <= TREAD_SOON_MM + 0.01) return "soon";
+  if (mm <= TREAD_DUE_MM) return "due";
+  if (mm <= TREAD_SOON_MM) return "soon";
   return "ok";
 }
 

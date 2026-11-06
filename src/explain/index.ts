@@ -70,21 +70,24 @@ export function explainStatus(state: DueState | undefined): ExplainStatus {
   return "ok";
 }
 
+/**
+ * "6 months or 5,000 mi", "6 months", "5,000 mi", or null for an interval with
+ * neither. One message per shape rather than a joined list: the word order and
+ * separator belong to the translator.
+ */
+export function intervalText(interval: Interval, unit?: DistanceUnit): string | null {
+  const { months, distance } = interval;
+  if (months !== undefined && distance !== undefined) {
+    return t("intervals.monthsAndDistance", { count: months, distance: formatDistance(distance, unit) });
+  }
+  if (months !== undefined) return t("intervals.months", { count: months });
+  if (distance !== undefined) return formatDistance(distance, unit);
+  return null;
+}
+
 /** "Every 6 months · 5,000 mi", or null when the owner tracks no interval. */
 export function intervalLine(interval: Interval | undefined, unit: DistanceUnit): string | null {
-  if (!interval) return null;
-  const { months, distance } = interval;
-  let every: string | null = null;
-  if (months !== undefined && distance !== undefined) {
-    every = t("intervals.monthsAndDistance", {
-      count: months,
-      distance: formatDistance(distance, unit),
-    });
-  } else if (months !== undefined) {
-    every = t("intervals.months", { count: months });
-  } else if (distance !== undefined) {
-    every = formatDistance(distance, unit);
-  }
+  const every = interval && intervalText(interval, unit);
   return every ? t("explain.every", { interval: every }) : null;
 }
 

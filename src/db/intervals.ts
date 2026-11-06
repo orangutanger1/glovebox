@@ -1,7 +1,7 @@
 import { getDb } from "./client";
 import { dataChanged } from "./changes";
 import { reportCrash } from "../crash";
-import { defaultIntervals, mergeIntervals, inspectionMonthsFor, type Interval } from "../schedule";
+import { defaultIntervals, isTracked, mergeIntervals, inspectionMonthsFor, type Interval } from "../schedule";
 import { getDistanceUnit } from "../units";
 import { deviceRegion } from "../i18n/device";
 
@@ -62,8 +62,8 @@ export function getIntervals(): Record<string, Interval> {
  * is how the form says "put this back to normal", and it is the only way the
  * UI can express a reset.
  */
-export function setIntervalOverride(serviceType: string, interval: Interval): void {
-  if (interval.months === undefined && interval.distance === undefined) {
+function setIntervalOverride(serviceType: string, interval: Interval): void {
+  if (!isTracked(interval)) {
     clearIntervalOverride(serviceType);
     return;
   }
@@ -98,7 +98,7 @@ export function saveInterval(serviceType: string, interval: Interval): void {
   setIntervalOverride(serviceType, interval);
 }
 
-export function clearIntervalOverride(serviceType: string): void {
+function clearIntervalOverride(serviceType: string): void {
   getDb().runSync("DELETE FROM service_intervals WHERE service_type = ?", [serviceType]);
   dataChanged();
 }
