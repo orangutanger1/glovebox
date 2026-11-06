@@ -4,6 +4,7 @@ const NOW = new Date("2026-08-02T12:00:00.000Z").getTime();
 
 function reminder(daysFromNow: number, serviceType = "Oil Change"): Reminder {
   return {
+    vehicleId: "v1",
     vehicleName: "Civic",
     serviceType,
     dueAt: new Date(NOW + daysFromNow * 86400000).toISOString(),

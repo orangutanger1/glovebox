@@ -40,8 +40,7 @@ export type NotificationData =
 export type StoredNotificationData = { [K in keyof Fields]?: unknown };
 
 export type Reminder = {
-  /** Absent only on reminders built by hand in tests. */
-  vehicleId?: string;
+  vehicleId: string;
   vehicleName: string;
   serviceType: string;
   dueAt: string;

@@ -12,13 +12,8 @@ import { formatDate, formatDueIn, getLanguage, t } from "../../src/i18n";
 import { getDistanceUnit } from "../../src/units";
 import { serviceName } from "../../src/schedule/names";
 import { planBadge, planItemLine, planRowStatus } from "../../src/onboarding/plan";
-import {
-  canAskPermission,
-  nextReminder,
-  reminderStatus,
-  requestPermission,
-  rescheduleAll,
-} from "../../src/notify";
+import { canAskPermission, reminderStatus, requestPermission, rescheduleAll } from "../../src/notify";
+import { nextDueDate } from "../../src/notify/collect";
 import { trackNotificationPermission } from "../../src/analytics";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useOnboardingFindings } from "../../src/onboarding/usePlan";
@@ -67,7 +62,7 @@ const SHOWN = 6;
  *
  * The still is English, so English is the only place it is shown. Every other
  * language draws the same banner in code instead — same layout, same two lines,
- * rendered from `nextReminder` against this car's own records: the scheduler's
+ * rendered from `nextDueDate` against this car's own records: the scheduler's
  * own title, over a body that names only the date. The real body leads with
  * the vehicle, but the subtitle above the banner has just said which car, and
  * a body long enough to wrap turns the banner into a list row. An English banner in the
@@ -108,7 +103,7 @@ export default function OnboardingNotify() {
   // data at all. Once per mount either way — the records cannot change while
   // the flow is on screen.
   const reminder = useMemo(
-    () => (art ? undefined : nextReminder(vehicle?.id)),
+    () => (art ? undefined : nextDueDate(vehicle?.id)),
     [art, vehicle?.id]
   );
 

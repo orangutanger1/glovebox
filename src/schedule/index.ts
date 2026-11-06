@@ -3,6 +3,12 @@ import type { DistanceUnit } from "../units";
 
 export type Interval = { months?: number; distance?: number };
 
+/** An interval with a month or a distance figure. One with neither is how a
+ *  service is left off the schedule ("Other", a market with no inspection). */
+export function isTracked(interval: Interval | undefined): interval is Interval {
+  return interval !== undefined && (interval.months !== undefined || interval.distance !== undefined);
+}
+
 /**
  * How often a car is legally inspected, by storefront region.
  *
@@ -144,7 +150,7 @@ export function mergeIntervals(
 ): Record<string, Interval> {
   const out: Record<string, Interval> = { ...defaults };
   for (const [type, interval] of Object.entries(overrides)) {
-    if (interval.months === undefined && interval.distance === undefined) continue;
+    if (!isTracked(interval)) continue;
     out[type] = interval;
   }
   return out;
