@@ -784,8 +784,6 @@ export const ja: Fragment = {
   "redesign.car.gap.service": "前回の{service}を記録すると精度が上がります",
   "redesign.car.notLogged": "未記録",
   "redesign.car.editIntervals": "間隔を編集",
-  "redesign.celebrate.title": "記録しました！",
-  "redesign.celebrate.body": "{service}を記録に追加しました。",
   "redesign.convo.name": "こんにちは、Wrenchyです。愛車のメンテナンスを見守ります。",
   "redesign.convo.vehicle": "はじめまして！",
   "redesign.convo.vehicle.named": "はじめまして、{name}さん！",

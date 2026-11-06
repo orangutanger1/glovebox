@@ -4,7 +4,7 @@ import * as Haptics from "expo-haptics";
 import { tokens } from "./tokens";
 import { usePressScale } from "./press";
 import { isRedesign } from "./theme";
-import { Icon } from "../redesign/icons";
+import { Icon } from "./icons";
 
 /**
  * The answers to a question, as a column of full-width cards.

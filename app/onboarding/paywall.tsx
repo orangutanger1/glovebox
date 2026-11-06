@@ -15,7 +15,7 @@ import { CloseButton } from "../../src/paywall/CloseButton";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { isRedesign } from "../../src/design/theme";
 import { Journey } from "../../src/paywall/Journey";
-import type { IconName } from "../../src/redesign/icons";
+import type { IconName } from "../../src/design/icons";
 import { useOnboardingFindings } from "../../src/onboarding/usePlan";
 import { tNamed } from "../../src/onboarding";
 import { useAdvance, useFinish } from "../../src/onboarding/nav";

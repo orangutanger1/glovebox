@@ -34,7 +34,6 @@ import { RecallsSection } from "../recalls/RecallsSection";
 import { GloveboxSection } from "../documents/GloveboxSection";
 import { TREAD_SERVICE } from "../tires/tread";
 import { FuelSummary, fillSubtitle, recordSubtitle } from "../vehicles/rows";
-import { UpcomingRow } from "./icons";
 import { ServiceSticker } from "./stickers";
 import { ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 import { LoggedMoment } from "./LoggedMoment";
@@ -58,6 +57,7 @@ import {
   Segmented,
   SectionTitle,
   TaskRow,
+  UpcomingRow,
 } from "./ui";
 
 type Pane = "todo" | "plan" | "history";

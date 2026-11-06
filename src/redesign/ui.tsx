@@ -10,7 +10,7 @@ import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { tokens } from "../design/tokens";
 import { PressableScale } from "../design/PressableScale";
-import { Icon, type IconName } from "./icons";
+import { Icon, type IconName } from "../design/icons";
 import { ServiceSticker } from "./stickers";
 import { v2 } from "../design/type";
 
@@ -571,5 +571,65 @@ export function SectionTitle({
       </Text>
       {right}
     </View>
+  );
+}
+
+/** Planta's upcoming row: the service's sticker, what and when, a chevron. */
+export function UpcomingRow({
+  type,
+  title,
+  caption,
+  when,
+  onPress,
+}: {
+  type: string;
+  title: string;
+  caption?: string;
+  when: string;
+  onPress?: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? "button" : undefined}
+    >
+      {({ pressed }) => (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: tokens.space.md,
+            paddingVertical: tokens.space.sm,
+            opacity: pressed ? 0.6 : 1,
+          }}
+        >
+          <ServiceSticker type={type} size={40} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text
+              style={{
+                ...tokens.text.body,
+                fontWeight: "600",
+                color: tokens.color.text,
+              }}
+            >
+              {title}
+            </Text>
+            <Text
+              style={{
+                ...tokens.text.caption,
+                ...tokens.text.numeric,
+                color: tokens.color.textMuted,
+              }}
+            >
+              {caption ? `${caption} · ${when}` : when}
+            </Text>
+          </View>
+          {onPress ? (
+            <Icon name="chevron" size={16} color={tokens.color.textFaint} />
+          ) : null}
+        </View>
+      )}
+    </Pressable>
   );
 }

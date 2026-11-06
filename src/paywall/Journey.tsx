@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 import { tokens } from "../design/tokens";
-import { Icon, type IconName } from "../redesign/icons";
+import { Icon, type IconName } from "../design/icons";
 
 /**
  * Opal's paywall journey, for arm A of `app_design`: the benefit rows drawn as

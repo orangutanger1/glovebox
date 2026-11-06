@@ -796,8 +796,6 @@ export const ptBR: Fragment = {
   "redesign.car.gap.service": "Registre seu último serviço “{service}” para deixá-lo mais preciso",
   "redesign.car.notLogged": "Ainda não registrado",
   "redesign.car.editIntervals": "Editar intervalos",
-  "redesign.celebrate.title": "Registrado!",
-  "redesign.celebrate.body": "{service} está no histórico.",
   "redesign.convo.name": "Oi, eu sou o Wrenchy. Vou manter seu carro em dia.",
   "redesign.convo.vehicle": "Prazer em conhecer você!",
   "redesign.convo.vehicle.named": "Prazer em conhecer você, {name}!",
