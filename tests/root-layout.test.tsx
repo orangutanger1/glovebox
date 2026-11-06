@@ -32,7 +32,7 @@ const mockScreenOptions: Record<string, unknown>[] = [];
 // The `app_design` arm as `isRedesign` reports it; `assignExperiments` can flip
 // it, the way the boot effect writes the row on a fresh install.
 let mockArmA = false;
-let mockAssign: () => void = () => {};
+let mockAssign: () => Record<string, string> = () => ({});
 let mockOnboarded = true;
 let mockPro: boolean | null = false;
 let mockHasOffer = false;
@@ -65,6 +65,7 @@ jest.mock("../src/db/client", () => ({
 jest.mock("../src/purchases", () => ({
   DISCOUNT_OFFERING: "discount",
   hasOffering: async () => mockHasOffer,
+  identifyFromPurchases: async () => {},
   initPurchases: () => {},
   isPro: async () => {
     if (mockProGate) await mockProGate;
@@ -72,10 +73,11 @@ jest.mock("../src/purchases", () => ({
   },
 }));
 jest.mock("../src/purchases/plans", () => ({ prefetchPlans: jest.fn() }));
+const mockTracked: { event: string; props?: Record<string, unknown> }[] = [];
 jest.mock("../src/analytics", () => ({
-  identifyFromPurchases: async () => {},
   initAnalytics: () => {},
   reportFatals: () => {},
+  track: (event: string, props?: Record<string, unknown>) => mockTracked.push({ event, props }),
 }));
 jest.mock("../src/notify", () => ({ rescheduleAll: async () => {} }));
 jest.mock("../src/notify/opened", () => ({ watchNotificationOpens: () => () => {} }));
@@ -87,7 +89,6 @@ jest.mock("../src/paywall", () => {
 });
 const mockSyncQuickActions = jest.fn(async (_offer: boolean) => {});
 jest.mock("../src/onboarding/flow", () => ({ resumeRoute: () => "welcome" }));
-jest.mock("../src/review", () => ({}));
 jest.mock("../src/whatsnew", () => ({ getDueRelease: () => null }));
 jest.mock("../src/winback", () => ({ recordOpen: () => null, getWinbackShownAt: () => null }));
 jest.mock("../src/winback/state", () => ({ shouldOfferWinback: () => false }));
@@ -250,7 +251,7 @@ describe("the launch cover", () => {
 describe("the header follows the arm assigned at boot", () => {
   afterEach(() => {
     mockArmA = false;
-    mockAssign = () => {};
+    mockAssign = () => ({});
     mockOnboarded = true;
     mockScreenOptions.length = 0;
   });
@@ -259,6 +260,7 @@ describe("the header follows the arm assigned at boot", () => {
     mockOnboarded = false;
     mockAssign = () => {
       mockArmA = true;
+      return { app_design: "redesign" };
     };
     let tree!: TestRenderer.ReactTestRenderer;
     await act(async () => {
@@ -270,6 +272,10 @@ describe("the header follows the arm assigned at boot", () => {
     };
     expect(last.headerStyle).toEqual({ backgroundColor: "#F4F4F7" });
     expect(last.headerTintColor).toBe("#16161A");
+    expect(mockTracked).toContainEqual({
+      event: "experiment_assigned",
+      props: { experiment: "app_design", variant: "redesign" },
+    });
     await act(async () => {
       tree.unmount();
     });

@@ -68,16 +68,10 @@ jest.mock("../src/experiments", () => ({
 
 // The onboarding source answer, stamped the same way as the experiment arm.
 let mockSource: Record<string, string> = {};
-jest.mock("../src/survey", () => ({
+jest.mock("../src/survey/answers", () => ({
   sourceProperties: () => mockSource,
 }));
 
-// Imported by the analytics module for the RevenueCat id join; nothing here
-// exercises it.
-jest.mock("react-native-purchases", () => ({
-  __esModule: true,
-  default: { getAppUserID: async () => "rc-user" },
-}));
 
 jest.mock("expo-router", () => ({ useRouter: () => ({ replace: mockReplace, push: mockPush }) }));
 

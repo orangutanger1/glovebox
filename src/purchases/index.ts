@@ -5,7 +5,7 @@ import Purchases, {
   type PurchasesOffering,
 } from "react-native-purchases";
 import RevenueCatUI, { type CustomerCenterCallbacks } from "react-native-purchases-ui";
-import { track } from "../analytics";
+import { identify, track } from "../analytics";
 
 /**
  * The offering the exit screen and the wall sell from, and the only one that
@@ -280,4 +280,15 @@ export async function presentCustomerCenter(
   // Same fatal native path as the paywall: no configuration, no sheet.
   if (!(await configured())) return;
   await RevenueCatUI.presentCustomerCenter(callbacks ? { callbacks } : undefined);
+}
+
+/** Joins analytics and crash reports to this device's RevenueCat app user id
+ *  (see `identify`). An unconfigured SDK is not an analytics failure. */
+export async function identifyFromPurchases(): Promise<void> {
+  try {
+    const id = await Purchases.getAppUserID();
+    if (id) identify(id);
+  } catch {
+    /* no store configured */
+  }
 }

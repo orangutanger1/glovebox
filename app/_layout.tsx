@@ -10,11 +10,16 @@ import { Stack, useRouter, type ErrorBoundaryProps } from "expo-router";
 import * as QuickActions from "expo-quick-actions";
 import { useQuickActionCallback } from "expo-quick-actions/hooks";
 import { getDb } from "../src/db/client";
-import { DISCOUNT_OFFERING, hasOffering, initPurchases, isPro } from "../src/purchases";
+import {
+  DISCOUNT_OFFERING,
+  hasOffering,
+  identifyFromPurchases,
+  initPurchases,
+  isPro,
+} from "../src/purchases";
 import { prefetchPlans } from "../src/purchases/plans";
 import {
   flushNow,
-  identifyFromPurchases,
   initAnalytics,
   reportFatals,
   track,
@@ -260,10 +265,15 @@ export default function RootLayout() {
     const onboarded = isOnboarded();
 
     // The coin is tossed once, for a fresh install only, for every registered
-    // experiment (none since 2026-10-01). An install already mid-flow or
-    // finished reports "unassigned". `boot` swallows a throw, and an install
-    // that could not be assigned is on the control flow.
-    boot("experiments", () => assignExperiments(!onboarded && getOnboardingStep() === null));
+    // experiment. An install already mid-flow or finished reports
+    // "unassigned". `boot` swallows a throw, and an install that could not be
+    // assigned is on the control flow.
+    boot("experiments", () => {
+      const assigned = assignExperiments(!onboarded && getOnboardingStep() === null);
+      for (const [experiment, variant] of Object.entries(assigned)) {
+        if (variant) track("experiment_assigned", { experiment, variant });
+      }
+    });
     setRedesign(isRedesign());
 
     // Stamped before anything can route on it, and only ever written once. An

@@ -15,13 +15,6 @@ jest.mock("../src/db/client", () => {
   };
 });
 
-const tracked: { event: string; props?: Record<string, unknown> }[] = [];
-jest.mock("../src/analytics", () => ({
-  track: (event: string, props?: Record<string, unknown>) => {
-    tracked.push({ event, props });
-  },
-}));
-
 import {
   EXPERIMENTS,
   assignExperiments,
@@ -32,7 +25,6 @@ import { getDb } from "../src/db/client";
 import { getState, setState } from "../src/db/state";
 
 beforeEach(() => {
-  tracked.length = 0;
   getDb().runSync("DELETE FROM app_state", []);
 });
 
@@ -47,9 +39,6 @@ test("a fresh install is assigned once, persisted, and never re-flipped", () => 
     app_design: "redesign",
   });
   expect(getVariant("app_design")).toBe("redesign");
-  expect(tracked).toEqual([
-    { event: "experiment_assigned", props: { experiment: "app_design", variant: "redesign" } },
-  ]);
   expect(assignExperiments(true, () => 0)).toEqual({});
   expect(getVariant("app_design")).toBe("redesign");
   expect(experimentProperties()).toEqual({
@@ -63,7 +52,6 @@ test("an ineligible install is left alone and reports unassigned", () => {
   expect(experimentProperties()).toEqual({
     exp_app_design: "unassigned",
   });
-  expect(tracked).toHaveLength(0);
 });
 
 test("rows from ended experiments are kept and not reported", () => {

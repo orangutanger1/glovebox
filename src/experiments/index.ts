@@ -1,5 +1,4 @@
 import { getState, setState } from "../db/state";
-import { track } from "../analytics";
 
 /**
  * A/B tests, assigned on the device.
@@ -67,8 +66,9 @@ export function getVariant<E extends ExperimentName>(name: E): Variant<E> | null
 
 /**
  * Coin-flips every registered experiment this install has no row for, when
- * the install is eligible. Returns what it assigned, which is empty on every
- * launch but the first.
+ * the install is eligible. Returns what it assigned, in registry order, which
+ * is empty on every launch but the first. The caller reports each assignment
+ * as `experiment_assigned`.
  */
 export function assignExperiments(
   eligible: boolean,
@@ -84,7 +84,6 @@ export function assignExperiments(
     const variant = variants[Math.min(variants.length - 1, Math.floor(random() * variants.length))];
     setState(key(name), variant);
     assigned[name] = variant;
-    track("experiment_assigned", { experiment: name, variant });
   }
   return assigned;
 }

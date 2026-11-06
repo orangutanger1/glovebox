@@ -1,9 +1,8 @@
 import PostHog, { type PostHogCustomAppProperties } from "posthog-react-native";
-import Purchases from "react-native-purchases";
 import type * as UpdatesModule from "expo-updates";
 import { identifyCrashUser } from "../crash";
 import { experimentProperties } from "../experiments";
-import { sourceProperties } from "../survey";
+import { sourceProperties } from "../survey/answers";
 
 /**
  * Product analytics, which exists here for exactly one question: where in
@@ -400,25 +399,14 @@ export function trackStepBlocked(route: string, reason: string): void {
 }
 
 /**
- * Joins this device's PostHog timeline to its RevenueCat identity.
- *
- * Without it the two datasets cannot be joined at all: PostHog would key on
- * its own anonymous id while revenue, the Apple Search Ads campaign and the
- * keyword all hang off RevenueCat's app user id. Same id on both sides is what
- * makes "which keyword produced users who finished onboarding" answerable.
+ * Joins this device's PostHog timeline (and the crash reporter's) to an
+ * identity. Without it the two datasets cannot be joined at all: PostHog would
+ * key on its own anonymous id while revenue, the Apple Search Ads campaign and
+ * the keyword all hang off RevenueCat's app user id. The same id on Sentry is
+ * what joins an issue to the person's funnel timeline.
  */
-export async function identifyFromPurchases(): Promise<void> {
+export function identify(id: string): void {
   if (!client) return;
-  try {
-    const id = await Purchases.getAppUserID();
-    if (!id) return;
-    client.identify(id);
-    // The same id on the crash reporter, which is what joins an issue to the
-    // person's funnel timeline. Without it Sentry and PostHog are two datasets
-    // with no column in common, and "which step were they on when it died" is
-    // the first question asked of every crash.
-    identifyCrashUser(id);
-  } catch {
-    /* an unconfigured SDK is not an analytics failure */
-  }
+  client.identify(id);
+  identifyCrashUser(id);
 }
