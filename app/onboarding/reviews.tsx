@@ -48,11 +48,8 @@ export default function OnboardingReviews() {
   const advance = useAdvance("reviews");
 
   // The end-of-onboarding rating ask: after the quiz and the schedule, before
-  // the paywall. Delayed so it lands over this screen, not its transition in.
-  useEffect(() => {
-    const timer = setTimeout(() => void requestReviewInOnboarding(), 1200);
-    return () => clearTimeout(timer);
-  }, []);
+  // the paywall.
+  useEffect(() => requestReviewInOnboarding(), []);
 
   return (
     <OnboardingScreen

@@ -7,11 +7,8 @@ import { isRedesign } from "../src/design/theme";
 import { tokens } from "../src/design/tokens";
 import { Mascot } from "../src/mascot/Mascot";
 import { formatNumber, t } from "../src/i18n";
-import { rateFromScreen, openWriteReview } from "../src/review";
-import { fetchStoreRating } from "../src/review/proof";
+import { rateFromScreen, openWriteReview, fetchRatingProof } from "../src/review";
 import { openFeedback } from "../src/feedback";
-import { markRateTapped } from "../src/whatsnew";
-import { showsProof } from "../src/whatsnew/state";
 import { track } from "../src/analytics";
 
 /**
@@ -37,10 +34,10 @@ export default function Rate() {
   useEffect(() => {
     let live = true;
     track("rate_screen_shown", { release });
-    void fetchStoreRating().then((r) => {
-      if (!live || !showsProof(r)) return;
+    void fetchRatingProof().then((r) => {
+      if (!live || !r) return;
       setRating(r);
-      track("rate_screen_proof", { release, count: r!.count });
+      track("rate_screen_proof", { release, count: r.count });
     });
     return () => {
       live = false;
@@ -50,9 +47,6 @@ export default function Rate() {
   async function onRate() {
     if (busy) return;
     setBusy(true);
-    // Stamped before StoreKit is asked: the choice to rate is what the
-    // cooldown counts, whatever iOS then draws.
-    markRateTapped();
     const via = await rateFromScreen(release);
     track("rate_screen_action", { release, action: "rate", via });
     setRated(true);

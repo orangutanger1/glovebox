@@ -6,7 +6,8 @@ import { Button } from "../src/design/Button";
 import { Panel } from "../src/design/Surface";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
-import { getRelease, markReleaseSeen, rateScreenDue } from "../src/whatsnew";
+import { getRelease, markReleaseSeen } from "../src/whatsnew";
+import { rateScreenDue } from "../src/review";
 import { track } from "../src/analytics";
 
 /**

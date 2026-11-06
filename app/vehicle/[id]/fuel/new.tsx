@@ -138,10 +138,7 @@ export default function LogFuel() {
     track("fuel_logged", { full, priced: price !== undefined });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     router.back();
-
-    // Deferred past the pop so StoreKit presents onto a screen that has settled
-    // rather than one mid-transition.
-    setTimeout(() => void requestReviewAfterLog(), 1200);
+    requestReviewAfterLog();
   }
 
   return (
