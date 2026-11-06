@@ -19,8 +19,8 @@
  * build and nothing at all after the restore.
  *
  * Crash safety does not rely on this process living long enough to clean up: the
- * originals are copied to ~/.omp/eas before the first byte is written and a
- * state file records where they went. A later `--restore` — different process,
+ * originals are copied to ~/.omp/eas/backups/<checkout> before the first byte is
+ * written and a state file records where they went. A later `--restore` — different process,
  * after a kill -9, whatever — finds that state and puts the files back.
  */
 import { createHash } from "node:crypto";
@@ -30,10 +30,12 @@ import { join } from "node:path";
 import { get as getAccount, REGISTRY_DIR } from "./eas-accounts.mjs";
 import { readIfExists, ROOT } from "./lib/paths.mjs";
 
-const STATE_FILE = join(
-  REGISTRY_DIR,
-  `switch-state-${createHash("sha1").update(ROOT).digest("hex").slice(0, 12)}.json`,
-);
+/** Per checkout, so two worktrees switching at once keep their own state and
+ *  originals. A state file written before the backups moved here still names
+ *  its backups by absolute path, so restore reads them wherever they are. */
+const PROJECT_KEY = createHash("sha1").update(ROOT).digest("hex").slice(0, 12);
+const STATE_FILE = join(REGISTRY_DIR, `switch-state-${PROJECT_KEY}.json`);
+const BACKUP_DIR = join(REGISTRY_DIR, "backups", PROJECT_KEY);
 
 /**
  * Which literal in which file carries which piece of account identity.
@@ -174,7 +176,7 @@ const readState = () => {
   try {
     return JSON.parse(text);
   } catch (err) {
-    throw new Error(`switch state ${STATE_FILE} is unreadable (${err.message}) — originals are in ${join(REGISTRY_DIR, "backups")}`);
+    throw new Error(`switch state ${STATE_FILE} is unreadable (${err.message}) — originals are in ${BACKUP_DIR}`);
   }
 };
 
@@ -203,9 +205,7 @@ export function apply(name) {
 
   if (readState()) restore();
 
-  mkdirSync(REGISTRY_DIR, { recursive: true, mode: 0o700 });
-  const backupDir = join(REGISTRY_DIR, "backups");
-  mkdirSync(backupDir, { recursive: true, mode: 0o700 });
+  mkdirSync(BACKUP_DIR, { recursive: true, mode: 0o700 });
 
   const files = [...new Set(moves.map((t) => t.file))];
   const state = { project: ROOT, account: name, appliedAt: new Date().toISOString(), files: [] };
@@ -216,7 +216,7 @@ export function apply(name) {
   for (const file of files) {
     const abs = join(ROOT, file);
     const bytes = readFileSync(abs);
-    const backup = join(backupDir, `${file}.orig`);
+    const backup = join(BACKUP_DIR, `${file}.orig`);
     writeFileSync(backup, bytes, { mode: 0o600 });
     originals.set(file, bytes.toString("utf8"));
     state.files.push({ file, backup, sha256: sha256(bytes) });

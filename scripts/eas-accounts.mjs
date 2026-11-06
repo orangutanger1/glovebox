@@ -34,26 +34,32 @@ import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
+import { ROOT } from "./lib/paths.mjs";
+
 export const REGISTRY_DIR = join(homedir(), ".omp", "eas");
 export const REGISTRY_FILE = join(REGISTRY_DIR, "accounts.json");
 
 /**
- * The account this repo has always built under. `expoToken` is deliberately null:
- * no personal access token for `mayfield` exists on this host, and inventing one
- * would turn a missing credential into an authentication failure three minutes
- * into a build. Null means "spawn with the ambient `eas login` session", which is
- * exactly what has been working — `eas whoami` reports mayfield.
+ * The account this repo has always built under, read off the committed
+ * app.json so the project id and update URL exist in one place. `expoToken` is
+ * deliberately null: no personal access token for it exists on this host, and
+ * inventing one would turn a missing credential into an authentication failure
+ * three minutes into a build. Null means "spawn with the ambient `eas login`
+ * session".
  */
-const SEED = {
-  name: "mayfield",
-  email: "matthew.yen09@gmail.com",
-  owner: "mayfield",
-  expoToken: null,
-  projectId: "fd84867d-9447-4a57-991a-d7e6a8ef1ac6",
-  updatesUrl: "https://u.expo.dev/fd84867d-9447-4a57-991a-d7e6a8ef1ac6",
-  exhaustedUntil: "2026-09-01T00:00:00.000Z",
-  note: "iOS free-tier allotment spent for the 2026-08 billing period (15/15 verified via account.usageMetrics). No EXPO_TOKEN on this host — builds use the ambient `eas login` session.",
-};
+function seed() {
+  const app = JSON.parse(readFileSync(join(ROOT, "app.json"), "utf8")).expo;
+  return {
+    name: app.owner,
+    email: "matthew.yen09@gmail.com",
+    owner: app.owner,
+    expoToken: null,
+    projectId: app.extra.eas.projectId,
+    updatesUrl: app.updates.url,
+    exhaustedUntil: null,
+    note: "No EXPO_TOKEN on this host — builds use the ambient `eas login` session.",
+  };
+}
 
 const FIELDS = [
   "name",
@@ -80,7 +86,7 @@ export function load() {
     return { version: 1, accounts };
   } catch (err) {
     if (err.code !== "ENOENT") throw err;
-    const seeded = { version: 1, accounts: [normalise(SEED)] };
+    const seeded = { version: 1, accounts: [normalise(seed())] };
     save(seeded);
     return seeded;
   }
@@ -107,8 +113,9 @@ export function isEligible(account, now = new Date()) {
   return until <= now;
 }
 
-export function pick(now = new Date()) {
-  return list().find((a) => isEligible(a, now)) ?? null;
+/** The first eligible account not in `skip`, in registry order. */
+export function pick({ skip = [], now = new Date() } = {}) {
+  return list().find((a) => isEligible(a, now) && !skip.includes(a.name)) ?? null;
 }
 
 export function markExhausted(name, resetDateISO) {

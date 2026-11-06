@@ -66,6 +66,15 @@ function flag(name) {
 }
 
 const app = JSON.parse(readFileSync(join(ROOT, "app.json"), "utf8")).expo;
+
+/* The channel check below asks for `expo-runtime-version: app.version`, which
+ * is only what the binaries report under the `appVersion` policy. Any other
+ * policy would make that check ask about a runtime no phone runs. */
+const runtimePolicy = (app.ios?.runtimeVersion ?? app.runtimeVersion)?.policy;
+if (runtimePolicy !== "appVersion")
+  fail(
+    `runtimeVersion policy is ${JSON.stringify(runtimePolicy ?? app.ios?.runtimeVersion ?? app.runtimeVersion)}, not "appVersion" — teach this script that runtime before publishing`,
+  );
 const branch =
   flag("branch") ??
   JSON.parse(readFileSync(join(ROOT, "ship.config.json"), "utf8")).eas.channel;
