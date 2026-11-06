@@ -8,7 +8,7 @@ import { Card } from "../../../src/design/Card";
 import { Chip } from "../../../src/design/Chip";
 import { Field } from "../../../src/design/Field";
 import { Button } from "../../../src/design/Button";
-import { DateWheel } from "../../../src/design/DateWheel";
+import { WhenPicker, useWhen } from "../../../src/design/WhenPicker";
 import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
 import { addRecord } from "../../../src/db/records";
@@ -16,7 +16,7 @@ import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
 import { track } from "../../../src/analytics";
-import { parseNumber, dateFromParts, noonDaysAgo, partsFromDate } from "../../../src/format";
+import { parseNumber } from "../../../src/format";
 import { t } from "../../../src/i18n";
 import { getDistanceUnit } from "../../../src/units";
 import { distanceUnitLabel } from "../../../src/units/format";
@@ -36,16 +36,6 @@ const COMMON = [
   "Other",
 ];
 
-const WHEN = [
-  { key: "vehicleForms.log.today", days: 0 },
-  { key: "vehicleForms.log.yesterday", days: 1 },
-];
-
-// The two chips cover the common case in one tap; anything older is typed.
-// Sentinel rather than a magic number of days, so "custom" can never collide
-// with a real offset.
-const CUSTOM = "custom";
-
 export default function LogService() {
   // `type` arrives from the one-tap log actions and the explainer's "Log this
   // service". Any shipped service is accepted, and one outside the common six
@@ -59,10 +49,9 @@ export default function LogService() {
 
   // The first chip is the default, so the two cannot drift apart.
   const [type, setType] = useState(preset ?? COMMON[0]);
-  const [daysAgo, setDaysAgo] = useState<number | typeof CUSTOM>(0);
+  const when = useWhen();
   // Opens on today, so the wheels start somewhere true and the user rolls back
   // from it rather than building a date from nothing.
-  const [customDate, setCustomDate] = useState(() => partsFromDate(new Date()));
   // Prefilled with the last reading, so the user edits three digits instead of
   // typing six. This field gets autofocus, not the type chips — the chips are
   // already answered.
@@ -106,9 +95,7 @@ export default function LogService() {
       return;
     }
 
-    // No validation branch for a custom date: the wheels cannot be parked on
-    // a date that doesn't exist or hasn't happened.
-    const performed = daysAgo === CUSTOM ? dateFromParts(customDate) : noonDaysAgo(daysAgo);
+    const performed = when.date();
 
     try {
       addRecord({
@@ -132,7 +119,7 @@ export default function LogService() {
     // and which fields were filled, never the values.
     track("service_logged", {
       service_type: type,
-      backdated: daysAgo !== 0,
+      backdated: when.daysAgo !== 0,
       has_odometer: odo !== undefined,
       has_cost: price !== undefined,
       has_notes: notes.trim() !== "",
@@ -192,27 +179,7 @@ export default function LogService() {
         ) : null}
       </Card>
       <Card>
-        <Text style={{ ...tokens.text.legend, color: tokens.color.textMuted }}>
-          {t("vehicleForms.log.when")}
-        </Text>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm }}>
-          {WHEN.map((w) => (
-            <Chip
-              key={w.key}
-              label={t(w.key)}
-              selected={daysAgo === w.days}
-              onPress={() => setDaysAgo(w.days)}
-            />
-          ))}
-          <Chip
-            label={t("vehicleForms.log.otherDate")}
-            selected={daysAgo === CUSTOM}
-            onPress={() => setDaysAgo(CUSTOM)}
-          />
-        </View>
-        {daysAgo === CUSTOM ? (
-          <DateWheel value={customDate} onChange={setCustomDate} />
-        ) : null}
+        <WhenPicker when={when} copy="vehicleForms.log" />
       </Card>
       <Card>
         <Field

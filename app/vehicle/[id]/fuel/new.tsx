@@ -1,6 +1,6 @@
 import { FormError } from "../../../../src/design/FormError";
 import { useState } from "react";
-import { View, Text } from "react-native";
+import { Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../../../../src/design/Screen";
@@ -8,26 +8,17 @@ import { Card } from "../../../../src/design/Card";
 import { Chip } from "../../../../src/design/Chip";
 import { Field } from "../../../../src/design/Field";
 import { Button } from "../../../../src/design/Button";
-import { DateWheel } from "../../../../src/design/DateWheel";
+import { WhenPicker, useWhen } from "../../../../src/design/WhenPicker";
 import { tokens } from "../../../../src/design/tokens";
 import { getVehicle } from "../../../../src/db/vehicles";
 import { addFuelEntry, listFuelEntries } from "../../../../src/db/fuel";
 import { requestReviewAfterLog } from "../../../../src/review";
 import { track } from "../../../../src/analytics";
-import { parseNumber, dateFromParts, noonDaysAgo, partsFromDate } from "../../../../src/format";
+import { parseNumber } from "../../../../src/format";
 import { t } from "../../../../src/i18n";
 import { getDistanceUnit } from "../../../../src/units";
 import { distanceUnitLabel } from "../../../../src/units/format";
 import { volumeUnitLabel } from "../../../../src/fuel/format";
-
-const WHEN = [
-  { key: "fuel.form.today", days: 0 },
-  { key: "fuel.form.yesterday", days: 1 },
-];
-
-/** Sentinel rather than a magic number of days, so "custom" can never collide
- *  with a real offset. Same shape as the service form. */
-const CUSTOM = "custom";
 
 /**
  * Four controls, in pump order: odometer, volume, total paid, filled-the-tank.
@@ -60,8 +51,7 @@ export default function LogFuel() {
   // On by default, matching the column default, so a row written by a user who
   // never touched the toggle is honest rather than merely present.
   const [full, setFull] = useState(true);
-  const [daysAgo, setDaysAgo] = useState<number | typeof CUSTOM>(0);
-  const [customDate, setCustomDate] = useState(() => partsFromDate(new Date()));
+  const when = useWhen();
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -90,9 +80,7 @@ export default function LogFuel() {
     setSaving(true);
     setError("");
 
-    // No validation branch for a custom date: the wheels cannot be parked on
-    // a date that doesn't exist or hasn't happened.
-    const filled = daysAgo === CUSTOM ? dateFromParts(customDate) : noonDaysAgo(daysAgo);
+    const filled = when.date();
 
     const price = parseNumber(cost);
     // Refused rather than dropped: a cost that was typed and did not parse
@@ -174,25 +162,7 @@ export default function LogFuel() {
         </Text>
       </Card>
       <Card>
-        <Text style={{ ...tokens.text.legend, color: tokens.color.textMuted }}>
-          {t("fuel.form.when")}
-        </Text>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm }}>
-          {WHEN.map((w) => (
-            <Chip
-              key={w.key}
-              label={t(w.key)}
-              selected={daysAgo === w.days}
-              onPress={() => setDaysAgo(w.days)}
-            />
-          ))}
-          <Chip
-            label={t("fuel.form.otherDate")}
-            selected={daysAgo === CUSTOM}
-            onPress={() => setDaysAgo(CUSTOM)}
-          />
-        </View>
-        {daysAgo === CUSTOM ? <DateWheel value={customDate} onChange={setCustomDate} /> : null}
+        <WhenPicker when={when} copy="fuel.form" />
       </Card>
     </Screen>
   );
