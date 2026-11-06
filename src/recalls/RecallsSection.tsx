@@ -5,6 +5,7 @@ import { Badge } from "../design/Badge";
 import { tokens } from "../design/tokens";
 import { formatDate, t } from "../i18n";
 import { track } from "../analytics";
+import { vehicleSpec } from "../vehicles/actions";
 import { cachedRecalls, lookupRecalls, NHTSA_VIN_URL, type Recall, type RecallResult } from "./index";
 
 type VehicleLike = { id: string; make?: string; model?: string; year?: number };
@@ -34,7 +35,7 @@ export function RecallsSection({ vehicle }: { vehicle: VehicleLike }) {
   }, [vehicle.make, vehicle.model, vehicle.year]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!result || result.status === "unavailable") return null;
-  const name = [vehicle.year, vehicle.make, vehicle.model].filter(Boolean).join(" ");
+  const name = vehicleSpec(vehicle);
 
   return (
     <View style={{ gap: tokens.space.xs }}>

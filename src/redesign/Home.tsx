@@ -17,12 +17,10 @@ import { Chip } from "../design/Chip";
 import { PressableScale } from "../design/PressableScale";
 import { Mascot } from "../mascot/Mascot";
 import { takeLogged } from "../mascot/celebrate";
-import { listVehicles, softDeleteVehicle, type Vehicle } from "../db/vehicles";
+import { listVehicles, type Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
-import { presentPaywall } from "../purchases";
-import { track } from "../analytics";
-import { isOnboarded, getOnboardingName } from "../onboarding";
+import { getOnboardingName } from "../onboarding";
 import { t, getLanguage } from "../i18n";
 import { Bubble } from "../onboarding/Convo";
 import { getDistanceUnit } from "../units";
@@ -57,9 +55,14 @@ import { HeroCard, ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 import { ServiceSticker } from "./stickers";
 import { Road } from "./Road";
 import { LoggedMoment } from "./LoggedMoment";
-
-/** The same three one-tap services the classic garage offers. */
-const QUICK_LOG = ["Oil Change", "Tire Rotation", "Brake Inspection"];
+import {
+  QUICK_LOG,
+  addVehicle,
+  confirmDeleteVehicle,
+  trackLogStart,
+  useHomeFirstView,
+  vehicleSpec,
+} from "../vehicles/actions";
 
 type Tab = "today" | "garage";
 type Segment = "today" | "upcoming";
@@ -123,17 +126,7 @@ export function RedesignHome() {
     }, []),
   );
 
-  const reportedFirstView = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      if (reportedFirstView.current) return;
-      reportedFirstView.current = true;
-      track("home_first_view", {
-        vehicles: listVehicles().length,
-        onboarded: isOnboarded(),
-      });
-    }, []),
-  );
+  useHomeFirstView();
 
   const views = useMemo(() => {
     const intervals = getIntervals();
@@ -172,7 +165,7 @@ export function RedesignHome() {
           : t("redesign.status.happy");
 
   function logFor(vehicleId: string, type?: string, source = "today") {
-    track("first_core_action", { source, action: "log_service" });
+    trackLogStart(source);
     router.push(
       type
         ? `/vehicle/${vehicleId}/log?type=${encodeURIComponent(type)}`
@@ -180,18 +173,8 @@ export function RedesignHome() {
     );
   }
 
-  async function onAdd() {
-    // Paywall before the form, never after — the classic garage's rule.
-    if (vehicles.length >= 1) {
-      try {
-        if (!(await presentPaywall("add_vehicle"))) return;
-      } catch {
-        setMsg(t("garage.storeUnreachable"));
-        return;
-      }
-    }
-    setMsg("");
-    router.push("/vehicle/new");
+  function onAdd() {
+    return addVehicle(vehicles.length, router, setMsg);
   }
 
   /** The "+": straight to the form with one car, a choice with several, and
@@ -222,21 +205,7 @@ export function RedesignHome() {
   }
 
   function onDeleteVehicle(vehicle: Vehicle) {
-    Alert.alert(
-      t("vehicle.delete.title", { name: vehicle.name }),
-      t("vehicle.delete.body"),
-      [
-        { text: t("vehicle.delete.cancel"), style: "cancel" },
-        {
-          text: t("vehicle.delete.confirm"),
-          style: "destructive",
-          onPress: () => {
-            softDeleteVehicle(vehicle.id);
-            setVehicles(listVehicles());
-          },
-        },
-      ],
-    );
+    confirmDeleteVehicle(vehicle, () => setVehicles(listVehicles()));
   }
 
   const header = (title: string, subtitle?: string, eyebrow?: string) => (
@@ -640,9 +609,7 @@ function GarageCard({
   onDelete: () => void;
 }) {
   const { vehicle, next, health } = view;
-  const spec = [vehicle.year, vehicle.make, vehicle.model]
-    .filter(Boolean)
-    .join(" ");
+  const spec = vehicleSpec(vehicle);
   const nextLine = next
     ? t("redesign.garage.next", {
         service: serviceName(next.type),
