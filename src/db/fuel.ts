@@ -1,6 +1,6 @@
 import { getDb } from "./client";
 import { row, rows } from "./row";
-import { rewindOdometer, setOdometerIfHigher } from "./vehicles";
+import { raiseOdometer, softDeleteReading, undoDeleteReading } from "./readings";
 import { newId } from "./id";
 import { dataChanged } from "./changes";
 import type { FuelEntry } from "../fuel";
@@ -15,19 +15,6 @@ export function listFuelEntries(vehicleId: string): FuelRow[] {
       `SELECT * FROM fuel_entries
        WHERE vehicle_id = ? AND deleted_at IS NULL
        ORDER BY odometer DESC`,
-      [vehicleId]
-    )
-  );
-}
-
-/** Oldest first, trimmed to the columns the math reads. */
-export function fuelEntriesForVehicle(vehicleId: string): FuelEntry[] {
-  return rows(
-    getDb().getAllSync<FuelEntry>(
-      `SELECT id, vehicle_id, filled_at, odometer, volume, cost, full
-       FROM fuel_entries
-       WHERE vehicle_id = ? AND deleted_at IS NULL
-       ORDER BY odometer ASC`,
       [vehicleId]
     )
   );
@@ -77,37 +64,19 @@ export function addFuelEntry(e: {
   // The reason fuel earns its place in the rest of the app: services are logged
   // yearly and fills weekly, so this is what keeps every mileage-based due date
   // honest in between.
-  setOdometerIfHigher(row.vehicle_id, row.odometer);
+  raiseOdometer(row.vehicle_id, row.odometer);
   dataChanged();
   return row;
 }
 
-function odometerOf(entryId: string): { vehicle_id: string; odometer: number } | null {
-  return row(
-    getDb().getFirstSync<{ vehicle_id: string; odometer: number }>(
-      "SELECT vehicle_id, odometer FROM fuel_entries WHERE id = ?",
-      [entryId]
-    )
-  );
-}
-
-/** Never deletes. Sets a tombstone so the row stays recoverable and stays in
- *  the export. The vehicle's reading follows the row out if this is the row
- *  that set it — see `rewindOdometer`. */
+/** Never deletes; see `softDeleteReading`. */
 export function softDeleteFuelEntry(entryId: string): void {
-  const e = odometerOf(entryId);
-  getDb().runSync("UPDATE fuel_entries SET deleted_at = ? WHERE id = ?", [
-    new Date().toISOString(),
-    entryId,
-  ]);
-  if (e) rewindOdometer(e.vehicle_id, e.odometer);
+  softDeleteReading("fuel_entries", entryId);
   dataChanged();
 }
 
 export function undoDeleteFuelEntry(entryId: string): void {
-  getDb().runSync("UPDATE fuel_entries SET deleted_at = NULL WHERE id = ?", [entryId]);
-  const e = odometerOf(entryId);
-  if (e) setOdometerIfHigher(e.vehicle_id, e.odometer);
+  undoDeleteReading("fuel_entries", entryId);
   dataChanged();
 }
 

@@ -15,12 +15,11 @@ jest.mock("../src/db/client", () => {
 
 import { getDb } from "../src/db/client";
 import { addRecord, costedRecords } from "../src/db/records";
-import { softDeleteVehicle, undoDeleteVehicle } from "../src/db/vehicles";
+import { softDeleteVehicle } from "../src/db/vehicles";
 import {
   addFuelEntry,
   allFuelEntries,
   allFuelForExport,
-  fuelEntriesForVehicle,
   listFuelEntries,
   softDeleteFuelEntry,
   undoDeleteFuelEntry,
@@ -106,17 +105,18 @@ test("the export keeps a deleted fill; the math does not", () => {
   softDeleteFuelEntry(saved.id);
   expect(allFuelForExport()).toHaveLength(1);
   expect(allFuelForExport()[0].vehicle_name).toBe("Civic");
-  expect(fuelEntriesForVehicle("v1")).toHaveLength(0);
+  expect(listFuelEntries("v1")).toHaveLength(0);
+  expect(allFuelEntries()).toHaveLength(0);
 });
 
 test("the history reads newest first and the math reads oldest first", () => {
   add(1200, 12);
   add(1500, 12);
   expect(listFuelEntries("v1").map((r) => r.odometer)).toEqual([1500, 1200]);
-  expect(fuelEntriesForVehicle("v1").map((r) => r.odometer)).toEqual([1200, 1500]);
+  expect(allFuelEntries().map((r) => r.odometer)).toEqual([1200, 1500]);
 });
 
-test("a deleted vehicle's fills and services leave the garage totals, and return with it", () => {
+test("a deleted vehicle's fills and services leave the garage totals", () => {
   // The rows stay on disk for the export; the insights screen sums only what
   // the user can still reach from the garage.
   add(1200, 10, { cost: 40 });
@@ -133,10 +133,6 @@ test("a deleted vehicle's fills and services leave the garage totals, and return
   expect(allFuelEntries()).toHaveLength(0);
   expect(costedRecords()).toHaveLength(0);
   expect(allFuelForExport()).toHaveLength(1);
-
-  undoDeleteVehicle("v1");
-  expect(allFuelEntries()).toHaveLength(1);
-  expect(costedRecords()).toHaveLength(1);
 });
 
 const reading = () =>

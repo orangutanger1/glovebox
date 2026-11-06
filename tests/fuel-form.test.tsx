@@ -76,7 +76,7 @@ jest.mock("../src/review", () => ({
 
 import LogFuel from "../app/vehicle/[id]/fuel/new";
 import { getDb } from "../src/db/client";
-import { fuelEntriesForVehicle } from "../src/db/fuel";
+import { listFuelEntries } from "../src/db/fuel";
 import { t, setLanguage } from "../src/i18n";
 import { setDistanceUnit } from "../src/units";
 import { volumeUnitLabel } from "../src/fuel/format";
@@ -177,7 +177,7 @@ test("saving writes the fill and returns to the vehicle", async () => {
     await saveButton(tree).props.onPress();
   });
 
-  const [row] = fuelEntriesForVehicle("v1");
+  const [row] = listFuelEntries("v1");
   expect(row.odometer).toBe(52071);
   expect(row.volume).toBeCloseTo(12.4, 6);
   expect(row.full).toBe(1);
@@ -193,7 +193,7 @@ test("a volume read off the pump to three places is a fraction, not thousands", 
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")[0].volume).toBeCloseTo(11.482, 6);
+  expect(listFuelEntries("v1")[0].volume).toBeCloseTo(11.482, 6);
 });
 
 test("a fill with no cost is still saved, with no cost", async () => {
@@ -205,7 +205,7 @@ test("a fill with no cost is still saved, with no cost", async () => {
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")[0].cost).toBeUndefined();
+  expect(listFuelEntries("v1")[0].cost).toBeUndefined();
 });
 
 test("turning the toggle off stores a partial", async () => {
@@ -216,7 +216,7 @@ test("turning the toggle off stores a partial", async () => {
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")[0].full).toBe(0);
+  expect(listFuelEntries("v1")[0].full).toBe(0);
 });
 
 test("save is refused, with a message, when the volume is missing", async () => {
@@ -227,7 +227,7 @@ test("save is refused, with a message, when the volume is missing", async () => 
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")).toHaveLength(0);
+  expect(listFuelEntries("v1")).toHaveLength(0);
   expect(texts(tree.root)).toContain(t("fuel.form.needOdometer"));
 });
 
@@ -259,7 +259,7 @@ test("a fill at the previous fill's reading is refused, with a message", async (
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")).toHaveLength(1);
+  expect(listFuelEntries("v1")).toHaveLength(1);
   expect(navigated).not.toContain("back");
   expect(texts(tree.root)).toContain(t("fuel.form.sameOdometer"));
 });
@@ -277,6 +277,6 @@ test("a deleted fill at that reading does not block it", async () => {
   await act(async () => {
     await saveButton(tree).props.onPress();
   });
-  expect(fuelEntriesForVehicle("v1")).toHaveLength(1);
+  expect(listFuelEntries("v1")).toHaveLength(1);
   expect(navigated).toContain("back");
 });

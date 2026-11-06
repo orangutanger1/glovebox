@@ -1,6 +1,6 @@
 import { getDb } from "./client";
 import { row, rows } from "./row";
-import { rewindOdometer, setOdometerIfHigher } from "./vehicles";
+import { raiseOdometer, softDeleteReading, undoDeleteReading } from "./readings";
 import { newId } from "./id";
 import { dataChanged } from "./changes";
 import type { CostedRecord } from "../insights";
@@ -54,36 +54,19 @@ export function addRecord(r: {
     [row.id, row.vehicle_id, row.service_type, row.performed_at, row.odometer ?? null,
      row.cost ?? null, row.notes ?? null, row.tread_mm ?? null, row.revision, row.created_at]
   );
-  if (r.odometer !== undefined) setOdometerIfHigher(r.vehicle_id, r.odometer);
+  if (r.odometer !== undefined) raiseOdometer(r.vehicle_id, r.odometer);
   dataChanged();
   return row;
 }
 
-function odometerOf(recordId: string): { vehicle_id: string; odometer?: number } | null {
-  return row(
-    getDb().getFirstSync<{ vehicle_id: string; odometer?: number }>(
-      "SELECT vehicle_id, odometer FROM service_records WHERE id = ?",
-      [recordId]
-    )
-  );
-}
-
-/** Never deletes. Sets a tombstone so the row stays recoverable. The vehicle's
- *  reading follows the row out if this is the row that set it. */
+/** Never deletes; see `softDeleteReading`. */
 export function softDeleteRecord(recordId: string): void {
-  const r = odometerOf(recordId);
-  getDb().runSync("UPDATE service_records SET deleted_at = ? WHERE id = ?", [
-    new Date().toISOString(),
-    recordId,
-  ]);
-  if (r?.odometer !== undefined) rewindOdometer(r.vehicle_id, r.odometer);
+  softDeleteReading("service_records", recordId);
   dataChanged();
 }
 
 export function undoDelete(recordId: string): void {
-  getDb().runSync("UPDATE service_records SET deleted_at = NULL WHERE id = ?", [recordId]);
-  const r = odometerOf(recordId);
-  if (r?.odometer !== undefined) setOdometerIfHigher(r.vehicle_id, r.odometer);
+  undoDeleteReading("service_records", recordId);
   dataChanged();
 }
 
