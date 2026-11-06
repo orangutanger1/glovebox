@@ -25,13 +25,10 @@
  */
 import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 import { get as getAccount, REGISTRY_DIR } from "./eas-accounts.mjs";
-
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+import { readIfExists, ROOT } from "./lib/paths.mjs";
 
 const STATE_FILE = join(
   REGISTRY_DIR,
@@ -169,15 +166,18 @@ export function splice(text, edits) {
 
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 
+// Only a missing file means "no switch". A corrupt one must stop the run: reading
+// it as null would make restore() a silent no-op and leave the config switched.
 const readState = () => {
+  const text = readIfExists(STATE_FILE);
+  if (text === null) return null;
   try {
-    return JSON.parse(readFileSync(STATE_FILE, "utf8"));
-  } catch {
-    return null;
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error(`switch state ${STATE_FILE} is unreadable (${err.message}) — originals are in ${join(REGISTRY_DIR, "backups")}`);
   }
 };
 
-/** Is a switch currently in effect? */
 export const applied = () => readState();
 
 /**

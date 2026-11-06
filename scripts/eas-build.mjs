@@ -15,7 +15,6 @@
  * byte-exact and survives a hard kill.
  */
 import { spawn } from "node:child_process";
-import { accessSync, constants } from "node:fs";
 import { join } from "node:path";
 
 import { assertAppleAuthUsable, loadAscEnv } from "./asc-auth.mjs";
@@ -28,7 +27,8 @@ import {
   quota,
   REGISTRY_FILE,
 } from "./eas-accounts.mjs";
-import { apply, restore, ROOT } from "./eas-switch.mjs";
+import { apply, restore } from "./eas-switch.mjs";
+import { isExecutable, ROOT } from "./lib/paths.mjs";
 
 /** Keep the tail of the build log; the quota error is always at the end. */
 const BUFFER_CAP = 1 << 20;
@@ -79,17 +79,11 @@ function parseArgs(argv) {
   return opts;
 }
 
-/** PATH lookup without shelling out. */
 function which(bin) {
   for (const dir of (process.env.PATH ?? "").split(":")) {
     if (!dir) continue;
     const candidate = join(dir, bin);
-    try {
-      accessSync(candidate, constants.X_OK);
-      return candidate;
-    } catch {
-      /* keep looking */
-    }
+    if (isExecutable(candidate)) return candidate;
   }
   return null;
 }

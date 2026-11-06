@@ -17,11 +17,11 @@
  * and the crash reported nothing. Both keys are one flag away at all times, which
  * is not a thing to remember.
  *
- * So this script never publishes a bundle it has not read. It exports with the
- * EAS environment loaded, greps the built bundle for the value of every key the
- * app cannot run without, publishes those exact bytes with `--input-dir`, and
- * then checks the served manifest's launch-asset key against the local md5 to
- * prove that what the phones will download is what was verified.
+ * So this script never publishes from an environment it has not checked. It
+ * exports with the EAS environment loaded, greps the built bundle for the value
+ * of every key the app cannot run without, publishes under that same
+ * environment, and then checks that the channel serves the update it just
+ * published.
  *
  * usage: npm run ota -- --message "what changed" [--branch production] [--check]
  */
@@ -31,6 +31,7 @@ import { readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 import { easCommand } from "./eas-bin.mjs";
+import { ROOT } from "./lib/paths.mjs";
 
 /**
  * The keys whose absence is a crash rather than a degradation.
@@ -50,13 +51,13 @@ function fail(message) {
 }
 
 function run(command, args, options = {}) {
-  const result = spawnSync(command, args, { stdio: "inherit", ...options });
+  const result = spawnSync(command, args, { cwd: ROOT, stdio: "inherit", ...options });
   if (result.status !== 0)
     fail(`${command} ${args.join(" ")} exited ${result.status}`);
 }
 
 function capture(command, args, options = {}) {
-  return execFileSync(command, args, { encoding: "utf8", ...options });
+  return execFileSync(command, args, { cwd: ROOT, encoding: "utf8", ...options });
 }
 
 function flag(name) {
@@ -64,10 +65,10 @@ function flag(name) {
   return index === -1 ? undefined : process.argv[index + 1];
 }
 
-const app = JSON.parse(readFileSync("app.json", "utf8")).expo;
+const app = JSON.parse(readFileSync(join(ROOT, "app.json"), "utf8")).expo;
 const branch =
   flag("branch") ??
-  JSON.parse(readFileSync("ship.config.json", "utf8")).eas.channel;
+  JSON.parse(readFileSync(join(ROOT, "ship.config.json"), "utf8")).eas.channel;
 const check = process.argv.includes("--check");
 const inner = process.argv.includes("--inner");
 
@@ -121,7 +122,8 @@ if (missing.length > 0) {
   );
 }
 
-rmSync("dist", { recursive: true, force: true });
+const distDir = join(ROOT, "dist");
+rmSync(distDir, { recursive: true, force: true });
 /* `--clear` is load-bearing, not hygiene. `EXPO_PUBLIC_*` values are inlined by
  * the transformer, and Metro's transform cache is keyed on the file, not on the
  * environment that produced it — so any earlier export run without the EAS
@@ -131,7 +133,7 @@ rmSync("dist", { recursive: true, force: true });
  * rather than on what was exported on this machine yesterday. */
 run("npx", ["--yes", "expo", "export", "--platform", PLATFORM, "--clear"]);
 
-const bundleDir = join("dist", "_expo", "static", "js", PLATFORM);
+const bundleDir = join(distDir, "_expo", "static", "js", PLATFORM);
 const bundles = readdirSync(bundleDir).filter(
   (name) => name.endsWith(".hbc") || name.endsWith(".js"),
 );

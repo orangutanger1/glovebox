@@ -41,7 +41,6 @@ const LADDERS = {
 };
 
 // Finer ladder substitutions, applied only where the coarse one destroys the signal.
-const REFINE = { charm99: 'charm49', whole9: null };
 const ladderFor = (t) => {
 	if (t.rounding === 'charm99') return 'charm49';
 	if (t.rounding === 'whole9' && ['DKK', 'SEK', 'NOK'].includes(t.currency)) return 'nordic5';

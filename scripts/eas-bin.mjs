@@ -11,27 +11,14 @@
  * The npx form stays as a fallback so a clean checkout without node_modules
  * still works — it just authenticates to Apple with an unpatched 1200 s token.
  */
-import { accessSync, constants } from "node:fs";
 import { join } from "node:path";
 
-import { ROOT } from "./eas-switch.mjs";
+import { isExecutable, ROOT } from "./lib/paths.mjs";
 
 export const LOCAL_EAS = join(ROOT, "node_modules", ".bin", "eas");
 
-export function hasLocalEas(path = LOCAL_EAS) {
-  try {
-    accessSync(path, constants.X_OK);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * `easCommand(["build", "--platform", "ios"])` → `{ command, args, local }`,
- * ready to spawn.
- */
+/** `easCommand(["build", "--platform", "ios"])` → `{ command, args, local }`, ready to spawn. */
 export function easCommand(args, { path = LOCAL_EAS } = {}) {
-  if (hasLocalEas(path)) return { command: path, args: [...args], local: true };
+  if (isExecutable(path)) return { command: path, args: [...args], local: true };
   return { command: "npx", args: ["--yes", "eas-cli@latest", ...args], local: false };
 }

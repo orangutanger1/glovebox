@@ -21,21 +21,18 @@
  * its own copy — that is why the repo pins eas-cli and scripts/eas-bin.mjs
  * prefers the local binary.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 
-const TARGET = new URL(
-  "../node_modules/eas-cli/build/credentials/ios/appstore/authenticate.js",
-  import.meta.url,
-);
-
-const WANT = 600;
-const PATTERN = /const jwtDurationSeconds = (\d+);[^\n]*/;
+import {
+  EAS_AUTHENTICATE_JS as TARGET,
+  JWT_DURATION_PATTERN as PATTERN,
+  PATCHED_JWT_SECONDS as WANT,
+} from "./lib/eas-jwt.mjs";
+import { readIfExists } from "./lib/paths.mjs";
 
 function main() {
-  let source;
-  try {
-    source = readFileSync(TARGET, "utf8");
-  } catch {
+  const source = readIfExists(TARGET);
+  if (source === null) {
     // eas-cli is optional for anyone who only runs the app or the tests.
     process.stdout.write("patch-eas-jwt: eas-cli not installed, nothing to patch\n");
     return 0;

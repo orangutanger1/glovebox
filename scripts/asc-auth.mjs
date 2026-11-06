@@ -26,20 +26,18 @@ import { createPrivateKey, sign } from "node:crypto";
 import { accessSync, constants, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { ROOT } from "./eas-switch.mjs";
+import {
+  EAS_AUTHENTICATE_JS,
+  EAS_JWT_SECONDS,
+  JWT_DURATION_PATTERN,
+  PATCHED_JWT_SECONDS,
+} from "./lib/eas-jwt.mjs";
+import { readIfExists, ROOT } from "./lib/paths.mjs";
 
 export const ASC_ENV_FILE = join(ROOT, ".asc.env");
 
 /** Apple's hard ceiling on ASC token lifetime, in seconds. */
 export const APPLE_JWT_MAX_SECONDS = 1200;
-
-/** eas-cli's stock lifetime: exactly the ceiling, leaving no room for skew. */
-export const EAS_JWT_SECONDS = 1200;
-
-const EAS_AUTHENTICATE_JS = join(
-  ROOT,
-  "node_modules/eas-cli/build/credentials/ios/appstore/authenticate.js",
-);
 
 /**
  * The lifetime the eas-cli that will actually run asks Apple for.
@@ -50,7 +48,7 @@ const EAS_AUTHENTICATE_JS = join(
  */
 export function easTokenSeconds({ file = EAS_AUTHENTICATE_JS } = {}) {
   try {
-    const found = /const jwtDurationSeconds = (\d+);/.exec(readFileSync(file, "utf8"));
+    const found = JWT_DURATION_PATTERN.exec(readFileSync(file, "utf8"));
     if (found) return Number(found[1]);
   } catch {
     /* not installed locally — npx will fetch a stock copy */
@@ -87,12 +85,8 @@ export function parseEnvFile(text) {
  * server-side, so builds work without it; it only removes the local fallback.
  */
 export function loadAscEnv(env, { file = ASC_ENV_FILE, warn } = {}) {
-  let text;
-  try {
-    text = readFileSync(file, "utf8");
-  } catch {
-    return env;
-  }
+  const text = readIfExists(file);
+  if (text === null) return env;
   const vars = parseEnvFile(text);
   for (const [key, value] of Object.entries(vars)) if (env[key] === undefined) env[key] = value;
 
@@ -144,7 +138,7 @@ export function mintAscToken({ keyPem, keyId, issuerId, ttlSeconds = EAS_JWT_SEC
 
 export const SKEW_REMEDY =
   "this machine's clock is ahead of Apple's, and eas-cli leaves no headroom.\n" +
-  "  Durable fix:  npm install   (postinstall shortens eas-cli's token to 600s)\n" +
+  `  Durable fix:  npm install   (postinstall shortens eas-cli's token to ${PATCHED_JWT_SECONDS}s)\n` +
   "  Stopgap:      w32tm /resync (Windows, admin) or sudo hwclock -s (WSL)\n";
 
 export const KEY_REMEDY =
@@ -215,8 +209,13 @@ export async function assertAppleAuthUsable({
   let backdated;
   try {
     backdated = await ask(30);
-  } catch {
-    backdated = null;
+  } catch (err) {
+    emit(
+      `apple auth: FAILED — key ${keyId} rejected (401) at ${ttlSeconds}s; the backdated retry could not reach Apple ` +
+        `(${err.message}), so a fast clock and a dead key cannot be told apart.\nIf the clock: ${SKEW_REMEDY}` +
+        `If the key: ${KEY_REMEDY}`,
+    );
+    return { ok: false, level: "fatal", reason: "unconfirmed" };
   }
   if (backdated === 200) {
     emit(
