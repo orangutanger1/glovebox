@@ -78,12 +78,14 @@ export function initCrashReporting(): void {
   const sdk = load();
   if (!sdk) return;
   try {
+    const tags = bundleTags();
     sdk.init({
       dsn,
       // The channel an OTA build belongs to, so a preview crash is never read
-      // as a production one. Falls back to the build type rather than to
-      // "production", which is the guess that costs an hour.
-      environment: process.env.EXPO_PUBLIC_SENTRY_ENV ?? bundleTags().ota_channel ?? "unknown",
+      // as a production one. Falls back to the update channel ("none" on a
+      // build with no channel), then "unknown" when expo-updates is absent —
+      // never to "production", which is the guess that costs an hour.
+      environment: process.env.EXPO_PUBLIC_SENTRY_ENV ?? tags.ota_channel ?? "unknown",
       // Every error. The free tier is 50K a year against an install base in
       // the hundreds; sampling here buys nothing and loses the outlier.
       sampleRate: 1.0,
@@ -94,15 +96,14 @@ export function initCrashReporting(): void {
       // The native layer is half the reason this exists — a crash that never
       // reaches JavaScript is invisible to every other channel in the app.
       enableNative: true,
-      // A console line is a breadcrumb, not an event. Without this the trail
-      // in front of a crash is navigation and nothing else.
+      // No event per failed HTTP response: errors only.
       enableCaptureFailedRequests: false,
       attachStacktrace: true,
       // The dev build is not the subject. It throws red boxes on purpose and
       // every one of them would be an issue against the production release.
       enabled: !__DEV__,
     });
-    sdk.setTags(bundleTags());
+    sdk.setTags(tags);
     sentry = sdk;
   } catch {
     /* crash reporting is never load-bearing */
