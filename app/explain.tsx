@@ -3,12 +3,10 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Button } from "../src/design/Button";
 import { tokens } from "../src/design/tokens";
-import { isDesignV2, isRedesign } from "../src/design/theme";
+import { isRedesign } from "../src/design/theme";
 import { v2 } from "../src/design/type";
 import { ServiceSticker } from "../src/redesign/stickers";
 import { RED_TEXT } from "../src/redesign/HeroCard";
-import { Mascot } from "../src/mascot/Mascot";
-import type { Mood } from "../src/mascot/mood";
 import { track } from "../src/analytics";
 import { t } from "../src/i18n";
 import { getIntervals } from "../src/db/intervals";
@@ -23,17 +21,9 @@ import {
   hasExplainer,
   scheduleLines,
   type ExplainSource,
-  type ExplainStatus,
 } from "../src/explain";
 
 const SOURCES: readonly ExplainSource[] = ["service_row", "due_row", "notification", "log_form"];
-
-const MOOD: Record<ExplainStatus, Mood> = {
-  ok: "happy",
-  due_soon: "heads-up",
-  overdue: "worried",
-  never_logged: "sleepy",
-};
 
 /** Time open is capped so a card left up overnight doesn't skew the average. */
 const MAX_SECONDS = 300;
@@ -112,12 +102,11 @@ export default function ExplainSheet() {
 
   const difficulty = difficultyOf(type);
   const lines = scheduleLines({ interval, state, unit });
-  const redesign = isRedesign();
-  // A v2: the service's sticker leads (the card is about the service; the car
+  // Arm A: the service's sticker leads (the card is about the service; the car
   // already speaks on Today), the title in the display face, three mono
   // section labels, the schedule on a white card in mono.
-  const designV2 = isDesignV2();
-  const sectionLabel = designV2
+  const redesign = isRedesign();
+  const sectionLabel = redesign
     ? { ...v2.label(), color: tokens.color.textMuted }
     : { ...tokens.text.legend, color: tokens.color.textMuted };
 
@@ -135,13 +124,9 @@ export default function ExplainSheet() {
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.md }}>
-        {designV2 ? (
-          <ServiceSticker type={type} size={56} />
-        ) : redesign ? (
-          <Mascot mood={MOOD[status]} size={64} />
-        ) : null}
+        {redesign ? <ServiceSticker type={type} size={56} /> : null}
         <View style={{ flex: 1, gap: tokens.space.xs }}>
-          <Text style={{ ...(designV2 ? v2.greeting() : tokens.text.title), color: tokens.color.text }}>
+          <Text style={{ ...(redesign ? v2.greeting() : tokens.text.title), color: tokens.color.text }}>
             {serviceName(type)}
           </Text>
           {difficulty ? (
@@ -159,7 +144,7 @@ export default function ExplainSheet() {
 
       <View
         style={
-          designV2
+          redesign
             ? {
                 backgroundColor: tokens.color.surface,
                 borderRadius: tokens.radius.lg,
@@ -176,7 +161,7 @@ export default function ExplainSheet() {
               }
         }
       >
-        {/* Plain legend in v2 too: the screen's three mono labels are the
+        {/* Plain legend in arm A too: the screen's three mono labels are the
             sections below. */}
         <Text style={{ ...tokens.text.legend, color: tokens.color.textMuted }}>{t("explain.schedule")}</Text>
         {lines.map((line, i) => (
@@ -185,11 +170,11 @@ export default function ExplainSheet() {
             style={{
               ...tokens.text.body,
               ...tokens.text.numeric,
-              ...(designV2 ? { ...v2.value(), fontSize: 15 } : {}),
+              ...(redesign ? { ...v2.value(), fontSize: 15 } : {}),
               fontWeight: i === lines.length - 1 && status === "overdue" ? "600" : "400",
               color:
                 i === lines.length - 1 && status === "overdue"
-                  ? designV2
+                  ? redesign
                     ? RED_TEXT
                     : tokens.color.red
                   : tokens.color.text,

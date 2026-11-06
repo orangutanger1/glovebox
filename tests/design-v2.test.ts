@@ -14,21 +14,6 @@ function load(env: Record<string, string | undefined>) {
   return mod;
 }
 
-test("on in arm A, with no build pin", () => {
-  state.set("experiment.app_design", "redesign");
-  expect(load({ EXPO_PUBLIC_APP_DESIGN: undefined }).isDesignV2()).toBe(true);
-});
-
-test("never in arm B, pin or not", () => {
-  state.set("experiment.app_design", "classic");
-  expect(load({ EXPO_PUBLIC_APP_DESIGN: undefined }).isDesignV2()).toBe(false);
-});
-
-test("never before the arm is assigned", () => {
-  state.clear();
-  expect(load({ EXPO_PUBLIC_APP_DESIGN: undefined }).isDesignV2()).toBe(false);
-});
-
 test("arm A gets the warm page", () => {
   state.set("experiment.app_design", "redesign");
   load({ EXPO_PUBLIC_APP_DESIGN: undefined });
@@ -36,7 +21,7 @@ test("arm A gets the warm page", () => {
   expect(tokens.color.housing).toBe("#F6F3EE");
 });
 
-test("v2 never reaches arm B's page", () => {
+test("the warm page never reaches arm B", () => {
   state.set("experiment.app_design", "classic");
   load({ EXPO_PUBLIC_APP_DESIGN: undefined });
   const { tokens } = require("../src/design/tokens");

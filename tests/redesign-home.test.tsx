@@ -62,13 +62,6 @@ jest.mock("expo-haptics", () => ({
   ImpactFeedbackStyle: { Light: "light", Heavy: "heavy" },
 }));
 
-// A v2 is pinned per test; everything else about the arm is the real module.
-let mockV2 = false;
-jest.mock("../src/design/theme", () => ({
-  ...jest.requireActual("../src/design/theme"),
-  isDesignV2: () => mockV2,
-}));
-
 import Home from "../app/index";
 import { Ring } from "../src/redesign/ui";
 import { HeroCard } from "../src/redesign/HeroCard";
@@ -112,7 +105,6 @@ afterEach(() => {
     for (const tree of mounted.splice(0)) tree.unmount();
   });
   resetDesignCache();
-  mockV2 = false;
 });
 
 function render(): TestRenderer.ReactTestRenderer {
@@ -153,7 +145,7 @@ test("arm A shows Today: the status, the overdue task, and the tab bar", () => {
   setState("experiment.app_design", "redesign");
   const rendered = texts(render().root);
   expect(rendered).toContain(t("redesign.status.worried", { count: 1 }));
-  expect(rendered).toContain(t("redesign.todayTasks"));
+  expect(rendered).toContain(t("redesign.hero.next"));
   expect(rendered).toContain("Oil Change");
   expect(rendered).toContain(t("redesign.tab.today"));
   expect(rendered).toContain(t("redesign.tab.garage"));
@@ -188,39 +180,21 @@ test("the Garage tab lists the car with its next task", () => {
 test("a just-logged service celebrates once", () => {
   setState("experiment.app_design", "redesign");
   markLogged(listVehicles()[0].id, "Oil Change");
-  const rendered = texts(render().root);
-  expect(rendered).toContain(t("redesign.celebrate.title"));
-  expect(texts(render().root)).not.toContain(t("redesign.celebrate.title"));
+  const title = t("redesign.logged.title", { service: "Oil Change" });
+  expect(texts(render().root)).toContain(title);
+  expect(texts(render().root)).not.toContain(title);
 });
 
-test("v2 leads with one figure instead of rings", () => {
+test("arm A leads with one figure, not rings", () => {
   setState("experiment.app_design", "redesign");
-  mockV2 = true;
   const tree = render();
   expect(texts(tree.root)).toContain("2,210");
   expect(tree.root.findAllByType(HeroCard)).toHaveLength(1);
   expect(tree.root.findAllByType(Ring)).toHaveLength(0);
 });
 
-test("v2 keeps the check that logs a task", () => {
+test("the plus is a black disc", () => {
   setState("experiment.app_design", "redesign");
-  mockV2 = true;
-  const tree = render();
-  navigated.length = 0;
-  press(tree, (n) => n.props.accessibilityLabel === t("redesign.check", { service: "Oil Change" }));
-  expect(navigated).toEqual([`/vehicle/${listVehicles()[0].id}/log?type=Oil%20Change`]);
-});
-
-test("arm A without v2 keeps the ring row", () => {
-  setState("experiment.app_design", "redesign");
-  const tree = render();
-  expect(tree.root.findAllByType(Ring).length).toBeGreaterThan(0);
-  expect(tree.root.findAllByType(HeroCard)).toHaveLength(0);
-});
-
-test("v2's plus is a black disc", () => {
-  setState("experiment.app_design", "redesign");
-  mockV2 = true;
   const tree = render();
   const plus = tree.root.find((n) => n.props.accessibilityLabel === t("redesign.plus") && typeof n.props.onPress === "function");
   const discs = plus.findAll((n) => typeof n.type === "string" && n.props.style?.width === 58);
@@ -234,9 +208,8 @@ function upcomingTab(tree: TestRenderer.ReactTestRenderer) {
   act(() => target.props.onPress());
 }
 
-test("v2's Upcoming is a road: signs ahead, the car, overdue behind", () => {
+test("Upcoming is a road: signs ahead, the car, overdue behind", () => {
   setState("experiment.app_design", "redesign");
-  mockV2 = true;
   const tree = render();
   upcomingTab(tree);
   const rendered = texts(tree.root);
@@ -247,16 +220,8 @@ test("v2's Upcoming is a road: signs ahead, the car, overdue behind", () => {
   expect(rendered.lastIndexOf("Oil Change")).toBeGreaterThan(here);
 });
 
-test("arm A without v2 keeps the Upcoming list", () => {
+test("Upcoming: signs open the car, and at most three mono labels", () => {
   setState("experiment.app_design", "redesign");
-  const tree = render();
-  upcomingTab(tree);
-  expect(texts(tree.root)).not.toContain(t("redesign.road.here"));
-});
-
-test("v2 Upcoming: signs open the car, and at most three mono labels", () => {
-  setState("experiment.app_design", "redesign");
-  mockV2 = true;
   const tree = render();
   upcomingTab(tree);
   const mono = tree.root.findAll((n) => typeof n.type === "string" && n.props.style?.letterSpacing === 1.6);

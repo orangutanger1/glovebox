@@ -65,12 +65,6 @@ jest.mock("expo-haptics", () => ({
 
 jest.mock("../src/recalls/RecallsSection", () => ({ RecallsSection: () => null }));
 
-let mockV2 = false;
-jest.mock("../src/design/theme", () => ({
-  ...jest.requireActual("../src/design/theme"),
-  isDesignV2: () => mockV2,
-}));
-
 import VehicleRoute from "../app/vehicle/[id]";
 import { explainPath } from "../src/explain";
 import { ServiceSticker } from "../src/redesign/stickers";
@@ -103,7 +97,6 @@ afterEach(() => {
   act(() => {
     for (const tree of mounted.splice(0)) tree.unmount();
   });
-  mockV2 = false;
 });
 afterAll(() => resetDesignCache());
 
@@ -135,9 +128,8 @@ function tab(tree: TestRenderer.ReactTestRenderer, label: string) {
   act(() => target.props.onPress());
 }
 
-test("arm A's vehicle screen: odometer, next-task banner, and nothing due", () => {
+test("arm A's vehicle screen: next-task banner and nothing due", () => {
   const rendered = texts(render().root);
-  expect(rendered).toContain("50,000 mi");
   expect(rendered.some((s) => s.startsWith("Oil Change: In "))).toBe(true);
   expect(rendered).toContain(t("redesign.car.nothingDue"));
   expect(rendered).toContain(t("redesign.segment.upcoming"));
@@ -160,7 +152,7 @@ test("History lists the log and keeps the delete-vehicle action", () => {
   expect(rendered).toContain(t("vehicle.deleteVehicle"));
 });
 
-describe("A v2's vehicle screen", () => {
+describe("arm A's vehicle screen", () => {
   const id = () => listVehicles()[0].id;
   function pressWhere(tree: TestRenderer.ReactTestRenderer, pred: (n: TestRenderer.ReactTestInstance) => boolean) {
     const target = tree.root.find((n) => typeof n.props.onPress === "function" && !n.props.disabled && pred(n));
@@ -168,14 +160,12 @@ describe("A v2's vehicle screen", () => {
   }
 
   test("the odometer reads as one number, not six digits", () => {
-    mockV2 = true;
     const tree = render();
     expect(tree.root.findAll((n) => n.props.accessibilityLabel === "50,000 mi" && n.props.accessible === true).length).toBeGreaterThan(0);
     expect(texts(tree.root)).not.toContain("50,000 mi");
   });
 
   test("care plan rows still open the explainer", () => {
-    mockV2 = true;
     const tree = render();
     tab(tree, t("redesign.car.tab.plan"));
     navigated.length = 0;
@@ -184,7 +174,6 @@ describe("A v2's vehicle screen", () => {
   });
 
   test("History rows still open the explainer, with the service's sticker", () => {
-    mockV2 = true;
     const tree = render();
     tab(tree, t("redesign.car.tab.history"));
     expect(tree.root.findAllByType(ServiceSticker).length).toBeGreaterThan(0);
@@ -194,28 +183,19 @@ describe("A v2's vehicle screen", () => {
   });
 });
 
-describe("A v2's logged moment", () => {
+describe("arm A's logged moment", () => {
   const id = () => listVehicles()[0].id;
   const shown = (tree: TestRenderer.ReactTestRenderer) =>
     tree.root.findAllByType(Modal).some((m) => m.props.visible) && texts(tree.root).includes("Oil Change logged.");
 
   test("a log shows the full-screen moment once, until Done", () => {
-    mockV2 = true;
     markLogged(id(), "Oil Change");
     const tree = render();
     expect(shown(tree)).toBe(true);
-    expect(texts(tree.root)).not.toContain(t("redesign.celebrate.title"));
     expect(texts(tree.root).some((s) => s.startsWith("Next at "))).toBe(true);
     const done = tree.root.findAll((n) => n.props.accessibilityRole === "button" && typeof n.props.onPress === "function" && texts(n).includes(t("redesign.logged.done")))[0];
     act(() => done.props.onPress());
     expect(shown(tree)).toBe(false);
     expect(shown(render())).toBe(false);
-  });
-
-  test("without v2 the toast celebrates instead", () => {
-    markLogged(id(), "Oil Change");
-    const tree = render();
-    expect(texts(tree.root)).toContain(t("redesign.celebrate.title"));
-    expect(shown(tree)).toBe(false);
   });
 });

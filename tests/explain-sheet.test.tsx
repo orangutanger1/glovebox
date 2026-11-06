@@ -48,12 +48,11 @@ jest.mock("../src/analytics", () => ({
   track: (event: string, props?: Record<string, unknown>) => tracked.push({ event, props }),
 }));
 
-// A v2 pinned per test: v2 implies arm A.
-let mockV2 = false;
+// Arm A pinned per test.
+let mockRedesign = false;
 jest.mock("../src/design/theme", () => ({
   ...jest.requireActual("../src/design/theme"),
-  isDesignV2: () => mockV2,
-  isRedesign: () => mockV2 || jest.requireActual("../src/design/theme").isRedesign(),
+  isRedesign: () => mockRedesign || jest.requireActual("../src/design/theme").isRedesign(),
 }));
 
 import ExplainSheet from "../app/explain";
@@ -154,27 +153,27 @@ test("a service with no card closes without reporting anything", () => {
   expect(navigated).toEqual(["back"]);
 });
 
-describe("A v2's explainer", () => {
+describe("arm A's explainer", () => {
   afterEach(() => {
-    mockV2 = false;
+    mockRedesign = false;
   });
 
   test("leads with the service's sticker, not the car", () => {
-    mockV2 = true;
+    mockRedesign = true;
     mockParams = { type: "Oil Change", vehicle: "v1", source: "service_row" };
     const tree = render();
     expect(tree.root.findAllByType(ServiceSticker)).toHaveLength(1);
     expect(tree.root.findAllByType(Mascot)).toHaveLength(0);
   });
 
-  test("without v2 the explainer is unchanged", () => {
+  test("arm B's explainer has no sticker", () => {
     mockParams = { type: "Oil Change", vehicle: "v1", source: "service_row" };
     const tree = render();
     expect(tree.root.findAllByType(ServiceSticker)).toHaveLength(0);
   });
 
   test("Log this service still opens the log form", () => {
-    mockV2 = true;
+    mockRedesign = true;
     mockParams = { type: "Oil Change", vehicle: "v1", source: "service_row" };
     const tree = render();
     press(tree, t("explain.log"));

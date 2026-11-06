@@ -1,4 +1,4 @@
-import { isDesignV2, isRedesign } from "./theme";
+import { isRedesign } from "./theme";
 
 /**
  * The flat dark visual system. See
@@ -57,13 +57,6 @@ const CLASSIC_COLOR = {
      *  panel, dark enough that a lit lamp beside it is unmistakably the one
      *  that is on. */
     unlitBulb: "rgba(255,255,255,0.16)",
-    /** Kept for the screens that drew the old dark bevel edge. It is now the
-     *  same hairline, so a stray border cannot reintroduce a bevel. */
-    edge: "rgba(255,255,255,0.05)",
-    /** Kept for the screens that drew the old hard band. It is now simply the
-     *  sunken surface, which is what those call sites actually wanted: a track
-     *  or a socket beneath the thing on top of it. */
-    edgeSolid: "#08090B",
 
     /** A neutral fill for bars, meters and inactive segments. Alpha, so it
      *  sits correctly on whichever surface it lands on. */
@@ -79,7 +72,6 @@ const CLASSIC_COLOR = {
      *  body colour, spent on the primary action, the active tab and progress.
      *  Classic screens never read these. */
     accent: "#4C7DFF",
-    accentPressed: "#3F6BE0",
     accentWash: "rgba(76,125,255,0.14)",
     accentLine: "rgba(76,125,255,0.35)",
     /** Due soon, in the redesign. Amber would read as a dashboard warning
@@ -87,27 +79,6 @@ const CLASSIC_COLOR = {
     accentSoft: "#9DB6FF",
     /** Text and marks on the accent or on red. White in both arms. */
     onAccent: "#FFFFFF",
-  };
-
-const CLASSIC_GLASS = {
-    face: ["rgba(255,255,255,0.065)", "rgba(255,255,255,0.02)"] as readonly [string, string],
-    edge: "rgba(255,255,255,0.09)",
-  };
-
-const CLASSIC_MATERIAL = {
-    /** Flat. Kept as a two-stop pair so any remaining gradient call site
-     *  renders a solid surface rather than a ramp. */
-    metalFace: ["#131518", "#131518"] as readonly [string, string],
-    /** The chosen state of a neutral control: one value up, not a new hue. */
-    metalFaceLit: ["#1B1E23", "#1B1E23"] as readonly [string, string],
-    /** The press language is now scale, not travel. These are kept at zero so
-     *  a control that still reads them cannot reintroduce the bevel. */
-    edgeHeight: 0,
-    edgePressed: 0,
-    pressTravel: 0,
-    /** What a pressed control scales to. Subtle enough to be felt rather than
-     *  watched, which is the entire job of press feedback. */
-    pressScale: 0.97,
   };
 
 const CLASSIC_SHADOW = {
@@ -122,7 +93,8 @@ const CLASSIC_SHADOW = {
   };
 
 /**
- * Arm A of `app_design`: Bevel's light canvas.
+ * Arm A of `app_design`: Bevel's light canvas on a warm off-white page (v2,
+ * folded into arm A on 2026-10-14, DECISIONS `app_design`).
  *
  * The same keys with light values, so every screen — the redesigned ones and
  * the classic ones a user can still reach from them (settings, the log form,
@@ -130,13 +102,13 @@ const CLASSIC_SHADOW = {
  * form. The keys keep their classic meaning, not their literal names: `white`
  * is "the highest-contrast ink", which on a light canvas is near-black, and
  * `housing` is the page. Text sitting on the accent or on red reads
- * `onAccent`, which is white in both arms.
+ * `onAccent`, which is white in both arms. Muted text keeps 4.5:1 on the page.
  */
-const LIGHT_COLOR: typeof CLASSIC_COLOR = {
-  housing: "#F4F4F7",
+const REDESIGN_COLOR: typeof CLASSIC_COLOR = {
+  housing: "#F6F3EE",
   surface: "#FFFFFF",
-  surfaceHi: "#ECECF1",
-  sunken: "#E9E9EF",
+  surfaceHi: "#EFEBE4",
+  sunken: "#ECE8E1",
   white: "#16161A",
   red: "#E5484D",
   green: "#12A05C",
@@ -146,8 +118,6 @@ const LIGHT_COLOR: typeof CLASSIC_COLOR = {
   hairline: "rgba(0,0,0,0.07)",
   hairlineLit: "rgba(0,0,0,0.22)",
   unlitBulb: "rgba(0,0,0,0.12)",
-  edge: "rgba(0,0,0,0.05)",
-  edgeSolid: "#E9E9EF",
   metalHi: "rgba(22,22,26,0.40)",
   metalLo: "rgba(22,22,26,0.08)",
   redGlow: "rgba(229,72,77,0.28)",
@@ -155,25 +125,13 @@ const LIGHT_COLOR: typeof CLASSIC_COLOR = {
   greenGlow: "rgba(18,160,92,0.28)",
   greenWash: "rgba(18,160,92,0.10)",
   accent: "#4C7DFF",
-  accentPressed: "#3F6BE0",
   accentWash: "rgba(76,125,255,0.10)",
   accentLine: "rgba(76,125,255,0.40)",
   accentSoft: "#F0892A",
   onAccent: "#FFFFFF",
 };
 
-const LIGHT_GLASS: typeof CLASSIC_GLASS = {
-  face: ["#FFFFFF", "#FFFFFF"] as const,
-  edge: "rgba(0,0,0,0.04)",
-};
-
-const LIGHT_MATERIAL: typeof CLASSIC_MATERIAL = {
-  ...CLASSIC_MATERIAL,
-  metalFace: ["#FFFFFF", "#FFFFFF"] as const,
-  metalFaceLit: ["#ECECF1", "#ECECF1"] as const,
-};
-
-const LIGHT_SHADOW: typeof CLASSIC_SHADOW = {
+const REDESIGN_SHADOW: typeof CLASSIC_SHADOW = {
   ambient: {
     shadowColor: "#1A1D3A",
     shadowOpacity: 0.07,
@@ -182,42 +140,30 @@ const LIGHT_SHADOW: typeof CLASSIC_SHADOW = {
   },
 };
 
-/** A v2's page: a warm off-white instead of Bevel's cool grey. The keys that
- *  are "the page, a shade down" move with it; everything else is LIGHT_COLOR.
- *  Muted text keeps 4.5:1 on it, as on #F4F4F7. */
-export const V2_PAGE = "#F6F3EE";
-const V2_COLOR: typeof CLASSIC_COLOR = {
-  ...LIGHT_COLOR,
-  housing: V2_PAGE,
-  surfaceHi: "#EFEBE4",
-  sunken: "#ECE8E1",
-  edgeSolid: "#ECE8E1",
-};
-
 /**
  * One object whose every key is read at access time. Screens read tokens
  * inline in render, so the arm is decided per frame, never frozen at import —
  * the same rule `isRedesign` itself follows.
  */
-function themed<T extends object>(classic: T, light: T, v2: T = light): T {
+function themed<T extends object>(classic: T, redesign: T): T {
   const out = {} as T;
   for (const key of Object.keys(classic) as (keyof T)[]) {
     Object.defineProperty(out, key, {
       enumerable: true,
-      get: () => (isRedesign() ? (isDesignV2() ? v2[key] : light[key]) : classic[key]),
+      get: () => (isRedesign() ? redesign[key] : classic[key]),
     });
   }
   return out;
 }
 
 export const tokens = {
-  color: themed(CLASSIC_COLOR, LIGHT_COLOR, V2_COLOR),
+  color: themed(CLASSIC_COLOR, REDESIGN_COLOR),
 
-  /** The redesign's glass card: a faint top light over the surface, as Opal's
-   *  cards are lit from above. Two stops, top to bottom. */
-  glass: themed(CLASSIC_GLASS, LIGHT_GLASS),
-
-  material: themed(CLASSIC_MATERIAL, LIGHT_MATERIAL),
+  material: {
+    /** What a pressed control scales to. Subtle enough to be felt rather than
+     *  watched, which is the entire job of press feedback. */
+    pressScale: 0.97,
+  },
 
   /** Under 300ms for anything the user is waiting on. Entering and exiting are
    *  ease-out: the movement has to start immediately, because the first frame
@@ -229,7 +175,6 @@ export const tokens = {
     /** A strong ease-out. The built-in curves are too weak to read as
      *  intentional at these durations. */
     easeOut: [0.23, 1, 0.32, 1] as const,
-    easeInOut: [0.77, 0, 0.175, 1] as const,
   },
 
   space: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 },
@@ -278,5 +223,5 @@ export const tokens = {
     numeric: { fontVariant: ["tabular-nums"] as ("tabular-nums")[] },
   },
 
-  shadow: themed(CLASSIC_SHADOW, LIGHT_SHADOW),
+  shadow: themed(CLASSIC_SHADOW, REDESIGN_SHADOW),
 };

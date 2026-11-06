@@ -268,7 +268,7 @@ describe("the header follows the arm assigned at boot", () => {
       headerStyle: { backgroundColor: string };
       headerTintColor: string;
     };
-    expect(last.headerStyle).toEqual({ backgroundColor: "#F4F4F7" });
+    expect(last.headerStyle).toEqual({ backgroundColor: "#F6F3EE" });
     expect(last.headerTintColor).toBe("#16161A");
     await act(async () => {
       tree.unmount();

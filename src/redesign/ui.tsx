@@ -1,7 +1,5 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import {
-  Animated,
-  Easing,
   Pressable,
   Text,
   View,
@@ -9,14 +7,11 @@ import {
   type ViewStyle,
 } from "react-native";
 import * as Haptics from "expo-haptics";
-import { useReduceMotion } from "../design/useReduceMotion";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { tokens } from "../design/tokens";
 import { PressableScale } from "../design/PressableScale";
-import { Mascot } from "../mascot/Mascot";
 import { Icon, type IconName } from "./icons";
 import { ServiceSticker } from "./stickers";
-import { isDesignV2 } from "../design/theme";
 import { v2 } from "../design/type";
 
 /**
@@ -25,8 +20,6 @@ import { v2 } from "../design/type";
  * progress and the active state; actions are the black pill. Red is overdue,
  * orange is due soon, and nothing else.
  */
-
-const EASE = Easing.bezier(...tokens.motion.easeOut);
 
 /**
  * Bevel's card: white on the grey page, lifted by a soft shadow rather than
@@ -305,7 +298,7 @@ export function CheckButton({
   );
 }
 
-/** A task in a list: the check, what to do, which car and when. */
+/** A task in a list: the service's sticker, what to do, when, and the check. */
 export function TaskRow({
   type,
   title,
@@ -315,9 +308,7 @@ export function TaskRow({
   onCheck,
   onPress,
 }: {
-  /** The service type. In A v2 its sticker leads the row and the check moves
-   *  to the right; without v2 it is unused. */
-  type?: string;
+  type: string;
   title: string;
   subtitle: string;
   status: "due" | "soon";
@@ -327,8 +318,6 @@ export function TaskRow({
 }) {
   // The check and the row are siblings, not nested: an accessible row button
   // would swallow the check for VoiceOver.
-  const sticker = isDesignV2() && type !== undefined;
-  const check = <CheckButton status={status} onPress={onCheck} label={checkLabel} />;
   return (
     <View
       style={{
@@ -338,7 +327,7 @@ export function TaskRow({
         paddingVertical: tokens.space.sm + 2,
       }}
     >
-      {sticker ? <ServiceSticker type={type} /> : check}
+      <ServiceSticker type={type} />
       <Pressable
         onPress={onPress}
         disabled={!onPress}
@@ -356,29 +345,14 @@ export function TaskRow({
             >
               {title}
             </Text>
-            {sticker ? null : (
-              <Text
-                style={{
-                  ...tokens.text.caption,
-                  ...tokens.text.numeric,
-                  color:
-                    status === "due" ? tokens.color.red : tokens.color.textMuted,
-                }}
-              >
-                {subtitle}
-              </Text>
-            )}
           </View>
         )}
       </Pressable>
-      {sticker ? (
-        // A v2: when, on the right, in mono; red and amber dark enough for
-        // small text on white.
-        <Text style={{ ...v2.value(), color: status === "due" ? "#C42B30" : "#B65A00", flexShrink: 1 }}>
-          {subtitle}
-        </Text>
-      ) : null}
-      {sticker ? check : null}
+      {/* Red and amber dark enough for small text on white. */}
+      <Text style={{ ...v2.value(), color: status === "due" ? "#C42B30" : "#B65A00", flexShrink: 1 }}>
+        {subtitle}
+      </Text>
+      <CheckButton status={status} onPress={onCheck} label={checkLabel} />
     </View>
   );
 }
@@ -560,14 +534,12 @@ export function FloatingTabBar<T extends string>({
               borderRadius: 29,
               alignItems: "center",
               justifyContent: "center",
-              // Bevel's "+": a white disc beside the bar, not a coloured
-              // button — the bar and the disc read as one control. A v2
-              // makes it the one black button on the page.
-              backgroundColor: isDesignV2() ? tokens.color.text : tokens.color.surface,
+              // The one black button on the page.
+              backgroundColor: tokens.color.text,
               boxShadow: "0 10px 30px rgba(26,29,58,0.12)",
             }}
           >
-            <Plus color={isDesignV2() ? tokens.color.onAccent : tokens.color.text} />
+            <Plus color={tokens.color.onAccent} />
           </View>
         </PressableScale>
       </View>
@@ -577,123 +549,6 @@ export function FloatingTabBar<T extends string>({
 
 /** Room the floating bar takes, for scroll content to clear it. */
 export const TAB_BAR_CLEARANCE = 58 + tokens.space.xl + tokens.space.lg;
-
-/**
- * Finch's "Hooray!" moment, for a logged service: the celebrating car and one
- * line, dropped in from the top, gone after a beat. Rare (once per save), so it
- * earns a spring and the success haptic is already the log form's.
- */
-export function CelebrateToast({
-  title,
-  body,
-  visible,
-  onHidden,
-}: {
-  title: string;
-  body: string;
-  visible: boolean;
-  onHidden: () => void;
-}) {
-  const insets = useSafeAreaInsets();
-  const reduced = useReduceMotion();
-  const y = useRef(new Animated.Value(-40)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (!visible) return;
-    y.setValue(reduced ? 0 : -40);
-    opacity.setValue(0);
-    Animated.parallel([
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: tokens.motion.base,
-        easing: EASE,
-        useNativeDriver: true,
-      }),
-      reduced
-        ? Animated.delay(0)
-        : Animated.spring(y, {
-            toValue: 0,
-            damping: 16,
-            stiffness: 200,
-            useNativeDriver: true,
-          }),
-    ]).start();
-    const timer = setTimeout(() => {
-      Animated.parallel([
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: tokens.motion.fast,
-          easing: EASE,
-          useNativeDriver: true,
-        }),
-        reduced
-          ? Animated.delay(0)
-          : Animated.timing(y, {
-              toValue: -24,
-              duration: tokens.motion.fast,
-              easing: EASE,
-              useNativeDriver: true,
-            }),
-      ]).start(() => onHidden());
-    }, 2600);
-    return () => clearTimeout(timer);
-  }, [visible, reduced, y, opacity, onHidden]);
-
-  const style = { opacity, transform: [{ translateY: y }] };
-
-  if (!visible) return null;
-  return (
-    <Animated.View
-      pointerEvents="none"
-      accessibilityLiveRegion="polite"
-      style={[
-        {
-          position: "absolute",
-          top: insets.top + tokens.space.sm,
-          left: tokens.space.lg,
-          right: tokens.space.lg,
-          alignItems: "center",
-          zIndex: 20,
-        },
-        style,
-      ]}
-    >
-      <View
-        style={{
-          ...tokens.layout.column,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: tokens.space.sm,
-          paddingVertical: tokens.space.sm,
-          paddingLeft: tokens.space.sm,
-          paddingRight: tokens.space.md,
-          borderRadius: tokens.radius.xl,
-          backgroundColor: tokens.color.surface,
-          boxShadow: "0 12px 36px rgba(26,29,58,0.16)",
-        }}
-      >
-        <Mascot mood="celebrating" size={56} />
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text
-            style={{
-              ...tokens.text.body,
-              fontWeight: "700",
-              color: tokens.color.text,
-            }}
-          >
-            {title}
-          </Text>
-          <Text
-            style={{ ...tokens.text.caption, color: tokens.color.textMuted }}
-          >
-            {body}
-          </Text>
-        </View>
-      </View>
-    </Animated.View>
-  );
-}
 
 /** A small, quiet section heading inside the redesign. */
 export function SectionTitle({

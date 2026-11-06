@@ -4,12 +4,7 @@ import TestRenderer from "react-test-renderer";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-/**
- * The loops have the page colour baked in, so the loop set must match the page
- * the car stands on: A's #F4F4F7, or A v2's warm page.
- */
-let mockV2 = false;
-jest.mock("../src/design/theme", () => ({ isRedesign: () => true, isDesignV2: () => mockV2 }));
+jest.mock("../src/design/theme", () => ({ isRedesign: () => true }));
 
 import { Mascot } from "../src/mascot/Mascot";
 
@@ -23,17 +18,10 @@ function sourceOf(animate: boolean) {
   return src;
 }
 
-test("A's loop on A's page", () => {
-  mockV2 = false;
-  expect(sourceOf(true)).toBe(require("../assets/mascot/car-happy.gif"));
-});
-
-test("v2's loop, graded to the warm page, in v2", () => {
-  mockV2 = true;
+test("the loop is the one graded to arm A's warm page", () => {
   expect(sourceOf(true)).toBe(require("../assets/mascot/v2/car-happy.gif"));
 });
 
-test("the still is the same in both", () => {
-  mockV2 = true;
+test("without animate it is the still", () => {
   expect(sourceOf(false)).toBe(require("../assets/mascot/car-happy.png"));
 });

@@ -44,15 +44,6 @@ export function isRedesign(): boolean {
   return cached;
 }
 
-/**
- * Arm A's second look (docs/superpowers/plans/2026-10-13-app-design-v2.md).
- * Folded into arm A from 1.3.1 (DECISIONS, `app_design`, 2026-10-14), so it is
- * simply arm A. Kept as its own name so v2's styling stays easy to find.
- */
-export function isDesignV2(): boolean {
-  return isRedesign();
-}
-
 /** Test seam: forget the cached arm so a test can switch it. */
 export function resetDesignCache(): void {
   cached = undefined;

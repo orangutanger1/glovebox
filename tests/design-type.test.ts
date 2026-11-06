@@ -1,6 +1,6 @@
-let v2On = true;
+let mockRedesign = true;
 let lang = "en";
-jest.mock("../src/design/theme", () => ({ isDesignV2: () => v2On, isRedesign: () => true }));
+jest.mock("../src/design/theme", () => ({ isRedesign: () => mockRedesign }));
 jest.mock("../src/i18n", () => ({ getLanguage: () => lang }));
 jest.mock("@expo-google-fonts/bricolage-grotesque", () => ({
   BricolageGrotesque_500Medium: 1,
@@ -12,7 +12,7 @@ jest.mock("@expo-google-fonts/dm-mono", () => ({ DMMono_400Regular: 4, DMMono_50
 import { markFontsLoaded, resetFontsLoaded, v2 } from "../src/design/type";
 
 beforeEach(() => {
-  v2On = true;
+  mockRedesign = true;
   lang = "en";
   resetFontsLoaded();
 });
@@ -22,7 +22,7 @@ test("no custom family before the fonts load", () => {
   expect(v2.figure().fontSize).toBe(68);
 });
 
-test("custom family once loaded, in v2", () => {
+test("custom family once loaded, in arm A", () => {
   markFontsLoaded();
   expect(v2.figure().fontFamily).toBe("BricolageGrotesque_800ExtraBold");
   expect(v2.label().fontFamily).toBe("DMMono_500Medium");
@@ -34,9 +34,9 @@ test("a custom family carries its own weight", () => {
   expect(v2.greeting().fontWeight).toBeUndefined();
 });
 
-test("system font outside v2", () => {
+test("system font in arm B", () => {
   markFontsLoaded();
-  v2On = false;
+  mockRedesign = false;
   expect(v2.greeting().fontFamily).toBeUndefined();
   expect(v2.greeting().fontWeight).toBe("700");
 });
