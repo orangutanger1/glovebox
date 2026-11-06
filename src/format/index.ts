@@ -155,6 +155,16 @@ export function dateFromParts(p: DateParts): Date {
   return new Date(p.year, p.month - 1, p.day, 12, 0, 0, 0);
 }
 
+/** Noon local, `days` calendar days before `now`: a row written at 9pm in New
+ *  York serialises to the next UTC day, and the CSV, the history list and the
+ *  monthly chart read the day straight off that string. */
+export function noonDaysAgo(days: number, now: Date = new Date()): Date {
+  const d = new Date(now);
+  d.setDate(d.getDate() - days);
+  d.setHours(12, 0, 0, 0);
+  return d;
+}
+
 export function partsFromDate(d: Date): DateParts {
   return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };
 }

@@ -15,7 +15,7 @@ import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
 import { track } from "../../../src/analytics";
-import { parseNumber, dateFromParts, partsFromDate } from "../../../src/format";
+import { parseNumber, dateFromParts, noonDaysAgo, partsFromDate } from "../../../src/format";
 import { t } from "../../../src/i18n";
 import { getDistanceUnit } from "../../../src/units";
 import { distanceUnitLabel } from "../../../src/units/format";
@@ -105,19 +105,9 @@ export default function LogService() {
       return;
     }
 
-    let performed: Date;
-    if (daysAgo === CUSTOM) {
-      // No validation branch left: the wheels cannot be parked on a date that
-      // doesn't exist or hasn't happened.
-      performed = dateFromParts(customDate);
-    } else {
-      performed = new Date();
-      performed.setDate(performed.getDate() - daysAgo);
-      // Noon local, the same as every other date this app stores: a row
-      // written at 9pm in New York serialises to the next UTC day, and the
-      // CSV and the monthly chart read the day straight off that string.
-      performed.setHours(12, 0, 0, 0);
-    }
+    // No validation branch for a custom date: the wheels cannot be parked on
+    // a date that doesn't exist or hasn't happened.
+    const performed = daysAgo === CUSTOM ? dateFromParts(customDate) : noonDaysAgo(daysAgo);
 
     try {
       addRecord({
