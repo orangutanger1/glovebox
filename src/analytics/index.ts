@@ -3,6 +3,7 @@ import type * as UpdatesModule from "expo-updates";
 import { identifyCrashUser } from "../crash";
 import { experimentProperties } from "../experiments";
 import { sourceProperties } from "../survey/answers";
+import type { OnboardingRoute } from "../onboarding/routes";
 
 /**
  * Product analytics, which exists here for exactly one question: where in
@@ -111,6 +112,12 @@ type Props = Parameters<PostHog["capture"]>[1];
 
 const STEP_VIEWED = "onboarding_step_viewed";
 
+/** A screen of the flow arrived on the glass. `quizStep` is its place in the
+ *  quiz, null outside it. First views are flagged by `track`. */
+export function trackStepViewed(route: OnboardingRoute, quizStep: number | null): void {
+  track(STEP_VIEWED, { route, quiz_step: quizStep });
+}
+
 /**
  * Routes whose first view has already been counted, for this process.
  *
@@ -169,7 +176,7 @@ function dwellMs(route: string): number | null {
  * a matched pair of events and a drop-off rate that does not have to be
  * inferred from the next screen's view count.
  */
-export function trackStepAdvanced(route: string): void {
+export function trackStepAdvanced(route: OnboardingRoute): void {
   track("onboarding_step_advanced", { route, ms: dwellMs(route) });
 }
 
@@ -181,7 +188,7 @@ export function trackStepAdvanced(route: string): void {
  * it. This is the other half: the screen they left and the screen they went
  * looking at, which is usually the question whose answer they doubted.
  */
-export function trackStepBack(route: string, to: string | null): void {
+export function trackStepBack(route: OnboardingRoute, to: OnboardingRoute | null): void {
   track("onboarding_step_back", { route, to, ms: dwellMs(route) });
 }
 
@@ -327,7 +334,7 @@ const MAX_ENUM_LENGTH = 32;
  * "which ones".
  */
 export function trackQuizAnswer(
-  route: string,
+  route: OnboardingRoute,
   answer: Record<string, string | number | boolean | string[]>
 ): void {
   const properties: NonNullable<Props> = { route };
@@ -394,7 +401,7 @@ export function trackVehicleEntry(
  * deliberately not collapsed: the count on one device in one session is the
  * signal, exactly as it was for the vehicle field.
  */
-export function trackStepBlocked(route: string, reason: string): void {
+export function trackStepBlocked(route: OnboardingRoute, reason: string): void {
   track("onboarding_step_blocked", { route, reason });
 }
 

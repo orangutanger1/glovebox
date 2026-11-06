@@ -238,8 +238,9 @@ test("seven is the lifetime cap, however many times the app is opened", async ()
   scheduled.length = 0;
   // A month on, all seven have fired. The user keeps opening the app and
   // keeps moving through the flow without finishing it; nothing more is sent.
+  const steps = ["drive", "service", "cost", "tracking"] as const;
   for (const [i, at] of [721, 740, 800, 1000].entries()) {
-    setOnboardingStep(`step-${i}`);
+    setOnboardingStep(steps[i]);
     await scheduleOnboardingNudges(NOW + at * HOUR);
   }
   expect(scheduled).toHaveLength(0);
@@ -318,7 +319,7 @@ describe("past the quiz, the nudge sells the plan rather than the setup", () => 
   // earlier test typed. These assert the unnamed titles, so it is set aside.
   beforeEach(() => setState(ONBOARDING_NAME_KEY, ""));
 
-  test.each(["paywall", "offer"])("on %s the copy is the ask's", async (step) => {
+  test.each(["paywall", "offer"] as const)("on %s the copy is the ask's", async (step) => {
     const car = createVehicle({ name: "2016 Subaru Outback", year: 2016, odometer: 112000 });
     setOnboardingVehicleId(car.id);
     setOnboardingStep(step);

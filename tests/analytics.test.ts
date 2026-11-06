@@ -303,7 +303,7 @@ test("other events are not given a first_view flag", () => {
 });
 
 test("a quiz answer goes out as the choices it was tapped from", () => {
-  load("phc_test").trackQuizAnswer("quiz-worries", {
+  load("phc_test").trackQuizAnswer("worry", {
     drive: "high",
     worries: ["upsell", "bills"],
     reminders: true,
@@ -313,7 +313,7 @@ test("a quiz answer goes out as the choices it was tapped from", () => {
   expect(onlyEvent()).toEqual({
     event: "quiz_answered",
     properties: {
-      route: "quiz-worries",
+      route: "worry",
       answer_drive: "high",
       // Sorted, so the same pair tapped in either order is one value a funnel
       // query can group by.
@@ -327,11 +327,11 @@ test("a quiz answer goes out as the choices it was tapped from", () => {
 
 test("an answer long enough to have been typed is replaced, not sent", () => {
   const typed = "my 2012 Honda Civic with the dented bumper";
-  load("phc_test").trackQuizAnswer("quiz-service", { service: typed, worries: [typed] });
+  load("phc_test").trackQuizAnswer("service", { service: typed, worries: [typed] });
 
   const { properties } = onlyEvent();
   expect(properties).toEqual({
-    route: "quiz-service",
+    route: "service",
     answer_service: "other",
     answer_worries: "other",
     answer_worries_count: 1,

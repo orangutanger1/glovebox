@@ -18,7 +18,7 @@ import { tokens } from "../design/tokens";
 import { isRedesign } from "../design/theme";
 import { t } from "../i18n";
 import { setOnboardingStep } from ".";
-import { track, trackStepBack } from "../analytics";
+import { trackStepBack, trackStepViewed } from "../analytics";
 import { isAskStep, previousRoute, quizStep, type OnboardingRoute } from "./flow";
 import { scheduleOnboardingNudges } from "../notify/resume";
 import { ConvoStage, ConvoHeader } from "./Convo";
@@ -127,7 +127,7 @@ export function OnboardingScreen({
   // `route` is the only identity a screen knows about itself, which is exactly
   // what the funnel needs to order its steps.
   useEffect(() => {
-    track("onboarding_step_viewed", { route, quiz_step: quiz?.step ?? null });
+    trackStepViewed(route, quiz?.step ?? null);
     // The resume nudges are otherwise re-armed only by `rescheduleAll`, which
     // runs on launch and after a write — and the last write in the flow is the
     // quiz's service record, a dozen screens before the paywall. Left there, a

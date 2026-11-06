@@ -6,7 +6,7 @@ import { Button } from "../../src/design/Button";
 import { tokens } from "../../src/design/tokens";
 import { useAdvance } from "../../src/onboarding/nav";
 import { t } from "../../src/i18n";
-import { track } from "../../src/analytics";
+import { trackStepViewed } from "../../src/analytics";
 import { isRedesign } from "../../src/design/theme";
 import { WelcomeIntro, INTRO } from "../../src/redesign/WelcomeIntro";
 import { whenRevealed } from "../../src/redesign/LaunchCurtain";
@@ -56,7 +56,7 @@ export default function Welcome() {
   // `onboarding_step_viewed` rows stay comparable: `quiz_step` is null because
   // welcome asks nothing, and `first_view` is added by the analytics layer.
   useEffect(() => {
-    track("onboarding_step_viewed", { route: "welcome", quiz_step: null });
+    trackStepViewed("welcome", null);
   }, []);
 
   return (

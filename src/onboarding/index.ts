@@ -1,6 +1,7 @@
 import { getDb } from "../db/client";
 import { t, type Vars } from "../i18n";
 import { getState, setState } from "../db/state";
+import type { OnboardingRoute } from "./routes";
 import {
   readOnboardingState,
   parseAnswers,
@@ -25,7 +26,7 @@ export function getOnboardingStep(): string | null {
   return readOnboardingState(getState).step;
 }
 
-export function setOnboardingStep(step: string): void {
+export function setOnboardingStep(step: OnboardingRoute): void {
   setState(ONBOARDING_STEP_KEY, step);
 }
 
