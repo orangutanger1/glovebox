@@ -19,7 +19,7 @@ const STICKERS = {
   wrench: require("../../assets/stickers/wrench.png"),
 } as const;
 
-export type StickerName = keyof typeof STICKERS;
+type StickerName = keyof typeof STICKERS;
 
 const BY_SERVICE: Record<string, StickerName> = {
   "Oil Change": "oil",

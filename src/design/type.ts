@@ -4,17 +4,17 @@ import {
   BricolageGrotesque_800ExtraBold,
 } from "@expo-google-fonts/bricolage-grotesque";
 import { DMMono_400Regular, DMMono_500Medium } from "@expo-google-fonts/dm-mono";
-import { isDesignV2 } from "./theme";
+import { isRedesign } from "./theme";
 import { getLanguage } from "../i18n";
 
 /**
- * A v2's two faces: Bricolage Grotesque for what the eye lands on (the
+ * Arm A's two faces: Bricolage Grotesque for what the eye lands on (the
  * greeting, the one big figure, headlines, the car's line) and DM Mono for
  * readings and the few small spaced labels, the way an odometer prints. Body
  * copy stays the system face.
  *
  * Every style falls back to the system face, same size, until the fonts have
- * loaded, outside v2, and in Japanese and Korean (neither face has the glyphs).
+ * loaded, outside arm A, and in Japanese and Korean (neither face has the glyphs).
  * Not in `tokens.text`: those are shared by both arms and not arm-themed.
  */
 export const FONT_ASSETS = {
@@ -37,10 +37,10 @@ export function resetFontsLoaded(): void {
 const NO_LATIN_FACE = new Set(["ja", "ko"]);
 
 function on(): boolean {
-  return loaded && isDesignV2() && !NO_LATIN_FACE.has(getLanguage());
+  return loaded && isRedesign() && !NO_LATIN_FACE.has(getLanguage());
 }
 
-export type V2Style = {
+type V2Style = {
   fontFamily?: string;
   fontSize: number;
   lineHeight?: number;

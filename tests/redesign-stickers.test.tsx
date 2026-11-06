@@ -3,8 +3,7 @@ import TestRenderer from "react-test-renderer";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-let mockV2 = false;
-jest.mock("../src/design/theme", () => ({ isRedesign: () => true, isDesignV2: () => mockV2 }));
+jest.mock("../src/design/theme", () => ({ isRedesign: () => true }));
 
 import { ServiceSticker, stickerFor } from "../src/redesign/stickers";
 import { TaskRow } from "../src/redesign/ui";
@@ -42,14 +41,7 @@ const task = (
 );
 const upcoming = <UpcomingRow type="Oil Change" title="Oil Change" when="in 3 days" />;
 
-test("v2 rows carry the service's sticker", () => {
-  mockV2 = true;
+test("rows carry the service's sticker", () => {
   expect(stickers(task)).toBe(1);
   expect(stickers(upcoming)).toBe(1);
-});
-
-test("rows outside v2 have no sticker", () => {
-  mockV2 = false;
-  expect(stickers(task)).toBe(0);
-  expect(stickers(upcoming)).toBe(0);
 });

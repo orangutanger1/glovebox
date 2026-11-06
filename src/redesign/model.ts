@@ -247,7 +247,7 @@ export function nextFor(view: VehicleView, type: string): { dueOdometer?: number
   return { dueOdometer: s.dueOdometer, dueAt: s.dueAt };
 }
 
-export type UpcomingItem = { vehicleId: string; vehicleName: string; type: string; dueAt: string };
+type UpcomingItem = { vehicleId: string; vehicleName: string; type: string; dueAt: string };
 
 /** Planta's "Upcoming": every service on schedule that has a date, soonest
  *  first. The screen groups them under "In 12 days" headings. */
@@ -268,7 +268,7 @@ export function upcomingItems(views: readonly VehicleView[]): UpcomingItem[] {
  *  the app can actually keep. */
 export const PLAN_BASIS = ["Oil Change", "Tire Rotation", "Brake Inspection", "Air Filter"] as const;
 
-export type PlanGap = { kind: "odometer" } | { kind: "service"; type: string };
+type PlanGap = { kind: "odometer" } | { kind: "service"; type: string };
 
 /**
  * Planta's "info 90% complete — fill in missing info to improve accuracy",

@@ -24,28 +24,24 @@ import { rescheduleAll } from "../notify";
 import { presentPaywall } from "../purchases";
 import { track } from "../analytics";
 import { isOnboarded, getOnboardingName } from "../onboarding";
-import { t, formatDueIn, getLanguage } from "../i18n";
+import { t, getLanguage } from "../i18n";
 import { Bubble } from "../onboarding/Convo";
 import { getDistanceUnit } from "../units";
 import { serviceName } from "../schedule/names";
 import { TREAD_SERVICE } from "../tires/tread";
 import { taskDetail, taskTitle, whenLabel } from "./copy";
-import { UpcomingRow } from "./icons";
 import {
-  byUrgency,
   garageMood,
   heroFigure,
   nextFor,
   nextUpRows,
   roads,
   todayTasks,
-  upcomingItems,
   vehicleView,
   type NextUp,
   type VehicleView,
 } from "./model";
 import {
-  CelebrateToast,
   FloatingTabBar,
   GlassCard,
   Ring,
@@ -57,7 +53,6 @@ import {
   CheckButton,
   LifeBar,
 } from "./ui";
-import { isDesignV2 } from "../design/theme";
 import { v2 } from "../design/type";
 import { HeroCard, ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 import { ServiceSticker } from "./stickers";
@@ -77,10 +72,6 @@ function todayLabel(): string {
   } catch {
     return "";
   }
-}
-
-function statusColor(status: "due" | "soon" | "ok"): string {
-  return status === "due" ? tokens.color.red : status === "soon" ? tokens.color.accentSoft : tokens.color.accent;
 }
 
 function greeting(name: string | null, hour: number): string {
@@ -109,10 +100,10 @@ export function RedesignHome() {
   const [epoch, setEpoch] = useState(0);
   const [msg, setMsg] = useState("");
   const [celebrated, setCelebrated] = useState<string | null>(null);
-  // What was logged, on which car, for A v2's logged moment.
+  // What was logged, on which car, for the logged moment.
   const [loggedRaw, setLoggedRaw] = useState<{ vehicleId: string; service: string } | null>(null);
   const scroll = useRef<ScrollView>(null);
-  // A v2's road: where it starts in the scroll, and whether the user has moved
+  // The road: where it starts in the scroll, and whether the user has moved
   // since it was opened (then it is left where they put it).
   const roadTop = useRef(0);
   const userScrolled = useRef(false);
@@ -163,31 +154,14 @@ export function RedesignHome() {
   }, [vehicles, epoch]);
 
   const tasks = todayTasks(views);
-  const upcoming = upcomingItems(views);
   const mood = celebrated ? "celebrating" : garageMood(views);
   const overdue = tasks.filter((x) => x.status === "due").length;
   const soon = tasks.length - overdue;
-  const onTrack = views.reduce(
-    (n, v) => n + v.states.filter((s) => s.status === "ok").length,
-    0,
-  );
   const logged = views.reduce((n, v) => n + v.records.length, 0);
   const single = vehicles.length === 1;
-  // With several cars the rings are the most used-up intervals in the garage;
-  // a ring's label is the service, and the tasks below name the car.
-  const rings = views
-    .flatMap((v) => v.lives)
-    .sort((a, b) => a.left - b.left)
-    .filter((life, i, all) => all.findIndex((x) => x.type === life.type) === i)
-    .slice(0, 3);
-
-  // A v2: one figure in place of the rings, and "Next up" under it.
-  const designV2 = isDesignV2();
-  const hero = designV2
-    ? heroFigure(views, Object.fromEntries(views.map((v) => [v.vehicle.id, v.vehicle.odometer])))
-    : null;
-  const nextUp = designV2 ? nextUpRows(views, hero) : [];
-  const roadList = designV2 ? roads(views) : [];
+  const hero = heroFigure(views, Object.fromEntries(views.map((v) => [v.vehicle.id, v.vehicle.odometer])));
+  const nextUp = nextUpRows(views, hero);
+  const roadList = roads(views);
 
   const status =
     logged === 0
@@ -270,13 +244,7 @@ export function RedesignHome() {
   const header = (title: string, subtitle?: string, eyebrow?: string) => (
     <View style={{ gap: tokens.space.xs }}>
       {eyebrow ? (
-        <Text
-          style={
-            designV2
-              ? { ...v2.label(), color: tokens.color.textMuted }
-              : { ...tokens.text.legend, fontWeight: "600", color: tokens.color.textMuted }
-          }
-        >
+        <Text style={{ ...v2.label(), color: tokens.color.textMuted }}>
           {eyebrow}
         </Text>
       ) : null}
@@ -287,13 +255,7 @@ export function RedesignHome() {
           gap: tokens.space.md,
         }}
       >
-        <Text
-          style={
-            designV2
-              ? { ...v2.greeting(), color: tokens.color.text, flex: 1 }
-              : { ...tokens.text.hero, fontSize: 30, lineHeight: 36, color: tokens.color.text, flex: 1 }
-          }
-        >
+        <Text style={{ ...v2.greeting(), color: tokens.color.text, flex: 1 }}>
           {title}
         </Text>
         <RoundButton
@@ -365,29 +327,17 @@ export function RedesignHome() {
             {header(
               greeting(getOnboardingName(), new Date().getHours()),
               undefined,
-              // A v2: "MON · OCT 12 · MAZDA CX-5" with one car.
-              designV2 && single ? `${todayLabel()} · ${vehicles[0].name}` : todayLabel(),
+              // "MON · OCT 12 · MAZDA CX-5" with one car.
+              single ? `${todayLabel()} · ${vehicles[0].name}` : todayLabel(),
             )}
 
             {/* The car on the page, saying what it is reacting to. It is the
                 one thing on Today that moves, and it stands on the page itself
                 — its loop is drawn on the page colour — not on a card. */}
-            {designV2 ? (
-              // A v2: the car on the left, speaking to the right.
-              <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.xs }}>
-                <Mascot mood={mood} size={124} animate />
-                <Bubble text={status} tail="left" />
-              </View>
-            ) : (
-              <View style={{ alignItems: "center" }}>
-                {/* Over the car, tucked into the empty top of its frame: the
-                    loop leaves headroom for the car to jump into. */}
-                <View style={{ zIndex: 2, marginBottom: -30, maxWidth: "88%" }}>
-                  <Bubble text={status} tail="bottom" />
-                </View>
-                <Mascot mood={mood} size={196} animate />
-              </View>
-            )}
+            <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.xs }}>
+              <Mascot mood={mood} size={124} animate />
+              <Bubble text={status} tail="left" />
+            </View>
 
             {hero ? (
               <HeroCard
@@ -395,47 +345,6 @@ export function RedesignHome() {
                 showCar={views.length > 1}
                 onLog={() => logFor(hero.vehicleId, hero.type, "today_task")}
               />
-            ) : null}
-
-            {/* Bevel's ring row: how much of each interval is left, most used
-                up first. Nothing logged means nothing to measure. */}
-            {!designV2 && rings.length > 0 ? (
-              <GlassCard>
-                <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
-                  {rings.map((life, i) => (
-                    <View
-                      key={life.type}
-                      style={{
-                        alignItems: "center",
-                        gap: tokens.space.sm,
-                        flex: 1,
-                        // Bevel's hairline between rings.
-                        borderLeftWidth: i > 0 ? 1 : 0,
-                        borderLeftColor: tokens.color.sunken,
-                      }}
-                    >
-                      <Ring progress={life.left} size={78} stroke={7} color={statusColor(life.status)}>
-                        <Text
-                          style={{
-                            ...tokens.text.body,
-                            ...tokens.text.numeric,
-                            fontWeight: "700",
-                            color: tokens.color.text,
-                          }}
-                        >
-                          {`${Math.round(life.left * 100)}%`}
-                        </Text>
-                      </Ring>
-                      <Text
-                        numberOfLines={1}
-                        style={{ ...tokens.text.caption, fontWeight: "500", color: tokens.color.textMuted }}
-                      >
-                        {serviceName(life.type)}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-              </GlassCard>
             ) : null}
 
             <Segmented
@@ -450,7 +359,7 @@ export function RedesignHome() {
               }}
             />
 
-            {segment === "today" && designV2 && logged > 0 && hero ? (
+            {segment === "today" && logged > 0 && hero ? (
               nextUp.length > 0 ? (
               <View style={{ gap: tokens.space.sm }}>
                 <Text style={{ ...v2.label(), color: tokens.color.textMuted, paddingLeft: tokens.space.xs }}>
@@ -475,9 +384,9 @@ export function RedesignHome() {
                 </GlassCard>
               </View>
               ) : null
-            ) : segment === "upcoming" && designV2 ? (
-              // A v2: the road. Brought to the car once it is laid out, unless
-              // the user has already scrolled.
+            ) : segment === "upcoming" ? (
+              // The road. Brought to the car once it is laid out, unless the
+              // user has already scrolled.
               roadList.length === 0 ? (
                 <GlassCard>
                   <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
@@ -498,7 +407,7 @@ export function RedesignHome() {
                   ))}
                 </View>
               )
-            ) : segment === "today" ? (
+            ) : (
               <GlassCard>
                 <SectionTitle>{t("redesign.todayTasks")}</SectionTitle>
                 {vehicles.length === 0 ? (
@@ -604,28 +513,6 @@ export function RedesignHome() {
                   ))
                 )}
               </GlassCard>
-            ) : upcoming.length === 0 ? (
-              <GlassCard>
-                <Text
-                  style={{ ...tokens.text.body, color: tokens.color.textMuted }}
-                >
-                  {t("redesign.upcoming.empty")}
-                </Text>
-              </GlassCard>
-            ) : (
-              <GlassCard>
-                <SectionTitle>{t("redesign.segment.upcoming")}</SectionTitle>
-                {upcoming.map((item) => (
-                  <UpcomingRow
-                    key={`${item.vehicleId}:${item.type}`}
-                    type={item.type}
-                    title={serviceName(item.type)}
-                    caption={single ? undefined : item.vehicleName}
-                    when={formatDueIn(item.dueAt)}
-                    onPress={() => router.push(`/vehicle/${item.vehicleId}`)}
-                  />
-                ))}
-              </GlassCard>
             )}
 
             {single ? (
@@ -727,27 +614,18 @@ export function RedesignHome() {
         plusLabel={t("redesign.plus")}
       />
 
-      {designV2 ? (
-        <LoggedMoment
-          visible={celebrated !== null && loggedRaw !== null}
-          service={loggedRaw?.service ?? ""}
-          next={(() => {
-            const v = loggedRaw ? views.find((x) => x.vehicle.id === loggedRaw.vehicleId) : undefined;
-            return v && loggedRaw ? nextFor(v, loggedRaw.service) : null;
-          })()}
-          onDone={() => {
-            setCelebrated(null);
-            setLoggedRaw(null);
-          }}
-        />
-      ) : (
-        <CelebrateToast
-          visible={celebrated !== null}
-          title={t("redesign.celebrate.title")}
-          body={t("redesign.celebrate.body", { service: celebrated ?? "" })}
-          onHidden={() => setCelebrated(null)}
-        />
-      )}
+      <LoggedMoment
+        visible={celebrated !== null && loggedRaw !== null}
+        service={loggedRaw?.service ?? ""}
+        next={(() => {
+          const v = loggedRaw ? views.find((x) => x.vehicle.id === loggedRaw.vehicleId) : undefined;
+          return v && loggedRaw ? nextFor(v, loggedRaw.service) : null;
+        })()}
+        onDone={() => {
+          setCelebrated(null);
+          setLoggedRaw(null);
+        }}
+      />
     </View>
   );
 }

@@ -6,7 +6,7 @@ import TestRenderer from "react-test-renderer";
 
 let mockReduced = false;
 jest.mock("../src/design/useReduceMotion", () => ({ useReduceMotion: () => mockReduced }));
-jest.mock("../src/design/theme", () => ({ isRedesign: () => true, isDesignV2: () => true }));
+jest.mock("../src/design/theme", () => ({ isRedesign: () => true }));
 jest.mock("../src/units", () => ({ ...jest.requireActual("../src/units"), getDistanceUnit: () => "mi" }));
 jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 

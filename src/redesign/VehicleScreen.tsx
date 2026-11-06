@@ -27,7 +27,7 @@ import { listDocuments, type GloveboxDocument } from "../db/documents";
 import { getIntervals } from "../db/intervals";
 import { formatVolume } from "../fuel/format";
 import { rescheduleAll } from "../notify";
-import { t, formatDate, formatDueIn, formatNumber } from "../i18n";
+import { t, formatDate, formatDueIn } from "../i18n";
 import { getDistanceUnit } from "../units";
 import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
@@ -39,7 +39,6 @@ import { UpcomingRow } from "./icons";
 import { ServiceSticker } from "./stickers";
 import { ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 import { LoggedMoment } from "./LoggedMoment";
-import { isDesignV2 } from "../design/theme";
 import { v2 } from "../design/type";
 import { OdometerRoll } from "../design/OdometerRoll";
 import {
@@ -54,7 +53,6 @@ import {
 import { taskDetail, taskTitle, whenLabel } from "./copy";
 import { explainPath, hasExplainer } from "../explain";
 import {
-  CelebrateToast,
   GlassCard,
   LifeBar,
   Ring,
@@ -89,7 +87,7 @@ export function RedesignVehicle() {
   const [pane, setPane] = useState<Pane>("todo");
   const [undoId, setUndoId] = useState<string | null>(null);
   const [celebrated, setCelebrated] = useState<string | null>(null);
-  // The type as logged, for A v2's logged moment to read its next due point.
+  // The type as logged, for the logged moment to read its next due point.
   const [loggedType, setLoggedType] = useState<string | null>(null);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -181,9 +179,6 @@ export function RedesignVehicle() {
     );
   }
 
-  // The car stands on the page, looping in its mood (its loop is drawn on the
-  // page colour, so never on a card), with the reading under it.
-  const designV2 = isDesignV2();
   const updateOdometer = vehicle ? (
     <Pressable
       onPress={() => open(`/checkin?vehicle=${id}&source=vehicle`)}
@@ -205,9 +200,10 @@ export function RedesignVehicle() {
     </Pressable>
   ) : null;
 
-  // A v2: the reading on still drums, the way a dashboard prints it. The spec
-  // line moves up into the header.
-  const heroV2 = (
+  // The car stands on the page, looping in its mood (its loop is drawn on the
+  // page colour, so never on a card), with the reading under it on still drums,
+  // the way a dashboard prints it. The spec line is in the header.
+  const hero = (
     <View style={{ alignItems: "center", gap: tokens.space.sm }}>
       <Mascot mood={celebrated ? "celebrating" : (view?.mood ?? "sleepy")} size={120} animate />
       {vehicle?.odometer !== undefined ? (
@@ -224,35 +220,11 @@ export function RedesignVehicle() {
     </View>
   );
 
-  const hero = designV2 ? heroV2 : (
-    <View style={{ alignItems: "center", gap: tokens.space.xs }}>
-      <Mascot
-        mood={celebrated ? "celebrating" : (view?.mood ?? "sleepy")}
-        size={168}
-        animate
-      />
-      <View style={{ alignItems: "center", gap: 2 }}>
-        <Text style={{ ...tokens.text.readout, color: tokens.color.text }}>
-          {vehicle?.odometer !== undefined
-            ? `${formatNumber(vehicle.odometer)} ${distanceUnitLabel()}`
-            : t("vehicle.odometer.notSet")}
-        </Text>
-        {spec ? (
-          <Text
-            style={{ ...tokens.text.caption, color: tokens.color.textFaint }}
-          >
-            {spec}
-          </Text>
-        ) : null}
-        {updateOdometer}
-      </View>
-    </View>
-  );
-
-  // A v2: the next service as a white card, its sticker on a tinted tile, the
-  // status in mono and the line in the display face.
+  // The next service as a white card, its sticker on a tinted tile, the status
+  // in mono and the line in the display face. With nothing logged yet, the
+  // first log.
   const nextTone = next?.status === "due" ? RED_TEXT : next?.status === "soon" ? AMBER_TEXT : ACCENT_TEXT;
-  const bannerV2 = next ? (
+  const banner = next ? (
     <Pressable onPress={() => logType(next.type)} accessibilityRole="button">
       {({ pressed }) => (
         <View
@@ -302,19 +274,10 @@ export function RedesignVehicle() {
         </View>
       )}
     </Pressable>
-  ) : null;
-
-  // Planta's "Regular watering: in 10 days · Last: yesterday" banner.
-  const banner = designV2 && bannerV2 ? bannerV2 : (
-    <Pressable
-      onPress={() => (next ? logType(next.type) : logType())}
-      accessibilityRole="button"
-    >
+  ) : (
+    <Pressable onPress={() => logType()} accessibilityRole="button">
       {({ pressed }) => (
-        <GlassCard
-          tone={next?.status === "due" ? "alarm" : "accent"}
-          style={{ opacity: pressed ? 0.85 : 1 }}
-        >
+        <GlassCard tone="accent" style={{ opacity: pressed ? 0.85 : 1 }}>
           <Text
             style={{
               ...tokens.text.body,
@@ -322,20 +285,8 @@ export function RedesignVehicle() {
               color: tokens.color.text,
             }}
           >
-            {next
-              ? t("redesign.car.next", {
-                  service: serviceName(next.type),
-                  when: whenLabel(next),
-                })
-              : t("redesign.car.firstLog")}
+            {t("redesign.car.firstLog")}
           </Text>
-          {lastOfNext ? (
-            <Text
-              style={{ ...tokens.text.caption, color: tokens.color.textMuted }}
-            >
-              {t("redesign.car.last", { date: lastOfNext })}
-            </Text>
-          ) : null}
         </GlassCard>
       )}
     </Pressable>
@@ -547,7 +498,7 @@ export function RedesignVehicle() {
               })}
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.md }}>
-                {isDesignV2() ? <ServiceSticker type={s.type} size={32} /> : null}
+                <ServiceSticker type={s.type} size={32} />
                 <View style={{ flex: 1, gap: 6 }}>
                   <View
                     style={{
@@ -681,43 +632,15 @@ export function RedesignVehicle() {
                 gap: tokens.space.xs,
               }}
             >
-              {({ pressed }) =>
-                designV2 ? (
-                  // A v2: the spec line in mono, "2019 MAZDA CX-5".
-                  <Text
-                    numberOfLines={1}
-                    style={{ ...v2.label(), color: pressed ? tokens.color.text : tokens.color.textMuted }}
-                  >
-                    {spec || vehicle?.name || t("vehicle.title")}
-                  </Text>
-                ) : (
-                <>
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      ...tokens.text.heading,
-                      color: pressed
-                        ? tokens.color.textMuted
-                        : tokens.color.text,
-                    }}
-                  >
-                    {vehicle?.name ?? t("vehicle.title")}
-                  </Text>
-                  {vehicle ? (
-                    <Text
-                      style={{
-                        ...tokens.text.caption,
-                        color: pressed
-                          ? tokens.color.text
-                          : tokens.color.textMuted,
-                      }}
-                    >
-                      {"✎"}
-                    </Text>
-                  ) : null}
-                </>
-                )
-              }
+              {({ pressed }) => (
+                // The spec line in mono, "2019 MAZDA CX-5".
+                <Text
+                  numberOfLines={1}
+                  style={{ ...v2.label(), color: pressed ? tokens.color.text : tokens.color.textMuted }}
+                >
+                  {spec || vehicle?.name || t("vehicle.title")}
+                </Text>
+              )}
             </Pressable>
           ),
         }}
@@ -795,7 +718,7 @@ export function RedesignVehicle() {
             <ListRow
               title={serviceName(item.service_type)}
               subtitle={recordSubtitle(item)}
-              left={isDesignV2() ? <ServiceSticker type={item.service_type} size={32} /> : undefined}
+              left={<ServiceSticker type={item.service_type} size={32} />}
               status="ok"
               onPress={
                 hasExplainer(item.service_type)
@@ -864,24 +787,15 @@ export function RedesignVehicle() {
         </View>
       </Glass>
 
-      {designV2 ? (
-        <LoggedMoment
-          visible={celebrated !== null && loggedType !== null}
-          service={loggedType ?? ""}
-          next={view && loggedType ? nextFor(view, loggedType) : null}
-          onDone={() => {
-            setCelebrated(null);
-            setLoggedType(null);
-          }}
-        />
-      ) : (
-        <CelebrateToast
-          visible={celebrated !== null}
-          title={t("redesign.celebrate.title")}
-          body={t("redesign.celebrate.body", { service: celebrated ?? "" })}
-          onHidden={() => setCelebrated(null)}
-        />
-      )}
+      <LoggedMoment
+        visible={celebrated !== null && loggedType !== null}
+        service={loggedType ?? ""}
+        next={view && loggedType ? nextFor(view, loggedType) : null}
+        onDone={() => {
+          setCelebrated(null);
+          setLoggedType(null);
+        }}
+      />
     </SafeAreaView>
   );
 }

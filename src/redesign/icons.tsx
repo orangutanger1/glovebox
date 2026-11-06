@@ -1,6 +1,5 @@
 import { Image, Pressable, Text, View } from "react-native";
 import { tokens } from "../design/tokens";
-import { isDesignV2 } from "../design/theme";
 import { ServiceSticker } from "./stickers";
 
 /**
@@ -14,15 +13,6 @@ const ICONS = {
   garage: require("../../assets/icons/garage.png"),
   settings: require("../../assets/icons/settings.png"),
   chevron: require("../../assets/icons/chevron.png"),
-  oil: require("../../assets/icons/oil.png"),
-  tire: require("../../assets/icons/tire.png"),
-  brake: require("../../assets/icons/brake.png"),
-  filter: require("../../assets/icons/filter.png"),
-  wiper: require("../../assets/icons/wiper.png"),
-  battery: require("../../assets/icons/battery.png"),
-  coolant: require("../../assets/icons/coolant.png"),
-  spark: require("../../assets/icons/spark.png"),
-  wrench: require("../../assets/icons/wrench.png"),
   back: require("../../assets/icons/back.png"),
   check: require("../../assets/icons/check.png"),
   plus: require("../../assets/icons/plus.png"),
@@ -57,23 +47,7 @@ export function Icon({
   );
 }
 
-const SERVICE_ICON: Record<string, IconName> = {
-  "Oil Change": "oil",
-  "Tire Rotation": "tire",
-  "Brake Inspection": "brake",
-  "Air Filter": "filter",
-  "Cabin Air Filter": "filter",
-  "Wiper Blades": "wiper",
-  "Battery Check": "battery",
-  "Coolant Flush": "coolant",
-  "Spark Plugs": "spark",
-};
-
-export function serviceIcon(type: string): IconName {
-  return SERVICE_ICON[type] ?? "wrench";
-}
-
-/** Planta's upcoming row: the service's icon in a disc, what and when, a chevron. */
+/** Planta's upcoming row: the service's sticker, what and when, a chevron. */
 export function UpcomingRow({
   type,
   title,
@@ -103,26 +77,7 @@ export function UpcomingRow({
             opacity: pressed ? 0.6 : 1,
           }}
         >
-          {isDesignV2() ? (
-            <ServiceSticker type={type} size={40} />
-          ) : (
-            <View
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 20,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: tokens.color.accentWash,
-              }}
-            >
-              <Icon
-                name={serviceIcon(type)}
-                size={20}
-                color={tokens.color.accent}
-              />
-            </View>
-          )}
+          <ServiceSticker type={type} size={40} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text
               style={{
