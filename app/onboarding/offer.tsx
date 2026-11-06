@@ -10,6 +10,7 @@ import { defaultPlan } from "../../src/paywall/PlanPicker";
 import { Button } from "../../src/design/Button";
 import { BuyFooter } from "../../src/paywall/BuyFooter";
 import { GETS } from "../../src/paywall/IncludedStrip";
+import { featureLine } from "../../src/onboarding/features";
 import { Check } from "../../src/design/Check";
 import { isGrandfathered } from "../../src/paywall";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
@@ -234,7 +235,7 @@ export default function OnboardingOffer() {
           <View key={id} style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.md }}>
             <Check size={17} filled={hasDeal} />
             <Text style={{ ...tokens.text.body, fontSize: 17, color: tokens.color.text, flex: 1 }}>
-              {t(`offer.trial.gets.${id}`)}
+              {featureLine(id)}
             </Text>
           </View>
         ))}

@@ -36,6 +36,11 @@ export function features(): Feature[] {
     ...row,
     title: t(`features.${row.id}.title`),
     subtitle: t(`features.${row.id}.subtitle`),
-    line: t(`offer.trial.gets.${row.id}`),
+    line: featureLine(row.id),
   }));
+}
+
+/** A feature's line of at most five words, for the lists under an offer. */
+export function featureLine(id: FeatureId): string {
+  return t(`offer.trial.gets.${id}`);
 }

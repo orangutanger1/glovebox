@@ -1,11 +1,13 @@
 import { View, Text } from "react-native";
 import { tokens } from "../design/tokens";
 import { t } from "../i18n";
+import { featureLine, type FeatureId } from "../onboarding/features";
 
 /** Everything the subscription opens, as a row of quiet chips. The trial
  *  screen's list with the sentences taken off: seven things in two lines,
- *  read in one look, under a legend that says what the list is. */
-export const GETS = ["reminders", "due", "history", "costs", "garage", "intervals", "export"] as const;
+ *  read in one look, under a legend that says what the list is. Chip order is
+ *  the shipped one, not `features()`'s. */
+export const GETS = ["reminders", "due", "history", "costs", "garage", "intervals", "export"] as const satisfies readonly FeatureId[];
 
 export function IncludedStrip() {
   return (
@@ -25,7 +27,7 @@ export function IncludedStrip() {
             }}
           >
             <Text style={{ ...tokens.text.caption, color: tokens.color.textMuted }}>
-              {t(`offer.trial.gets.${id}`)}
+              {featureLine(id)}
             </Text>
           </View>
         ))}
