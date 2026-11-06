@@ -7,6 +7,7 @@ import { serviceName } from "../schedule/names";
 import type { HeroFigure } from "./model";
 import { ServiceSticker } from "./stickers";
 import { LifeBar } from "./ui";
+import { statusHeading } from "./copy";
 
 /**
  * A v2's Today hero: the most urgent thing as one number ("2,210 mi over", or
@@ -28,12 +29,8 @@ export function HeroCard({
 }) {
   const over = fig.kind === "over";
   const status = fig.kind === "over" ? "due" : fig.status;
-  const due = status === "due";
-  const soon = status === "soon";
   const tone = statusInk(status);
-  const label = `${serviceName(fig.type)} · ${t(
-    due ? "redesign.hero.overdue" : soon ? "redesign.hero.dueSoon" : "redesign.hero.next",
-  )}`;
+  const label = `${serviceName(fig.type)} · ${statusHeading(status)}`;
   const figure =
     fig.kind === "over"
       ? formatNumber(fig.overBy)

@@ -14,8 +14,7 @@ import { Glass } from "../design/Glass";
 import { ListRow } from "../design/ListRow";
 import { statusInk, tokens } from "../design/tokens";
 import { Mascot } from "../mascot/Mascot";
-import { takeLogged } from "../mascot/celebrate";
-import { lifeLeft } from "../mascot/mood";
+import { useLoggedMoment } from "../mascot/celebrate";
 import { getVehicle, type Vehicle } from "../db/vehicles";
 import {
   listRecords,
@@ -33,7 +32,6 @@ import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
 import { RecallsSection } from "../recalls/RecallsSection";
 import { GloveboxSection } from "../documents/GloveboxSection";
-import { TREAD_SERVICE } from "../tires/tread";
 import { FuelSummary, fillSubtitle, recordSubtitle } from "../vehicles/rows";
 import {
   RECENT_FILLS,
@@ -51,11 +49,12 @@ import {
   nextFor,
   PLAN_BASIS,
   planCompleteness,
+  taskLogType,
   todayTasks,
   upcomingItems,
   vehicleView,
 } from "./model";
-import { taskDetail, taskTitle, whenLabel } from "./copy";
+import { statusHeading, taskDetail, taskTitle, whenLabel } from "./copy";
 import { explainPath, hasExplainer } from "../explain";
 import {
   GlassCard,
@@ -87,9 +86,9 @@ export function RedesignVehicle() {
   const [fuel, setFuel] = useState<FuelRow[]>([]);
   const [documents, setDocuments] = useState<GloveboxDocument[]>([]);
   const [pane, setPane] = useState<Pane>("todo");
-  const [celebrated, setCelebrated] = useState<string | null>(null);
-  // The type as logged, for the logged moment to read its next due point.
-  const [loggedType, setLoggedType] = useState<string | null>(null);
+  const moment = useLoggedMoment();
+  const takeMoment = moment.take;
+  const loggedType = moment.logged?.service ?? null;
 
   const refresh = useCallback(() => {
     setVehicle(getVehicle(id));
@@ -101,12 +100,8 @@ export function RedesignVehicle() {
   useFocusEffect(
     useCallback(() => {
       refresh();
-      const logged = takeLogged();
-      if (logged) {
-        setCelebrated(serviceName(logged.service));
-        setLoggedType(logged.service);
-      }
-    }, [refresh]),
+      takeMoment();
+    }, [refresh, takeMoment]),
   );
 
   const { undoId, onDelete, onUndo } = useUndoableDelete({
@@ -167,7 +162,7 @@ export function RedesignVehicle() {
   // the way a dashboard prints it. The spec line is in the header.
   const hero = (
     <View style={{ alignItems: "center", gap: tokens.space.sm }}>
-      <Mascot mood={celebrated ? "celebrating" : (view?.mood ?? "sleepy")} size={120} animate />
+      <Mascot mood={moment.logged ? "celebrating" : (view?.mood ?? "sleepy")} size={120} animate />
       {vehicle?.odometer !== undefined ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.sm }}>
           <OdometerRoll value={vehicle.odometer} still />
@@ -216,13 +211,7 @@ export function RedesignVehicle() {
           </View>
           <View style={{ flex: 1, gap: 3 }}>
             <Text style={{ ...v2.label(), color: nextTone }}>
-              {t(
-                next.status === "due"
-                  ? "redesign.hero.overdue"
-                  : next.status === "soon"
-                    ? "redesign.hero.dueSoon"
-                    : "redesign.hero.next",
-              )}
+              {statusHeading(next.status)}
             </Text>
             <Text style={{ ...v2.headline(), color: tokens.color.text }}>
               {t("redesign.car.next", { service: serviceName(next.type), when: whenLabel(next) })}
@@ -266,9 +255,7 @@ export function RedesignVehicle() {
               subtitle={taskDetail(task)}
               status={task.status}
               checkLabel={t("redesign.check", { service: taskTitle(task) })}
-              onCheck={() =>
-                logType(task.type === "tread" ? TREAD_SERVICE : task.type)
-              }
+              onCheck={() => logType(taskLogType(task))}
             />
           ))
         ) : (
@@ -428,15 +415,7 @@ export function RedesignVehicle() {
           {t("redesign.car.health")}
         </SectionTitle>
         {tracked.map((s) => {
-          const interval = intervals[s.type];
-          const left = lifeLeft({
-            lastPerformedAt: s.last.performed_at,
-            lastOdometer: s.last.odometer,
-            months: interval?.months,
-            distance: interval?.distance,
-            odometer: vehicle?.odometer,
-            now,
-          });
+          const left = view?.lives.find((l) => l.type === s.type)?.left ?? null;
           // Tapping a row explains the service; the bar already says when.
           const explainable = hasExplainer(s.type);
           return (
@@ -750,13 +729,10 @@ export function RedesignVehicle() {
       </Glass>
 
       <LoggedMoment
-        visible={celebrated !== null && loggedType !== null}
+        visible={loggedType !== null}
         service={loggedType ?? ""}
         next={view && loggedType ? nextFor(view, loggedType) : null}
-        onDone={() => {
-          setCelebrated(null);
-          setLoggedType(null);
-        }}
+        onDone={moment.clear}
       />
     </SafeAreaView>
   );

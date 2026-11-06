@@ -1,7 +1,8 @@
-import { lifeLeft, moodFor } from "../src/mascot/mood";
+import { moodFor } from "../src/mascot/mood";
 import {
   garageMood,
   heroFigure,
+  lifeLeft,
   nextFor,
   planCompleteness,
   nextUpRows,
@@ -131,7 +132,7 @@ describe("plan completeness", () => {
 describe("Today's one figure", () => {
   test("an overdue-by-distance service shows how far over", () => {
     const v = view(car("a", 48210), [rec("Oil Change", "2026-03-16T00:00:00.000Z", 41000)]);
-    const fig = heroFigure([v], { a: 48210 });
+    const fig = heroFigure([v]);
     expect(fig?.kind).toBe("over");
     expect(fig?.type).toBe("Oil Change");
     if (fig?.kind === "over") expect(fig.overBy).toBe(v.next?.overBy);
@@ -139,26 +140,26 @@ describe("Today's one figure", () => {
 
   test("a car with no odometer shows a date", () => {
     const v = view(car("a"), [rec("Oil Change", "2026-09-01T00:00:00.000Z")]);
-    const fig = heroFigure([v], { a: undefined });
+    const fig = heroFigure([v]);
     expect(fig?.kind).toBe("date");
   });
 
   test("the most urgent car wins across cars, and is named", () => {
     const ok = view(car("a", 1000), [rec("Oil Change", "2026-10-01T00:00:00.000Z", 900)]);
     const late = view(car("b", 48210), [rec("Oil Change", "2026-03-16T00:00:00.000Z", 41000)]);
-    const fig = heroFigure([ok, late], { a: 1000, b: 48210 });
+    const fig = heroFigure([ok, late]);
     expect(fig?.vehicleId).toBe("b");
     expect(fig?.vehicleName).toBe("Car b");
   });
 
   test("a distance-only interval with a reading shows distance left", () => {
     const v = view(car("a", 48210), [rec("Spark Plugs", "2026-03-16T00:00:00.000Z", 41000)]);
-    const fig = heroFigure([v], { a: 48210 });
+    const fig = heroFigure([v]);
     expect(fig).toMatchObject({ kind: "distance", left: 41000 + 60000 - 48210 });
   });
 
   test("nothing logged, no figure", () => {
-    expect(heroFigure([view(car("a"), [])], { a: undefined })).toBeNull();
+    expect(heroFigure([view(car("a"), [])])).toBeNull();
   });
 });
 
@@ -227,12 +228,12 @@ describe("review fixes", () => {
   test("Next up keeps every due or soon task, padding with later ones to three", () => {
     const old = "2025-01-01T00:00:00.000Z";
     const v = view(car("a", 48210), ["Oil Change", "Tire Rotation", "Brake Inspection", "Air Filter", "Cabin Air Filter"].map((t) => rec(t, old, 30000)));
-    const hero = heroFigure([v], { a: 48210 });
+    const hero = heroFigure([v]);
     const rows = nextUpRows([v], hero);
     expect(rows).toHaveLength(4);
     expect(rows.every((r) => r.task.status === "due")).toBe(true);
     const one = view(car("b", 48210), [rec("Oil Change", old, 30000), rec("Spark Plugs", "2026-10-01T00:00:00.000Z", 48000), rec("Wiper Blades", "2026-10-01T00:00:00.000Z")]);
-    const r2 = nextUpRows([one], heroFigure([one], { b: 48210 }));
+    const r2 = nextUpRows([one], heroFigure([one]));
     expect(r2.map((r) => r.task.type).sort()).toEqual(["Spark Plugs", "Wiper Blades"]);
   });
 });
