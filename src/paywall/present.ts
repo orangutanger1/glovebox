@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import type { OfferingId, PurchaseResult } from "../purchases/plans";
+import { paywallHref } from "../routes";
 
 /**
  * The sheet's promise, kept, for a screen.
@@ -26,9 +27,7 @@ export function openPaywall(offering: OfferingId, source: string): Promise<Purch
   const promise = new Promise<PurchaseResult>((resolve) => {
     pending = resolve;
   });
-  router.push(
-    `/paywall?offering=${encodeURIComponent(offering)}&source=${encodeURIComponent(source)}` as never
-  );
+  router.push(paywallHref(offering, source));
   return promise;
 }
 

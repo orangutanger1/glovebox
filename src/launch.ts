@@ -1,4 +1,5 @@
 import { isLocked } from "./paywall/state";
+import { WALLED_OFFER_HREF, whatsNewHref } from "./routes";
 
 export type LaunchInput = {
   /** The store's answer; `null` is a store that could not answer. */
@@ -32,10 +33,10 @@ export type LaunchInput = {
  */
 export function launchRoute(input: LaunchInput): string | null {
   if (isLocked({ isPro: input.pro, grandfathered: input.grandfathered, isOnboarded: true })) {
-    return "/onboarding/offer?walled=1";
+    return WALLED_OFFER_HREF;
   }
   if (input.fromMenuOrNotification) return null;
-  if (input.whatsNew) return `/whatsnew?release=${encodeURIComponent(input.whatsNew)}`;
+  if (input.whatsNew) return whatsNewHref(input.whatsNew);
   if (input.winbackDue) return "/winback";
   return null;
 }

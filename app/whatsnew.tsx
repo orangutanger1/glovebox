@@ -8,6 +8,7 @@ import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
 import { getRelease, markReleaseSeen } from "../src/whatsnew";
 import { rateScreenDue } from "../src/review";
+import { rateHref } from "../src/routes";
 import { track } from "../src/analytics";
 
 /**
@@ -38,7 +39,7 @@ export default function WhatsNew() {
     if (!release) return;
     const rate = rateScreenDue();
     track("whats_new_closed", { release: release.id, rate_screen: rate });
-    if (rate) router.replace(`/rate?release=${encodeURIComponent(release.id)}`);
+    if (rate) router.replace(rateHref(release.id));
     else router.replace("/");
   }
 

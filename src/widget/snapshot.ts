@@ -1,5 +1,6 @@
 import type { DueState } from "../schedule/due";
 import type { DistanceUnit } from "../units";
+import { vehicleHref } from "../routes";
 
 /**
  * What the home-screen widget draws, as plain data.
@@ -67,6 +68,6 @@ export function buildWidgetProps(input: {
     vehicle: vehicle.name,
     rows,
     empty: t("garage.nothingLogged.detail"),
-    url: `/vehicle/${vehicle.id}`,
+    url: vehicleHref(vehicle.id),
   };
 }

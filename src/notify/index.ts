@@ -9,6 +9,7 @@ import { documentName } from "../documents/names";
 import { MAX_SCHEDULED, scheduledAt, type NotificationData } from "./select";
 import { groupAlerts, type AlertGroup } from "./plan";
 import { explainPath, hasExplainer } from "../explain";
+import { checkinHref, documentHref, vehicleHref } from "../routes";
 import { scheduleOnboardingNudges } from "./resume";
 import { DAY_MS } from "../time";
 
@@ -123,7 +124,7 @@ async function rebuild(): Promise<void> {
           kind: "document",
           documentKind: d.kind,
           daysLeft: d.daysLeft,
-          url: `/vehicle/${d.vehicleId}/document?doc=${d.documentId}`,
+          url: documentHref(d.vehicleId, d.documentId),
         } satisfies NotificationData,
       },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(d.at) },
@@ -139,7 +140,7 @@ async function rebuild(): Promise<void> {
         data: {
           dueAt: c.at,
           kind: "checkin",
-          url: `/checkin?vehicle=${c.vehicleId}&source=notification`,
+          url: checkinHref(c.vehicleId, "notification"),
         } satisfies NotificationData,
       },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(c.at) },
@@ -216,7 +217,7 @@ function serviceContent(group: AlertGroup): Notifications.NotificationContentInp
       vehicle,
       services: group.alerts.map((a) => serviceName(a.serviceType)).join(", "),
     }),
-    data: { ...data, url: `/vehicle/${group.vehicleId}` } satisfies NotificationData,
+    data: { ...data, url: vehicleHref(group.vehicleId) } satisfies NotificationData,
   };
 }
 

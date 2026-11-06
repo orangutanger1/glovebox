@@ -15,6 +15,7 @@ import { parseNumber } from "../src/format";
 import { t, formatDate, formatNumber } from "../src/i18n";
 import { getDistanceUnit } from "../src/units";
 import { distanceUnitLabel } from "../src/units/format";
+import { parseCheckinSource, vehicleHref } from "../src/routes";
 
 /**
  * The monthly mileage check: one number, or "hasn't changed".
@@ -43,7 +44,7 @@ export default function Checkin() {
   const [error, setError] = useState("");
 
   const unit = getDistanceUnit();
-  const from = source === "notification" ? "notification" : "vehicle";
+  const from = parseCheckinSource(source);
 
   function done(changed: boolean, value?: number) {
     if (!vehicle) return;
@@ -62,7 +63,7 @@ export default function Checkin() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     // From a notification the screen underneath is the garage, and the thing
     // worth seeing now is what this number changed: the car's due list.
-    if (from === "notification") router.replace(`/vehicle/${vehicle.id}`);
+    if (from === "notification") router.replace(vehicleHref(vehicle.id));
     else router.back();
   }
 
