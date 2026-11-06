@@ -41,29 +41,35 @@ function header(): string[] {
  *  never touched: they arrive as numbers, and "-" cannot lead one here. */
 const FORMULA_LEAD = /^[=+\-@\t\r]/;
 
-function cell(v: string | number | null | undefined): string {
+function cell(v: Cell): string {
   if (v === null || v === undefined) return "";
   const s = typeof v === "string" && FORMULA_LEAD.test(v) ? `'${v}` : String(v);
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function toCsv(rows: CsvRow[]): string {
-  const lines = [header().join(",")];
-  for (const r of rows) {
-    lines.push(
-      [
-        cell(r.vehicle_name),
-        cell(r.service_type),
-        cell(localDay(r.performed_at)),
-        cell(r.odometer),
-        cell(r.cost),
-        cell(r.notes),
-        cell(r.deleted_at ? t("system.csv.cell.deleted") : ""),
-        cell(r.tread_mm),
-      ].join(",")
-    );
-  }
+type Cell = string | number | null | undefined;
+
+function sheet<R>(head: string[], rows: R[], cells: (r: R) => Cell[]): string {
+  const lines = [head.join(",")];
+  for (const r of rows) lines.push(cells(r).map(cell).join(","));
   return lines.join("\n") + "\n";
+}
+
+function deletedCell(deletedAt: string | null | undefined): string {
+  return deletedAt ? t("system.csv.cell.deleted") : "";
+}
+
+export function toCsv(rows: CsvRow[]): string {
+  return sheet(header(), rows, (r) => [
+    r.vehicle_name,
+    r.service_type,
+    localDay(r.performed_at),
+    r.odometer,
+    r.cost,
+    r.notes,
+    deletedCell(r.deleted_at),
+    r.tread_mm,
+  ]);
 }
 
 export type FuelCsvRow = {
@@ -102,21 +108,15 @@ function fuelHeader(): string[] {
 }
 
 export function toFuelCsv(rows: FuelCsvRow[]): string {
-  const lines = [fuelHeader().join(",")];
-  for (const r of rows) {
-    lines.push(
-      [
-        cell(r.vehicle_name),
-        cell(localDay(r.filled_at)),
-        cell(r.odometer),
-        cell(r.volume),
-        cell(r.cost),
-        cell(r.full === 1 ? t("system.csv.cell.yes") : t("system.csv.cell.no")),
-        cell(r.deleted_at ? t("system.csv.cell.deleted") : ""),
-      ].join(",")
-    );
-  }
-  return lines.join("\n") + "\n";
+  return sheet(fuelHeader(), rows, (r) => [
+    r.vehicle_name,
+    localDay(r.filled_at),
+    r.odometer,
+    r.volume,
+    r.cost,
+    r.full === 1 ? t("system.csv.cell.yes") : t("system.csv.cell.no"),
+    deletedCell(r.deleted_at),
+  ]);
 }
 
 export type DocumentCsvRow = {
@@ -147,19 +147,13 @@ function documentHeader(): string[] {
 }
 
 export function toDocumentsCsv(rows: DocumentCsvRow[]): string {
-  const lines = [documentHeader().join(",")];
-  for (const r of rows) {
-    lines.push(
-      [
-        cell(r.vehicle_name),
-        cell(r.kind),
-        cell(r.issuer),
-        cell(r.number),
-        cell(r.expires_at ? localDay(r.expires_at) : ""),
-        cell(r.notes),
-        cell(r.deleted_at ? t("system.csv.cell.deleted") : ""),
-      ].join(",")
-    );
-  }
-  return lines.join("\n") + "\n";
+  return sheet(documentHeader(), rows, (r) => [
+    r.vehicle_name,
+    r.kind,
+    r.issuer,
+    r.number,
+    r.expires_at ? localDay(r.expires_at) : "",
+    r.notes,
+    deletedCell(r.deleted_at),
+  ]);
 }
