@@ -64,9 +64,6 @@ export const redesign: Fragment = {
   "redesign.car.notLogged": "Not logged yet",
   "redesign.car.editIntervals": "Edit intervals",
 
-  "redesign.celebrate.title": "Logged!",
-  "redesign.celebrate.body": "{service} is on the record.",
-
   // The car's line at the top of each onboarding screen (src/onboarding/convoLine.ts).
   // It reacts to the last answer; the screen's title asks the next question.
   "redesign.convo.name": "Hi, I'm Wrenchy. I'll keep your car on schedule.",

@@ -11,7 +11,7 @@ import {
 import { Swipeable } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
-import { tokens } from "../design/tokens";
+import { statusInk, statusMark, tokens } from "../design/tokens";
 import { Button } from "../design/Button";
 import { Chip } from "../design/Chip";
 import { PressableScale } from "../design/PressableScale";
@@ -51,7 +51,7 @@ import {
   LifeBar,
 } from "./ui";
 import { v2 } from "../design/type";
-import { HeroCard, ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
+import { HeroCard } from "./HeroCard";
 import { ServiceSticker } from "./stickers";
 import { Road } from "./Road";
 import { LoggedMoment } from "./LoggedMoment";
@@ -616,12 +616,7 @@ function GarageCard({
         when: whenLabel(next),
       })
     : t("redesign.garage.nothingTracked");
-  const ringColor =
-    next?.status === "due"
-      ? tokens.color.red
-      : next?.status === "soon"
-        ? tokens.color.accentSoft
-        : tokens.color.accent;
+  const ringColor = statusMark(next?.status);
 
   return (
     <Swipeable
@@ -720,7 +715,7 @@ function NextUpRow({
   const { task, life } = row;
   const status = task.state?.status ?? task.status;
   const when = taskDetail(task);
-  const tone = status === "due" ? RED_TEXT : status === "soon" ? AMBER_TEXT : ACCENT_TEXT;
+  const tone = statusInk(status);
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.md, paddingVertical: tokens.space.sm }}>
       <Pressable

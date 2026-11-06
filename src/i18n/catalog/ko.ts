@@ -804,8 +804,6 @@ export const ko: Fragment = {
   "redesign.car.gap.service": "지난 {service}을(를) 기록하면 더 정확해져요",
   "redesign.car.notLogged": "아직 기록 없음",
   "redesign.car.editIntervals": "주기 편집",
-  "redesign.celebrate.title": "기록했어요!",
-  "redesign.celebrate.body": "{service} 기록이 추가됐어요.",
   "redesign.convo.name": "안녕하세요, Wrenchy예요. 차 관리 일정을 챙겨 드릴게요.",
   "redesign.convo.vehicle": "반가워요!",
   "redesign.convo.vehicle.named": "반가워요, {name}님!",

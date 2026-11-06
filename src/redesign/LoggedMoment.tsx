@@ -9,8 +9,6 @@ import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
 import { Mascot } from "../mascot/Mascot";
 
-/** The accent darkened so white text on it reaches ~5:1 (#4C7DFF is 3.6:1). */
-const MOMENT_BLUE = "#3A64E0";
 const EASE = Easing.bezier(...tokens.motion.easeOut);
 
 /**
@@ -69,7 +67,7 @@ export function LoggedMoment({
 
   return (
     <Modal transparent animationType="none" statusBarTranslucent visible onRequestClose={onDone}>
-      <Animated.View style={{ flex: 1, backgroundColor: MOMENT_BLUE, opacity: fade }}>
+      <Animated.View style={{ flex: 1, backgroundColor: tokens.redesign.accentDeep, opacity: fade }}>
         <Animated.View
           style={{
             flex: 1,
@@ -116,7 +114,7 @@ export function LoggedMoment({
               opacity: pressed ? 0.85 : 1,
             })}
           >
-            <Text style={{ ...tokens.text.body, fontWeight: "600", color: "#16161A" }}>{t("redesign.logged.done")}</Text>
+            <Text style={{ ...tokens.text.body, fontWeight: "600", color: tokens.redesign.ink }}>{t("redesign.logged.done")}</Text>
           </Pressable>
         </View>
       </Animated.View>

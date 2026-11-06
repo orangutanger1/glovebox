@@ -876,8 +876,6 @@ export const pl: Fragment = {
   "redesign.car.gap.service": "Dodaj ostatni serwis „{service}”, aby plan był dokładniejszy",
   "redesign.car.notLogged": "Jeszcze nie dodano",
   "redesign.car.editIntervals": "Zmień interwały",
-  "redesign.celebrate.title": "Zapisano!",
-  "redesign.celebrate.body": "{service} jest w historii.",
   "redesign.convo.name": "Cześć, jestem Wrenchy. Dopilnuję terminów Twojego auta.",
   "redesign.convo.vehicle": "Miło Cię poznać!",
   "redesign.convo.vehicle.named": "Miło Cię poznać, {name}!",

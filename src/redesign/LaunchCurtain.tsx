@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, View, useWindowDimensions } from "react-native";
 import { isRedesign } from "../design/theme";
 import { tokens } from "../design/tokens";
+import appJson from "../../app.json";
 
 /** The native splash, exactly as app.json draws it: the gauge, 160pt wide, on
  *  this colour. The curtain's first frame has to be the same picture or the
  *  hand-off reads as a flash. */
 const SPLASH_ICON = require("../../assets/splash-icon.png");
-const SPLASH_BG = "#0F1113";
+const SPLASH_BG = splashBackground();
 const ICON = 160;
 
 /** The iris, and the point in it where the page underneath is far enough in
@@ -15,6 +16,15 @@ const ICON = 160;
  *  so the launch reads as one move instead of two. */
 const IRIS_MS = 560;
 const HANDOFF_AT = 0.6;
+
+function splashBackground(): string {
+  for (const plugin of appJson.expo.plugins) {
+    if (Array.isArray(plugin) && plugin[0] === "expo-splash-screen") {
+      return (plugin[1] as { backgroundColor: string }).backgroundColor;
+    }
+  }
+  throw new Error("app.json has no expo-splash-screen backgroundColor");
+}
 
 type Phase = "pending" | "playing" | "done";
 let phase: Phase = "pending";
@@ -120,7 +130,7 @@ export function LaunchCurtain() {
           Animated.timing(icon, {
             toValue: 0,
             duration: 220,
-            easing: Easing.bezier(0.23, 1, 0.32, 1),
+            easing: Easing.bezier(...tokens.motion.easeOut),
             useNativeDriver: true,
           }),
           Animated.timing(disc, {

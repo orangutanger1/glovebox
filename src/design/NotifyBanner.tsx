@@ -1,5 +1,5 @@
 import { View, Text, Image } from "react-native";
-import { isRedesign } from "./theme";
+import { themed } from "./tokens";
 
 const ICON = require("../../assets/icon.png");
 
@@ -55,6 +55,7 @@ const LIGHT = {
   lip: "rgba(0,0,0,0.04)",
   shadow: 0.12,
 };
+const BANNER = themed(DARK, LIGHT);
 
 export function NotifyBanner({
   title,
@@ -65,7 +66,7 @@ export function NotifyBanner({
   body: string;
   when: string;
 }) {
-  const c = isRedesign() ? LIGHT : DARK;
+  const c = BANNER;
   return (
     <View
       style={{

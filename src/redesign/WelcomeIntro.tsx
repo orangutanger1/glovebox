@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Image, View } from "react-native";
 import { Mascot } from "../mascot/Mascot";
+import { tokens } from "../design/tokens";
 import { useReduceMotion } from "../design/useReduceMotion";
 import { whenRevealed } from "./LaunchCurtain";
 
@@ -24,7 +25,7 @@ const STICKERS = [
   { src: require("../../assets/intro/bell.png"), x: 0.7, y: 0.87, size: 38, rot: 12 },
 ] as const;
 
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+const EASE_OUT = Easing.bezier(...tokens.motion.easeOut);
 
 /** When each beat of the intro starts, after the launch curtain hands over. */
 export const INTRO = {

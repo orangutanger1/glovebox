@@ -11,7 +11,7 @@ import {
 import { Button } from "../design/Button";
 import { Glass } from "../design/Glass";
 import { ListRow } from "../design/ListRow";
-import { tokens } from "../design/tokens";
+import { statusInk, tokens } from "../design/tokens";
 import { Mascot } from "../mascot/Mascot";
 import { takeLogged } from "../mascot/celebrate";
 import { lifeLeft } from "../mascot/mood";
@@ -41,9 +41,7 @@ import {
   useUndoableDelete,
   vehicleSpec,
 } from "../vehicles/actions";
-import { UpcomingRow } from "./icons";
 import { ServiceSticker } from "./stickers";
-import { ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
 import { LoggedMoment } from "./LoggedMoment";
 import { v2 } from "../design/type";
 import { OdometerRoll } from "../design/OdometerRoll";
@@ -65,6 +63,7 @@ import {
   Segmented,
   SectionTitle,
   TaskRow,
+  UpcomingRow,
 } from "./ui";
 
 type Pane = "todo" | "plan" | "history";
@@ -185,7 +184,7 @@ export function RedesignVehicle() {
   // The next service as a white card, its sticker on a tinted tile, the status
   // in mono and the line in the display face. With nothing logged yet, the
   // first log.
-  const nextTone = next?.status === "due" ? RED_TEXT : next?.status === "soon" ? AMBER_TEXT : ACCENT_TEXT;
+  const nextTone = statusInk(next?.status);
   const banner = next ? (
     <Pressable onPress={() => logType(next.type)} accessibilityRole="button">
       {({ pressed }) => (

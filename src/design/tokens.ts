@@ -21,7 +21,12 @@ import { isRedesign } from "./theme";
  * The key names are unchanged from the panel system so that no screen had to
  * be rewritten to move; the values behind them are new.
  */
-const CLASSIC_COLOR = {
+/** Arm A's ink: the page's text, and its highest-contrast face. */
+const INK = "#16161A";
+/** Arm A's shadows are a deep blue-black rather than black, which reads warmer on its off-white page. */
+const SHADOW_INK = "#1A1D3A";
+
+const CLASSIC_PALETTE = {
     /** The app background. Not pure black — a flat #000 makes every surface
      *  above it look like a floating rectangle, and OLED smearing on scroll is
      *  worse against it. */
@@ -81,17 +86,6 @@ const CLASSIC_COLOR = {
     onAccent: "#FFFFFF",
   };
 
-const CLASSIC_SHADOW = {
-    /** Depth is value, not shade. What is left is a wide, almost invisible
-     *  ambient that keeps a surface from being a flat sticker at the edges. */
-    ambient: {
-      shadowColor: "#000",
-      shadowOpacity: 0.5,
-      shadowRadius: 24,
-      shadowOffset: { width: 0, height: 8 },
-    },
-  };
-
 /**
  * Arm A of `app_design`: Bevel's light canvas on a warm off-white page (v2,
  * folded into arm A on 2026-10-14, DECISIONS `app_design`).
@@ -104,15 +98,15 @@ const CLASSIC_SHADOW = {
  * `housing` is the page. Text sitting on the accent or on red reads
  * `onAccent`, which is white in both arms. Muted text keeps 4.5:1 on the page.
  */
-const REDESIGN_COLOR: typeof CLASSIC_COLOR = {
+const REDESIGN_PALETTE: typeof CLASSIC_PALETTE = {
   housing: "#F6F3EE",
   surface: "#FFFFFF",
   surfaceHi: "#EFEBE4",
   sunken: "#ECE8E1",
-  white: "#16161A",
+  white: INK,
   red: "#E5484D",
   green: "#12A05C",
-  text: "#16161A",
+  text: INK,
   textMuted: "rgba(22,22,26,0.60)",
   textFaint: "rgba(22,22,26,0.46)",
   hairline: "rgba(0,0,0,0.07)",
@@ -131,13 +125,118 @@ const REDESIGN_COLOR: typeof CLASSIC_COLOR = {
   onAccent: "#FFFFFF",
 };
 
+/**
+ * What a control is drawn in, by role. Each role is a palette value per arm:
+ * classic selects in white and confirms in green; arm A spends its one accent
+ * on both.
+ */
+function roles(p: typeof CLASSIC_PALETTE, arm: "classic" | "redesign") {
+  const a = arm === "redesign";
+  return {
+    /** A chosen chip, tick or stud; the caret and the keyboard's Done. */
+    selected: a ? p.accent : p.white,
+    /** Text and marks on `selected`, and on the green claim button. */
+    onSelected: a ? p.onAccent : p.housing,
+    /** The edge of a focused well or a picked card. */
+    selectedEdge: a ? p.accent : p.hairlineLit,
+    /** The edge of an idle well, chip or card. Arm A lifts them with a shadow instead. */
+    controlEdge: a ? "transparent" : p.hairline,
+    /** The face of a live chip or secondary button, and an odometer drum. */
+    controlIdle: a ? p.surface : p.surfaceHi,
+    /** The face of a control that is not live yet: one step below the live one. */
+    controlOff: a ? p.surfaceHi : p.surface,
+    /** The filled part of a progress bar and the current onboarding step. */
+    progress: a ? p.accent : p.text,
+    /** A picked option card's face, and an unpicked one's label. */
+    optionPicked: a ? p.surface : p.surfaceHi,
+    optionText: a ? p.text : p.textMuted,
+    /** A picked plan card, and an unpicked one's edge on the white plan sheet. */
+    planPicked: a ? p.accentWash : p.surfaceHi,
+    planEdge: a ? p.sunken : p.hairline,
+    /** The affirmative tick: its mark, its disc and the disc's ring. */
+    confirm: a ? p.accent : p.green,
+    confirmWash: a ? p.accentWash : p.greenWash,
+    confirmRing: a ? p.accentWash : p.greenGlow,
+    /** The plan list's "save" badge: washed green, or arm A's solid accent. */
+    saveFill: a ? p.accent : p.greenWash,
+    saveRing: a ? p.accent : p.greenGlow,
+    saveInk: a ? p.onAccent : p.green,
+    /** A pressed list row. */
+    rowPressed: a ? p.sunken : "#23272C",
+    /** The selected row's band in a wheel. */
+    detent: a ? p.surface : "rgba(255,255,255,0.04)",
+    /** The shading that curves an odometer drum. */
+    drumShade: a ? "rgba(22,22,26,0.14)" : "rgba(0,0,0,0.75)",
+    /** The dimmed neighbours in the notification shade, a step off the page. */
+    ghostBar: a ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.06)",
+    ghostLine: a ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.05)",
+    ghostFill: a ? "rgba(0,0,0,0.02)" : "rgba(255,255,255,0.02)",
+  };
+}
+
+const CLASSIC_COLOR = { ...CLASSIC_PALETTE, ...roles(CLASSIC_PALETTE, "classic") };
+const REDESIGN_COLOR: typeof CLASSIC_COLOR = { ...REDESIGN_PALETTE, ...roles(REDESIGN_PALETTE, "redesign") };
+
+type Shadow = {
+  shadowColor: string;
+  shadowOpacity: number;
+  shadowRadius: number;
+  shadowOffset: { width: number; height: number };
+};
+
+const CLASSIC_SHADOW: { ambient: Shadow; lift: Partial<Shadow> } = {
+    /** Depth is value, not shade. What is left is a wide, almost invisible
+     *  ambient that keeps a surface from being a flat sticker at the edges. */
+    ambient: {
+      shadowColor: "#000",
+      shadowOpacity: 0.5,
+      shadowRadius: 24,
+      shadowOffset: { width: 0, height: 8 },
+    },
+    /** What lifts a control off the page: nothing on classic, where the
+     *  hairline does it. */
+    lift: {},
+  };
+
+const REDESIGN_AMBIENT: Shadow = {
+  shadowColor: SHADOW_INK,
+  shadowOpacity: 0.07,
+  shadowRadius: 22,
+  shadowOffset: { width: 0, height: 8 },
+};
+
 const REDESIGN_SHADOW: typeof CLASSIC_SHADOW = {
-  ambient: {
-    shadowColor: "#1A1D3A",
-    shadowOpacity: 0.07,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 8 },
-  },
+  ambient: REDESIGN_AMBIENT,
+  lift: REDESIGN_AMBIENT,
+};
+
+/** Classic: squared buttons, 48pt fields. Arm A: every action a pill, taller
+ *  fields in a bigger face, rounder option cards. */
+const CLASSIC_SHAPE = {
+  buttonRadius: 14,
+  buttonPadding: 16,
+  /** `null` keeps the radius the caller asked for. */
+  wellRadius: null as number | null,
+  wellBorder: 1,
+  /** A comfortable tap target, and the number that makes a text field and a
+   *  numeric one the same size on a screen that shows both. */
+  fieldHeight: 48,
+  fieldText: {} as { fontSize?: number; fontWeight?: "500" },
+  optionRadius: 14,
+  optionBorder: 1,
+  saveBadgeText: {} as { fontSize?: number; fontWeight?: "700" },
+};
+
+const REDESIGN_SHAPE: typeof CLASSIC_SHAPE = {
+  buttonRadius: 999,
+  buttonPadding: 18,
+  wellRadius: 16,
+  wellBorder: 1.5,
+  fieldHeight: 56,
+  fieldText: { fontSize: 19, fontWeight: "500" },
+  optionRadius: 22,
+  optionBorder: 2,
+  saveBadgeText: { fontSize: 12, fontWeight: "700" },
 };
 
 /**
@@ -145,7 +244,7 @@ const REDESIGN_SHADOW: typeof CLASSIC_SHADOW = {
  * inline in render, so the arm is decided per frame, never frozen at import —
  * the same rule `isRedesign` itself follows.
  */
-function themed<T extends object>(classic: T, redesign: T): T {
+export function themed<T extends object>(classic: T, redesign: T): T {
   const out = {} as T;
   for (const key of Object.keys(classic) as (keyof T)[]) {
     Object.defineProperty(out, key, {
@@ -224,4 +323,43 @@ export const tokens = {
   },
 
   shadow: themed(CLASSIC_SHADOW, REDESIGN_SHADOW),
+
+  shape: themed(CLASSIC_SHAPE, REDESIGN_SHAPE),
+
+  /** Arm A only: values the redesign's screens read whatever the palette. */
+  redesign: {
+    ink: INK,
+    /** Red and amber dark enough for small text on white (≥4.5:1). */
+    redText: "#C42B30",
+    amberText: "#B65A00",
+    /** The accent darkened to 4.5:1 on white (#4C7DFF is 3.7:1), for small
+     *  text, and so white text on it reaches ~5:1. */
+    accentDeep: "#3A64E0",
+    /** A card's face when it is about something good, or something overdue. */
+    accentTint: "#EEF3FF",
+    alarmTint: "#FFF2F2",
+    shadowInk: SHADOW_INK,
+    /** A pinned white sheet lifted off the page; the caller sets the offset. */
+    sheetShadow: { shadowColor: SHADOW_INK, shadowOpacity: 0.1, shadowRadius: 24 },
+  },
 };
+
+/** `#RRGGBB` at an alpha, as `rgba(r,g,b,a)`. */
+export function withAlpha(hex: string, alpha: number): string {
+  const n = parseInt(hex.slice(1, 7), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
+/** A due state's small-text colour on arm A's white cards. */
+export function statusInk(status: string | undefined): string {
+  if (status === "due") return tokens.redesign.redText;
+  if (status === "soon") return tokens.redesign.amberText;
+  return tokens.redesign.accentDeep;
+}
+
+/** A due state's colour as a ring or a bar. */
+export function statusMark(status: string | undefined): string {
+  if (status === "due") return tokens.color.red;
+  if (status === "soon") return tokens.color.accentSoft;
+  return tokens.color.accent;
+}

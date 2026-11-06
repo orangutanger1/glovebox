@@ -4,7 +4,7 @@ import { tokens } from "../design/tokens";
 import { useReduceMotion } from "../design/useReduceMotion";
 import { v2 } from "../design/type";
 import { Mascot } from "../mascot/Mascot";
-import { Icon } from "../redesign/icons";
+import { Icon } from "../design/icons";
 import { t } from "../i18n";
 import { convoLine } from "./convoLine";
 import type { OnboardingRoute } from "./routes";

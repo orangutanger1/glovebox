@@ -4,7 +4,7 @@ import * as Haptics from "expo-haptics";
 import { tokens } from "./tokens";
 import { usePressScale } from "./press";
 import { isRedesign } from "./theme";
-import { Icon } from "../redesign/icons";
+import { Icon } from "./icons";
 
 /**
  * The answers to a question, as a column of full-width cards.
@@ -92,7 +92,6 @@ function OptionCard({
   delay: number;
 }) {
   const press = usePressScale(disabled);
-  const redesign = isRedesign();
   const enter = useRef(new Animated.Value(0)).current;
   // Starts wherever the card starts, so a screen returned to by Back shows its
   // answer already picked instead of playing the pick again.
@@ -157,10 +156,10 @@ function OptionCard({
             minHeight: 62,
             paddingHorizontal: tokens.space.md,
             paddingVertical: tokens.space.sm + 4,
-            borderRadius: redesign ? 22 : tokens.radius.md,
+            borderRadius: tokens.shape.optionRadius,
             borderCurve: "continuous",
-            borderWidth: redesign ? 2 : 1,
-            ...(redesign ? tokens.shadow.ambient : null),
+            borderWidth: tokens.shape.optionBorder,
+            ...tokens.shadow.lift,
             // The chosen card is one value up with a lit hairline round it.
             // That is the whole difference: a picked answer does not need to
             // be a different material from the ones beside it, only a brighter
@@ -171,17 +170,9 @@ function OptionCard({
             backgroundColor: disabled
               ? tokens.color.surface
               : selected
-                ? redesign
-                  ? tokens.color.surface
-                  : tokens.color.surfaceHi
+                ? tokens.color.optionPicked
                 : tokens.color.surface,
-            borderColor: selected
-              ? redesign
-                ? tokens.color.accent
-                : tokens.color.hairlineLit
-              : redesign
-                ? "transparent"
-                : tokens.color.hairline,
+            borderColor: selected ? tokens.color.selectedEdge : tokens.color.controlEdge,
           }}
         >
           <View style={{ flex: 1, gap: 2 }}>
@@ -191,9 +182,9 @@ function OptionCard({
                 fontWeight: selected ? "600" : "400",
                 color: disabled
                   ? tokens.color.textFaint
-                  : selected || redesign
+                  : selected
                     ? tokens.color.text
-                    : tokens.color.textMuted,
+                    : tokens.color.optionText,
               }}
             >
               {label}
@@ -204,7 +195,7 @@ function OptionCard({
               </Text>
             ) : null}
           </View>
-          {redesign ? <CheckCircle pick={pick} /> : <Socket pick={pick} />}
+          {isRedesign() ? <CheckCircle pick={pick} /> : <Socket pick={pick} />}
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -277,7 +268,7 @@ function Socket({ pick }: { pick: Animated.Value }) {
           width: STUD,
           height: STUD,
           borderRadius: STUD / 2,
-          backgroundColor: isRedesign() ? tokens.color.accent : tokens.color.white,
+          backgroundColor: tokens.color.selected,
           opacity: pick,
           transform: [
             { scale: pick.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) },

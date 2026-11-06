@@ -6,8 +6,7 @@ import TestRenderer from "react-test-renderer";
 jest.mock("../src/design/theme", () => ({ isRedesign: () => true }));
 
 import { ServiceSticker, stickerFor } from "../src/redesign/stickers";
-import { TaskRow } from "../src/redesign/ui";
-import { UpcomingRow } from "../src/redesign/icons";
+import { TaskRow, UpcomingRow } from "../src/redesign/ui";
 
 test("every built-in service has its own sticker", () => {
   expect(stickerFor("Oil Change")).toBe("oil");

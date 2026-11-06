@@ -802,8 +802,6 @@ export const sv: Fragment = {
   "redesign.car.gap.service": "Logga din senaste ”{service}” för en noggrannare plan",
   "redesign.car.notLogged": "Inte loggad än",
   "redesign.car.editIntervals": "Ändra intervall",
-  "redesign.celebrate.title": "Loggat!",
-  "redesign.celebrate.body": "{service} finns nu i loggen.",
   "redesign.convo.name": "Hej, jag är Wrenchy. Jag håller din bil i schemat.",
   "redesign.convo.vehicle": "Kul att träffas!",
   "redesign.convo.vehicle.named": "Kul att träffas, {name}!",

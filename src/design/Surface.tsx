@@ -31,24 +31,17 @@ export function Well({
   focused?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const redesign = isRedesign();
   return (
     <View
       style={[
         {
-          borderRadius: redesign ? 16 : radius,
+          borderRadius: tokens.shape.wellRadius ?? radius,
           borderCurve: "continuous",
           backgroundColor: tokens.color.sunken,
-          borderWidth: redesign ? 1.5 : 1,
+          borderWidth: tokens.shape.wellBorder,
           // Arm A: focus is the accent. On a light page a brighter hairline is
           // invisible, and the accent is already "where you are" there.
-          borderColor: focused
-            ? redesign
-              ? tokens.color.accent
-              : tokens.color.hairlineLit
-            : redesign
-              ? "transparent"
-              : tokens.color.hairline,
+          borderColor: focused ? tokens.color.selectedEdge : tokens.color.controlEdge,
         },
         style,
       ]}

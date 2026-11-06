@@ -8,9 +8,9 @@ import {
 } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { tokens } from "../design/tokens";
+import { statusInk, statusMark, tokens, withAlpha } from "../design/tokens";
 import { PressableScale } from "../design/PressableScale";
-import { Icon, type IconName } from "./icons";
+import { Icon, type IconName } from "../design/icons";
 import { ServiceSticker } from "./stickers";
 import { v2 } from "../design/type";
 
@@ -38,7 +38,8 @@ export function GlassCard({
   padded?: boolean;
   tone?: "neutral" | "accent" | "alarm";
 }) {
-  const face = tone === "accent" ? "#EEF3FF" : tone === "alarm" ? "#FFF2F2" : tokens.color.surface;
+  const face =
+    tone === "accent" ? tokens.redesign.accentTint : tone === "alarm" ? tokens.redesign.alarmTint : tokens.color.surface;
   return (
     <View
       style={[
@@ -221,12 +222,7 @@ export function LifeBar({
   value: number;
   status: "due" | "soon" | "ok";
 }) {
-  const color =
-    status === "due"
-      ? tokens.color.red
-      : status === "soon"
-        ? tokens.color.accentSoft
-        : tokens.color.accent;
+  const color = statusMark(status);
   return (
     <View
       style={{
@@ -348,8 +344,7 @@ export function TaskRow({
           </View>
         )}
       </Pressable>
-      {/* Red and amber dark enough for small text on white. */}
-      <Text style={{ ...v2.value(), color: status === "due" ? "#C42B30" : "#B65A00", flexShrink: 1 }}>
+      <Text style={{ ...v2.value(), color: statusInk(status), flexShrink: 1 }}>
         {subtitle}
       </Text>
       <CheckButton status={status} onPress={onCheck} label={checkLabel} />
@@ -474,7 +469,7 @@ export function FloatingTabBar<T extends string>({
             gap: 4,
             borderRadius: tokens.radius.pill,
             backgroundColor: tokens.color.surface,
-            boxShadow: "0 10px 30px rgba(26,29,58,0.12)",
+            boxShadow: `0 10px 30px ${withAlpha(tokens.redesign.shadowInk, 0.12)}`,
           }}
         >
           {tabs.map((tab) => {
@@ -536,7 +531,7 @@ export function FloatingTabBar<T extends string>({
               justifyContent: "center",
               // The one black button on the page.
               backgroundColor: tokens.color.text,
-              boxShadow: "0 10px 30px rgba(26,29,58,0.12)",
+              boxShadow: `0 10px 30px ${withAlpha(tokens.redesign.shadowInk, 0.12)}`,
             }}
           >
             <Plus color={tokens.color.onAccent} />
@@ -571,5 +566,65 @@ export function SectionTitle({
       </Text>
       {right}
     </View>
+  );
+}
+
+/** Planta's upcoming row: the service's sticker, what and when, a chevron. */
+export function UpcomingRow({
+  type,
+  title,
+  caption,
+  when,
+  onPress,
+}: {
+  type: string;
+  title: string;
+  caption?: string;
+  when: string;
+  onPress?: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? "button" : undefined}
+    >
+      {({ pressed }) => (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: tokens.space.md,
+            paddingVertical: tokens.space.sm,
+            opacity: pressed ? 0.6 : 1,
+          }}
+        >
+          <ServiceSticker type={type} size={40} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text
+              style={{
+                ...tokens.text.body,
+                fontWeight: "600",
+                color: tokens.color.text,
+              }}
+            >
+              {title}
+            </Text>
+            <Text
+              style={{
+                ...tokens.text.caption,
+                ...tokens.text.numeric,
+                color: tokens.color.textMuted,
+              }}
+            >
+              {caption ? `${caption} · ${when}` : when}
+            </Text>
+          </View>
+          {onPress ? (
+            <Icon name="chevron" size={16} color={tokens.color.textFaint} />
+          ) : null}
+        </View>
+      )}
+    </Pressable>
   );
 }

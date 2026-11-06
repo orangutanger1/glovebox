@@ -829,8 +829,6 @@ export const nl: Fragment = {
   "redesign.car.gap.service": "Leg je laatste ‘{service}’ vast voor een nauwkeuriger plan",
   "redesign.car.notLogged": "Nog niet vastgelegd",
   "redesign.car.editIntervals": "Intervallen aanpassen",
-  "redesign.celebrate.title": "Vastgelegd!",
-  "redesign.celebrate.body": "{service} staat in het logboek.",
   "redesign.convo.name": "Hoi, ik ben Wrenchy. Ik houd je auto op schema.",
   "redesign.convo.vehicle": "Leuk je te ontmoeten!",
   "redesign.convo.vehicle.named": "Leuk je te ontmoeten, {name}!",
