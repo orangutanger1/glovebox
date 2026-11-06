@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { tokens } from "../src/design/tokens";
-import { DISCOUNT_OFFERING, presentOffering } from "../src/purchases";
+import { presentDiscount } from "../src/purchases";
 import { track } from "../src/analytics";
 
 /**
@@ -26,7 +26,7 @@ export default function Trial() {
     if (started.current) return;
     started.current = true;
     void (async () => {
-      const outcome = await presentOffering(DISCOUNT_OFFERING, "quick_action");
+      const outcome = await presentDiscount("quick_action");
       track("quick_action_result", { action: "trial", outcome });
       router.replace("/");
     })();

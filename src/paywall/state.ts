@@ -37,28 +37,18 @@ export function grandfatherOnFirstRun(input: {
 }
 
 export type LockInput = {
-  /** `null` until RevenueCat has answered. */
+  /** `null` when the store could not answer. */
   isPro: boolean | null;
   grandfathered: boolean;
-  isOnboarded: boolean;
 };
 
 /**
- * Whether the app is closed to this user, or `null` while that is not yet
- * knowable.
+ * Whether a finished install's launch is closed to this user.
  *
- * The `null` is the point. The entitlement resolves a beat after launch, and
- * an unknown entitlement read as "not Pro" would put the wall in front of a
- * paying subscriber on every cold launch — briefly, which is worse than
- * permanently, because it looks like the subscription has lapsed. So the
- * caller renders nothing rather than guessing.
- *
- * Nobody mid-onboarding is walled, whatever the store says: the flow makes its
- * own two asks and hands its own decliners to the wall at the end. It also
- * answers without waiting there, because no value of `isPro` could change it.
+ * Only a store that said "not Pro" locks. An unknown entitlement read as
+ * "not Pro" would put the wall in front of a paying subscriber who launched
+ * with no signal, which looks like the subscription has lapsed.
  */
-export function isLocked(input: LockInput): boolean | null {
-  if (!input.isOnboarded || input.grandfathered) return false;
-  if (input.isPro === null) return null;
-  return !input.isPro;
+export function isLocked(input: LockInput): boolean {
+  return !input.grandfathered && input.isPro === false;
 }

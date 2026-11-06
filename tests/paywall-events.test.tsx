@@ -63,7 +63,7 @@ jest.mock("../src/purchases/plans", () => {
   const plans = [
     {
       id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99,
-      currency: "USD", intro: null, perWeek: "$0.58", perMonth: "$2.50",
+      currency: "USD", intro: null, perWeek: "$0.58",
     },
   ];
   return {

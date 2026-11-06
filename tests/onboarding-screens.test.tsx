@@ -57,14 +57,14 @@ jest.mock("react-native-purchases", () => ({ __esModule: true, default: {} }));
 // keep the test off the store and make the printed prices assertable.
 const mockPlans: Record<string, unknown[] | null> = {
   default: [
-    { id: "$rc_annual", period: "year", package: {}, priceString: "$79.99", price: 79.99, currency: "USD", intro: null, perWeek: "$1.54", perMonth: "$6.67", savePct: 49 },
-    { id: "$rc_monthly", period: "month", package: {}, priceString: "$9.99", price: 9.99, currency: "USD", intro: null, perWeek: "$2.31", perMonth: "$9.99", savePct: 23 },
-    { id: "$rc_weekly", period: "week", package: {}, priceString: "$2.99", price: 2.99, currency: "USD", intro: null, perWeek: "$2.99", perMonth: "$12.96" },
+    { id: "$rc_annual", period: "year", package: {}, priceString: "$79.99", price: 79.99, currency: "USD", intro: null, perWeek: "$1.54", savePct: 49 },
+    { id: "$rc_monthly", period: "month", package: {}, priceString: "$9.99", price: 9.99, currency: "USD", intro: null, perWeek: "$2.31", savePct: 23 },
+    { id: "$rc_weekly", period: "week", package: {}, priceString: "$2.99", price: 2.99, currency: "USD", intro: null, perWeek: "$2.99" },
   ],
   // The exit offer: the yearly at a lower price, stamped with the standard
   // yearly it undercuts (see `markCompareAt`).
   discount: [
-    { id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99, currency: "USD", intro: null, perWeek: "$0.58", perMonth: "$2.50", compareAt: { priceString: "$79.99", price: 79.99, pct: 63 } },
+    { id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99, currency: "USD", intro: null, perWeek: "$0.58", compareAt: { priceString: "$79.99", price: 79.99, pct: 63 } },
   ],
 };
 const mockBuy = jest.fn(async (_plan: unknown, _offering: string) => "dismissed" as "dismissed" | "purchased" | "unavailable");
@@ -398,7 +398,7 @@ test("with no standard price to beat, the second offer gets the plain title and 
   // one: plain title, plain price, no saving.
   const original = mockPlans.discount;
   mockPlans.discount = [
-    { id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99, currency: "USD", intro: null, perWeek: "$0.58", perMonth: "$2.50" },
+    { id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99, currency: "USD", intro: null, perWeek: "$0.58" },
   ];
   try {
     const printed = texts(render(OnboardingOffer));
@@ -417,7 +417,7 @@ test("the second offer sells the yearly alone when the store returns more than o
   const original = mockPlans.discount;
   mockPlans.discount = [
     ...(original as unknown[]),
-    { id: "$rc_weekly", period: "week", package: {}, priceString: "$3.99", price: 3.99, currency: "USD", intro: { priceString: "$0.99", price: 0.99, periods: 1 }, perWeek: "$3.99", perMonth: "$17.29" },
+    { id: "$rc_weekly", period: "week", package: {}, priceString: "$3.99", price: 3.99, currency: "USD", intro: { priceString: "$0.99" }, perWeek: "$3.99" },
   ];
   try {
     const printed = texts(render(OnboardingOffer)).join(" ");

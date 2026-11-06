@@ -32,7 +32,7 @@ export type LaunchInput = {
  * an offer.
  */
 export function launchRoute(input: LaunchInput): string | null {
-  if (isLocked({ isPro: input.pro, grandfathered: input.grandfathered, isOnboarded: true })) {
+  if (isLocked({ isPro: input.pro, grandfathered: input.grandfathered })) {
     return WALLED_OFFER_HREF;
   }
   if (input.fromMenuOrNotification) return null;

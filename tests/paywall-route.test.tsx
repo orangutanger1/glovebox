@@ -33,8 +33,8 @@ jest.mock("../src/review", () => ({ notePurchase: jest.fn() }));
 const settled: string[] = [];
 jest.mock("../src/paywall/present", () => ({ settlePaywall: (r: string) => settled.push(r) }));
 
-const YEAR = { id: "$rc_annual", period: "year", package: {}, priceString: "$79.99", price: 79.99, currency: "USD", intro: null, perWeek: "$1.54", perMonth: "$6.67", savePct: 49 };
-const WEEK = { id: "$rc_weekly", period: "week", package: {}, priceString: "$2.99", price: 2.99, currency: "USD", intro: null, perWeek: "$2.99", perMonth: "$12.96" };
+const YEAR = { id: "$rc_annual", period: "year", package: {}, priceString: "$79.99", price: 79.99, currency: "USD", intro: null, perWeek: "$1.54", savePct: 49 };
+const WEEK = { id: "$rc_weekly", period: "week", package: {}, priceString: "$2.99", price: 2.99, currency: "USD", intro: null, perWeek: "$2.99" };
 const mockBuy = jest.fn(async (_p: unknown, _o: string) => "dismissed");
 jest.mock("../src/purchases/plans", () => ({
   usePlans: () => ({ plans: [YEAR, WEEK], loading: false, retry: () => {} }),

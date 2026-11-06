@@ -60,14 +60,14 @@ jest.mock("../src/purchases/plans", () => {
   const plans = [
     {
       id: "$rc_annual", period: "year", package: {}, priceString: "$29.99", price: 29.99,
-      currency: "USD", intro: null, perWeek: "$0.58", perMonth: "$2.50",
+      currency: "USD", intro: null, perWeek: "$0.58",
       compareAt: { priceString: "$79.99", price: 79.99, pct: 63 },
     },
   ];
   const standard = [
     {
       id: "$rc_monthly", period: "month", package: {}, priceString: "$6.99", price: 6.99,
-      currency: "USD", intro: null, perWeek: "$1.61", perMonth: "$6.99",
+      currency: "USD", intro: null, perWeek: "$1.61",
     },
   ];
   return {
