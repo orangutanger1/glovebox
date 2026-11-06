@@ -94,10 +94,7 @@ jest.mock("../src/widget", () => ({ syncWidget: () => mockSyncWidget() }));
 jest.mock("../src/notify/opened", () => ({ watchNotificationOpens: () => () => {} }));
 jest.mock("../src/onboarding", () => ({ isOnboarded: () => mockOnboarded, getOnboardingStep: () => null }));
 let mockGrandfathered = true;
-jest.mock("../src/paywall", () => {
-  const { isLocked } = jest.requireActual("../src/paywall/state");
-  return { resolveGrandfathered: () => mockGrandfathered, isLocked };
-});
+jest.mock("../src/paywall", () => ({ resolveGrandfathered: () => mockGrandfathered }));
 const mockSyncQuickActions = jest.fn(async (_offer: boolean) => {});
 jest.mock("../src/onboarding/flow", () => ({ resumeRoute: () => "welcome" }));
 jest.mock("../src/whatsnew", () => ({ getDueRelease: () => null }));

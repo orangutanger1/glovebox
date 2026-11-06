@@ -1,5 +1,6 @@
 import { router } from "expo-router";
-import type { OfferingId, PurchaseResult } from "../purchases/plans";
+import type { OfferingId } from "../purchases/offerings";
+import type { PurchaseResult } from "../purchases/plans";
 import { paywallHref } from "../routes";
 
 /**

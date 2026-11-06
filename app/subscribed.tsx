@@ -68,7 +68,7 @@ export default function Subscribed() {
     // done?" first (see app/catchup.tsx), which lands on the car the same way.
     if (vehicle && catchupServices(plan).length > 0) {
       track("first_core_action", { source: "subscribed", action: "catch_up" });
-      router.replace("/catchup" as never);
+      router.replace("/catchup");
       return;
     }
     track("first_core_action", { source: "subscribed", action: "open_vehicle" });

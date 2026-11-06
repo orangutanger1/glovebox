@@ -107,14 +107,11 @@ test("plans come out year, month, week regardless of package order", () => {
   expect(shapePlans(USD, new Set(), "en-US").map((p) => p.period)).toEqual(["year", "month", "week"]);
 });
 
-test("per-week and per-month figures are arithmetic on the store price", () => {
+test("per-week figures are arithmetic on the store price", () => {
   const [year, month, week] = shapePlans(USD, new Set(), "en-US");
   expect(year.perWeek).toBe("$1.54"); // 79.99 / 52
-  expect(year.perMonth).toBe("$6.67"); // 79.99 / 12
   expect(month.perWeek).toBe("$2.31"); // 9.99 / (52 / 12)
-  expect(month.perMonth).toBe("$9.99");
   expect(week.perWeek).toBe("$2.99");
-  expect(week.perMonth).toBe("$12.96"); // 2.99 * 52 / 12
 });
 
 test("saving is against the weekly plan, whole percent, absent on weekly itself", () => {
@@ -134,7 +131,7 @@ test("formats in the product's currency, not the phone's, and honours zero-decim
     pkg("$rc_annual", { identifier: "pro_annual", price: 12000, priceString: "¥12,000", currencyCode: "JPY", subscriptionPeriod: "P1Y" }),
   ]);
   const [year] = shapePlans(jpy, new Set(), "en-US");
-  expect(year.perMonth).toBe("¥1,000");
+  expect(year.perWeek).toBe("¥231"); // 12000 / 52
   const gbp = offering([
     pkg("$rc_annual", { identifier: "pro_annual", price: 79.99, priceString: "£79.99", currencyCode: "GBP", subscriptionPeriod: "P1Y" }),
   ]);
@@ -150,7 +147,6 @@ test("a currency the runtime cannot format still yields a plan", () => {
   ]);
   const [year] = shapePlans(odd, new Set(), "en-US");
   expect(year.perWeek).toBe("1 ??");
-  expect(year.perMonth).toBe("4.33 ??");
 });
 
 test("the intro price rides only when this product is eligible", () => {
@@ -164,11 +160,7 @@ test("the intro price rides only when this product is eligible", () => {
       introPrice: { price: 0.99, priceString: "$0.99", cycles: 1 },
     }),
   ]);
-  expect(shapePlans(discount, new Set(["pro_weekly"]), "en-US")[0].intro).toEqual({
-    priceString: "$0.99",
-    price: 0.99,
-    periods: 1,
-  });
+  expect(shapePlans(discount, new Set(["pro_weekly"]), "en-US")[0].intro).toEqual({ priceString: "$0.99" });
   expect(shapePlans(discount, new Set(), "en-US")[0].intro).toBeNull();
 });
 
@@ -398,7 +390,7 @@ describe("buy", () => {
 
 describe("markCompareAt", () => {
   const plan = (id: string, period: Plan["period"], price: number, currency = "USD", perWeek = ""): Plan =>
-    ({ id, period, price, priceString: `$${price}`, currency, intro: null, perWeek, perMonth: "", package: {} }) as unknown as Plan;
+    ({ id, period, price, priceString: `$${price}`, currency, intro: null, perWeek, package: {} }) as unknown as Plan;
 
   test("compares the discount yearly to the standard yearly, total against total", () => {
     // Apple's sheet charges $29.99 for a year, so the page compares years:

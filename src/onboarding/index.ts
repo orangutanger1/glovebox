@@ -1,6 +1,6 @@
-import { getDb } from "../db/client";
 import { t, type Vars } from "../i18n";
-import { getState, setState } from "../db/state";
+import { deleteState, getState, setState } from "../db/state";
+import { getVehicle, type Vehicle } from "../db/vehicles";
 import type { OnboardingRoute } from "./routes";
 import {
   readOnboardingState,
@@ -46,6 +46,12 @@ export function getOnboardingVehicleId(): string | null {
   return getState(ONBOARDING_VEHICLE_KEY);
 }
 
+/** The row behind `getOnboardingVehicleId`, or null when there is none. */
+export function getOnboardingVehicle(): Vehicle | null {
+  const id = getOnboardingVehicleId();
+  return id ? getVehicle(id) : null;
+}
+
 export function setOnboardingVehicleId(vehicleId: string): void {
   setState(ONBOARDING_VEHICLE_KEY, vehicleId);
 }
@@ -69,24 +75,24 @@ export function setOnboardingName(raw: string): void {
   if (name) setState(ONBOARDING_NAME_KEY, name);
 }
 
-/**
- * What the app has already sent an unfinished flow, and when.
- *
- * Null until the first pair is armed, and null again once the flow is finished
- * or replayed. Every reader treats null as "nothing sent yet".
- */
 export function getOnboardingServiceRecordId(): string | null {
   return getState(ONBOARDING_SERVICE_RECORD_KEY);
 }
 
 export function setOnboardingServiceRecordId(recordId: string | null): void {
   if (recordId === null) {
-    getDb().runSync("DELETE FROM app_state WHERE key = ?", [ONBOARDING_SERVICE_RECORD_KEY]);
+    deleteState(ONBOARDING_SERVICE_RECORD_KEY);
     return;
   }
   setState(ONBOARDING_SERVICE_RECORD_KEY, recordId);
 }
 
+/**
+ * What the app has already sent an unfinished flow, and when.
+ *
+ * Null until the first nudge is armed, and null again once the flow is
+ * finished or replayed. Every reader treats null as "nothing sent yet".
+ */
 export function getNudgeState(): NudgeState | null {
   return parseNudgeState(getState(ONBOARDING_NUDGE_KEY));
 }
@@ -98,7 +104,7 @@ export function setNudgeState(state: NudgeState): void {
 /** Dropped rather than zeroed, so "never armed" and "armed at epoch zero" stay
  *  distinguishable to anything reading the row directly. */
 export function clearNudgeState(): void {
-  getDb().runSync("DELETE FROM app_state WHERE key = ?", [ONBOARDING_NUDGE_KEY]);
+  deleteState(ONBOARDING_NUDGE_KEY);
 }
 
 /**
@@ -157,10 +163,10 @@ export function resetOnboarding(): void {
   // The nudge record goes with them: a replay is a fresh run of the flow, and
   // the two resume nudges are counted per run. Left behind, a user who had
   // already been nudged twice would start the replay with the quota spent.
-  getDb().runSync("DELETE FROM app_state WHERE key IN (?, ?, ?, ?)", [
+  deleteState(
     ONBOARDING_VEHICLE_KEY,
     ONBOARDING_ANSWERS_KEY,
     ONBOARDING_NUDGE_KEY,
-    ONBOARDING_SERVICE_RECORD_KEY,
-  ]);
+    ONBOARDING_SERVICE_RECORD_KEY
+  );
 }

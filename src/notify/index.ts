@@ -8,8 +8,8 @@ import { collectCheckins, collectDocumentAlerts, collectServiceAlerts, nextDueFo
 import { documentName } from "../documents/names";
 import { MAX_SCHEDULED, scheduledAt, type NotificationData } from "./select";
 import { groupAlerts, type AlertGroup } from "./plan";
-import { explainPath, hasExplainer } from "../explain";
-import { checkinHref, documentHref, vehicleHref } from "../routes";
+import { hasExplainer } from "../explain";
+import { checkinHref, documentHref, explainHref, vehicleHref } from "../routes";
 import { scheduleOnboardingNudges } from "../onboarding/nudges";
 import { DAY_MS } from "../time";
 
@@ -191,7 +191,7 @@ function serviceContent(group: AlertGroup): Notifications.NotificationContentInp
         ...data,
         serviceType: first.serviceType,
         ...(hasExplainer(first.serviceType)
-          ? { url: explainPath(first.serviceType, "notification", first.vehicleId) }
+          ? { url: explainHref(first.serviceType, "notification", first.vehicleId) }
           : {}),
       } satisfies NotificationData,
     };

@@ -13,7 +13,7 @@ import { getVehicle } from "../../../../src/db/vehicles";
 import { addFuelEntry, listFuelEntries } from "../../../../src/db/fuel";
 import { requestReviewAfterLog } from "../../../../src/review";
 import { track } from "../../../../src/analytics";
-import { parseNumber, dateFromParts, partsFromDate } from "../../../../src/format";
+import { parseNumber, dateFromParts, noonDaysAgo, partsFromDate } from "../../../../src/format";
 import { t } from "../../../../src/i18n";
 import { getDistanceUnit } from "../../../../src/units";
 import { distanceUnitLabel } from "../../../../src/units/format";
@@ -89,19 +89,9 @@ export default function LogFuel() {
     setSaving(true);
     setError("");
 
-    let filled: Date;
-    if (daysAgo === CUSTOM) {
-      // No validation branch left: the wheels cannot be parked on a date that
-      // doesn't exist or hasn't happened.
-      filled = dateFromParts(customDate);
-    } else {
-      filled = new Date();
-      filled.setDate(filled.getDate() - daysAgo);
-      // Noon local, the same as every other date this app stores: a row
-      // written at 9pm in New York serialises to the next UTC day, and the
-      // CSV and the monthly chart read the day straight off that string.
-      filled.setHours(12, 0, 0, 0);
-    }
+    // No validation branch for a custom date: the wheels cannot be parked on
+    // a date that doesn't exist or hasn't happened.
+    const filled = daysAgo === CUSTOM ? dateFromParts(customDate) : noonDaysAgo(daysAgo);
 
     const price = parseNumber(cost);
     // Refused rather than dropped: a cost that was typed and did not parse

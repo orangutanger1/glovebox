@@ -1,10 +1,10 @@
 import { t } from "../i18n";
 import { vehicleSentenceName } from "../format";
 import { getDistanceUnit } from "../units";
-import { getVehicle, type Vehicle } from "../db/vehicles";
+import type { Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
-import { getAnswers, getOnboardingVehicleId } from ".";
+import { getAnswers, getOnboardingVehicle } from ".";
 import { buildPlan, type Plan } from "./plan";
 import type { Answers } from "./state";
 
@@ -32,8 +32,7 @@ export type OnboardingFindings = {
  * whose whole job is reassurance.
  */
 export function readFindings(): OnboardingFindings {
-  const ownedId = getOnboardingVehicleId();
-  const vehicle = ownedId ? getVehicle(ownedId) : null;
+  const vehicle = getOnboardingVehicle();
   const vehicleName = vehicle?.name ?? t("pain.vehicleFallback");
   const vehiclePhrase = vehicleSentenceName(vehicleName);
   const answers = getAnswers();

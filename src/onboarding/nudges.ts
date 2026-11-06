@@ -4,13 +4,12 @@ import { t } from "../i18n";
 import { HOUR_MS } from "../time";
 import type { NotificationData } from "../notify/select";
 import { vehicleSentenceName } from "../format";
-import { getVehicle } from "../db/vehicles";
 import type { NudgeState } from "./state";
 import { isAskStep } from "./routes";
 import { readFindings } from "./findings";
 import {
   isOnboarded,
-  getOnboardingVehicleId,
+  getOnboardingVehicle,
   getOnboardingStep,
   getNudgeState,
   setNudgeState,
@@ -257,9 +256,7 @@ function askCopy(): Copy {
 /** The half-written car the nudge is about, or the honest stand-in for a run
  *  that has not reached the vehicle step yet. */
 function vehicleName(): string {
-  const id = getOnboardingVehicleId();
-  const vehicle = id ? getVehicle(id) : null;
-  return vehicleSentenceName(vehicle?.name ?? t("system.vehicle.fallback"));
+  return vehicleSentenceName(getOnboardingVehicle()?.name ?? t("system.vehicle.fallback"));
 }
 
 /**

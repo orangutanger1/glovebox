@@ -4,6 +4,7 @@ import {
   vehicleDisplayName,
   clampDateParts,
   dateFromParts,
+  noonDaysAgo,
   daysInMonth,
 } from "../src/format";
 import { formatShortDate, setLanguage } from "../src/i18n";
@@ -251,5 +252,12 @@ describe("parseNumber, separators the app itself prints", () => {
   it("treats a trailing separator as still being typed", () => {
     expect(parseNumber("84,")).toBeUndefined();
     expect(parseNumber("84.")).toBeUndefined();
+  });
+});
+
+describe("noonDaysAgo", () => {
+  test("is noon local, whole calendar days back, across a month boundary", () => {
+    const d = noonDaysAgo(3, new Date(2026, 2, 2, 21, 30));
+    expect([d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()]).toEqual([2026, 1, 27, 12, 0]);
   });
 });

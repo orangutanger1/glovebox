@@ -7,7 +7,7 @@ import { ListRow } from "../src/design/ListRow";
 import { Panel } from "../src/design/Surface";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
-import { DISCOUNT_OFFERING, presentOffering } from "../src/purchases";
+import { presentDiscount } from "../src/purchases";
 import { openFeedback } from "../src/feedback";
 import { markWinbackShown } from "../src/winback";
 import { track } from "../src/analytics";
@@ -44,7 +44,7 @@ export default function Winback() {
   async function onStartTrial() {
     if (busy) return;
     setBusy(true);
-    const outcome = await presentOffering(DISCOUNT_OFFERING, "winback");
+    const outcome = await presentDiscount("winback");
     track("winback_result", { outcome });
     router.replace("/");
   }

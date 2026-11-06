@@ -1,4 +1,5 @@
 import type { Plan } from "./plan";
+import type { WhenAnswer } from "./when";
 
 /**
  * The questions the post-purchase catch-up asks: when each service with
@@ -22,18 +23,15 @@ export const CATCHUP_ORDER = [
 
 export const CATCHUP_LIMIT = 4;
 
-export const CATCHUP_WHEN = ["Last month", "3 months ago", "6 months ago", "Over a year ago", "Not sure"] as const;
+/** The answers offered, from the table in `./when`. */
+export const CATCHUP_WHEN = [
+  "Last month",
+  "3 months ago",
+  "6 months ago",
+  "Over a year ago",
+  "Not sure",
+] as const satisfies readonly WhenAnswer[];
 export type CatchupWhen = (typeof CATCHUP_WHEN)[number];
-
-/** Days back each answer files the record at. "Not sure" files nothing, the
- *  same safe direction the onboarding question errs in. */
-export const CATCHUP_DAYS_AGO: Record<CatchupWhen, number | null> = {
-  "Last month": 30,
-  "3 months ago": 90,
-  "6 months ago": 180,
-  "Over a year ago": 400,
-  "Not sure": null,
-};
 
 /** The services to ask about, in asking order: tracked here, and unlogged. */
 export function catchupServices(plan: Plan): string[] {

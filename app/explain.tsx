@@ -14,15 +14,8 @@ import { getVehicle } from "../src/db/vehicles";
 import { dueStates } from "../src/schedule/due";
 import { serviceName } from "../src/schedule/names";
 import { getDistanceUnit } from "../src/units";
-import {
-  difficultyOf,
-  explainStatus,
-  hasExplainer,
-  scheduleLines,
-  type ExplainSource,
-} from "../src/explain";
-
-const SOURCES: readonly ExplainSource[] = ["service_row", "due_row", "notification", "log_form"];
+import { difficultyOf, explainStatus, hasExplainer, scheduleLines } from "../src/explain";
+import { logHref, parseExplainParams } from "../src/routes";
 
 /** Time open is capped so a card left up overnight doesn't skew the average. */
 const MAX_SECONDS = 300;
@@ -35,13 +28,10 @@ const MAX_SECONDS = 300;
  * open it by URL like the check-in and document reminders already do.
  */
 export default function ExplainSheet() {
-  const params = useLocalSearchParams<{ type?: string; vehicle?: string; source?: string }>();
+  const { type, vehicleId, source } = parseExplainParams(
+    useLocalSearchParams<{ type?: string; vehicle?: string; source?: string }>()
+  );
   const router = useRouter();
-  const type = params.type ?? "";
-  const vehicleId = params.vehicle;
-  const source: ExplainSource = SOURCES.includes(params.source as ExplainSource)
-    ? (params.source as ExplainSource)
-    : "service_row";
 
   const unit = getDistanceUnit();
   const { interval, state, vehicle } = useMemo(() => {
@@ -93,9 +83,9 @@ export default function ExplainSheet() {
     if (action === "log_service" && source === "log_form") {
       close();
     } else if (action === "log_service" && vehicle) {
-      router.replace(`/vehicle/${vehicle.id}/log?type=${encodeURIComponent(type)}` as never);
+      router.replace(logHref(vehicle.id, type));
     } else {
-      router.replace("/intervals" as never);
+      router.replace("/intervals");
     }
   }
 

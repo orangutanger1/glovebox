@@ -1,19 +1,17 @@
 import { useMemo, useState } from "react";
 import { Button } from "../../src/design/Button";
 import { ChipRow } from "../../src/design/ChipRow";
-import { getVehicle } from "../../src/db/vehicles";
-import { addRecord, softDeleteRecord } from "../../src/db/records";
+import { softDeleteRecord } from "../../src/db/records";
 import { t } from "../../src/i18n";
 import { serviceName } from "../../src/schedule/names";
-import { getDistanceUnit } from "../../src/units";
 import {
   getAnswers,
   getOnboardingServiceRecordId,
-  getOnboardingVehicleId,
+  getOnboardingVehicle,
   setAnswers,
   setOnboardingServiceRecordId,
 } from "../../src/onboarding";
-import { distancePerYearFor, odometerDaysAgo } from "../../src/onboarding/plan";
+import { WHEN_ANSWERS, fileRecordDaysAgo } from "../../src/onboarding/when";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
 import { trackQuizAnswer, trackStepBlocked } from "../../src/analytics";
@@ -23,25 +21,6 @@ import {
   type ServiceTypeAnswer,
   type ServiceWhenAnswer,
 } from "../../src/onboarding/state";
-
-// Approximate answers are allowed. "Not sure" logs no record, which is the
-// safe direction to be wrong in, since the app then treats the service as due
-// now.
-const DAYS_AGO: Record<ServiceWhenAnswer, number | null> = {
-  "Just now": 0,
-  "Last month": 30,
-  "3 months ago": 90,
-  "6 months ago": 180,
-  "Not sure": null,
-};
-
-const WHEN_KEYS: Record<ServiceWhenAnswer, string> = {
-  "Just now": "onboardingB.service.ago.now",
-  "Last month": "onboardingB.service.ago.lastMonth",
-  "3 months ago": "onboardingB.service.ago.months3",
-  "6 months ago": "onboardingB.service.ago.months6",
-  "Not sure": "onboardingB.service.ago.notSure",
-};
 
 /** "Something else" is a chip, not a service. It lands in the same catch-all
  *  bucket the log form uses, and the plan leaves that bucket out of the list. */
@@ -75,15 +54,14 @@ export default function OnboardingService() {
     []
   );
   const whens = useMemo(
-    () => SERVICE_WHEN.map((value) => ({ value, label: t(WHEN_KEYS[value]) })),
+    () => SERVICE_WHEN.map((value) => ({ value, label: t(WHEN_ANSWERS[value].key) })),
     []
   );
 
   function onContinue() {
     if (!valid) return;
-    const daysAgo = DAYS_AGO[when];
-    const ownedId = getOnboardingVehicleId();
-    const vehicle = ownedId ? getVehicle(ownedId) : null;
+    const daysAgo = WHEN_ANSWERS[when].daysAgo;
+    const vehicle = getOnboardingVehicle();
 
     if (vehicle) {
       // Stepping back into this screen and answering again must correct the
@@ -99,30 +77,7 @@ export default function OnboardingService() {
       setOnboardingServiceRecordId(null);
 
       if (daysAgo !== null) {
-        // Noon local, the same as every other date this app stores: midnight
-        // local serialises to the previous calendar day in UTC, and the
-        // history list reads the date straight off that string.
-        const performed = new Date();
-        performed.setDate(performed.getDate() - daysAgo);
-        performed.setHours(12, 0, 0, 0);
-        const record = addRecord({
-          vehicle_id: vehicle.id,
-          service_type: chosen,
-          performed_at: performed.toISOString(),
-          // Counted back from today's reading at the rate the previous
-          // question established. Filing a six-month-old oil change at today's
-          // mileage claims the car has not moved since, and pushed the next
-          // mileage-due point a whole interval into the future.
-          odometer:
-            vehicle.odometer === undefined
-              ? undefined
-              : odometerDaysAgo(
-                  vehicle.odometer,
-                  distancePerYearFor(saved, getDistanceUnit()),
-                  daysAgo
-                ),
-        });
-        setOnboardingServiceRecordId(record.id);
+        setOnboardingServiceRecordId(fileRecordDaysAgo(vehicle, chosen, daysAgo, saved).id);
       }
     }
 

@@ -38,6 +38,14 @@ export function getVehicle(vehicleId: string): Vehicle | null {
   );
 }
 
+/** When this install made its first car, deleted cars included. */
+export function firstVehicleCreatedAt(): string | null {
+  const first = getDb().getFirstSync<{ at: string | null }>(
+    "SELECT MIN(created_at) AS at FROM vehicles"
+  );
+  return first?.at ?? null;
+}
+
 export function createVehicle(v: {
   name: string;
   make?: string;

@@ -18,6 +18,15 @@ export function getState(key: string): string | null {
   return row?.value ?? null;
 }
 
+/** Drops the rows, so a key reads as never written. */
+export function deleteState(...keys: string[]): void {
+  if (keys.length === 0) return;
+  getDb().runSync(
+    `DELETE FROM app_state WHERE key IN (${keys.map(() => "?").join(", ")})`,
+    keys
+  );
+}
+
 export function setState(key: string, value: string): void {
   getDb().runSync(
     `INSERT INTO app_state (key, value) VALUES (?, ?)

@@ -1,5 +1,13 @@
 import { useCallback, useState } from "react";
-import { checkinHref } from "../../src/routes";
+import {
+  checkinHref,
+  documentHref,
+  editHref,
+  explainHref,
+  fuelHref,
+  fuelNewHref,
+  logHref,
+} from "../../src/routes";
 import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
@@ -34,7 +42,7 @@ import { FuelSummary, fillSubtitle, recordSubtitle } from "../../src/vehicles/ro
 import { isRedesign } from "../../src/design/theme";
 import { RedesignVehicle } from "../../src/redesign/VehicleScreen";
 import { CarHero } from "../../src/carlook/CarHero";
-import { explainPath, hasExplainer } from "../../src/explain";
+import { hasExplainer } from "../../src/explain";
 import {
   RECENT_FILLS,
   confirmDeleteVehicle,
@@ -143,7 +151,7 @@ function VehicleDetail() {
           title: vehicle?.name ?? t("vehicle.title"),
           headerTitle: () => (
             <Pressable
-              onPress={vehicle ? () => router.push(`/vehicle/${id}/edit`) : undefined}
+              onPress={vehicle ? () => router.push(editHref(id)) : undefined}
               disabled={!vehicle}
               hitSlop={12}
               accessibilityRole="button"
@@ -269,7 +277,7 @@ function VehicleDetail() {
                     subtitle={d.line}
                     status={d.status === "due" ? "overdue" : "soon"}
                     onPress={
-                      hasExplainer(d.type) ? () => router.push(explainPath(d.type, "due_row", id)) : undefined
+                      hasExplainer(d.type) ? () => router.push(explainHref(d.type, "due_row", id)) : undefined
                     }
                     right={
                       <Badge
@@ -291,8 +299,8 @@ function VehicleDetail() {
             {vehicle ? (
               <GloveboxSection
                 documents={documents}
-                onOpen={(d) => router.push(`/vehicle/${id}/document?doc=${d.id}`)}
-                onAdd={() => router.push(`/vehicle/${id}/document`)}
+                onOpen={(d) => router.push(documentHref(id, d.id))}
+                onAdd={() => router.push(documentHref(id))}
               />
             ) : null}
 
@@ -318,7 +326,7 @@ function VehicleDetail() {
                 // A link-sized label with a finger-sized target, and the same
                 // chevron every other "goes somewhere" row carries.
                 <Pressable
-                  onPress={() => router.push(`/vehicle/${id}/fuel`)}
+                  onPress={() => router.push(fuelHref(id))}
                   accessibilityRole="button"
                   hitSlop={8}
                   style={{ paddingVertical: tokens.space.sm }}
@@ -382,7 +390,7 @@ function VehicleDetail() {
               status="ok"
               onPress={
                 hasExplainer(item.service_type)
-                  ? () => router.push(explainPath(item.service_type, "service_row", id))
+                  ? () => router.push(explainHref(item.service_type, "service_row", id))
                   : undefined
               }
             />
@@ -432,14 +440,14 @@ function VehicleDetail() {
             <View style={{ flex: 1 }}>
               <Button
                 label={t("vehicle.logService")}
-                onPress={() => router.push(`/vehicle/${id}/log`)}
+                onPress={() => router.push(logHref(id))}
               />
             </View>
             <View style={{ flex: 1 }}>
               <Button
                 label={t("fuel.log")}
                 variant="secondary"
-                onPress={() => router.push(`/vehicle/${id}/fuel/new`)}
+                onPress={() => router.push(fuelNewHref(id))}
               />
             </View>
           </View>

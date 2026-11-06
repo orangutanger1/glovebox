@@ -1,13 +1,16 @@
-import { useState } from "react";
 import { View, Text } from "react-native";
 import { tokens } from "../../src/design/tokens";
 import { Check } from "../../src/design/Check";
 import { formatDate, t } from "../../src/i18n";
 import { nextUp, type Plan as MaintenancePlan } from "../../src/onboarding/plan";
-import { usePlans, type Plan } from "../../src/purchases/plans";
-import { trackPaywallDeclined, usePaywallShown, usePurchase } from "../../src/paywall/usePaywall";
+import {
+  trackPaywallDeclined,
+  usePaywallPlans,
+  usePaywallShown,
+  usePurchase,
+} from "../../src/paywall/usePaywall";
 import { PaywallMessage, PlansPending } from "../../src/paywall/PlansPending";
-import { PlanPicker, defaultPlan } from "../../src/paywall/PlanPicker";
+import { PlanPicker } from "../../src/paywall/PlanPicker";
 import { BuyFooter } from "../../src/paywall/BuyFooter";
 import { ReviewCard } from "../../src/paywall/ReviewCard";
 import { IncludedStrip } from "../../src/paywall/IncludedStrip";
@@ -48,12 +51,8 @@ export default function OnboardingPaywall() {
   const advance = useAdvance("paywall");
   const finish = useFinish();
   const { vehicleName, plan } = useOnboardingFindings();
-  const { plans, loading, retry } = usePlans("default");
-  const [selected, setSelected] = useState<string | null>(null);
+  const { plans, chosen, select, loading, retry } = usePaywallPlans("default");
   usePaywallShown("default", plans);
-
-  const chosen: Plan | null =
-    plans?.find((p) => p.id === (selected ?? defaultPlan(plans))) ?? null;
 
   const { busy, msg, purchase, restore } = usePurchase({
     offering: "default",
@@ -81,8 +80,8 @@ export default function OnboardingPaywall() {
           {plans ? (
             <PlanPicker
               plans={plans}
-              selected={chosen?.id ?? defaultPlan(plans)}
-              onSelect={setSelected}
+              selected={chosen?.id ?? ""}
+              onSelect={select}
               layout="rows"
               offering="current"
             />

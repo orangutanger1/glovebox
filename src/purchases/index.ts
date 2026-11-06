@@ -1,4 +1,3 @@
-import { AppState } from "react-native";
 import Purchases, {
   LOG_LEVEL,
   type CustomerInfo,
@@ -7,6 +6,7 @@ import Purchases, {
 import RevenueCatUI, { type CustomerCenterCallbacks } from "react-native-purchases-ui";
 import { identify, track } from "../analytics";
 import { notePurchase } from "../review";
+import type { PurchaseResult } from "./plans";
 
 /**
  * The offering the exit screen and the wall sell from, and the only one that
@@ -143,90 +143,21 @@ export async function presentPaywall(source = "gate"): Promise<boolean> {
 }
 
 /**
- * `dismissed` and `unavailable` both mean "nobody paid", and the caller has to
- * tell them apart anyway: a dismissal has earned the second offer, a paywall
- * that could not load has not — showing a discount to a user who was never
- * shown a price is a worse trade than letting them into the app.
- */
-export type PaywallOutcome = "purchased" | "dismissed" | "unavailable";
-
-/**
- * How long `presentPaywall` may take before the funnel is told it is stuck.
- *
- * A user deciding on a price takes seconds; a StoreKit sheet that is going to
- * appear has appeared well inside this. Anything past it is a sheet that never
- * came up.
- */
-export const STALL_MS = 8000;
-
-/**
- * Reports a paywall that neither appeared nor failed.
- *
- * On 2026-08-31 two users on build 23 tapped the paywall CTA and emitted
- * `paywall_shown` and then nothing at all: no `paywall_presented`, no
- * `paywall_closed`, no `paywall_unavailable`, and no throw for the catch below
- * to report. Both re-entered the flow minutes later and did it again. A promise
- * that never settles and a process that died mid-call leave exactly the same
- * hole in the stream, and the difference decides whether the fix is in this
- * file or in the native layer — so the timer says which: a `paywall_stalled`
- * that arrives means the app was alive and waiting, and its absence beside a
- * `paywall_shown` means it was not.
- *
- * Instrumentation only. It never rejects, never races the result away and
- * never presents anything: the awaited promise is still the sheet's own, so a
- * sheet that comes up late is reported late rather than abandoned, and a second
- * presentation — the failure that stacks two unreachable sheets — remains
- * impossible.
- *
- * The timer only reports a stall the app was actually awake for. StoreKit will
- * not put a sheet over a backgrounded app, so a user who switches away mid-wait
- * comes back to a paywall that presents on the next foreground — which is a
- * slow sheet, not a missing one. On 2026-09-03 one user produced exactly that:
- * `paywall_shown` at 02:51:47, this timer at 02:51:55, background at 02:52:47,
- * foreground at 02:54:50, and `paywall_presented` three seconds later. Counting
- * that as a stall is what made a fixed paywall read as still broken. So a
- * backgrounded app suppresses the report rather than delaying it: the question
- * this event answers is "was the app alive and waiting", and an app in the
- * background was not.
- */
-export function withStallWatch<T>(offering: string, presenting: Promise<T>): Promise<T> {
-  // Sampled at the tap, not inside the timer: a sheet asked for while the app
-  // was already on its way out has never had a foreground to appear in.
-  let awake = AppState.currentState === "active";
-  const backgrounded = AppState.addEventListener("change", (next) => {
-    if (next !== "active") awake = false;
-  });
-  const timer = setTimeout(() => {
-    if (!awake) return;
-    track("paywall_stalled", { offering, ms: STALL_MS });
-  }, STALL_MS);
-  return presenting.finally(() => {
-    clearTimeout(timer);
-    backgrounded.remove();
-  });
-}
-
-/**
- * Opens a specific offering's paywall, or the default when no identifier is
- * given. Unlike `presentPaywall` this does not check the entitlement first:
- * the onboarding screens navigate here on purpose, and a screen that shows
- * nothing is a dead end.
+ * Opens the discount offering's paywall. Unlike `presentPaywall` this does not
+ * check the entitlement first: the screens that call it navigate here on
+ * purpose, and a screen that shows nothing is a dead end.
  *
  * `paywall_shown` is emitted by the screen on mount, `paywall_presented` when
  * it has prices to draw, `paywall_closed` by `buy` or by the screen's own
  * close, so the funnel keeps its shape.
  */
-export async function presentOffering(
-  identifier?: string,
-  source = "offer"
-): Promise<PaywallOutcome> {
-  const offering = identifier === DISCOUNT_OFFERING ? "discount" : "default";
+export async function presentDiscount(source: string): Promise<PurchaseResult> {
   if (!(await configured())) {
-    track("paywall_unconfigured", { offering: identifier ?? "current" });
+    track("paywall_unconfigured", { offering: DISCOUNT_OFFERING });
     return "unavailable";
   }
   const { openPaywall } = await import("../paywall/present");
-  return openPaywall(offering, source);
+  return openPaywall(DISCOUNT_OFFERING, source);
 }
 
 async function offeringFor(identifier: string): Promise<PurchasesOffering | null> {

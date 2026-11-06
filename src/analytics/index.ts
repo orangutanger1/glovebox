@@ -1,6 +1,7 @@
 import PostHog, { type PostHogCustomAppProperties } from "posthog-react-native";
 import type * as UpdatesModule from "expo-updates";
 import { identifyCrashUser } from "../crash";
+import { bundleIdentity as readBundleIdentity } from "./bundleIdentity";
 import { experimentProperties } from "../experiments";
 import { sourceProperties } from "../survey/answers";
 import type { OnboardingRoute } from "../onboarding/routes";
@@ -80,10 +81,8 @@ export function initAnalytics(): void {
  * App properties are read off the client on every event, lifecycle ones
  * included, with no storage anywhere in the path.
  *
- * `updateId` is null for the bundle shipped inside the binary, and a null in
- * PostHog cannot be told apart from a property that was never sent — so the
- * embedded case gets a value of its own. `expo-updates` is a native module, so
- * it is read through a guarded require: it is absent under ts-jest, on web, and
+ * The keys are built in `./bundleIdentity`, shared with the bootstrap entry.
+ * `expo-updates` is a native module, so it is read through a guarded require: it is absent under ts-jest, on web, and
  * in a dev client built without it, and none of those may throw here.
  *
  * The cast is the one dishonest line in the file: `PostHogCustomAppProperties`
@@ -95,13 +94,7 @@ export function initAnalytics(): void {
 function bundleIdentity(): PostHogCustomAppProperties {
   try {
     const Updates = require("expo-updates") as typeof UpdatesModule;
-    return {
-      ota_update_id: Updates.updateId ?? "embedded",
-      ota_is_embedded: Updates.isEmbeddedLaunch,
-      ota_channel: Updates.channel,
-      ota_runtime_version: Updates.runtimeVersion,
-      ota_created_at: Updates.createdAt?.toISOString() ?? null,
-    } as PostHogCustomAppProperties;
+    return readBundleIdentity(Updates) as PostHogCustomAppProperties;
   } catch {
     return {};
   }

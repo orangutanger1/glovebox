@@ -49,17 +49,6 @@ export function difficultyOf(type: string): Difficulty | null {
   return DIFFICULTY[type] ?? null;
 }
 
-/** Where a card was opened from, as `explainer_opened.source` reports it. */
-export type ExplainSource = "service_row" | "due_row" | "notification" | "log_form";
-
-/** The route that opens a card. `vehicle` lets the card read that car's own
- *  schedule; without it the card shows the interval alone. */
-export function explainPath(type: string, source: ExplainSource, vehicleId?: string): string {
-  const params = [`type=${encodeURIComponent(type)}`, `source=${source}`];
-  if (vehicleId) params.push(`vehicle=${encodeURIComponent(vehicleId)}`);
-  return `/explain?${params.join("&")}`;
-}
-
 /** The card's status, as `explainer_opened.status` reports it. */
 export type ExplainStatus = "ok" | "due_soon" | "overdue" | "never_logged";
 

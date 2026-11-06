@@ -48,8 +48,8 @@ try {
  * The SDK gets this from `customAppProperties` (src/analytics/index.ts), and
  * without it here the raw channel was a stream of rows that could not be
  * attributed to a build, a runtime or an update — so a `previous_launch_error`
- * could not be told apart from one two OTAs ago. Same five keys, same names, so
- * the two transports segment identically.
+ * could not be told apart from one two OTAs ago. Both read the same module
+ * (src/analytics/bundleIdentity.js), so the two transports segment identically.
  *
  * `distinct_id` is deliberately a constant. These are process-level failures
  * reported before any identity exists on the device — there is no anonymous id
@@ -61,14 +61,9 @@ const IDENTITY = (() => {
   const base = { source: "entry", distinct_id: "entry-bootstrap" };
   if (!Updates) return base;
   try {
-    return {
-      ...base,
-      ota_update_id: Updates.updateId || "embedded",
-      ota_is_embedded: Updates.isEmbeddedLaunch,
-      ota_channel: Updates.channel,
-      ota_runtime_version: Updates.runtimeVersion,
-      ota_created_at: Updates.createdAt ? Updates.createdAt.toISOString() : null,
-    };
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { bundleIdentity } = require("./src/analytics/bundleIdentity");
+    return { ...base, ...bundleIdentity(Updates) };
   } catch {
     return base;
   }

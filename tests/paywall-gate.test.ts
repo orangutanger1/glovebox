@@ -36,8 +36,8 @@ describe("who is grandfathered", () => {
 });
 
 describe("who sees the wall", () => {
-  const at = (patch: Partial<LockInput>): boolean | null =>
-    isLocked({ isPro: false, grandfathered: false, isOnboarded: true, ...patch });
+  const at = (patch: Partial<LockInput>): boolean =>
+    isLocked({ isPro: false, grandfathered: false, ...patch });
 
   test("a new user who paid for nothing does", () => {
     expect(at({})).toBe(true);
@@ -51,22 +51,9 @@ describe("who sees the wall", () => {
     expect(at({ grandfathered: true })).toBe(false);
   });
 
-  test("nobody mid-onboarding does", () => {
-    // The flow has its own two asks and its own exit into the wall. Walling a
-    // user who is three questions into the quiz would take the app's whole
-    // argument away before it has been made.
-    expect(at({ isOnboarded: false })).toBe(false);
-  });
-
-  test("the answer is withheld until the entitlement is actually known", () => {
-    // `null` is the moment before RevenueCat answers. Treating it as "not Pro"
-    // would flash the wall at a paying subscriber on every cold launch.
-    expect(at({ isPro: null })).toBeNull();
-  });
-
-  test("an unknown entitlement mid-onboarding is still not a wall", () => {
-    // No wall is possible here whatever the store eventually says, so the
-    // screen must not be held back waiting for it.
-    expect(at({ isPro: null, isOnboarded: false })).toBe(false);
+  test("a store that could not answer is not a wall", () => {
+    // Treating "no answer" as "not Pro" would wall a paying subscriber who
+    // launched with no signal.
+    expect(at({ isPro: null })).toBe(false);
   });
 });

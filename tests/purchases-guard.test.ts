@@ -92,12 +92,12 @@ jest.mock("../src/review", () => ({ notePurchase: () => mockNotePurchase() }));
 import {
   isPro,
   presentCustomerCenter as openCustomerCenter,
-  presentOffering,
+  presentDiscount,
   presentPaywall as gatePaywall,
   proFrom,
   restore,
-  withStallWatch,
 } from "../src/purchases";
+import { withStallWatch } from "../src/purchases/plans";
 
 beforeEach(() => {
   isConfigured.mockClear();
@@ -119,8 +119,9 @@ function tracked(): string[] {
 test("an unconfigured SDK is never handed to the native paywall", async () => {
   isConfigured.mockResolvedValueOnce(false);
 
-  await expect(presentOffering()).resolves.toBe("unavailable");
+  await expect(presentDiscount("offer")).resolves.toBe("unavailable");
   expect(opened).toEqual([]);
+  expect(mockTrack).toHaveBeenCalledWith("paywall_unconfigured", { offering: "discount" });
 });
 
 test("nor to the entitlement gate, nor to Customer Center", async () => {
@@ -147,7 +148,7 @@ test("an SDK that cannot answer whether it is configured is treated as unconfigu
   // missing entirely, which is the same situation with a worse error.
   isConfigured.mockRejectedValueOnce(new Error("native module not linked"));
 
-  await expect(presentOffering()).resolves.toBe("unavailable");
+  await expect(presentDiscount("offer")).resolves.toBe("unavailable");
   expect(opened).toEqual([]);
 });
 
@@ -297,3 +298,8 @@ describe("isPro", () => {
   });
 });
 
+
+test("the discount opens its own offering, from the caller's source", async () => {
+  await presentDiscount("winback");
+  expect(opened).toEqual([{ offering: "discount", source: "winback" }]);
+});

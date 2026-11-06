@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { Swipeable } from "react-native-gesture-handler";
 import { useFocusEffect, useRouter } from "expo-router";
+import { logHref, vehicleHref } from "../src/routes";
 import { Screen } from "../src/design/Screen";
 import { Card } from "../src/design/Card";
 import { Button } from "../src/design/Button";
@@ -120,7 +121,7 @@ function Garage() {
   function onLog() {
     if (vehicles.length !== 1) return;
     trackLogStart("garage");
-    router.push(`/vehicle/${vehicles[0].id}/log`);
+    router.push(logHref(vehicles[0].id));
   }
 
   /**
@@ -212,7 +213,7 @@ function Garage() {
             >
               <PressableScale
                 accessibilityRole="button"
-                onPress={() => router.push(`/vehicle/${v.id}`)}
+                onPress={() => router.push(vehicleHref(v.id))}
               >
                 <Card status={s.status === "due" ? "overdue" : undefined}>
                   <View
@@ -310,9 +311,7 @@ function Garage() {
                   selected={false}
                   onPress={() => {
                     trackLogStart("garage_quick");
-                    router.push(
-                      `/vehicle/${vehicles[0].id}/log?type=${encodeURIComponent(type)}`
-                    );
+                    router.push(logHref(vehicles[0].id, type));
                   }}
                 />
               ))}

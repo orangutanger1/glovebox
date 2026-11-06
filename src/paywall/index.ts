@@ -1,8 +1,6 @@
 import { getState, setState } from "../db/state";
 import { GRANDFATHERED_KEY, grandfatherOnFirstRun } from "./state";
 
-export { GRANDFATHERED_KEY, grandfatherOnFirstRun, isLocked, type LockInput } from "./state";
-
 /**
  * Reads the grandfathering flag, stamping it on the first launch that finds it
  * missing.

@@ -1,7 +1,13 @@
 import {
   checkinHref,
   documentHref,
+  editHref,
+  explainHref,
+  fuelHref,
+  fuelNewHref,
+  logHref,
   openVehicleOverGarage,
+  parseExplainParams,
   paywallHref,
   parseCheckinSource,
   parsePaywallParams,
@@ -15,6 +21,12 @@ import {
 test("builders produce the hrefs the screens are registered under", () => {
   expect(vehicleHref("v1")).toBe("/vehicle/v1");
   expect(documentHref("v1", "d1")).toBe("/vehicle/v1/document?doc=d1");
+  expect(documentHref("v1")).toBe("/vehicle/v1/document");
+  expect(editHref("v1")).toBe("/vehicle/v1/edit");
+  expect(logHref("v1")).toBe("/vehicle/v1/log");
+  expect(logHref("v1", "Oil Change")).toBe("/vehicle/v1/log?type=Oil%20Change");
+  expect(fuelHref("v1")).toBe("/vehicle/v1/fuel");
+  expect(fuelNewHref("v1")).toBe("/vehicle/v1/fuel/new");
   expect(checkinHref("v1", "notification")).toBe("/checkin?vehicle=v1&source=notification");
   expect(paywallHref("discount", "trial menu")).toBe("/paywall?offering=discount&source=trial%20menu");
   expect(whatsNewHref("2026.11")).toBe("/whatsnew?release=2026.11");
@@ -48,4 +60,22 @@ test("the car opens over the garage, or the garage alone", () => {
   openVehicleOverGarage(router, "v1");
   openVehicleOverGarage(router, undefined);
   expect(calls).toEqual(["replace:/", "/vehicle/v1", "replace:/"]);
+});
+
+test("explain href encodes the type and carries source and vehicle", () => {
+  expect(explainHref("Oil Change", "due_row", "v1")).toBe("/explain?type=Oil%20Change&source=due_row&vehicle=v1");
+  expect(explainHref("Spark Plugs", "log_form")).toBe("/explain?type=Spark%20Plugs&source=log_form");
+});
+
+test("explain params read back, an unknown source as a service row", () => {
+  expect(parseExplainParams({ type: "Oil Change", vehicle: "v1", source: "notification" })).toEqual({
+    type: "Oil Change",
+    vehicleId: "v1",
+    source: "notification",
+  });
+  expect(parseExplainParams({ source: "elsewhere" })).toEqual({
+    type: "",
+    vehicleId: undefined,
+    source: "service_row",
+  });
 });

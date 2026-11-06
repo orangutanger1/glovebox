@@ -16,7 +16,6 @@ import { setLanguage, resetFormatters } from "../src/i18n";
 import {
   EXPLAINED,
   difficultyOf,
-  explainPath,
   explainStatus,
   hasExplainer,
   intervalLine,
@@ -82,18 +81,6 @@ describe("which services have a card", () => {
         });
       }
     }
-  });
-});
-
-describe("explainPath", () => {
-  test("encodes the type and carries source and vehicle", () => {
-    expect(explainPath("Oil Change", "due_row", "v1")).toBe(
-      "/explain?type=Oil%20Change&source=due_row&vehicle=v1",
-    );
-  });
-
-  test("leaves the vehicle out when there is none", () => {
-    expect(explainPath("Spark Plugs", "log_form")).toBe("/explain?type=Spark%20Plugs&source=log_form");
   });
 });
 

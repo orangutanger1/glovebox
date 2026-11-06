@@ -36,15 +36,15 @@ function plan(over: Partial<Plan> & { id: string; period: Plan["period"] }): Pla
     currency: "USD",
     intro: null,
     perWeek: "$0.00",
-    perMonth: "$0.00",
+   
     ...over,
   };
 }
 
-const YEAR = plan({ id: "$rc_annual", period: "year", priceString: "$79.99", price: 79.99, perWeek: "$1.54", perMonth: "$6.67", savePct: 49 });
-const MONTH = plan({ id: "$rc_monthly", period: "month", priceString: "$9.99", price: 9.99, perWeek: "$2.31", perMonth: "$9.99", savePct: 23 });
-const WEEK = plan({ id: "$rc_weekly", period: "week", priceString: "$2.99", price: 2.99, perWeek: "$2.99", perMonth: "$12.96" });
-const INTRO = plan({ ...WEEK, intro: { priceString: "$0.99", price: 0.99, periods: 1 } });
+const YEAR = plan({ id: "$rc_annual", period: "year", priceString: "$79.99", price: 79.99, perWeek: "$1.54", savePct: 49 });
+const MONTH = plan({ id: "$rc_monthly", period: "month", priceString: "$9.99", price: 9.99, perWeek: "$2.31", savePct: 23 });
+const WEEK = plan({ id: "$rc_weekly", period: "week", priceString: "$2.99", price: 2.99, perWeek: "$2.99" });
+const INTRO = plan({ ...WEEK, intro: { priceString: "$0.99" } });
 
 function render(el: ReactElement): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
@@ -90,16 +90,16 @@ beforeEach(() => {
 
 describe("PlanPicker", () => {
   test("the default selection is the plan that saves the most", () => {
-    expect(defaultPlan([WEEK, MONTH, YEAR])).toBe("$rc_annual");
-    expect(defaultPlan([WEEK])).toBe("$rc_weekly");
+    expect(defaultPlan([WEEK, MONTH, YEAR])).toBe(YEAR);
+    expect(defaultPlan([WEEK])).toBe(WEEK);
   });
 
   test("an empty list has no default rather than throwing", () => {
-    expect(defaultPlan([])).toBe("");
+    expect(defaultPlan([])).toBeNull();
   });
 
   test("the intro headline only shows on a plan that actually bills weekly", () => {
-    const introYear = plan({ ...YEAR, intro: { priceString: "$0.99", price: 0.99, periods: 1 } });
+    const introYear = plan({ ...YEAR, intro: { priceString: "$0.99" } });
     const printed = texts(
       render(createElement(PlanPicker, { plans: [introYear], selected: "$rc_annual", onSelect: () => {}, offering: "current" }))
     ).join(" ");

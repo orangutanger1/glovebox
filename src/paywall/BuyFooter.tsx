@@ -2,6 +2,7 @@ import { View, Text, Pressable } from "react-native";
 import * as Linking from "expo-linking";
 import { Button } from "../design/Button";
 import { tokens } from "../design/tokens";
+import { isRedesign } from "../design/theme";
 import { t } from "../i18n";
 import type { Plan } from "../purchases/plans";
 import { PRIVACY_URL, TERMS_URL } from "./legal";
@@ -39,7 +40,8 @@ export function BuyFooter({
    *  sells an introductory week, and "Continue with weekly" on it names the
    *  renewal rather than the offer. */
   label?: string;
-  /** The button's face. The exit offer lights its claim green. */
+  /** The button's face. The exit offer lights its claim green; arm A spends
+   *  its one accent elsewhere, so there the claim is the primary black pill. */
   variant?: "primary" | "accent";
   /** Printed directly above the button: the offer screen's price line. */
   lead?: React.ReactNode;
@@ -56,7 +58,13 @@ export function BuyFooter({
   return (
     <View style={{ gap: tokens.space.sm }}>
       {lead}
-      <Button label={label} onPress={onBuy} disabled={busy || plan === null} variant={variant} weight="heavy" />
+      <Button
+        label={label}
+        onPress={onBuy}
+        disabled={busy || plan === null}
+        variant={variant === "accent" && !isRedesign() ? "accent" : "primary"}
+        weight="heavy"
+      />
       {children}
       {legal !== "" && (
         <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, textAlign: "center" }}>

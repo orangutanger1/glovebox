@@ -15,12 +15,13 @@ import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
 import { track } from "../../../src/analytics";
-import { parseNumber, dateFromParts, partsFromDate } from "../../../src/format";
+import { parseNumber, dateFromParts, noonDaysAgo, partsFromDate } from "../../../src/format";
 import { t } from "../../../src/i18n";
 import { getDistanceUnit } from "../../../src/units";
 import { distanceUnitLabel } from "../../../src/units/format";
 import { serviceOptions } from "../../../src/schedule/names";
-import { explainPath, hasExplainer } from "../../../src/explain";
+import { hasExplainer } from "../../../src/explain";
+import { explainHref } from "../../../src/routes";
 
 // The six people actually log. Everything else lives behind "Other". These are
 // the stored identifiers, not the chip copy: the label comes from the schedule
@@ -45,16 +46,18 @@ const WHEN = [
 const CUSTOM = "custom";
 
 export default function LogService() {
-  // `type` arrives from the garage's one-tap log actions. Anything unknown is
-  // ignored rather than stored: the param is a shortcut, not an input.
-  const { id, type: preset } = useLocalSearchParams<{ id: string; type?: string }>();
+  // `type` arrives from the one-tap log actions and the explainer's "Log this
+  // service". Any shipped service is accepted, and one outside the common six
+  // gets its own chip. Anything unknown is ignored rather than stored: the
+  // param is a shortcut, not an input.
+  const { id, type: requested } = useLocalSearchParams<{ id: string; type?: string }>();
   const router = useRouter();
   const vehicle = getVehicle(id);
+  const options = serviceOptions();
+  const preset = options.some((s) => s.type === requested) ? requested : undefined;
 
   // The first chip is the default, so the two cannot drift apart.
-  const [type, setType] = useState(
-    preset && COMMON.includes(preset) ? preset : COMMON[0]
-  );
+  const [type, setType] = useState(preset ?? COMMON[0]);
   const [daysAgo, setDaysAgo] = useState<number | typeof CUSTOM>(0);
   // Opens on today, so the wheels start somewhere true and the user rolls back
   // from it rather than building a date from nothing.
@@ -73,7 +76,7 @@ export default function LogService() {
   const [saving, setSaving] = useState(false);
 
   const unit = getDistanceUnit();
-  const services = serviceOptions().filter((s) => COMMON.includes(s.type));
+  const services = options.filter((s) => COMMON.includes(s.type) || s.type === preset);
 
   async function onSave() {
     if (saving) return;
@@ -102,19 +105,9 @@ export default function LogService() {
       return;
     }
 
-    let performed: Date;
-    if (daysAgo === CUSTOM) {
-      // No validation branch left: the wheels cannot be parked on a date that
-      // doesn't exist or hasn't happened.
-      performed = dateFromParts(customDate);
-    } else {
-      performed = new Date();
-      performed.setDate(performed.getDate() - daysAgo);
-      // Noon local, the same as every other date this app stores: a row
-      // written at 9pm in New York serialises to the next UTC day, and the
-      // CSV and the monthly chart read the day straight off that string.
-      performed.setHours(12, 0, 0, 0);
-    }
+    // No validation branch for a custom date: the wheels cannot be parked on
+    // a date that doesn't exist or hasn't happened.
+    const performed = daysAgo === CUSTOM ? dateFromParts(customDate) : noonDaysAgo(daysAgo);
 
     try {
       addRecord({
@@ -180,7 +173,7 @@ export default function LogService() {
         </View>
         {hasExplainer(type) ? (
           <Pressable
-            onPress={() => router.push(explainPath(type, "log_form", id) as never)}
+            onPress={() => router.push(explainHref(type, "log_form", id))}
             hitSlop={8}
             accessibilityRole="button"
             style={{ alignSelf: "flex-start" }}

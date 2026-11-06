@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { AppState } from "react-native";
 import Purchases, {
   INTRO_ELIGIBILITY_STATUS,
   type CustomerInfo,
@@ -8,9 +9,7 @@ import Purchases, {
 import { track } from "../analytics";
 import { notePurchase } from "../review";
 import { offeringLabel, type OfferingId } from "./offerings";
-
-export type { OfferingId, OfferingLabel } from "./offerings";
-import { DISCOUNT_OFFERING, ENTITLEMENT, isPro, withStallWatch } from "./index";
+import { DISCOUNT_OFFERING, ENTITLEMENT, isPro } from "./index";
 import { getLanguage } from "../i18n";
 
 /**
@@ -23,7 +22,7 @@ import { getLanguage } from "../i18n";
  * lives here, once, and every paywall in the app reads the same numbers.
  *
  * Nothing here knows a price. `price` and `priceString` are what StoreKit
- * returned for this storefront; `perWeek`, `perMonth` and `savePct` are
+ * returned for this storefront; `perWeek` and `savePct` are
  * derived from `price` and formatted in the product's own currency. A yearly
  * plan reads "$1.54 per week" in Ohio and "£1.54 per week" in Leeds without a
  * figure in the catalog, and it stays right the day the tier changes.
@@ -41,10 +40,9 @@ export type Plan = {
   price: number;
   currency: string;
   /** The introductory price, only when this customer is eligible for it. */
-  intro: { priceString: string; price: number; periods: number } | null;
-  /** The standard price per week and per month, in the product's currency. */
+  intro: { priceString: string } | null;
+  /** The standard price per week, in the product's currency. */
   perWeek: string;
-  perMonth: string;
   /** Saving against the weekly plan of the same offering, whole percent.
    *  Undefined on the weekly plan and when there is no weekly plan. */
   savePct?: number;
@@ -125,11 +123,7 @@ export function shapePlans(
     const currency = product.currencyCode;
     const intro =
       product.introPrice && eligible.has(product.identifier)
-        ? {
-            priceString: product.introPrice.priceString,
-            price: product.introPrice.price,
-            periods: product.introPrice.cycles,
-          }
+        ? { priceString: product.introPrice.priceString }
         : null;
     plans.push({
       id: pack.identifier,
@@ -140,7 +134,6 @@ export function shapePlans(
       currency,
       intro,
       perWeek: money(locale, currency, weeklyPrice(product.price, period)),
-      perMonth: money(locale, currency, weeklyPrice(product.price, period) * WEEKS_PER_MONTH),
     });
   }
   plans.sort((a, b) => ORDER.indexOf(a.period) - ORDER.indexOf(b.period));
@@ -242,6 +235,48 @@ export function markCompareAt(discount: Plan[], standard: Plan[] | null): Plan[]
     };
   }
   return discount;
+}
+
+/** A user deciding on a price takes seconds; prices still missing after this
+ *  never came. */
+const STALL_MS = 8000;
+
+/**
+ * Reports `paywall_stalled` when `presenting` has neither resolved nor failed
+ * after `STALL_MS` with the app awake the whole time.
+ *
+ * On 2026-08-31 two users on build 23 tapped the paywall CTA and emitted
+ * `paywall_shown` and then nothing at all: no `paywall_presented`, no
+ * `paywall_closed`, no `paywall_unavailable`, and no throw. A promise that
+ * never settles and a process that died mid-call leave exactly the same hole
+ * in the stream, so the timer says which: a `paywall_stalled` that arrives
+ * means the app was alive and waiting, and its absence beside a
+ * `paywall_shown` means it was not.
+ *
+ * Instrumentation only: it never rejects and never races the result away.
+ *
+ * A backgrounded app suppresses the report rather than delaying it. On
+ * 2026-09-03 one user produced `paywall_shown` at 02:51:47, this timer at
+ * 02:51:55, background at 02:52:47, foreground at 02:54:50, and
+ * `paywall_presented` three seconds later — a slow paywall, not a missing
+ * one, and counting it as a stall is what made a fixed paywall read as still
+ * broken.
+ */
+export function withStallWatch<T>(offering: string, presenting: Promise<T>): Promise<T> {
+  // Sampled at the call, not inside the timer: an app already on its way out
+  // has never had a foreground to wait in.
+  let awake = AppState.currentState === "active";
+  const backgrounded = AppState.addEventListener("change", (next) => {
+    if (next !== "active") awake = false;
+  });
+  const timer = setTimeout(() => {
+    if (!awake) return;
+    track("paywall_stalled", { offering, ms: STALL_MS });
+  }, STALL_MS);
+  return presenting.finally(() => {
+    clearTimeout(timer);
+    backgrounded.remove();
+  });
 }
 
 async function fetchAll(locale: string): Promise<Record<OfferingId, Plan[] | null>> {
