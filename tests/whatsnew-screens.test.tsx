@@ -41,13 +41,17 @@ const tracked: [string, Record<string, unknown>][] = [];
 jest.mock("../src/analytics", () => ({
   track: (event: string, props: Record<string, unknown>) => tracked.push([event, props]),
 }));
-const mockRate = jest.fn(async (_release: string) => "sheet" as const);
+const mockRequestReview = jest.fn(async () => {});
 const mockWrite = jest.fn(async () => {});
+jest.mock("expo-store-review", () => ({
+  hasAction: async () => true,
+  requestReview: () => mockRequestReview(),
+}));
 jest.mock("../src/review", () => ({
-  rateFromScreen: (release: string) => mockRate(release),
+  ...jest.requireActual("../src/review"),
   openWriteReview: () => mockWrite(),
 }));
-jest.mock("../src/review/proof", () => ({ fetchStoreRating: async () => null }));
+jest.mock("../src/review/proof", () => ({ fetchRatingProof: async () => null }));
 jest.mock("../src/feedback", () => ({ openFeedback: jest.fn(async () => {}) }));
 
 import WhatsNew from "../app/whatsnew";
@@ -55,7 +59,8 @@ import Rate from "../app/rate";
 import { getDb } from "../src/db/client";
 import { getState, setState } from "../src/db/state";
 import { getDueRelease } from "../src/whatsnew";
-import { RATE_SCREEN_RATED_KEY, WHATS_NEW_SEEN_KEY } from "../src/whatsnew/state";
+import { WHATS_NEW_SEEN_KEY } from "../src/whatsnew/state";
+import { RATE_SCREEN_RATED_KEY } from "../src/review/state";
 import { setLanguage } from "../src/i18n";
 
 beforeAll(() => setLanguage("en"));
@@ -63,7 +68,7 @@ beforeAll(() => setLanguage("en"));
 beforeEach(() => {
   navigated.length = 0;
   tracked.length = 0;
-  mockRate.mockClear();
+  mockRequestReview.mockClear();
   mockWrite.mockClear();
   getDb().runSync("DELETE FROM app_state", []);
   getDb().runSync("DELETE FROM vehicles", []);
@@ -113,12 +118,13 @@ test("Rate asks, starts the cooldown and turns into Write a review", async () =>
   await act(async () => {
     await button(tree, "Rate Wrenchy").props.onPress();
   });
-  expect(mockRate).toHaveBeenCalledWith("2026.11");
+  expect(mockRequestReview).toHaveBeenCalled();
   expect(getState(RATE_SCREEN_RATED_KEY)).not.toBeNull();
   act(() => button(tree, "Write a review").props.onPress());
   expect(mockWrite).toHaveBeenCalled();
   expect(tracked.map(([e, p]) => `${e}:${p.action ?? ""}`)).toEqual([
     "rate_screen_shown:",
+    "review_prompt:",
     "rate_screen_action:rate",
     "rate_screen_action:write",
   ]);

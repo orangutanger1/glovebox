@@ -5,7 +5,7 @@ import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
 import { usePlans, type Plan, type PurchaseResult } from "../src/purchases/plans";
-import { offeringLabel, type OfferingId } from "../src/purchases/offerings";
+import { offeringLabel } from "../src/purchases/offerings";
 import { trackPaywallDeclined, usePaywallShown, usePurchase } from "../src/paywall/usePaywall";
 import { PaywallMessage, PlansPending } from "../src/paywall/PlansPending";
 import { PlanPicker, defaultPlan } from "../src/paywall/PlanPicker";
@@ -16,6 +16,7 @@ import { CloseButton } from "../src/paywall/CloseButton";
 import { settlePaywall } from "../src/paywall/present";
 import { isRedesign } from "../src/design/theme";
 import { ConvoStage } from "../src/onboarding/Convo";
+import { parsePaywallParams } from "../src/routes";
 
 /**
  * The paywall every feature gate opens.
@@ -35,8 +36,9 @@ import { ConvoStage } from "../src/onboarding/Convo";
  */
 export default function PaywallRoute() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ offering?: string; source?: string }>();
-  const offering: OfferingId = params.offering === "discount" ? "discount" : "default";
+  const { offering, source } = parsePaywallParams(
+    useLocalSearchParams<{ offering?: string; source?: string }>()
+  );
 
   const { plans, loading, retry } = usePlans(offering);
   const [selected, setSelected] = useState<string | null>(null);
@@ -63,7 +65,7 @@ export default function PaywallRoute() {
 
   const { busy, msg, purchase, restore } = usePurchase({
     offering,
-    restoreSource: `paywall_${params.source ?? "unknown"}`,
+    restoreSource: `paywall_${source}`,
     onOwned: () => leave("purchased"),
   });
 

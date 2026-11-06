@@ -1,23 +1,10 @@
-import {
-  dueRelease,
-  shouldShowRateScreen,
-  showsProof,
-  PROOF_MIN_RATINGS,
-  RATE_COOLDOWN_DAYS,
-  RELEASES,
-  type Release,
-} from "../src/whatsnew/state";
+import { dueRelease, RELEASES, type Release } from "../src/whatsnew/state";
 import { en } from "../src/i18n/catalog/en";
 
-const NOW = new Date("2026-11-05T12:00:00.000Z");
 const R: Release[] = [
   { id: "2026.06", since: "2026-06-01T00:00:00.000Z", items: [] },
   { id: "2026.11", since: "2026-10-25T00:00:00.000Z", items: [] },
 ];
-
-function daysAgo(n: number): string {
-  return new Date(NOW.getTime() - n * 86400000).toISOString();
-}
 
 describe("dueRelease", () => {
   test("an install older than the release sees it", () => {
@@ -41,27 +28,6 @@ describe("dueRelease", () => {
     expect(dueRelease({ releases: R, seen: null, installedAt: "garbage" })).toBeNull();
     expect(dueRelease({ releases: [], seen: null, installedAt: "2026-01-01T00:00:00Z" })).toBeNull();
   });
-});
-
-describe("rate screen cooldown", () => {
-  test("shown when never tapped", () => {
-    expect(shouldShowRateScreen({ ratedAt: null, now: NOW })).toBe(true);
-  });
-
-  test("hidden for a year after a tap", () => {
-    expect(shouldShowRateScreen({ ratedAt: daysAgo(30), now: NOW })).toBe(false);
-    expect(shouldShowRateScreen({ ratedAt: daysAgo(RATE_COOLDOWN_DAYS), now: NOW })).toBe(true);
-  });
-
-  test("a clock moved back keeps the cooldown", () => {
-    expect(shouldShowRateScreen({ ratedAt: daysAgo(-10), now: NOW })).toBe(false);
-  });
-});
-
-test("proof only with enough ratings", () => {
-  expect(showsProof(null)).toBe(false);
-  expect(showsProof({ average: 4.5, count: 16 })).toBe(false);
-  expect(showsProof({ average: 4.6, count: PROOF_MIN_RATINGS })).toBe(true);
 });
 
 test("every release item has copy", () => {

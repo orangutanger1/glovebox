@@ -31,7 +31,8 @@ import { onDataChanged } from "../src/db/changes";
 import { watchNotificationOpens } from "../src/notify/opened";
 import { isOnboarded, getOnboardingStep } from "../src/onboarding";
 import { assignExperiments } from "../src/experiments";
-import { isLocked, resolveGrandfathered } from "../src/paywall";
+import { resolveGrandfathered } from "../src/paywall";
+import { launchRoute } from "../src/launch";
 import { resumeRoute } from "../src/onboarding/flow";
 import { getDueRelease } from "../src/whatsnew";
 import { recordOpen, getWinbackShownAt } from "../src/winback";
@@ -61,6 +62,31 @@ import { initCurrency } from "../src/money";
 initLanguage(null);
 
 /**
+ * A failure the user is about to see, on every channel at once. The analytics
+ * queue survives the process and arrives late; the crash report is the only one
+ * that can name a line, since the event carries a Hermes bytecode offset in
+ * release. Both are flushed because the process may not live much longer.
+ */
+function reportFailure(
+  event: string,
+  properties: Parameters<typeof track>[1],
+  crashLabel: string,
+  error: unknown
+): void {
+  track(event, properties);
+  reportCrash(crashLabel, error);
+  flushNow();
+  flushCrashes();
+}
+
+function errorDetail(e: unknown): { message: string; stack: string } {
+  return {
+    message: e instanceof Error ? e.message : String(e),
+    stack: (e instanceof Error ? (e.stack ?? "") : "").slice(0, 4000),
+  };
+}
+
+/**
  * One step of the launch sequence, which reports its own failure instead of
  * ending the process.
  *
@@ -74,40 +100,21 @@ initLanguage(null);
  * launch that aborts in 470ms is a guessing game.
  *
  * The step's name is the payload: `boot_failed` with `step` says which one
- * without needing a stack to survive.
+ * without needing a stack to survive, and the crash report carries the same
+ * label so an issue and a row are the same incident. A step that returns a
+ * promise has its rejection reported the same way.
  */
 function boot<T>(step: string, run: () => T): T | undefined {
+  const failed = (e: unknown) =>
+    reportFailure("boot_failed", { step, ...errorDetail(e) }, `boot:${step}`, e);
   try {
-    return run();
+    const out = run();
+    if (out instanceof Promise) out.catch(failed);
+    return out;
   } catch (e) {
-    const message = e instanceof Error ? e.message : String(e);
-    const stack = (e instanceof Error ? (e.stack ?? "") : "").slice(0, 4000);
-    // Both channels, because they fail differently: the SDK's queue survives
-    // the process and arrives late, the raw POST is on the wire now and is
-    // lost if there is no network. A launch failure is worth two attempts.
-    reportRaw("boot_failed", { step, message, stack });
-    track("boot_failed", { step, message, stack });
-    // The third channel, and the only one that can name a line: the other two
-    // carry a Hermes bytecode offset in release. Same `step` label on all
-    // three, so an issue and a row are the same incident.
-    reportCrash(`boot:${step}`, e);
-    flushNow();
-    flushCrashes();
+    failed(e);
     return undefined;
   }
-}
-
-/**
- * The bootstrap entry's POST, when the app is running under it.
- *
- * `index.js` hangs it on the global rather than exporting it: this module is
- * loaded by the graph that entry file requires, so an import would be a cycle,
- * and under jest or web there is no entry file at all.
- */
-function reportRaw(event: string, properties: Record<string, unknown>): void {
-  const send = (globalThis as { __wrenchyReport?: (e: string, p: unknown) => void })
-    .__wrenchyReport;
-  if (typeof send === "function") send(event, properties);
 }
 
 /**
@@ -120,12 +127,7 @@ function reportRaw(event: string, properties: Record<string, unknown>): void {
  */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   useEffect(() => {
-    const detail = { message: error.message, stack: (error.stack ?? "").slice(0, 4000) };
-    reportRaw("render_error", detail);
-    track("render_error", detail);
-    reportCrash("render_error", error);
-    flushNow();
-    flushCrashes();
+    reportFailure("render_error", errorDetail(error), "render_error", error);
   }, [error]);
 
   return (
@@ -217,11 +219,7 @@ export default function RootLayout() {
       // A migration failure already rolled the file back. Say so instead of
       // rendering an empty screen the user can only read as "my records
       // are gone".
-      reportRaw("boot_failed", { step: "database", message: String(e) });
-      track("boot_failed", { step: "database", message: String(e) });
-      reportCrash("boot:database", e);
-      flushNow();
-      flushCrashes();
+      reportFailure("boot_failed", { step: "database", message: String(e) }, "boot:database", e);
       dead.current = true;
       setFatal(String(e));
       return;
@@ -244,7 +242,7 @@ export default function RootLayout() {
     // Prices in hand before any paywall mounts. The sheet this replaced
     // fetched on the tap and took a median 3.5 s to appear.
     boot("plans", prefetchPlans);
-    boot("identify", () => void identifyFromPurchases().catch(() => {}));
+    boot("identify", identifyFromPurchases);
     // The reminders and the widget are both derived from the records, so both
     // are rebuilt on launch and after every write. Not on a write mid-onboarding:
     // a rebuild re-arms the resume nudges from the step the user is on, and
@@ -326,7 +324,7 @@ export default function RootLayout() {
     // win-back replaces it a beat later if it applies. Blocking the launch on
     // the store would mean a user with no signal staring at nothing. The same
     // pair decides whether the home-screen menu should be offering a trial.
-    const lastShownAt = getWinbackShownAt();
+    const lastShownAt = boot("winback_shown", getWinbackShownAt) ?? null;
     // Only a launch that can end on the wall waits: a grandfathered user can
     // never be walled, and their garage draws at once as it always has.
     let release = () => {};
@@ -346,40 +344,20 @@ export default function RootLayout() {
         // is the one mistake worth more than the sale.
         void syncQuickActions(pro === false && hasOffer);
 
-        // The wall, for a user who has no entitlement and was never promised a
-        // free app. It comes before the win-back on purpose: both are launch
-        // interruptions, and offering a lapsed subscriber "one more go" on top
-        // of a screen they cannot get past is two asks stacked on one launch.
-        //
-        // Asked here rather than on every screen because the answer is only
-        // ever "yes" at launch: a purchase made anywhere in the app replaces
-        // this route, and a subscription cancelled inside Customer Center
-        // keeps its entitlement until the period it was paid for runs out.
-        if (isLocked({ isPro: pro, grandfathered, isOnboarded: true })) {
-          router.replace("/onboarding/offer?walled=1");
-          return;
-        }
-
-        // A launch that came from the menu is a launch with a destination. The
-        // win-back would replace it with a screen the user did not ask for,
-        // and its cooldown would then swallow the one chance to show it.
-        if (QuickActions.initial || openedFromNotification.current) return;
-
-        // "What's new" (and the rate screen after it) before the win-back:
-        // one launch interruption at most, and news beats an offer.
-        if (whatsNew) {
-          router.replace(`/whatsnew?release=${encodeURIComponent(whatsNew.id)}`);
-          return;
-        }
-
-        const due = shouldOfferWinback({
-          lastOpenAt: previousOpen,
-          lastShownAt,
-          now: new Date(),
-          isPro: pro !== false,
-          hasOffer,
+        const href = launchRoute({
+          pro,
+          grandfathered,
+          fromMenuOrNotification: Boolean(QuickActions.initial) || openedFromNotification.current,
+          whatsNew: whatsNew?.id ?? null,
+          winbackDue: shouldOfferWinback({
+            lastOpenAt: previousOpen,
+            lastShownAt,
+            now: new Date(),
+            isPro: pro !== false,
+            hasOffer,
+          }),
         });
-        if (due) router.replace("/winback");
+        if (href) router.replace(href as Parameters<typeof router.replace>[0]);
       })
       .catch(() => {
         // No store, no offer to make. The garage is already on screen.

@@ -18,6 +18,7 @@ import {
 import { serviceName } from "../src/schedule/names";
 import { getDistanceUnit } from "../src/units";
 import { track } from "../src/analytics";
+import { openVehicleOverGarage } from "../src/routes";
 import { t } from "../src/i18n";
 
 const WHEN_KEYS: Record<CatchupWhen, string> = {
@@ -58,8 +59,7 @@ export default function Catchup() {
   );
 
   function toCar() {
-    router.replace("/");
-    if (vehicle) router.push(`/vehicle/${vehicle.id}` as never);
+    openVehicleOverGarage(router, vehicle?.id);
   }
 
   function onSave() {

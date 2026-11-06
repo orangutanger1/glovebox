@@ -1,8 +1,4 @@
-import { DAY_MS } from "../time";
-
 export const WHATS_NEW_SEEN_KEY = "whats_new_seen";
-/** When the rate screen's Rate button was last tapped. */
-export const RATE_SCREEN_RATED_KEY = "rate_screen_rated_at";
 
 /**
  * A major release: one "What's new" screen, then the rate screen.
@@ -35,17 +31,6 @@ export const RELEASES: readonly Release[] = [
 ];
 
 /**
- * After someone taps Rate, the screen stays away for a year. We cannot know
- * whether they rated, only that they chose to, and asking someone who just did
- * is the one thing that turns a 5-star reader into a 1-star one.
- */
-export const RATE_COOLDOWN_DAYS = 365;
-
-/** Below this, a rating count is not proof of anything, and showing "16
- *  ratings" argues the other way. */
-export const PROOF_MIN_RATINGS = 50;
-
-/**
  * The release this launch should show, or null.
  *
  * `installedAt` is the install's first car. Null means there is none, which is
@@ -61,18 +46,4 @@ export function dueRelease(input: {
   const installed = new Date(input.installedAt).getTime();
   if (!Number.isFinite(installed)) return null;
   return installed < new Date(latest.since).getTime() ? latest : null;
-}
-
-/** Whether the rate screen follows "What's new". */
-export function shouldShowRateScreen(input: { ratedAt: string | null; now: Date }): boolean {
-  if (!input.ratedAt) return true;
-  const since = input.now.getTime() - new Date(input.ratedAt).getTime();
-  // An unreadable stamp is no tap. A stamp in the future (a clock moved back)
-  // gives a negative gap and stays in the cooldown.
-  if (!Number.isFinite(since)) return true;
-  return since >= RATE_COOLDOWN_DAYS * DAY_MS;
-}
-
-export function showsProof(rating: { average: number; count: number } | null): boolean {
-  return rating !== null && rating.count >= PROOF_MIN_RATINGS && rating.average > 0;
 }

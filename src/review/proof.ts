@@ -1,6 +1,6 @@
 import { deviceRegion } from "../i18n/device";
+import { APP_STORE_ID, showsProof } from "./state";
 
-const APP_ID = "6797103341";
 const TIMEOUT_MS = 3000;
 
 /**
@@ -17,7 +17,7 @@ export async function fetchStoreRating(): Promise<{ average: number; count: numb
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=${country}`, {
+    const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_STORE_ID}&country=${country}`, {
       signal: controller.signal,
     });
     if (!res.ok) return null;
@@ -34,4 +34,10 @@ export async function fetchStoreRating(): Promise<{ average: number; count: numb
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** The store rating, only when there are enough ratings to show (`showsProof`). */
+export async function fetchRatingProof(): Promise<{ average: number; count: number } | null> {
+  const rating = await fetchStoreRating();
+  return showsProof(rating) ? rating : null;
 }

@@ -38,6 +38,13 @@ let mockPro: boolean | null = false;
 let mockHasOffer = false;
 // When set, the store's answer waits on it: a launch caught mid-question.
 let mockProGate: Promise<void> | null = null;
+let mockIdentify: () => Promise<void> = async () => {};
+const mockCrashes: string[] = [];
+jest.mock("../src/crash", () => ({
+  initCrashReporting: () => {},
+  reportCrash: (label: string) => mockCrashes.push(label),
+  flushCrashes: () => {},
+}));
 jest.mock("react-native-gesture-handler", () => {
   const { createElement } = require("react");
   return {
@@ -65,7 +72,7 @@ jest.mock("../src/db/client", () => ({
 jest.mock("../src/purchases", () => ({
   DISCOUNT_OFFERING: "discount",
   hasOffering: async () => mockHasOffer,
-  identifyFromPurchases: async () => {},
+  identifyFromPurchases: () => mockIdentify(),
   initPurchases: () => {},
   isPro: async () => {
     if (mockProGate) await mockProGate;
@@ -77,6 +84,7 @@ const mockTracked: { event: string; props?: Record<string, unknown> }[] = [];
 jest.mock("../src/analytics", () => ({
   initAnalytics: () => {},
   reportFatals: () => {},
+  flushNow: () => {},
   track: (event: string, props?: Record<string, unknown>) => mockTracked.push({ event, props }),
 }));
 const mockReschedule = jest.fn(async () => {});
@@ -189,6 +197,29 @@ describe("the launch and the entitlement", () => {
     await launch();
     expect(mockReplace).not.toHaveBeenCalled();
     expect(mockSyncQuickActions).toHaveBeenCalledWith(false);
+  });
+});
+
+describe("a boot step that returns a promise", () => {
+  test("a rejection is reported like a throw", async () => {
+    mockTracked.length = 0;
+    mockCrashes.length = 0;
+    mockIdentify = async () => {
+      throw new Error("no store");
+    };
+    let tree!: TestRenderer.ReactTestRenderer;
+    await act(async () => {
+      tree = TestRenderer.create(<RootLayout />);
+    });
+    await act(async () => {
+      tree.unmount();
+    });
+    mockIdentify = async () => {};
+    expect(mockTracked).toContainEqual({
+      event: "boot_failed",
+      props: expect.objectContaining({ step: "identify", message: "no store" }),
+    });
+    expect(mockCrashes).toContain("boot:identify");
   });
 });
 

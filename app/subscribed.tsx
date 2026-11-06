@@ -12,6 +12,7 @@ import { useOnboardingFindings } from "../src/onboarding/usePlan";
 import { nextUp } from "../src/onboarding/plan";
 import { catchupServices } from "../src/onboarding/catchup";
 import { track } from "../src/analytics";
+import { openVehicleOverGarage } from "../src/routes";
 import { formatDate, formatNumber, t } from "../src/i18n";
 
 /**
@@ -71,15 +72,9 @@ export default function Subscribed() {
       return;
     }
     track("first_core_action", { source: "subscribed", action: "open_vehicle" });
-    // The garage first, then the car on top of it. This screen is the end of
-    // onboarding and must not sit behind the car for a back-swipe to walk
-    // into, so it is replaced — but replacing it with the car alone left the
-    // car as the whole stack: no back chevron, no route to the garage, and
-    // the settings button lives on the garage. A subscriber who landed here
-    // could rename the car and log a service and never find the rest of the
-    // app. Replace with the garage, push the car, and the chevron is back.
-    router.replace("/");
-    if (vehicle) router.push(`/vehicle/${vehicle.id}` as never);
+    // A subscriber left on the car alone could rename it and log a service
+    // and never find the rest of the app.
+    openVehicleOverGarage(router, vehicle?.id);
   }
 
   // Everything the subscription carries, which since the free tier went away

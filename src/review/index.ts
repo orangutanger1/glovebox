@@ -12,11 +12,22 @@ import {
   REVIEW_ASK_COUNT_KEY,
   REVIEW_FIRST_ACTION_KEY,
   REVIEW_ONBOARDING_KEY,
+  RATE_SCREEN_RATED_KEY,
+  APP_STORE_ID,
+  shouldShowRateScreen,
   type ReviewEvent,
 } from "./state";
 
+export { fetchRatingProof } from "./proof";
+
 /** The App Store's own review page for Wrenchy, with the compose sheet open. */
-export const WRITE_REVIEW_URL = "https://apps.apple.com/app/id6797103341?action=write-review";
+export const WRITE_REVIEW_URL = `https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`;
+
+/**
+ * How long an ask waits after it is triggered, so StoreKit presents onto a
+ * screen that has settled rather than one mid-transition.
+ */
+const SETTLE_MS = 1200;
 
 /**
  * Loaded on use, never at import.
@@ -82,15 +93,25 @@ function recentEvents(): ReviewEvent[] {
  * record is the first moment the app has done its job for them; a tap is only
  * the moment they went looking for it.
  *
- * Call it once the record is committed, deferred past the navigation so
- * StoreKit presents onto a screen that has settled.
+ * Call it once the record is committed; it waits out the navigation itself.
+ * Not tied to the screen: the form that saved has already popped.
  *
  * The flag is set the moment the decision is yes, before StoreKit is asked,
  * so two saves in quick succession cannot spend the moment twice. An install
  * that has not paid keeps the flag clear: the purchase may come later, and the
  * first save after it is still the first that counts.
  */
-export async function requestReviewAfterLog(): Promise<void> {
+export function requestReviewAfterLog(): void {
+  if (afterLogTimer) clearTimeout(afterLogTimer);
+  afterLogTimer = setTimeout(() => {
+    afterLogTimer = null;
+    void askAfterLog();
+  }, SETTLE_MS);
+}
+
+let afterLogTimer: ReturnType<typeof setTimeout> | null = null;
+
+async function askAfterLog(): Promise<void> {
   try {
     const state = { ...readState(), asked: getState(REVIEW_FIRST_ACTION_KEY) !== null };
     const now = new Date();
@@ -105,10 +126,15 @@ export async function requestReviewAfterLog(): Promise<void> {
 
 /**
  * The end-of-onboarding ask, once per install. Called from the screen just
- * before the paywall. Flag set before StoreKit is asked, as with the
- * first-action ask.
+ * before the paywall, and returns the cancel for its delay. Flag set before
+ * StoreKit is asked, as with the first-action ask.
  */
-export async function requestReviewInOnboarding(): Promise<void> {
+export function requestReviewInOnboarding(): () => void {
+  const timer = setTimeout(() => void askInOnboarding(), SETTLE_MS);
+  return () => clearTimeout(timer);
+}
+
+async function askInOnboarding(): Promise<void> {
   try {
     const state = { ...readState(), asked: getState(REVIEW_ONBOARDING_KEY) !== null };
     const now = new Date();
@@ -171,9 +197,17 @@ async function ask(
   }
 }
 
+/** Whether the rate screen follows "What's new" on this launch. */
+export function rateScreenDue(now: Date = new Date()): boolean {
+  return shouldShowRateScreen({ ratedAt: getState(RATE_SCREEN_RATED_KEY), now });
+}
+
 /**
  * The rate screen's Rate button: the in-app sheet while the year's budget
  * lasts, the App Store's review page once it is spent.
+ *
+ * The tap is stamped before StoreKit is asked: the choice to rate is what the
+ * rate screen's cooldown counts, whatever iOS then draws.
  *
  * The tap is the user asking to rate, so something must happen. iOS draws
  * nothing for a fourth ask in a year and says nothing about it, which on a
@@ -182,6 +216,7 @@ async function ask(
  * opens instead. Returns which one it used.
  */
 export async function rateFromScreen(release: string): Promise<"sheet" | "store"> {
+  setState(RATE_SCREEN_RATED_KEY, new Date().toISOString());
   try {
     const state = readState();
     const now = new Date();

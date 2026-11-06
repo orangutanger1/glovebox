@@ -19,6 +19,7 @@ import { useFinish } from "../../src/onboarding/nav";
 import { track } from "../../src/analytics";
 import { recordObjection, shouldAskObjection, type Objection, type ObjectionTrigger } from "../../src/survey";
 import { ObjectionSheet } from "../../src/survey/ObjectionSheet";
+import { parseWalled } from "../../src/routes";
 
 /**
  * The second ask, and, once there is nothing left to ask, the wall.
@@ -58,8 +59,7 @@ import { ObjectionSheet } from "../../src/survey/ObjectionSheet";
 export default function OnboardingOffer() {
   const router = useRouter();
   const finish = useFinish();
-  const { walled } = useLocalSearchParams<{ walled?: string }>();
-  const relaunched = walled === "1";
+  const relaunched = parseWalled(useLocalSearchParams<{ walled?: string }>());
 
   const { plans: offered, loading, retry } = usePlans("discount");
   // One plan. The screen sells the yearly at the offer price and nothing

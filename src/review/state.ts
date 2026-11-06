@@ -7,6 +7,11 @@ export const REVIEW_ASK_COUNT_KEY = "review_ask_count";
 export const REVIEW_FIRST_ACTION_KEY = "review_first_action_asked";
 /** Set once the end-of-onboarding ask has been spent. */
 export const REVIEW_ONBOARDING_KEY = "review_onboarding_asked";
+/** When the rate screen's Rate button was last tapped. */
+export const RATE_SCREEN_RATED_KEY = "rate_screen_rated_at";
+
+/** Wrenchy's App Store id. */
+export const APP_STORE_ID = "6797103341";
 
 /** A row of `review_events`. Only "purchase" is written now; installs may
  *  still hold older kinds ("log_service", "export"), which count for nothing. */
@@ -89,4 +94,33 @@ export function shouldRequestFirstActionReview(
   if (state.asked) return false;
   if (!state.events.some((e) => e.kind === "purchase")) return false;
   return canAsk(state, now);
+}
+
+/**
+ * After someone taps Rate, the screen stays away for a year. We cannot know
+ * whether they rated, only that they chose to, and asking someone who just did
+ * is the one thing that turns a 5-star reader into a 1-star one.
+ *
+ * Not `ASK_WINDOW_DAYS`, though both are a year: that one is Apple's window for
+ * counting system prompts, this one is our choice of how long to leave someone
+ * alone after they chose to rate.
+ */
+export const RATE_COOLDOWN_DAYS = 365;
+
+/** Below this, a rating count is not proof of anything, and showing "16
+ *  ratings" argues the other way. */
+export const PROOF_MIN_RATINGS = 50;
+
+/** Whether the rate screen follows "What's new". */
+export function shouldShowRateScreen(input: { ratedAt: string | null; now: Date }): boolean {
+  if (!input.ratedAt) return true;
+  const since = input.now.getTime() - new Date(input.ratedAt).getTime();
+  // An unreadable stamp is no tap. A stamp in the future (a clock moved back)
+  // gives a negative gap and stays in the cooldown.
+  if (!Number.isFinite(since)) return true;
+  return since >= RATE_COOLDOWN_DAYS * DAY_MS;
+}
+
+export function showsProof(rating: { average: number; count: number } | null): boolean {
+  return rating !== null && rating.count >= PROOF_MIN_RATINGS && rating.average > 0;
 }

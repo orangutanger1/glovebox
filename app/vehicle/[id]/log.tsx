@@ -149,12 +149,7 @@ export default function LogService() {
     // screens never read it).
     markLogged(id, type);
     router.back();
-
-    // The app's whole job, just done: a subscriber's first saved record gets
-    // the one extra rating ask, anyone else the happiness engine's, which no
-    // single save can reach. Deferred past the pop so StoreKit presents onto
-    // a screen that has settled rather than one mid-transition.
-    setTimeout(() => void requestReviewAfterLog(), 1200);
+    requestReviewAfterLog();
   }
 
   return (

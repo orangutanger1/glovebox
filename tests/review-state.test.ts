@@ -5,8 +5,11 @@ import {
   MAX_ASKS,
   ASK_WINDOW_DAYS,
   spentAsks,
+  shouldShowRateScreen,
+  showsProof,
+  PROOF_MIN_RATINGS,
+  RATE_COOLDOWN_DAYS,
   type ReviewEvent,
-  
 } from "../src/review/state";
 
 const NOW = new Date("2026-08-01T12:00:00.000Z");
@@ -74,4 +77,25 @@ describe("onboarding ask", () => {
       shouldRequestOnboardingReview({ ...state(), lastAskedAt: daysAgo(1), askCount: MAX_ASKS, asked: false }, NOW)
     ).toBe(false);
   });
+});
+
+describe("rate screen cooldown", () => {
+  test("shown when never tapped", () => {
+    expect(shouldShowRateScreen({ ratedAt: null, now: NOW })).toBe(true);
+  });
+
+  test("hidden for a year after a tap", () => {
+    expect(shouldShowRateScreen({ ratedAt: daysAgo(30), now: NOW })).toBe(false);
+    expect(shouldShowRateScreen({ ratedAt: daysAgo(RATE_COOLDOWN_DAYS), now: NOW })).toBe(true);
+  });
+
+  test("a clock moved back keeps the cooldown", () => {
+    expect(shouldShowRateScreen({ ratedAt: daysAgo(-10), now: NOW })).toBe(false);
+  });
+});
+
+test("proof only with enough ratings", () => {
+  expect(showsProof(null)).toBe(false);
+  expect(showsProof({ average: 4.5, count: 16 })).toBe(false);
+  expect(showsProof({ average: 4.6, count: PROOF_MIN_RATINGS })).toBe(true);
 });
