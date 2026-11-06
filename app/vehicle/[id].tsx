@@ -1,3 +1,4 @@
+import { UndoBar } from "../../src/vehicles/UndoBar";
 import { SwipeDeleteAction } from "../../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
 import {
@@ -398,27 +399,7 @@ function VehicleDetail() {
           }}
         >
           {undoId ? (
-            <Pressable onPress={onUndo}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: tokens.space.md,
-                  borderRadius: tokens.radius.sm,
-                  backgroundColor: tokens.color.redWash,
-                  borderWidth: 1,
-                  borderColor: tokens.color.red,
-                }}
-              >
-                <Text style={{ ...tokens.text.body, color: tokens.color.text }}>
-                  {t("vehicle.serviceDeleted")}
-                </Text>
-                <Text style={{ ...tokens.text.legend, fontSize: 14, color: tokens.color.white }}>
-                  {t("vehicle.undo")}
-                </Text>
-              </View>
-            </Pressable>
+            <UndoBar message={t("vehicle.serviceDeleted")} action={t("vehicle.undo")} onPress={onUndo} />
           ) : null}
           {/* Two actions, equal width. Logging fuel happens weekly and logging
               a service yearly, so the fuel button cannot be buried — but the

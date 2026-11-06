@@ -1,6 +1,7 @@
+import { UndoBar } from "../../../../src/vehicles/UndoBar";
 import { SwipeDeleteAction } from "../../../../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
-import { View, Text, FlatList, Pressable } from "react-native";
+import { View, Text, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
 import { Stack, useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
@@ -85,27 +86,7 @@ export default function FuelHistory() {
       <Glass edge="top">
         <View style={{ padding: tokens.space.md, gap: tokens.space.sm }}>
           {undoId ? (
-            <Pressable onPress={onUndo}>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: tokens.space.md,
-                  borderRadius: tokens.radius.sm,
-                  backgroundColor: tokens.color.redWash,
-                  borderWidth: 1,
-                  borderColor: tokens.color.red,
-                }}
-              >
-                <Text style={{ ...tokens.text.body, color: tokens.color.text }}>
-                  {t("fuel.deleted")}
-                </Text>
-                <Text style={{ ...tokens.text.legend, fontSize: 14, color: tokens.color.white }}>
-                  {t("fuel.undo")}
-                </Text>
-              </View>
-            </Pressable>
+            <UndoBar message={t("fuel.deleted")} action={t("fuel.undo")} onPress={onUndo} />
           ) : null}
           <Button label={t("fuel.log")} onPress={() => router.push(fuelNewHref(id))} />
         </View>
