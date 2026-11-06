@@ -13,7 +13,6 @@ import { GETS } from "../../src/paywall/IncludedStrip";
 import { Check } from "../../src/design/Check";
 import { isGrandfathered } from "../../src/paywall";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
-import { isRedesign } from "../../src/design/theme";
 import { tNamed } from "../../src/onboarding";
 import { useFinish } from "../../src/onboarding/nav";
 import { track } from "../../src/analytics";
@@ -93,8 +92,7 @@ export default function OnboardingOffer() {
 
   usePaywallShown("discount", plans);
 
-  const chosen: Plan | null =
-    plans?.find((p) => p.id === defaultPlan(plans)) ?? null;
+  const chosen = plans ? defaultPlan(plans) : null;
   // Optimistic while the plans are still loading (`chosen` is null): the
   // deal is the framing worth drawing first. Once a plan is in hand, a store
   // that could not show the gap gets the plain title.
@@ -178,9 +176,7 @@ export default function OnboardingOffer() {
             busy={busy}
             onBuy={() => void onBuy()}
             onRestore={restore}
-            // Arm A spends one accent, and the claim is the page's primary
-            // action: the black pill.
-            variant={hasDeal && !isRedesign() ? "accent" : "primary"}
+            variant={hasDeal ? "accent" : "primary"}
             label={chosen?.compareAt ? t("offer.trial.cta") : undefined}
             lead={chosen ? <PriceLine plan={chosen} /> : null}
           >
@@ -219,7 +215,7 @@ export default function OnboardingOffer() {
                 fontSize: 56,
                 lineHeight: 62,
                 letterSpacing: -1.6,
-                color: isRedesign() ? tokens.color.accent : tokens.color.green,
+                color: tokens.color.confirm,
                 textAlign: "center",
                 textTransform: "uppercase",
                 ...tokens.text.numeric,

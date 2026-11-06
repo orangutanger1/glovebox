@@ -3,8 +3,24 @@ import * as Haptics from "expo-haptics";
 import { track } from "../analytics";
 import { t } from "../i18n";
 import { restore } from "../purchases";
-import { buy, type Plan, type PurchaseResult } from "../purchases/plans";
+import { buy, usePlans, type Plan, type PurchaseResult } from "../purchases/plans";
+import { defaultPlan } from "./PlanPicker";
 import { offeringLabel, type OfferingId } from "../purchases/offerings";
+
+/**
+ * An offering's plans and the one the reader has picked, which is the
+ * default plan until they tap another.
+ */
+export function usePaywallPlans(offering: OfferingId) {
+  const { plans, loading, retry } = usePlans(offering);
+  const [selected, setSelected] = useState<string | null>(null);
+  const chosen: Plan | null = !plans
+    ? null
+    : selected === null
+      ? defaultPlan(plans)
+      : (plans.find((p) => p.id === selected) ?? null);
+  return { plans, chosen, select: setSelected, loading, retry };
+}
 
 /**
  * The funnel's `paywall_shown → paywall_presented` step, in the sheet's

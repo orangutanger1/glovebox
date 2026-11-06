@@ -26,11 +26,12 @@ import type { OfferingLabel } from "../purchases/offerings";
  * Nothing here is a price. Every string is StoreKit's or arithmetic on it.
  */
 
-export function defaultPlan(plans: Plan[]): string {
-  if (plans.length === 0) return "";
+/** The plan that saves the most, else the first: what a paywall opens on. */
+export function defaultPlan(plans: Plan[]): Plan | null {
+  if (plans.length === 0) return null;
   let best = plans[0];
   for (const plan of plans) if ((plan.savePct ?? -1) > (best.savePct ?? -1)) best = plan;
-  return best.id;
+  return best;
 }
 
 const RING = 2;
@@ -161,7 +162,7 @@ export function PlanPicker({
   /** For the event, in the sheet's vocabulary: "current" or "discount". */
   offering: OfferingLabel;
 }) {
-  const bestId = plans.some((p) => p.savePct !== undefined) ? defaultPlan(plans) : null;
+  const bestId = plans.some((p) => p.savePct !== undefined) ? (defaultPlan(plans)?.id ?? null) : null;
 
   function choose(plan: Plan) {
     if (plan.id !== selected) {

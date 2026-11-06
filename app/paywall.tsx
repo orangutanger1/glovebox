@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { View, Text } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
-import { usePlans, type Plan, type PurchaseResult } from "../src/purchases/plans";
+import type { PurchaseResult } from "../src/purchases/plans";
 import { offeringLabel } from "../src/purchases/offerings";
-import { trackPaywallDeclined, usePaywallShown, usePurchase } from "../src/paywall/usePaywall";
+import {
+  trackPaywallDeclined,
+  usePaywallPlans,
+  usePaywallShown,
+  usePurchase,
+} from "../src/paywall/usePaywall";
 import { PaywallMessage, PlansPending } from "../src/paywall/PlansPending";
-import { PlanPicker, defaultPlan } from "../src/paywall/PlanPicker";
+import { PlanPicker } from "../src/paywall/PlanPicker";
 import { BuyFooter } from "../src/paywall/BuyFooter";
 import { ReviewCard } from "../src/paywall/ReviewCard";
 import { IncludedStrip } from "../src/paywall/IncludedStrip";
@@ -40,8 +45,7 @@ export default function PaywallRoute() {
     useLocalSearchParams<{ offering?: string; source?: string }>()
   );
 
-  const { plans, loading, retry } = usePlans(offering);
-  const [selected, setSelected] = useState<string | null>(null);
+  const { plans, chosen, select, loading, retry } = usePaywallPlans(offering);
   const answered = useRef(false);
   usePaywallShown(offering, plans);
 
@@ -54,9 +58,6 @@ export default function PaywallRoute() {
   // A screen popped by a gesture or a reset never ran `onClose`; the caller
   // still has to hear something, or its `await` never returns.
   useEffect(() => () => settle("dismissed"), []);
-
-  const chosen: Plan | null =
-    plans?.find((p) => p.id === (selected ?? defaultPlan(plans))) ?? null;
 
   function leave(result: PurchaseResult) {
     settle(result);
@@ -84,8 +85,8 @@ export default function PaywallRoute() {
           {plans ? (
             <PlanPicker
               plans={plans}
-              selected={chosen?.id ?? defaultPlan(plans)}
-              onSelect={setSelected}
+              selected={chosen?.id ?? ""}
+              onSelect={select}
               offering={offeringLabel(offering)}
             />
           ) : (

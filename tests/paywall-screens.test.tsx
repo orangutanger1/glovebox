@@ -90,12 +90,12 @@ beforeEach(() => {
 
 describe("PlanPicker", () => {
   test("the default selection is the plan that saves the most", () => {
-    expect(defaultPlan([WEEK, MONTH, YEAR])).toBe("$rc_annual");
-    expect(defaultPlan([WEEK])).toBe("$rc_weekly");
+    expect(defaultPlan([WEEK, MONTH, YEAR])).toBe(YEAR);
+    expect(defaultPlan([WEEK])).toBe(WEEK);
   });
 
   test("an empty list has no default rather than throwing", () => {
-    expect(defaultPlan([])).toBe("");
+    expect(defaultPlan([])).toBeNull();
   });
 
   test("the intro headline only shows on a plan that actually bills weekly", () => {
