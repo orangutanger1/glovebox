@@ -6,9 +6,9 @@ export const REVIEW_FIRST_ACTION_KEY = "review_first_action_asked";
 /** Set once the end-of-onboarding ask has been spent. */
 export const REVIEW_ONBOARDING_KEY = "review_onboarding_asked";
 
-export type ReviewEventKind = "app_open" | "log_service" | "export" | "purchase";
-
-export type ReviewEvent = { kind: ReviewEventKind; at: string };
+/** A row of `review_events`. Only "purchase" is written now; installs may
+ *  still hold older kinds ("log_service", "export"), which count for nothing. */
+export type ReviewEvent = { kind: string; at: string };
 
 /**
  * iOS shows the system prompt at most three times per app per 365 days and

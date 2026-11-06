@@ -30,6 +30,8 @@ jest.mock("react-native-purchases-ui", () => ({
 }));
 const mockTrack = jest.fn();
 jest.mock("../src/analytics", () => ({ track: (e: string, p?: unknown) => mockTrack(e, p) }));
+const mockNotePurchase = jest.fn();
+jest.mock("../src/review", () => ({ notePurchase: () => mockNotePurchase() }));
 
 import type { PurchasesOffering, PurchasesPackage } from "react-native-purchases";
 import { loadPlans, buy, prefetchPlans, resetPlansForTests, shapePlans, markCompareAt, type Plan } from "../src/purchases/plans";
@@ -321,6 +323,7 @@ describe("buy", () => {
     expect(mockTrack.mock.calls.filter((c) => c[0] === "subscription_success")).toEqual([
       ["subscription_success", { offering: "current", plan: "$rc_annual", pro: true, sandbox: null }],
     ]);
+    expect(mockNotePurchase).toHaveBeenCalled();
   });
 
   test.each([

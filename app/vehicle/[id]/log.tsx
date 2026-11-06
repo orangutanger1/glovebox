@@ -13,7 +13,7 @@ import { getVehicle } from "../../../src/db/vehicles";
 import { addRecord } from "../../../src/db/records";
 import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { rescheduleAll } from "../../../src/notify";
-import { recordReviewEvent, requestReviewAfterLog } from "../../../src/review";
+import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
 import { track } from "../../../src/analytics";
 import { parseNumber, dateFromParts, partsFromDate } from "../../../src/format";
@@ -151,7 +151,6 @@ export default function LogService() {
     });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     rescheduleAll().catch(() => {});
-    recordReviewEvent("log_service");
     // The screen underneath shows the celebration (redesign only; classic
     // screens never read it).
     markLogged(id, type);

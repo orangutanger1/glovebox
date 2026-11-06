@@ -12,7 +12,7 @@ import { tokens } from "../../../../src/design/tokens";
 import { getVehicle } from "../../../../src/db/vehicles";
 import { addFuelEntry, listFuelEntries } from "../../../../src/db/fuel";
 import { rescheduleAll } from "../../../../src/notify";
-import { recordReviewEvent, requestReviewAfterLog } from "../../../../src/review";
+import { requestReviewAfterLog } from "../../../../src/review";
 import { track } from "../../../../src/analytics";
 import { parseNumber, dateFromParts, partsFromDate } from "../../../../src/format";
 import { t } from "../../../../src/i18n";
@@ -145,7 +145,6 @@ export default function LogFuel() {
     // A fill moves the odometer, and every mileage-based reminder is derived
     // from it — the same reason logging a service reschedules.
     rescheduleAll().catch(() => {});
-    recordReviewEvent("log_service");
     router.back();
 
     // Deferred past the pop so StoreKit presents onto a screen that has settled

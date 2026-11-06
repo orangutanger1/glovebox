@@ -17,11 +17,10 @@ import {
 } from "../src/units";
 import { distanceUnitLabel, formatDistance } from "../src/units/format";
 import { exportAndShare } from "../src/export/share";
-import { restore, isPro, presentPaywall, presentCustomerCenter } from "../src/purchases";
+import { restore, presentPaywall, presentCustomerCenter } from "../src/purchases";
 import { useIsPro } from "../src/purchases/useIsPro";
 import { requestPermission, rescheduleAll, reminderStatus, type ReminderStatus } from "../src/notify";
 import { resetOnboarding } from "../src/onboarding";
-import { recordReviewEvent } from "../src/review";
 import { track } from "../src/analytics";
 
 export default function Settings() {
@@ -102,7 +101,6 @@ export default function Settings() {
     try {
       await exportAndShare();
       track("data_exported", { outcome: "shared" });
-      recordReviewEvent("export");
     } catch {
       track("data_exported", { outcome: "failed" });
       setMsg(t("settings.export.error"));
@@ -156,11 +154,7 @@ export default function Settings() {
   async function onIntervals() {
     track("settings_action", { action: "intervals" });
     try {
-      if ((await isPro()) !== true) {
-        const purchased = await presentPaywall("settings_intervals");
-        if (!purchased) return;
-        recordReviewEvent("purchase");
-      }
+      if (!(await presentPaywall("settings_intervals"))) return;
     } catch {
       setMsg(t("settings.store.error"));
       return;
@@ -172,7 +166,6 @@ export default function Settings() {
     track("settings_action", { action: "upgrade" });
     try {
       if (await presentPaywall("settings_upgrade")) {
-        recordReviewEvent("purchase");
         setMsg(t("settings.pro.on"));
       }
     } catch {
@@ -209,7 +202,6 @@ export default function Settings() {
           track("customer_center_refund_started", { product: productIdentifier });
         },
         onPromotionalOfferSucceeded: () => {
-          recordReviewEvent("purchase");
           setMsg(t("settings.offer.applied"));
         },
       });

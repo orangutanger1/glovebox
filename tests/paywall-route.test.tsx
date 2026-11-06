@@ -28,7 +28,7 @@ jest.mock("react-native-purchases-ui", () => ({ __esModule: true, default: {} })
 const mockTrack = jest.fn();
 jest.mock("../src/analytics", () => ({ track: (e: string, p?: unknown) => mockTrack(e, p) }));
 jest.mock("../src/purchases", () => ({ restore: async () => false, DISCOUNT_OFFERING: "discount" }));
-jest.mock("../src/review", () => ({ recordReviewEvent: jest.fn() }));
+jest.mock("../src/review", () => ({ notePurchase: jest.fn() }));
 
 const settled: string[] = [];
 jest.mock("../src/paywall/present", () => ({ settlePaywall: (r: string) => settled.push(r) }));

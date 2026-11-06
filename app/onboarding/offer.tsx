@@ -11,7 +11,6 @@ import { Button } from "../../src/design/Button";
 import { BuyFooter } from "../../src/paywall/BuyFooter";
 import { GETS } from "../../src/paywall/IncludedStrip";
 import { Check } from "../../src/design/Check";
-import { recordReviewEvent } from "../../src/review";
 import { isGrandfathered } from "../../src/paywall";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { isRedesign } from "../../src/design/theme";
@@ -132,7 +131,6 @@ export default function OnboardingOffer() {
         // The receipt, felt: the same success the log gives a saved service,
         // for the one tap in the app that cost money.
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        recordReviewEvent("purchase");
         // A sale at a flat price. It was "trial" while the offering carried an
         // introductory week; nothing on it trials now, and the exit reason
         // says what was bought rather than what this screen used to sell.
@@ -184,7 +182,6 @@ export default function OnboardingOffer() {
       const found = await restore();
       track("restore_attempted", { source: "onboarding_offer", found });
       if (found) {
-        recordReviewEvent("purchase");
         paid("restored");
         return;
       }

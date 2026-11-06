@@ -13,7 +13,6 @@ import { ReviewCard } from "../src/paywall/ReviewCard";
 import { IncludedStrip } from "../src/paywall/IncludedStrip";
 import { CloseButton } from "../src/paywall/CloseButton";
 import { settlePaywall } from "../src/paywall/present";
-import { recordReviewEvent } from "../src/review";
 import { track } from "../src/analytics";
 import { isRedesign } from "../src/design/theme";
 import { ConvoStage } from "../src/onboarding/Convo";
@@ -87,7 +86,6 @@ export default function PaywallRoute() {
         // The receipt, felt: the same success the log gives a saved service,
         // for the one tap in the app that cost money.
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        recordReviewEvent("purchase");
         leave("purchased");
         return;
       }
@@ -105,7 +103,6 @@ export default function PaywallRoute() {
       const found = await restore();
       track("restore_attempted", { source: `paywall_${params.source ?? "unknown"}`, found });
       if (found) {
-        recordReviewEvent("purchase");
         leave("purchased");
         return;
       }

@@ -12,7 +12,6 @@ import { BuyFooter } from "../../src/paywall/BuyFooter";
 import { ReviewCard } from "../../src/paywall/ReviewCard";
 import { IncludedStrip } from "../../src/paywall/IncludedStrip";
 import { CloseButton } from "../../src/paywall/CloseButton";
-import { recordReviewEvent } from "../../src/review";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { isRedesign } from "../../src/design/theme";
 import { Journey } from "../../src/paywall/Journey";
@@ -83,7 +82,6 @@ export default function OnboardingPaywall() {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         // Recorded, never acted on: nothing in onboarding may ask for a rating
         // (Guideline 5.6.3). This banks the signal for a later happy moment.
-        recordReviewEvent("purchase");
         finish("paid");
         return;
       }
@@ -101,7 +99,6 @@ export default function OnboardingPaywall() {
       const found = await restore();
       track("restore_attempted", { source: "onboarding_paywall", found });
       if (found) {
-        recordReviewEvent("purchase");
         finish("restored");
         return;
       }

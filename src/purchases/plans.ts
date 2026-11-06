@@ -6,6 +6,7 @@ import Purchases, {
   type PurchasesPackage,
 } from "react-native-purchases";
 import { track } from "../analytics";
+import { notePurchase } from "../review";
 import { DISCOUNT_OFFERING, ENTITLEMENT, isPro, withStallWatch } from "./index";
 import { getLanguage } from "../i18n";
 
@@ -393,6 +394,7 @@ export async function buy(plan: Plan, offering: OfferingId): Promise<PurchaseRes
   // keeps out of production and the funnel counted as sales (three of them by
   // 2026-10-28). Null when the receipt carries no entitlement to ask.
   track("subscription_success", { offering: label, plan: plan.id, pro, sandbox });
+  notePurchase();
   return "purchased";
 }
 

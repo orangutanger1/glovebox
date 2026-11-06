@@ -86,6 +86,8 @@ function appStateChange(next: string): void {
 
 const mockTrack = jest.fn();
 jest.mock("../src/analytics", () => ({ track: (...args: unknown[]) => mockTrack(...args) }));
+const mockNotePurchase = jest.fn();
+jest.mock("../src/review", () => ({ notePurchase: () => mockNotePurchase() }));
 
 import {
   isPro,
@@ -261,15 +263,19 @@ describe("restore", () => {
   // `subscription_success`, and the funnel counted reinstalls and family
   // shares as new subscribers against a ledger showing two.
   test("a subscription handed back is reported as restored, never as a sale", async () => {
+    mockNotePurchase.mockClear();
     restorePurchases.mockResolvedValueOnce(PRO);
     await expect(restore()).resolves.toBe(true);
     expect(tracked()).toContain("subscription_restored");
     expect(tracked()).not.toContain("subscription_success");
+    expect(mockNotePurchase).toHaveBeenCalledTimes(1);
   });
 
   test("nothing to restore reports nothing", async () => {
+    mockNotePurchase.mockClear();
     await expect(restore()).resolves.toBe(false);
     expect(tracked()).not.toContain("subscription_restored");
+    expect(mockNotePurchase).not.toHaveBeenCalled();
   });
 });
 

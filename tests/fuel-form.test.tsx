@@ -71,7 +71,6 @@ jest.mock("../src/analytics", () => ({
   track: (event: string, props?: Record<string, unknown>) => tracked.push({ event, props }),
 }));
 jest.mock("../src/review", () => ({
-  recordReviewEvent: jest.fn(),
   requestReviewAfterLog: jest.fn(async () => {}),
 }));
 

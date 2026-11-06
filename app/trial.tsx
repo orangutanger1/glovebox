@@ -3,7 +3,6 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { tokens } from "../src/design/tokens";
 import { DISCOUNT_OFFERING, presentOffering } from "../src/purchases";
-import { recordReviewEvent } from "../src/review";
 import { track } from "../src/analytics";
 
 /**
@@ -29,9 +28,6 @@ export default function Trial() {
     void (async () => {
       const outcome = await presentOffering(DISCOUNT_OFFERING, "quick_action");
       track("quick_action_result", { action: "trial", outcome });
-      if (outcome === "purchased") {
-        recordReviewEvent("purchase");
-      }
       router.replace("/");
     })();
   }, [router]);

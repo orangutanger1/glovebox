@@ -9,7 +9,6 @@ import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
 import { DISCOUNT_OFFERING, presentOffering } from "../src/purchases";
 import { openFeedback } from "../src/feedback";
-import { recordReviewEvent } from "../src/review";
 import { markWinbackShown } from "../src/winback";
 import { track } from "../src/analytics";
 
@@ -47,9 +46,6 @@ export default function Winback() {
     setBusy(true);
     const outcome = await presentOffering(DISCOUNT_OFFERING, "winback");
     track("winback_result", { outcome });
-    if (outcome === "purchased") {
-      recordReviewEvent("purchase");
-    }
     router.replace("/");
   }
 

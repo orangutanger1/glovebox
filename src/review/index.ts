@@ -12,7 +12,6 @@ import {
   REVIEW_FIRST_ACTION_KEY,
   REVIEW_ONBOARDING_KEY,
   type ReviewEvent,
-  type ReviewEventKind,
 } from "./state";
 
 /** The App Store's own review page for Wrenchy, with the compose sheet open. */
@@ -40,20 +39,19 @@ function loadStoreReview(): typeof import("expo-store-review") {
 }
 
 /**
- * Notes something the user did. Only `purchase` decides anything now (it gates
- * the first-record ask); the rest are kept for when a score comes back.
- *
- * Cheap and silent by design: this sits on the success path of the core
- * actions, so it must never be the reason logging a service fails.
+ * Notes a purchase or restore, which gates the first-record ask. Recorded
+ * only: the ask itself waits for a later completed action, because a rating
+ * prompt stacked on a purchase confirmation is two modals about money in a
+ * row. Silent, because it sits on the success path of a sale.
  */
-export function recordReviewEvent(kind: ReviewEventKind): void {
+export function notePurchase(): void {
   try {
     getDb().runSync("INSERT INTO review_events (kind, at) VALUES (?, ?)", [
-      kind,
+      "purchase",
       new Date().toISOString(),
     ]);
   } catch {
-    // Happiness tracking is not worth an error dialog.
+    // Not worth an error on a successful purchase.
   }
 }
 

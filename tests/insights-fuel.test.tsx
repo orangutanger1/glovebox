@@ -56,7 +56,6 @@ jest.mock("../src/analytics", () => ({
   track: (event: string) => mockTracked.push(event),
 }));
 jest.mock("../src/review", () => ({
-  recordReviewEvent: jest.fn(),
   maybeRequestReview: jest.fn(async () => {}),
 }));
 jest.mock("react-native-purchases-ui", () => ({

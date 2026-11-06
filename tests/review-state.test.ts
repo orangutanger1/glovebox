@@ -6,7 +6,7 @@ import {
   ASK_WINDOW_DAYS,
   spentAsks,
   type ReviewEvent,
-  type ReviewEventKind,
+  
 } from "../src/review/state";
 
 const NOW = new Date("2026-08-01T12:00:00.000Z");
@@ -15,7 +15,7 @@ function daysAgo(n: number): string {
   return new Date(NOW.getTime() - n * 24 * 60 * 60 * 1000).toISOString();
 }
 
-function events(...spec: [ReviewEventKind, number][]): ReviewEvent[] {
+function events(...spec: [string, number][]): ReviewEvent[] {
   return spec.map(([kind, age]) => ({ kind, at: daysAgo(age) }));
 }
 

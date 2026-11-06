@@ -21,8 +21,7 @@ import { listVehicles, softDeleteVehicle, type Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
 import { rescheduleAll } from "../notify";
-import { isPro, presentPaywall } from "../purchases";
-import { recordReviewEvent } from "../review";
+import { presentPaywall } from "../purchases";
 import { track } from "../analytics";
 import { isOnboarded, getOnboardingName } from "../onboarding";
 import { t, formatDueIn, getLanguage } from "../i18n";
@@ -212,11 +211,7 @@ export function RedesignHome() {
     // Paywall before the form, never after — the classic garage's rule.
     if (vehicles.length >= 1) {
       try {
-        if ((await isPro()) !== true) {
-          const purchased = await presentPaywall("add_vehicle");
-          if (!purchased) return;
-          recordReviewEvent("purchase");
-        }
+        if (!(await presentPaywall("add_vehicle"))) return;
       } catch {
         setMsg(t("garage.storeUnreachable"));
         return;

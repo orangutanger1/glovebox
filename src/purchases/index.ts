@@ -6,6 +6,7 @@ import Purchases, {
 } from "react-native-purchases";
 import RevenueCatUI, { type CustomerCenterCallbacks } from "react-native-purchases-ui";
 import { identify, track } from "../analytics";
+import { notePurchase } from "../review";
 
 /**
  * The offering the exit screen and the wall sell from, and the only one that
@@ -256,7 +257,10 @@ export async function hasOffering(identifier: string): Promise<boolean> {
 export async function restore(): Promise<boolean> {
   const info = await Purchases.restorePurchases();
   const found = proFrom(info);
-  if (found) track("subscription_restored");
+  if (found) {
+    track("subscription_restored");
+    notePurchase();
+  }
   return found;
 }
 
@@ -279,7 +283,15 @@ export async function presentCustomerCenter(
 ): Promise<void> {
   // Same fatal native path as the paywall: no configuration, no sheet.
   if (!(await configured())) return;
-  await RevenueCatUI.presentCustomerCenter(callbacks ? { callbacks } : undefined);
+  await RevenueCatUI.presentCustomerCenter({
+    callbacks: {
+      ...callbacks,
+      onPromotionalOfferSucceeded: (...args) => {
+        notePurchase();
+        callbacks?.onPromotionalOfferSucceeded?.(...args);
+      },
+    },
+  });
 }
 
 /** Joins analytics and crash reports to this device's RevenueCat app user id

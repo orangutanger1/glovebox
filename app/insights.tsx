@@ -30,7 +30,6 @@ import {
 import { currentFuelUnits, formatEfficiency } from "../src/fuel/format";
 import { isPro, presentPaywall } from "../src/purchases";
 import { useIsPro } from "../src/purchases/useIsPro";
-import { recordReviewEvent } from "../src/review";
 import { track } from "../src/analytics";
 import { distanceUnitLabel } from "../src/units/format";
 import { formatMoney } from "../src/money";
@@ -122,7 +121,6 @@ export default function Insights() {
         track("fuel_card_paywall");
         const purchased = await presentPaywall();
         if (!purchased) return;
-        recordReviewEvent("purchase");
       }
     } catch {
       // `presentPaywall` never rejects now; this stays as the catch-all for

@@ -18,8 +18,7 @@ import { listVehicles, softDeleteVehicle, type Vehicle } from "../src/db/vehicle
 import { listRecords } from "../src/db/records";
 import { dueStates } from "../src/schedule/due";
 import { getIntervals } from "../src/db/intervals";
-import { isPro, presentPaywall } from "../src/purchases";
-import { recordReviewEvent } from "../src/review";
+import { presentPaywall } from "../src/purchases";
 import { track } from "../src/analytics";
 import { isOnboarded } from "../src/onboarding";
 import { t, formatNumber, formatDate } from "../src/i18n";
@@ -147,15 +146,7 @@ function Garage() {
     // reset, an unmount), so this awaits that answer rather than a rejection.
     if (vehicles.length >= 1) {
       try {
-        if ((await isPro()) !== true) {
-          const purchased = await presentPaywall("add_vehicle");
-          if (!purchased) return;
-          // Paying is the strongest thing a user can say about an app, and it
-          // is worth the most for the longest. Recorded only — the ask itself
-          // waits for a later completed action, because a rating prompt stacked
-          // on top of a purchase confirmation is two modals about money in a row.
-          recordReviewEvent("purchase");
-        }
+        if (!(await presentPaywall("add_vehicle"))) return;
       } catch {
         setMsg(t("garage.storeUnreachable"));
         return;
