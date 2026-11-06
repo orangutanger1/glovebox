@@ -19,7 +19,7 @@ import type { Fragment } from "./types";
  * so the US sense is renamed to **my cars** (`garage.title`, `layout.garage`,
  * and every sentence that pointed at that screen by name), and the workshop
  * sense is given the word back where American English said "shop"
- * (`pain.dealer.*`, `onboardingB.tracking.dealer`). Keeping both senses would
+ * (`onboardingB.tracking.dealer`). Keeping both senses would
  * have left the nav label and the prose describing it out of step.
  *
  * The UK reads miles, so `unit.*`, every `.mi` value and every number are left
@@ -49,19 +49,10 @@ export const enGB: Fragment = {
   // "Garage" as the workshop, which is where American English said "shop". A UK
   // garage writes you a quote, not an estimate.
   "onboardingB.tracking.dealer": "My garage keeps it",
-  "pain.dealer.legend": "At the garage",
-  "pain.dealer.headline": "The garage\u2019s records are the garage\u2019s",
-  "pain.dealer.body":
-    "Complete right up until you change garages, move, or sell the car, and visible to the person writing your quote rather than to you.",
-  "pain.records.body":
-    "A warranty claim, a resale, an argument with a garage: every one of them asks for the record, not for your recollection of it.",
 
   // A car is serviced and the visit is a service, so that is the noun a headline
   // about skipping one should use; "deferred maintenance" is US finance
   // vocabulary. A car taken in against another is part-exchanged.
-  "pain.bills.headline": "A skipped service is not saved money",
-  "pain.resale.body":
-    "The buyer discounts what you cannot show them, and so does the dealer taking it in part-exchange. The car is only worth what you can prove about it.",
   // The glovebox, in this market's words.
   "documents.kind.registration": "V5C logbook",
   "documents.kind.inspection": "MOT certificate",

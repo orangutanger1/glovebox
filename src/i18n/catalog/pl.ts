@@ -352,34 +352,12 @@ export const pl: Fragment = {
   "onboardingC.back": "Wstecz",
   "onboardingC.question": "Pytanie {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Jedna usługa, pod kontrolą od dziś.",
-    few: "{count} usługi, pod kontrolą od dziś.",
-    many: "{count} usług, pod kontrolą od dziś.",
-    other: "{count} usługi, pod kontrolą od dziś.",
-  },
-  "onboardingC.schedule.onWatch": "Pod kontrolą",
   "onboardingC.schedule.status.fresh": "Od dziś",
   "onboardingC.schedule.line.fresh": "Pod kontrolą od dziś",
-  "onboardingC.results.overdue": {
-    one: "Jeden serwis jest już po terminie.",
-    few: "{count} serwisy są już po terminie.",
-    many: "{count} serwisów jest już po terminie.",
-    other: "{count} serwisu jest już po terminie.",
-  },
-  "onboardingC.results.subtitle": "{vehicle}, {distance} rocznie.",
-  "onboardingC.results.continue": "Dalej",
-  "onboardingC.results.onFile": "Zapisane",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Termin",
   "onboardingC.results.status.soon": "Wkrótce",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Brak wpisu",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Dziś",
-  "onboardingC.outlook.projected": "Za rok",
   "onboardingC.cost.title": "{percent}% aut na drogach ma zaległy przegląd.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Zaległa rotacja opon",
@@ -398,13 +376,6 @@ export const pl: Fragment = {
   "onboardingC.compare.source": "Policzone z twoich własnych odpowiedzi. Bez średnich i szacunków.",
   "onboardingC.compare.continue": "Dalej",
 
-  "onboardingC.symptoms.next": "Dalej",
-  "onboardingC.symptoms.last": "To co mam zrobić",
-
-  "onboardingC.help.title": "Wszystkie trzy to ten sam problem.",
-  "onboardingC.help.subtitle": "Nic nie jest zapisane tam, gdzie mogłoby cię ostrzec.",
-  "onboardingC.help.continue": "Dalej",
-
   "onboardingC.reviews.title": "Ta aplikacja istnieje przez te recenzje.",
   "onboardingC.reviews.subtitle": {
     one: "{count} z {total} recenzji w App Store dla aplikacji, które już to robią, ma od jednej do trzech gwiazdek.",
@@ -417,75 +388,6 @@ export const pl: Fragment = {
   "onboardingC.reviews.mentioning": "Recenzje wspominające o",
 
   // pain
-  "pain.overdue.legend": "Po terminie",
-  "pain.overdue.headline": {
-    one: "Jeden serwis jest już po terminie",
-    few: "{count} serwisy są już po terminie",
-    many: "{count} serwisów jest już po terminie",
-    other: "{count} serwisu jest już po terminie",
-  },
-  "pain.overdue.body": "{vehicle}, dzisiaj. Kontrolka zapala się po szkodzie, a nie przed nią.",
-  "pain.overdue.fix": "Odliczane po dacie i po przebiegu, zgłaszane zanim wyjdzie na minus.",
-
-  "pain.blind.legend": "Brak wpisu",
-  "pain.blind.headline": {
-    one: "{count} z {total} serwisów nie ma żadnego wpisu",
-    few: "{count} z {total} serwisów nie mają żadnego wpisu",
-    many: "{count} z {total} serwisów nie ma żadnego wpisu",
-    other: "{count} z {total} serwisów nie ma żadnego wpisu",
-  },
-  "pain.blind.body": "Dopóki nic nie mówi inaczej, każda z nich liczy się jako zaległa.",
-  "pain.blind.fix": "Zapisz jedną, a rusza cały jej harmonogram. Trzydzieści sekund, raz.",
-
-  "pain.memory.legend": "Z pamięci",
-  "pain.memory.headline": "Jedyna kopia jest w twojej głowie",
-  "pain.memory.body": "Pamięć wystarcza dokładnie do chwili, gdy przy ladzie ktoś pyta: kiedy dokładnie?",
-  "pain.memory.fix": "Zapisane na tym telefonie i tam zostaje. Żadnego konta, za którym można to zgubić.",
-
-  "pain.nothing.legend": "Nieśledzone",
-  "pain.nothing.headline": "Nic o tym samochodzie nie jest zapisane",
-  "pain.nothing.body": "Jedyny rejestr prowadzi samochód, a mówi ci o nim, psując się.",
-  "pain.nothing.fix": "Jedno dotknięcie zapisuje serwis. Od tej chwili historia istnieje poza autem.",
-
-  "pain.receipts.legend": "W schowku",
-  "pain.receipts.headline": "Schowek to nie skorowidz",
-  "pain.receipts.body": "Paragony dowodzą, co zrobiono. Nigdy nie mówią, co wypada dalej.",
-  "pain.receipts.fix": "Te same paragony jako datowane wiersze do sortowania, wyszukiwania i eksportu.",
-
-  "pain.spreadsheet.legend": "W arkuszu",
-  "pain.spreadsheet.headline": "Arkusz nie klepnie cię w ramię",
-  "pain.spreadsheet.body": "Historię trzyma dobrze. Tylko nigdy nie otwiera się sam, żeby cię ostrzec.",
-  "pain.spreadsheet.fix": "Te same wiersze, plus powiadomienie w dniu, w którym serwis wypada.",
-
-  "pain.dealer.legend": "W warsztacie",
-  "pain.dealer.headline": "Zapisy warsztatu należą do warsztatu",
-  "pain.dealer.body": "Kompletna, dopóki nie zmienisz warsztatu, nie przeprowadzisz się albo nie sprzedasz auta, i widoczna dla nich, nie dla ciebie.",
-  "pain.dealer.fix": "Twoja własna kopia, na twoim telefonie, do wyeksportowania kiedy chcesz.",
-
-  "pain.bills.legend": "Rachunek",
-  "pain.bills.headline": "Odłożona obsługa to nie zaoszczędzone pieniądze",
-  "pain.bills.body": "To te same pieniądze później, z lawetą przed nimi.",
-  "pain.bills.fix": "Każdy interwał odliczany, żeby tania robota została tania.",
-
-  "pain.missed.legend": "Przeoczenie",
-  "pain.missed.headline": "Nic nie przypomni, dopóki nie jest za późno",
-  "pain.missed.body": "Nikt nie pomija serwisu celowo. Pomija się go w zwykły wtorek.",
-  "pain.missed.fix": "Jedno powiadomienie na serwis, w dniu, w którym wypada. Nic poza tym.",
-
-  "pain.records.legend": "Dowód",
-  "pain.records.headline": "Nieudowodniony serwis to serwis niewykonany",
-  "pain.records.body": "Gwarancja, sprzedaż, spór z warsztatem: każde pyta o zapis.",
-  "pain.records.fix": "Datowany rejestr i arkusz z niego, kiedy będzie potrzebny.",
-
-  "pain.resale.legend": "Sprzedaż",
-  "pain.resale.headline": "Pełna historia jest warta więcej niż czysta",
-  "pain.resale.body": "Kupujący odlicza to, czego nie możesz pokazać. Dealer tak samo.",
-  "pain.resale.fix": "Wyeksportuj całą historię i przekaż ją.",
-
-  "pain.upsell.legend": "Przy ladzie",
-  "pain.upsell.headline": "Oni znają twoją historię. Ty nie.",
-  "pain.upsell.body": "To nie jest pytanie do zgadywania, kiedy ktoś właśnie wycenia ci naprawę.",
-  "pain.upsell.fix": "Data i stan licznika, wyciągnięte przy ladzie w dwa dotknięcia.",
 
   "pain.vehicleFallback": "Ten samochód",
 
@@ -523,7 +425,6 @@ export const pl: Fragment = {
     "Nie udało się otworzyć okna udostępniania. Twoje zapisy są nienaruszone.",
 
   "settings.intervals": "Interwały serwisowe",
-
 
   "settings.language": "Język: {language}",
   "settings.units": "Jednostki: {unit}",

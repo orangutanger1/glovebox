@@ -25,8 +25,7 @@ import type { Fragment } from "./types";
  * plating of a new car.
  *
  * Typography: Canadian French sets no space before "?" (unlike France), so
- * every question the app asks is restated for that space alone. Speed in
- * `pain.memory.body` is 100, the autoroute limit here, not 130.
+ * every question the app asks is restated for that space alone.
  */
 export const frCA: Fragment = {
   "garage.odometer": "Odomètre",
@@ -75,35 +74,6 @@ export const frCA: Fragment = {
   "onboardingB.tracking.receipts": "Factures dans le char",
   "onboardingB.tracking.spreadsheet": "Un chiffrier",
   "onboardingB.worry.title": "Qu’est-ce que vous voulez éviter?",
-
-  "pain.memory.body":
-    "Vous avez dit y aller de mémoire. La mémoire tient jusqu’à ce qu’on demande «\u00a0c’était quand, exactement?\u00a0» au comptoir, à la revente, ou avec un témoin allumé à 100 sur l’autoroute.",
-
-  "pain.nothing.headline": "Rien n’est écrit sur ce char",
-  "pain.nothing.body":
-    "Ni le dernier changement d’huile, ni l’odomètre qu’il affichait ce jour-là. C’est le char qui garde le seul dossier, et sa façon de vous le dire, c’est de briser.",
-
-  "pain.receipts.legend": "Dans le coffre à gants",
-  "pain.receipts.headline": "Un coffre à gants n’est pas un index",
-
-  "pain.spreadsheet.legend": "Dans un chiffrier",
-  "pain.spreadsheet.headline": "Un chiffrier ne vous tape pas sur l’épaule",
-
-  "pain.dealer.body":
-    "Complet jusqu’au jour où vous changez de garage, déménagez ou vendez l’auto, et visible pour la personne qui rédige votre estimé plutôt que pour vous.",
-
-  "pain.bills.body":
-    "C’est le même argent plus tard, avec une remorqueuse devant. Les entretiens qui coûtent cher quand ils lâchent, ce sont les petites jobs que personne ne comptait.",
-
-  "pain.missed.body":
-    "Un entretien n’est jamais oublié exprès. Il est oublié un mardi ordinaire, puis encore la semaine d’après, et l’odomètre continue de monter.",
-
-  "pain.resale.body":
-    "L’acheteur escompte ce que vous ne pouvez pas lui montrer, et le marchand qui prend l’auto en échange fait pareil. Elle ne vaut que ce que vous pouvez en prouver.",
-
-  "pain.upsell.body":
-    "«\u00a0C’était quand, votre dernier entretien de freins?\u00a0» Ce n’est pas une question à deviner pendant que quelqu’un vous en fait le prix.",
-  "pain.upsell.fix": "La date et l’odomètre, sortis au comptoir en deux touches.",
 
   "pain.vehicleFallback": "auto",
 

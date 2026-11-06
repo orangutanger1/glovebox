@@ -23,8 +23,6 @@ import type { Fragment } from "./types";
  * - Literal figures use the Swedish thousands space, non-breaking so a chip
  *   cannot break inside a number; `unit.mi` / `unit.km` keep the abbreviations
  *   and take a non-breaking space before them, which is Swedish typography.
- * - `pain.memory.body` moves the American "a light on at 70" to 110, the Swedish
- *   motorway speed, because it is a motorway image and not a number.
  * - `system.csv.cell.deleted` stays the English cell value on purpose.
  */
 export const sv: Fragment = {
@@ -150,7 +148,6 @@ export const sv: Fragment = {
   "layout.fatal.title": "Wrenchy kunde inte öppna dina uppgifter.",
   "layout.fatal.body":
     "Ingenting har raderats, och databasen återställdes till sitt senast fungerande läge. Öppna appen igen. Om det fortsätter hända, kontakta supporten innan du installerar om, för det är ominstallationen som faktiskt skulle förlora uppgifterna.",
-
 
   "offer.features.title": "Det här får du.",
 
@@ -312,30 +309,12 @@ export const sv: Fragment = {
   "onboardingC.back": "Tillbaka",
   "onboardingC.question": "Fråga {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "En service, bevakad från i dag.",
-    other: "{count} servicar, bevakade från i dag.",
-  },
-  "onboardingC.schedule.onWatch": "Bevakade",
   "onboardingC.schedule.status.fresh": "Från i dag",
   "onboardingC.schedule.line.fresh": "Bevakad från i dag",
-  "onboardingC.results.overdue": {
-    one: "En service är redan försenad.",
-    other: "{count} servicepunkter är redan försenade.",
-  },
-  "onboardingC.results.subtitle": "Din {vehicle}, {distance} per år.",
-  "onboardingC.results.continue": "Fortsätt",
-  "onboardingC.results.onFile": "Loggat",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Dags",
   "onboardingC.results.status.soon": "Snart",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Inga uppgifter",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Idag",
-  "onboardingC.outlook.projected": "Om ett år",
   "onboardingC.cost.title": "{percent}% av bilarna på vägen är försenade med en service.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Efter med däckrotation",
@@ -354,13 +333,6 @@ export const sv: Fragment = {
   "onboardingC.compare.source": "Räknat från dina egna svar. Inga genomsnitt, inga uppskattningar.",
   "onboardingC.compare.continue": "Fortsätt",
 
-  "onboardingC.symptoms.next": "Fortsätt",
-  "onboardingC.symptoms.last": "Så vad gör jag",
-
-  "onboardingC.help.title": "Alla tre är samma problem.",
-  "onboardingC.help.subtitle": "Ingenting är skrivet ner där det kan varna dig.",
-  "onboardingC.help.continue": "Fortsätt",
-
   "onboardingC.reviews.title": "Den här appen finns på grund av de här.",
   "onboardingC.reviews.subtitle": {
     one: "{count} av {total} App Store-recensioner av appar som redan gör det här är på en till tre stjärnor.",
@@ -369,72 +341,6 @@ export const sv: Fragment = {
   },
   "onboardingC.reviews.continue": "Fortsätt",
   "onboardingC.reviews.mentioning": "Recensioner som nämner",
-
-  "pain.overdue.legend": "Försenat",
-  "pain.overdue.headline": {
-    one: "En service är redan försenad",
-    other: "{count} servicepunkter är redan försenade",
-  },
-  "pain.overdue.body": "På din {vehicle}, i dag. Lampan tänds efter skadan, inte före.",
-  "pain.overdue.fix": "Nedräknat på datum och på sträcka, flaggat innan det går under noll.",
-
-  "pain.blind.legend": "Inga uppgifter",
-  "pain.blind.headline": {
-    one: "{count} av {total} servicepunkter saknar uppgifter",
-    other: "{count} av {total} servicepunkter saknar uppgifter",
-  },
-  "pain.blind.body": "Tills något säger annat räknas varenda en av dem som förfallen.",
-  "pain.blind.fix": "Logga en så startar hela dess schema. Trettio sekunder, en gång.",
-
-  "pain.memory.legend": "Ur minnet",
-  "pain.memory.headline": "Enda kopian finns i huvudet",
-  "pain.memory.body": "Minnet håller ända tills någon i kassan frågar: när exakt?",
-  "pain.memory.fix": "Skrivet till den här telefonen och stannar där. Inget konto att tappa bort det bakom.",
-
-  "pain.nothing.legend": "Obevakad",
-  "pain.nothing.headline": "Ingenting om den här bilen är skrivet ner",
-  "pain.nothing.body": "Bilen för den enda bokföringen, och sättet den berättar det på är att gå sönder.",
-  "pain.nothing.fix": "En tryckning loggar en service. Därefter finns historiken utanför bilen.",
-
-  "pain.receipts.legend": "I handskfacket",
-  "pain.receipts.headline": "Ett handskfack är inget register",
-  "pain.receipts.body": "Kvitton bevisar vad som gjordes. De säger aldrig vad som står på tur.",
-  "pain.receipts.fix": "Samma kvitton som daterade rader att sortera, söka i och exportera.",
-
-  "pain.spreadsheet.legend": "I ett kalkylblad",
-  "pain.spreadsheet.headline": "Ett kalkylblad kan inte peta dig på axeln",
-  "pain.spreadsheet.body": "Den håller historiken fint. Den öppnar sig bara aldrig själv för att varna dig.",
-  "pain.spreadsheet.fix": "Samma rader, plus en avisering den dag en service förfaller.",
-
-  "pain.dealer.legend": "Hos verkstaden",
-  "pain.dealer.headline": "Verkstadens uppgifter är verkstadens",
-  "pain.dealer.body": "Komplett tills du byter verkstad, flyttar eller säljer, och synlig för dem, inte för dig.",
-  "pain.dealer.fix": "Din egen kopia, i din egen telefon, exporterbar när du vill.",
-
-  "pain.bills.legend": "Räkningen",
-  "pain.bills.headline": "Uppskjutet underhåll är inte sparade pengar",
-  "pain.bills.body": "Det är samma pengar senare, med en bärgare framför.",
-  "pain.bills.fix": "Varje intervall nedräknat, så att det billiga jobbet förblir billigt.",
-
-  "pain.missed.legend": "Missen",
-  "pain.missed.headline": "Ingenting påminner dig förrän det är för sent",
-  "pain.missed.body": "Ingen missar en service med flit. Man missar den en helt vanlig tisdag.",
-  "pain.missed.fix": "En avisering per service, den dag den förfaller. Inget annat.",
-
-  "pain.records.legend": "Beviset",
-  "pain.records.headline": "Obevisad service är ogjord service",
-  "pain.records.body": "Ett garantiärende, en försäljning, ett gräl med verkstaden: alla frågar efter underlaget.",
-  "pain.records.fix": "En daterad logg, och ett kalkylark av den när du behöver det.",
-
-  "pain.resale.legend": "Försäljning",
-  "pain.resale.headline": "En komplett historik är värd mer än en fläckfri",
-  "pain.resale.body": "Köparen drar av för det du inte kan visa. Det gör handlaren också.",
-  "pain.resale.fix": "Exportera hela historiken och lämna över den.",
-
-  "pain.upsell.legend": "Disken",
-  "pain.upsell.headline": "De kan din historik. Du gör det inte.",
-  "pain.upsell.body": "Ingen fråga att gissa på medan någon offererar just den.",
-  "pain.upsell.fix": "Datumet och mätarställningen, uppe i kassan på två tryckningar.",
 
   "pain.vehicleFallback": "bil",
 
@@ -468,7 +374,6 @@ export const sv: Fragment = {
   "settings.export.error": "Kunde inte öppna delningsrutan. Dina uppgifter är oförändrade.",
 
   "settings.intervals": "Serviceintervall",
-
 
   "settings.language": "Språk: {language}",
   "settings.units": "Enhet: {unit}",

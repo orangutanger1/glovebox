@@ -39,7 +39,7 @@ import {
   setOnboardingVehicleId,
   resetOnboarding,
 } from "../src/onboarding";
-import { readFindings } from "../src/onboarding/usePlan";
+import { readFindings } from "../src/onboarding/findings";
 import { DISTANCE_PER_YEAR, distancePerYearFor, odometerDaysAgo } from "../src/onboarding/plan";
 import { vehicleDisplayName } from "../src/format";
 import { setLanguage } from "../src/i18n";
@@ -54,7 +54,7 @@ import type { ServiceTypeAnswer } from "../src/onboarding/state";
  */
 const UNIT = "mi";
 
-// The cards and the vehicle fallback are catalog copy.
+// The vehicle fallback is catalog copy.
 beforeAll(() => setLanguage("en"));
 
 /** What `app/onboarding/vehicle.tsx` does on Continue. */
@@ -113,7 +113,7 @@ beforeEach(() => {
 
 test("the quiz produces a plan built from the answers, not from defaults", () => {
   walkTheQuiz();
-  const { vehicle, vehicleName, plan, answers, cards } = readFindings();
+  const { vehicle, vehicleName, plan, answers } = readFindings();
 
   expect(vehicle?.odometer).toBe(84210);
   expect(vehicleName).toBe("2019 Honda Civic");
@@ -134,9 +134,6 @@ test("the quiz produces a plan built from the answers, not from defaults", () =>
   // 5,000-mile interval, so it is the overdue one.
   expect(plan.logged).toBe(1);
   expect(plan.items[0]).toMatchObject({ type: "Oil Change", status: "due", logged: true });
-  expect(cards).toHaveLength(3);
-  expect(cards[0].id).toBe("overdue");
-  expect(cards[0].body).toContain("2019 Honda Civic");
 });
 
 test("stepping back and correcting an answer edits the car instead of adding one", () => {
@@ -187,14 +184,12 @@ test("a replay starts from nothing and does not inherit the last run's car", () 
   expect(getOnboardingVehicleId()).toBeNull();
   expect(getAnswers()).toEqual({});
 
-  const { vehicle, vehicleName, plan, cards } = readFindings();
+  const { vehicle, vehicleName, plan } = readFindings();
   expect(vehicle).toBeNull();
   expect(vehicleName).toBe("car");
-  // No car, no history: every interval is unproven and the flow still has
-  // three true things to say.
+  // No car, no history: every interval is unproven.
   expect(plan.logged).toBe(0);
   expect(plan.dueNow).toBe(plan.items.length);
-  expect(cards).toHaveLength(3);
 });
 
 test("a vehicle deleted between launches leaves the findings screens standing", () => {
@@ -290,28 +285,18 @@ test("a car with no model is still a car with a name", () => {
   setOdometerReading(getOnboardingVehicleId()!, 84210);
   setAnswers({ drive: "high", tracking: "memory" });
 
-  const { vehicle, vehicleName, plan, cards } = readFindings();
+  const { vehicle, vehicleName, plan } = readFindings();
   expect(vehicle?.model).toBeUndefined();
   // Not the "My car" fallback, and not a name with a hole in it.
   expect(vehicleName).toBe("2019 Toyota");
   expect(plan.items.length).toBeGreaterThan(0);
-  expect(cards).toHaveLength(3);
-  for (const card of cards) {
-    expect(card.headline.length).toBeGreaterThan(0);
-    expect(card.body.length).toBeGreaterThan(0);
-  }
 });
 
-test("picking no worries reads as no preference, not as an empty screen", () => {
+test("picking no worries reads as no preference", () => {
   walkTheQuiz();
-  // What `worry` now writes when nothing is selected. An empty list reads back
-  // as "not answered", which is what it means.
+  // An empty list reads back as "not answered", which is what it means.
   setAnswers({ worries: [] });
 
-  const { answers, cards } = readFindings();
+  const { answers } = readFindings();
   expect(answers.worries).toBeUndefined();
-  // Overdue oil change, then what they said they use today, then what has
-  // nothing on file. Three facts about the car, none of them about a worry.
-  expect(cards.map((c) => c.id)).toEqual(["overdue", "memory", "blind"]);
-  for (const card of cards) expect(card.fix.length).toBeGreaterThan(0);
 });

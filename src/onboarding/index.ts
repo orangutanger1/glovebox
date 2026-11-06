@@ -150,8 +150,8 @@ export function resetOnboarding(): void {
   setState(ONBOARDING_STEP_KEY, "welcome");
   // Cleared, not carried over: the replay writes a new car, so the previous
   // run's vehicle must stop being the one every step edits — and the previous
-  // run's answers must stop describing it, or the replay opens on a symptoms
-  // screen built from a quiz this user has not taken yet.
+  // run's answers must stop describing it, or the replay's questions open
+  // already answered about the previous car.
   //
   // The nudge record goes with them: a replay is a fresh run of the flow, and
   // the two resume nudges are counted per run. Left behind, a user who had

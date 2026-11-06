@@ -8,8 +8,7 @@ import type { Fragment } from "./types";
  *  circulación, the recurring vehicle tax owners actually pay. Generic "service"
  *  is "mantenimiento" (countable) so that "revisión" stays free for the real
  *  garage check-ups ("revisión de frenos", "revisión de batería"). "Odometer" is
- *  "cuentakilómetros". Two deliberate localisations of copy: the 70 mph in
- *  `pain.memory.body` becomes 120 (Spanish motorway speed), and
+ *  "cuentakilómetros". One deliberate localisation of copy:
  *  `onboardingB.service.when` fronts the service name ("{service}: ¿cuándo
  *  fue?") because a Spanish article would otherwise have to agree in gender with
  *  an interpolated noun it cannot see. */
@@ -313,30 +312,12 @@ export const es: Fragment = {
   "onboardingC.back": "Atrás",
   "onboardingC.question": "Pregunta {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Un servicio, vigilado desde hoy.",
-    other: "{count} servicios, vigilados desde hoy.",
-  },
-  "onboardingC.schedule.onWatch": "Vigilados",
   "onboardingC.schedule.status.fresh": "Desde hoy",
   "onboardingC.schedule.line.fresh": "Vigilado desde hoy",
-  "onboardingC.results.overdue": {
-    one: "Un mantenimiento ya está vencido.",
-    other: "{count} mantenimientos ya están vencidos.",
-  },
-  "onboardingC.results.subtitle": "Tu {vehicle}, {distance} al año.",
-  "onboardingC.results.continue": "Continuar",
-  "onboardingC.results.onFile": "Registrados",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Vence",
   "onboardingC.results.status.soon": "Pronto",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Sin registro",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Hoy",
-  "onboardingC.outlook.projected": "Dentro de un año",
   "onboardingC.cost.title": "El {percent}% de los coches que circulan tienen un servicio vencido.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Rotación de neumáticos pendiente",
@@ -355,13 +336,6 @@ export const es: Fragment = {
   "onboardingC.compare.source": "Contado a partir de tus respuestas. Sin promedios ni estimaciones.",
   "onboardingC.compare.continue": "Continuar",
 
-  "onboardingC.symptoms.next": "Continuar",
-  "onboardingC.symptoms.last": "¿Y qué hago?",
-
-  "onboardingC.help.title": "Los tres son el mismo problema.",
-  "onboardingC.help.subtitle": "Nada está anotado donde pueda avisarte.",
-  "onboardingC.help.continue": "Continuar",
-
   "onboardingC.reviews.title": "Esta app existe por esto.",
   "onboardingC.reviews.subtitle": {
     one: "{count} de las {total} valoraciones en la App Store de las apps que ya hacen esto es de una a tres estrellas.",
@@ -372,72 +346,6 @@ export const es: Fragment = {
   "onboardingC.reviews.mentioning": "Valoraciones que mencionan",
 
   // pain
-  "pain.overdue.legend": "Vencido",
-  "pain.overdue.headline": {
-    one: "Un mantenimiento ya está vencido",
-    other: "{count} mantenimientos ya están vencidos",
-  },
-  "pain.overdue.body": "En tu {vehicle}, hoy. El testigo se enciende después del daño, no antes.",
-  "pain.overdue.fix": "Contado por fecha y por distancia, avisado antes de que llegue a cero.",
-
-  "pain.blind.legend": "Sin registro",
-  "pain.blind.headline": {
-    one: "{count} de {total} mantenimientos no tiene nada registrado",
-    other: "{count} de {total} mantenimientos no tienen nada registrado",
-  },
-  "pain.blind.body": "Mientras nada diga lo contrario, todos ellos se dan por vencidos.",
-  "pain.blind.fix": "Registra uno y arranca todo su calendario. Treinta segundos, una vez.",
-
-  "pain.memory.legend": "De memoria",
-  "pain.memory.headline": "La única copia está en tu cabeza",
-  "pain.memory.body": "La memoria aguanta hasta que alguien pregunta «¿cuándo exactamente?» en el mostrador.",
-  "pain.memory.fix": "Escrito en este teléfono y ahí se queda. Sin cuenta que lo esconda.",
-
-  "pain.nothing.legend": "Sin seguimiento",
-  "pain.nothing.headline": "De este coche no hay nada anotado",
-  "pain.nothing.body": "El coche lleva el único registro, y te avisa averiándose.",
-  "pain.nothing.fix": "Un toque registra un servicio. A partir de ahí el historial existe fuera del coche.",
-
-  "pain.receipts.legend": "En la guantera",
-  "pain.receipts.headline": "Una guantera no es un índice",
-  "pain.receipts.body": "Las facturas prueban lo que se hizo. Nunca dicen qué toca a continuación.",
-  "pain.receipts.fix": "Las mismas facturas como filas con fecha que puedes ordenar, buscar y exportar.",
-
-  "pain.spreadsheet.legend": "En una hoja de cálculo",
-  "pain.spreadsheet.headline": "Una hoja de cálculo no te toca el hombro",
-  "pain.spreadsheet.body": "Guarda bien el historial. Solo que nunca se abre sola para avisarte.",
-  "pain.spreadsheet.fix": "Las mismas filas, más un aviso el día en que algo vence.",
-
-  "pain.dealer.legend": "En el taller",
-  "pain.dealer.headline": "Los registros del taller son del taller",
-  "pain.dealer.body": "Completo hasta que cambias de taller, te mudas o vendes, y visible para ellos, no para ti.",
-  "pain.dealer.fix": "Tu propia copia, en tu propio teléfono, exportable cuando quieras.",
-
-  "pain.bills.legend": "La factura",
-  "pain.bills.headline": "Aplazar el mantenimiento no es ahorrar",
-  "pain.bills.body": "Es el mismo dinero más tarde, con una grúa por delante.",
-  "pain.bills.fix": "Cada intervalo contado, para que el trabajo barato siga siendo barato.",
-
-  "pain.missed.legend": "El despiste",
-  "pain.missed.headline": "Nada te lo recuerda hasta que ya es tarde",
-  "pain.missed.body": "Nadie se salta un servicio a propósito. Se salta un martes cualquiera.",
-  "pain.missed.fix": "Un aviso por servicio, el día que vence. Nada más.",
-
-  "pain.records.legend": "La prueba",
-  "pain.records.headline": "Un mantenimiento sin pruebas es un mantenimiento sin hacer",
-  "pain.records.body": "Una garantía, una venta, una discusión con el taller: todas piden el registro.",
-  "pain.records.fix":
-    "Un historial con fechas, y una hoja de cálculo cuando la necesites.",
-
-  "pain.resale.legend": "La reventa",
-  "pain.resale.headline": "Un historial completo vale más que uno limpio",
-  "pain.resale.body": "El comprador descuenta lo que no puedes enseñarle. El concesionario también.",
-  "pain.resale.fix": "Exporta todo el historial y entrégalo.",
-
-  "pain.upsell.legend": "El mostrador",
-  "pain.upsell.headline": "Ellos conocen tu historial. Tú no.",
-  "pain.upsell.body": "No es una pregunta para adivinar mientras te pasan el presupuesto.",
-  "pain.upsell.fix": "La fecha y el kilometraje, en el mostrador en dos toques.",
 
   "pain.vehicleFallback": "coche",
 
@@ -475,7 +383,6 @@ export const es: Fragment = {
     "No se ha podido abrir el menú de compartir. Tus registros no han cambiado.",
 
   "settings.intervals": "Intervalos de mantenimiento",
-
 
   "settings.language": "Idioma: {language}",
   "settings.units": "Unidades: {unit}",

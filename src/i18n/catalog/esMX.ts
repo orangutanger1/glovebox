@@ -70,33 +70,6 @@ export const esMX: Fragment = {
   "onboardingB.service.title": "¿Qué fue lo último que le hicieron?",
   "onboardingB.tracking.receipts": "Recibos en el carro",
 
-
-  "pain.overdue.body":
-    "En tu {vehicle}, hoy. Nada en el tablero te lo va a avisar, porque el foco se prende después del daño, no antes.",
-
-  "pain.memory.body":
-    "Dijiste que te guías por la memoria. La memoria aguanta hasta que alguien pregunta \u201c\u00bfcuándo exactamente?\u201d en el mostrador, en la venta o con un foco prendido a 110 por hora.",
-  "pain.memory.fix":
-    "Cada mantenimiento que registras se escribe en este celular y ahí se queda. No hay cuenta detrás de la cual perderlo.",
-
-  "pain.nothing.headline": "Nada de este carro está anotado",
-  "pain.nothing.body":
-    "Ni el último cambio de aceite, ni el odómetro que traía cuando se hizo. El único registro lo tiene el carro, y su manera de avisarte es fallando.",
-  "pain.nothing.fix":
-    "Un toque registra un mantenimiento. De ahí en adelante el historial existe en otra parte, no nada más en el carro.",
-
-  "pain.dealer.body":
-    "Completo hasta que cambias de taller, te mudas o vendes el carro, y visible para quien te hace la cotización, no para ti.",
-  "pain.dealer.fix": "Tu propia copia, en tu propio celular, exportable cuando la quieras.",
-
-  "pain.missed.body":
-    "Nadie se salta un mantenimiento a propósito. Se salta un martes cualquiera, y otra vez la semana siguiente, y el odómetro sigue subiendo.",
-
-  "pain.resale.body":
-    "El comprador descuenta lo que no le puedes mostrar, y la agencia que lo toma a cuenta también. El carro vale lo que puedas comprobar de él.",
-
-  "pain.upsell.fix": "La fecha y el odómetro, a la mano en el mostrador con dos toques.",
-
   "pain.vehicleFallback": "carro",
 
   "service.Tire Rotation": "Rotación de llantas",

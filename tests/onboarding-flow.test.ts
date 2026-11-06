@@ -1,7 +1,6 @@
 import {
   FLOW,
   QUIZ,
-  HIDDEN,
   nextRoute,
   previousRoute,
   quizStep,
@@ -19,7 +18,7 @@ test("the flow is a single chain with a start and an end", () => {
     walked.push(at);
     at = nextRoute(at);
   }
-  expect(walked).toEqual(FLOW.filter((r) => !HIDDEN.includes(r)));
+  expect(walked).toEqual([...FLOW]);
 });
 
 test("back steps over analyzing, which advances itself", () => {
@@ -79,9 +78,6 @@ test("the notification ask comes before the screens a user drops out of", () => 
     "service",
     "tracking",
     "worry",
-    "schedule",
-    "symptoms",
-    "help",
     "reviews",
     "paywall",
     "offer",
@@ -96,11 +92,6 @@ test("the notification ask comes before the screens a user drops out of", () => 
   expect(quizStep("notify")).toBeNull();
   // The loader goes straight to the comparison: no payoff page, no pain beat.
   expect(nextRoute("analyzing")).toBe("compare");
-});
-
-test("the old payoff screens resume past the hidden payoff page", () => {
-  expect(resumeRoute("results")).toBe("compare");
-  expect(resumeRoute("outlook")).toBe("compare");
 });
 
 test("a resume point from a version that shipped different screens still lands somewhere", () => {
@@ -131,8 +122,8 @@ test("the flow introduces itself before it interrogates", () => {
 
 test("the two statistic screens are not back to back", () => {
   // "cost" follows the last-service question it is about and is not one of
-  // the six questions; "compare" stays at the end of the story, between the
-  // symptoms and the answer. Side by side they read as a slide deck.
+  // the six questions; "compare" stays at the end of the story. Side by side
+  // they read as a slide deck.
   expect(nextRoute("service")).toBe("cost");
   expect(nextRoute("cost")).toBe("tracking");
   expect(quizStep("cost")).toBeNull();
@@ -144,37 +135,75 @@ test("route names are checked, not assumed", () => {
   expect(isOnboardingRoute("garage")).toBe(false);
 });
 
-describe("the screens the ended experiments hid", () => {
-  test("are the pain beat and the payoff page, and nothing else", () => {
-    expect([...HIDDEN].sort()).toEqual(["help", "schedule", "symptoms"]);
-    for (const r of HIDDEN) expect(FLOW).toContain(r);
-  });
-
-  test("walks back the same path forward skips", () => {
-    const walked: string[] = ["offer"];
-    let at = previousRoute("offer");
-    while (at) {
-      walked.push(at);
-      at = previousRoute(at);
-    }
-    // Back also steps over "analyzing", as it always has.
-    expect(walked).toEqual(
-      FLOW.filter((r) => !HIDDEN.includes(r) && r !== "analyzing").reverse()
-    );
-    expect(previousRoute("reviews")).toBe("compare");
-  });
-
-  test("a persisted step on a hidden screen resumes on the next visible one", () => {
-    expect(resumeRoute("schedule")).toBe("compare");
-    expect(resumeRoute("symptoms")).toBe("compare");
-    // "help" sits after "compare", so it resumes one further on.
-    expect(resumeRoute("help")).toBe("reviews");
-  });
-
-  test("with nothing hidden the full graph is intact", () => {
-    expect(nextRoute("analyzing", [])).toBe("schedule");
-    expect(nextRoute("schedule", [])).toBe("symptoms");
-    expect(previousRoute("reviews", [])).toBe("help");
-  });
+test("the deleted screens are gone from the flow", () => {
+  // The pain beat ("symptoms", "help") and the payoff page ("schedule"), hidden
+  // since the onboarding experiments ended on 2026-10-01 and then deleted.
+  for (const r of ["schedule", "symptoms", "help"]) expect(isOnboardingRoute(r)).toBe(false);  // The order every install walked while they were hidden.
+  expect([...FLOW]).toEqual([
+    "welcome", "name", "vehicle", "odometer", "notify", "drive", "service", "cost",
+    "tracking", "worry", "source", "analyzing", "compare", "reviews", "paywall", "offer",
+  ]);
 });
 
+test("back walks the same path forward does, stepping over the loader", () => {
+  const walked: string[] = ["offer"];
+  let at = previousRoute("offer");
+  while (at) {
+    walked.push(at);
+    at = previousRoute(at);
+  }
+  expect(walked).toEqual(FLOW.filter((r) => r !== "analyzing").reverse());
+  expect(previousRoute("reviews")).toBe("compare");
+});
+
+/**
+ * Every step an install can have persisted, and where it resumed before the
+ * hidden screens were deleted. Captured from the build that still had them in
+ * FLOW behind HIDDEN; an install parked on any of these must land on the same
+ * screen now.
+ */
+const RESUMED_BEFORE_DELETION: Record<string, string> = {
+  welcome: "welcome",
+  name: "name",
+  vehicle: "vehicle",
+  odometer: "odometer",
+  notify: "notify",
+  drive: "drive",
+  service: "service",
+  cost: "cost",
+  tracking: "tracking",
+  worry: "worry",
+  source: "source",
+  analyzing: "analyzing",
+  schedule: "compare",
+  symptoms: "compare",
+  compare: "compare",
+  help: "reviews",
+  reviews: "reviews",
+  paywall: "paywall",
+  offer: "offer",
+  ready: "analyzing",
+  reminders: "notify",
+  plan: "notify",
+  intro: "vehicle",
+  free: "offer",
+  features: "paywall",
+  results: "compare",
+  outlook: "compare",
+  "a-screen-that-never-existed": "welcome",
+};
+
+test.each(Object.entries(RESUMED_BEFORE_DELETION))(
+  "a persisted %s step resumes where it did before the deletion",
+  (step, expected) => {
+    expect(resumeRoute(step)).toBe(expected);
+  }
+);
+
+test("the visible flow is the one the hidden screens were skipped out of", () => {
+  // Next and Back, as they were with schedule/symptoms/help hidden.
+  expect(nextRoute("analyzing")).toBe("compare");
+  expect(nextRoute("compare")).toBe("reviews");
+  expect(previousRoute("compare")).toBe("source");
+  expect(previousRoute("reviews")).toBe("compare");
+});

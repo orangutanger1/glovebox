@@ -18,7 +18,6 @@ import type { Fragment } from "./types";
  * - Service names are garage vocabulary (Ölwechsel, Reifenwechsel, Bremsen
  *   prüfen, Innenraumfilter, Kühlmittel wechseln), and compounds are split
  *   where German would normally glue them, to keep chips and buttons one line.
- * - pain.memory.body: "a light on at 70" is 120 (km/h) here, the same drive.
  */
 export const de: Fragment = {
   // evidence
@@ -316,30 +315,12 @@ export const de: Fragment = {
   "onboardingC.back": "Zurück",
   "onboardingC.question": "Frage {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Ein Service, ab heute im Blick.",
-    other: "{count} Services, ab heute im Blick.",
-  },
-  "onboardingC.schedule.onWatch": "Im Blick",
   "onboardingC.schedule.status.fresh": "Ab heute",
   "onboardingC.schedule.line.fresh": "Ab heute im Blick",
-  "onboardingC.results.overdue": {
-    one: "Ein Service ist schon überfällig.",
-    other: "{count} Services sind schon überfällig.",
-  },
-  "onboardingC.results.subtitle": "{vehicle}, {distance} pro Jahr.",
-  "onboardingC.results.continue": "Weiter",
-  "onboardingC.results.onFile": "Erfasst",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Fällig",
   "onboardingC.results.status.soon": "Bald",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Kein Eintrag",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Heute",
-  "onboardingC.outlook.projected": "In einem Jahr",
   "onboardingC.cost.title": "{percent}% der Autos auf der Straße sind mit einer Wartung überfällig.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Reifenwechsel überfällig",
@@ -358,13 +339,6 @@ export const de: Fragment = {
   "onboardingC.compare.source": "Aus deinen eigenen Angaben gezählt. Keine Durchschnittswerte, keine Schätzungen.",
   "onboardingC.compare.continue": "Weiter",
 
-  "onboardingC.symptoms.next": "Weiter",
-  "onboardingC.symptoms.last": "Und was mache ich jetzt",
-
-  "onboardingC.help.title": "Alle drei sind dasselbe Problem.",
-  "onboardingC.help.subtitle": "Nichts steht dort, wo es dich warnen könnte.",
-  "onboardingC.help.continue": "Weiter",
-
   "onboardingC.reviews.title": "Diese App gibt es wegen dieser hier.",
   "onboardingC.reviews.subtitle": {
     one: "{count} von {total} App-Store-Bewertungen von Apps, die das schon machen, hat einen bis drei Sterne.",
@@ -375,71 +349,6 @@ export const de: Fragment = {
   "onboardingC.reviews.mentioning": "Bewertungen über",
 
   // pain
-  "pain.overdue.legend": "Überfällig",
-  "pain.overdue.headline": {
-    one: "Ein Service ist schon überfällig",
-    other: "{count} Services sind schon überfällig",
-  },
-  "pain.overdue.body": "An deinem {vehicle}, heute. Die Lampe geht nach dem Schaden an, nicht davor.",
-  "pain.overdue.fix": "Nach Datum und Laufleistung heruntergezählt, gemeldet bevor es negativ wird.",
-
-  "pain.blind.legend": "Kein Eintrag",
-  "pain.blind.headline": {
-    one: "Zu {count} von {total} Services liegt nichts vor",
-    other: "Zu {count} von {total} Services liegt nichts vor",
-  },
-  "pain.blind.body": "Bis etwas anderes belegt ist, gilt jeder davon als fällig.",
-  "pain.blind.fix": "Trag einen ein, und der ganze Plan startet. Dreißig Sekunden, einmal.",
-
-  "pain.memory.legend": "Aus dem Kopf",
-  "pain.memory.headline": "Die einzige Kopie steckt in deinem Kopf",
-  "pain.memory.body": "Das Gedächtnis hält, bis am Tresen jemand „wann genau?“ fragt.",
-  "pain.memory.fix": "Auf diesem Handy gespeichert und dort geblieben. Kein Konto, hinter dem es verschwindet.",
-
-  "pain.nothing.legend": "Nicht erfasst",
-  "pain.nothing.headline": "Zu diesem Auto ist nichts festgehalten",
-  "pain.nothing.body": "Das Auto führt das einzige Protokoll, und es meldet sich, indem es liegen bleibt.",
-  "pain.nothing.fix": "Ein Tipp trägt einen Service ein. Danach existiert die Historie außerhalb des Autos.",
-
-  "pain.receipts.legend": "Im Handschuhfach",
-  "pain.receipts.headline": "Ein Handschuhfach ist kein Verzeichnis",
-  "pain.receipts.body": "Rechnungen belegen, dass etwas gemacht wurde. Was als Nächstes fällig ist, sagen sie nie.",
-  "pain.receipts.fix": "Dieselben Rechnungen als datierte Zeilen zum Sortieren, Suchen und Exportieren.",
-
-  "pain.spreadsheet.legend": "In einer Tabelle",
-  "pain.spreadsheet.headline": "Eine Tabelle kann dir nicht auf die Schulter tippen",
-  "pain.spreadsheet.body": "Sie hält die Historie gut. Sie öffnet sich nur nie von selbst, um zu warnen.",
-  "pain.spreadsheet.fix": "Dieselben Zeilen, plus eine Nachricht an dem Tag, an dem etwas fällig wird.",
-
-  "pain.dealer.legend": "In der Werkstatt",
-  "pain.dealer.headline": "Die Daten der Werkstatt gehören der Werkstatt",
-  "pain.dealer.body": "Vollständig, bis du die Werkstatt wechselst, umziehst oder verkaufst, und einsehbar für sie, nicht für dich.",
-  "pain.dealer.fix": "Deine eigene Kopie, auf deinem eigenen Handy, jederzeit exportierbar.",
-
-  "pain.bills.legend": "Die Rechnung",
-  "pain.bills.headline": "Aufgeschobene Wartung ist kein gespartes Geld",
-  "pain.bills.body": "Es ist dasselbe Geld später, mit einem Abschleppwagen davor.",
-  "pain.bills.fix": "Jedes Intervall wird heruntergezählt, damit die günstige Arbeit günstig bleibt.",
-
-  "pain.missed.legend": "Das Versäumnis",
-  "pain.missed.headline": "Nichts erinnert dich, bis es zu spät ist",
-  "pain.missed.body": "Niemand verpasst einen Service mit Absicht. Man verpasst ihn an einem ganz normalen Dienstag.",
-  "pain.missed.fix": "Eine Nachricht pro Service, an dem Tag, an dem er fällig wird. Sonst nichts.",
-
-  "pain.records.legend": "Der Nachweis",
-  "pain.records.headline": "Ein Service ohne Nachweis gilt als nicht gemacht",
-  "pain.records.body": "Garantiefall, Verkauf, Streit mit der Werkstatt: Jeder fragt nach dem Nachweis.",
-  "pain.records.fix": "Ein datiertes Protokoll, und jederzeit eine Tabelle davon.",
-
-  "pain.resale.legend": "Wiederverkauf",
-  "pain.resale.headline": "Eine lückenlose Historie ist mehr wert als eine saubere",
-  "pain.resale.body": "Der Käufer zieht ab, was du nicht zeigen kannst. Der Händler auch.",
-  "pain.resale.fix": "Exportier die ganze Historie und gib sie weiter.",
-
-  "pain.upsell.legend": "Der Tresen",
-  "pain.upsell.headline": "Die kennen deine Historie. Du nicht.",
-  "pain.upsell.body": "Keine Frage, die man raten sollte, während einem gerade eine Reparatur angeboten wird.",
-  "pain.upsell.fix": "Datum und Tachostand, am Tresen in zwei Tipps auf dem Schirm.",
 
   "pain.vehicleFallback": "Auto",
 
@@ -476,7 +385,6 @@ export const de: Fragment = {
   "settings.export.error": "Das Teilen-Fenster ließ sich nicht öffnen. Deine Daten sind unverändert.",
 
   "settings.intervals": "Serviceintervalle",
-
 
   "settings.language": "Sprache: {language}",
   "settings.units": "Einheit: {unit}",

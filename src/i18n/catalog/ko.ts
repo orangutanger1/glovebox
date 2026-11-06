@@ -307,28 +307,12 @@ export const ko: Fragment = {
   "onboardingC.back": "뒤로",
   "onboardingC.question": "질문 {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    other: "{count}개 정비 항목을 오늘부터 지켜봅니다.",
-  },
-  "onboardingC.schedule.onWatch": "지켜보는 중",
   "onboardingC.schedule.status.fresh": "오늘부터",
   "onboardingC.schedule.line.fresh": "오늘부터 지켜봅니다",
-  "onboardingC.results.overdue": {
-    other: "정비 {count}건이 이미 기한을 넘겼어요.",
-  },
-  "onboardingC.results.subtitle": "{vehicle}, 연간 {distance}.",
-  "onboardingC.results.continue": "계속",
-  "onboardingC.results.onFile": "기록 있음",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "기한",
   "onboardingC.results.status.soon": "임박",
   "onboardingC.results.status.ok": "정상",
-  "onboardingC.results.status.noRecord": "기록 없음",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "오늘",
-  "onboardingC.outlook.projected": "1년 후",
   "onboardingC.cost.title": "도로 위 차량의 {percent}%가 정비 시기를 넘겼어요.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "타이어 로테이션 지연",
@@ -347,13 +331,6 @@ export const ko: Fragment = {
   "onboardingC.compare.source": "직접 답한 내용으로 센 숫자예요. 평균도 추정도 없어요.",
   "onboardingC.compare.continue": "계속",
 
-  "onboardingC.symptoms.next": "계속",
-  "onboardingC.symptoms.last": "그럼 어떻게 하면 되나요",
-
-  "onboardingC.help.title": "셋 다 같은 문제예요.",
-  "onboardingC.help.subtitle": "경고해 줄 수 있는 곳에 적힌 게 없어요.",
-  "onboardingC.help.continue": "계속",
-
   "onboardingC.reviews.title": "이 앱은 이것들 때문에 있어요.",
   "onboardingC.reviews.subtitle": {
     other:
@@ -363,69 +340,6 @@ export const ko: Fragment = {
   "onboardingC.reviews.mentioning": "이런 내용을 언급한 리뷰",
 
   // pain
-  "pain.overdue.legend": "기한 초과",
-  "pain.overdue.headline": {
-    other: "정비 {count}건이 이미 기한을 넘겼어요",
-  },
-  "pain.overdue.body": "{vehicle} 기준으로, 오늘이요. 경고등은 손상이 생긴 뒤에 켜지지, 그 전에 켜지지 않아요.",
-  "pain.overdue.fix": "날짜와 주행거리로 함께 세어, 마이너스가 되기 전에 알려드려요.",
-
-  "pain.blind.legend": "기록 없음",
-  "pain.blind.headline": {
-    other: "정비 {total}건 중 {count}건은 기록이 없어요",
-  },
-  "pain.blind.body": "다른 기록이 나오기 전까지는 그 전부가 정비 시기로 잡혀요.",
-  "pain.blind.fix": "하나만 기록하면 그 일정 전체가 시작돼요. 삼십 초, 한 번이면 돼요.",
-
-  "pain.memory.legend": "기억으로",
-  "pain.memory.headline": "유일한 사본이 머릿속에 있어요",
-  "pain.memory.body": "기억은 카운터에서 «정확히 언제였죠?»라고 묻기 전까지만 버텨요.",
-  "pain.memory.fix": "이 휴대폰에 기록되고 그대로 남아요. 잃어버릴 계정 자체가 없어요.",
-
-  "pain.nothing.legend": "관리 안 함",
-  "pain.nothing.headline": "이 차에 대해 적혀 있는 게 없어요",
-  "pain.nothing.body": "유일한 기록은 차가 갖고 있고, 차가 알려주는 방식은 고장이에요.",
-  "pain.nothing.fix": "한 번 누르면 정비가 기록돼요. 그때부터 이력은 차 밖에도 남아요.",
-
-  "pain.receipts.legend": "글로브박스에",
-  "pain.receipts.headline": "글로브박스는 색인이 아니에요",
-  "pain.receipts.body": "영수증은 한 일을 증명해요. 다음에 뭐가 오는지는 절대 말해주지 않아요.",
-  "pain.receipts.fix": "같은 영수증을 날짜가 붙은 줄로. 정렬하고, 찾고, 내보낼 수 있어요.",
-
-  "pain.spreadsheet.legend": "스프레드시트에",
-  "pain.spreadsheet.headline": "스프레드시트는 어깨를 두드려 주지 않아요",
-  "pain.spreadsheet.body": "이력은 잘 담고 있어요. 다만 경고하려고 스스로 열리는 일은 없어요.",
-  "pain.spreadsheet.fix": "같은 줄에, 정비가 도래하는 날 알림 하나가 더해져요.",
-
-  "pain.dealer.legend": "정비소에",
-  "pain.dealer.headline": "정비소 기록은 정비소 것이에요",
-  "pain.dealer.body": "정비소를 바꾸거나 이사하거나 차를 팔기 전까지는 완전해요. 그리고 그건 그쪽에 보이지, 나에게 보이지 않아요.",
-  "pain.dealer.fix": "내 사본을, 내 휴대폰에. 원할 때 언제든 내보낼 수 있어요.",
-
-  "pain.bills.legend": "청구서",
-  "pain.bills.headline": "정비를 미루는 건 돈을 아끼는 게 아니에요",
-  "pain.bills.body": "같은 돈을 나중에 내는 거예요. 앞에 견인차가 하나 붙고요.",
-  "pain.bills.fix": "모든 주기를 계속 세니까, 싼 작업이 싼 작업으로 끝나요.",
-
-  "pain.missed.legend": "놓친 정비",
-  "pain.missed.headline": "늦기 전까지는 아무것도 알려주지 않아요",
-  "pain.missed.body": "일부러 정비를 거르는 사람은 없어요. 그냥 평범한 화요일에 놓쳐요.",
-  "pain.missed.fix": "정비마다 알림 하나, 도래한 그날에. 그 외에는 아무것도 없어요.",
-
-  "pain.records.legend": "증빙",
-  "pain.records.headline": "증명하지 못한 정비는 하지 않은 정비예요",
-  "pain.records.body": "보증 청구, 중고 판매, 정비소와의 다툼. 전부 기록을 요구해요.",
-  "pain.records.fix": "날짜가 있는 기록, 필요할 때 뽑는 스프레드시트.",
-
-  "pain.resale.legend": "중고차 거래",
-  "pain.resale.headline": "이력이 꽉 찬 차가 깨끗한 차보다 값이 나가요",
-  "pain.resale.body": "구매자는 보여주지 못한 만큼 깎아요. 딜러도 마찬가지고요.",
-  "pain.resale.fix": "이력 전체를 내보내서 넘겨주세요.",
-
-  "pain.upsell.legend": "정비소 카운터",
-  "pain.upsell.headline": "정비소는 내 이력을 알아요. 나는 몰라요.",
-  "pain.upsell.body": "견적을 받는 자리에서 짐작으로 답할 질문이 아니에요.",
-  "pain.upsell.fix": "날짜와 주행거리를, 카운터에서 두 번 눌러 바로.",
 
   "pain.vehicleFallback": "차",
 
@@ -462,7 +376,6 @@ export const ko: Fragment = {
   "settings.export.error": "공유 시트를 열지 못했어요. 기록은 그대로예요.",
 
   "settings.intervals": "정비 주기",
-
 
   "settings.language": "언어: {language}",
   "settings.units": "단위: {unit}",

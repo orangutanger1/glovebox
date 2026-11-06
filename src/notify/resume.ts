@@ -5,7 +5,7 @@ import { vehicleSentenceName } from "../format";
 import { getVehicle } from "../db/vehicles";
 import type { NudgeState } from "../onboarding/state";
 import { isAskStep } from "../onboarding/routes";
-import { readFindings } from "../onboarding/usePlan";
+import { readFindings } from "../onboarding/findings";
 import {
   isOnboarded,
   getOnboardingVehicleId,

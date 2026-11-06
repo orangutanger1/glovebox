@@ -142,7 +142,6 @@ export const it: Fragment = {
   "layout.fatal.body":
     "Non è stato eliminato nulla e il database è stato riportato al suo ultimo stato valido. Riapri l'app. Se continua a succedere, contatta l'assistenza prima di reinstallare: è la reinstallazione che farebbe perdere davvero i dati.",
 
-
   "offer.features.title": "Cosa ottieni.",
 
   "offer.plan.title": "Ecco il piano.",
@@ -304,30 +303,12 @@ export const it: Fragment = {
   "onboardingC.back": "Indietro",
   "onboardingC.question": "Domanda {step} / {total}",
 
-  "onboardingC.schedule.title": {
-    one: "Un intervento, seguito da oggi.",
-    other: "{count} interventi, seguiti da oggi.",
-  },
-  "onboardingC.schedule.onWatch": "Seguiti",
   "onboardingC.schedule.status.fresh": "Da oggi",
   "onboardingC.schedule.line.fresh": "Seguito da oggi",
-  "onboardingC.results.overdue": {
-    one: "Un tagliando è già scaduto.",
-    other: "{count} tagliandi sono già scaduti.",
-  },
-  "onboardingC.results.subtitle": "La tua {vehicle}, {distance} all'anno.",
-  "onboardingC.results.continue": "Continua",
-  "onboardingC.results.onFile": "In archivio",
-  "onboardingC.results.onFileValue": "{logged} / {total}",
   "onboardingC.results.status.due": "Da fare",
   "onboardingC.results.status.soon": "A breve",
   "onboardingC.results.status.ok": "OK",
-  "onboardingC.results.status.noRecord": "Nessuno storico",
 
-  // The two odometer gauges on the payoff page: the reading typed, and where
-  // it lands in a year at the stated rate.
-  "onboardingC.outlook.odometer": "Oggi",
-  "onboardingC.outlook.projected": "Tra un anno",
   "onboardingC.cost.title": "Il {percent}% delle auto in circolazione ha un tagliando scaduto.",
   "onboardingC.cost.percent": "{percent}%",
   "onboardingC.cost.tireRotations": "Rotazione gomme in ritardo",
@@ -346,13 +327,6 @@ export const it: Fragment = {
   "onboardingC.compare.source": "Contato dalle tue risposte. Nessuna media, nessuna stima.",
   "onboardingC.compare.continue": "Continua",
 
-  "onboardingC.symptoms.next": "Continua",
-  "onboardingC.symptoms.last": "E allora cosa faccio",
-
-  "onboardingC.help.title": "Tutti e tre sono lo stesso problema.",
-  "onboardingC.help.subtitle": "Niente è scritto dove possa avvisarti.",
-  "onboardingC.help.continue": "Continua",
-
   "onboardingC.reviews.title": "Questa app esiste per colpa di queste.",
   "onboardingC.reviews.subtitle": {
     one: "{count} delle {total} recensioni su App Store delle app che già fanno questo ha da una a tre stelle.",
@@ -361,72 +335,6 @@ export const it: Fragment = {
   },
   "onboardingC.reviews.continue": "Continua",
   "onboardingC.reviews.mentioning": "Recensioni che parlano di",
-
-  "pain.overdue.legend": "Scaduto",
-  "pain.overdue.headline": {
-    one: "Un tagliando è già scaduto",
-    other: "{count} tagliandi sono già scaduti",
-  },
-  "pain.overdue.body": "Sulla tua {vehicle}, oggi. La spia si accende dopo il danno, non prima.",
-  "pain.overdue.fix": "Contato per data e per distanza, segnalato prima che vada sotto zero.",
-
-  "pain.blind.legend": "Nessuno storico",
-  "pain.blind.headline": {
-    one: "{count} tagliando su {total} non ha nulla in archivio",
-    other: "{count} tagliandi su {total} non hanno nulla in archivio",
-  },
-  "pain.blind.body": "Finché qualcosa non dice il contrario, ognuno di questi risulta da fare.",
-  "pain.blind.fix": "Registrane uno e parte tutto il suo calendario. Trenta secondi, una volta.",
-
-  "pain.memory.legend": "A memoria",
-  "pain.memory.headline": "L'unica copia è nella tua testa",
-  "pain.memory.body": "La memoria regge finché al banco qualcuno chiede «quando esattamente?».",
-  "pain.memory.fix": "Scritto su questo telefono e lì resta. Nessun account dietro cui perderlo.",
-
-  "pain.nothing.legend": "Non monitorata",
-  "pain.nothing.headline": "Di quest'auto non è scritto niente",
-  "pain.nothing.body": "L'unico registro lo tiene l'auto, e il modo in cui te lo dice è rompendosi.",
-  "pain.nothing.fix": "Un tocco registra un intervento. Da lì lo storico esiste fuori dall'auto.",
-
-  "pain.receipts.legend": "Nel cruscotto",
-  "pain.receipts.headline": "Il cassetto del cruscotto non è un archivio",
-  "pain.receipts.body": "Le ricevute provano cosa è stato fatto. Non dicono mai cosa tocca dopo.",
-  "pain.receipts.fix": "Le stesse ricevute come righe datate da ordinare, cercare ed esportare.",
-
-  "pain.spreadsheet.legend": "In un foglio di calcolo",
-  "pain.spreadsheet.headline": "Un foglio di calcolo non ti dà una pacca sulla spalla",
-  "pain.spreadsheet.body": "Lo storico lo tiene bene. Solo che non si apre mai da solo per avvisarti.",
-  "pain.spreadsheet.fix": "Le stesse righe, più una notifica il giorno in cui un intervento scade.",
-
-  "pain.dealer.legend": "In officina",
-  "pain.dealer.headline": "Lo storico dell'officina è dell'officina",
-  "pain.dealer.body": "Completo finché non cambi officina, traslochi o vendi, e visibile a loro, non a te.",
-  "pain.dealer.fix": "Una copia tua, sul tuo telefono, esportabile quando vuoi.",
-
-  "pain.bills.legend": "Il conto",
-  "pain.bills.headline": "La manutenzione rinviata non è denaro risparmiato",
-  "pain.bills.body": "Sono gli stessi soldi più avanti, con un carro attrezzi davanti.",
-  "pain.bills.fix": "Ogni intervallo contato, così il lavoro economico resta economico.",
-
-  "pain.missed.legend": "La dimenticanza",
-  "pain.missed.headline": "Niente te lo ricorda finché non è tardi",
-  "pain.missed.body": "Nessuno salta un tagliando apposta. Lo si salta un martedì qualunque.",
-  "pain.missed.fix": "Una notifica per intervento, il giorno in cui scade. Nient'altro.",
-
-  "pain.records.legend": "La prova",
-  "pain.records.headline": "Un tagliando non dimostrato è un tagliando non fatto",
-  "pain.records.body": "Una garanzia, una vendita, una discussione in officina: ognuna chiede il documento.",
-  "pain.records.fix": "Un registro datato, e un foglio di calcolo quando ti serve.",
-
-  "pain.resale.legend": "Rivendita",
-  "pain.resale.headline": "Uno storico completo vale più di uno storico pulito",
-  "pain.resale.body": "Il compratore sconta quello che non puoi mostrargli. Anche il concessionario.",
-  "pain.resale.fix": "Esporta tutto lo storico e consegnalo.",
-
-  "pain.upsell.legend": "Il banco",
-  "pain.upsell.headline": "Loro conoscono il tuo storico. Tu no.",
-  "pain.upsell.body": "Non è una domanda su cui tirare a indovinare mentre ti fanno un preventivo.",
-  "pain.upsell.fix": "Data e chilometraggio, tirati fuori al banco in due tocchi.",
 
   "pain.vehicleFallback": "auto",
 
@@ -461,7 +369,6 @@ export const it: Fragment = {
     "Non è stato possibile aprire la condivisione. I tuoi dati non sono cambiati.",
 
   "settings.intervals": "Intervalli dei tagliandi",
-
 
   "settings.language": "Lingua: {language}",
   "settings.units": "Unità: {unit}",

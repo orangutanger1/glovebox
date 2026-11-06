@@ -25,7 +25,7 @@ import { track } from "../analytics";
 
 // `onboarding_symptoms` (control / no_symptoms) and
 // `onboarding_payoff` (condensed / none) ran from 09-16 and 09-19 and ended
-// with the shorter arm shipped to everyone (see `HIDDEN` in
+// with the shorter arm shipped to everyone (see `RETIRED` in
 // src/onboarding/flow.ts): 16/394 vs 10/394 and 14/396 vs 10/369 paid, neither
 // significant, and ~1,700 per arm would have been needed to tell. Before them,
 // `paywall_preview` (points / preview) ran 2026-09-24 → 2026-09-30 and ended

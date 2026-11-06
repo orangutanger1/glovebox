@@ -1,13 +1,5 @@
-/**
- * The route list on its own, with nothing behind it.
- *
- * Split from `flow.ts` because the flow reads the experiment registry to
- * decide what to hide, and the registry reaches analytics and the native
- * SDKs. The notification code needs to know where the ask begins and nothing
- * else; importing the flow for that dragged RevenueCat into every module
- * that schedules a reminder. `flow.ts` re-exports all of this, so nothing
- * that reads the flow has to know the split exists.
- */
+/** The route list. `flow.ts` builds the navigation on it and re-exports all of
+ *  this. */
 export const FLOW = [
   "welcome",
   // Who the driver is, before anything is asked about the car. One field, and
@@ -60,13 +52,6 @@ export const FLOW = [
   "source",
   // The payoff, in the order that earns the ask.
   "analyzing",
-  // One page: what the app now watches for this car, and where the odometer
-  // lands in a year at the rate the user drives. It replaced two — "results"
-  // (the car today) and "outlook" (twelve months on) — which on a fresh
-  // install read "12 services have no record yet" and then projected a year
-  // from that nothing. Hidden since 2026-10-01; see `HIDDEN` in flow.ts.
-  "schedule",
-  "symptoms",
   // The second of the two outside-figure screens, and the counterpart to
   // "cost", which sits back inside the quiz.
   //
@@ -76,9 +61,6 @@ export const FLOW = [
   // comparison drawn is read in one look and a comparison written is read
   // twice or not at all.
   "compare",
-  // "help" carries the Free/Pro boundary too: it used to be its own screen
-  // here, and the tap between the promise and its price bought nothing.
-  "help",
   "reviews",
   "paywall",
   "offer",

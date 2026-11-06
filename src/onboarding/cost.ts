@@ -1,9 +1,9 @@
 /**
  * The only number in this flow that is not the user's own.
  *
- * Everything else onboarding shows is counted from what the user typed — see
- * the note at the top of `pain.ts`, which rules out picking three dramatic
- * statistics and printing them on a red screen. This file is the exception, and
+ * Everything else onboarding shows is counted from what the user typed, which
+ * rules out picking dramatic statistics and printing them on a red screen.
+ * This file is the exception, and
  * it is allowed to be one on two conditions: the figure is real and current,
  * and the screen prints where it came from. A statistic the user cannot chase
  * is indistinguishable from one we invented.

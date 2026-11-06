@@ -19,20 +19,14 @@ const LABEL_KEYS: Record<WorryAnswer, string> = {
 /**
  * The last question, and now a required one.
  *
- * It decides which three findings the flow shows next, and every screen in
- * onboarding is mandatory: an empty answer sent the user into the argument
- * built from their car alone, which is the weakest version of it available.
- * Continue stays shut until one chip is on, and the chips are multi-select, so
- * the cost of the requirement is a single tap.
+ * Every screen in onboarding is mandatory. Continue stays shut until one chip
+ * is on, and the chips are multi-select, so the cost of the requirement is a
+ * single tap.
  */
 export default function OnboardingWorry() {
   const advance = useAdvance("worry");
-  // The last question, and the one most likely to be revisited: it decides
-  // which findings the rest of the flow shows. It comes back filled in.
   const [worries, setWorries] = useState<WorryAnswer[]>(() => getAnswers().worries ?? []);
 
-  /** Built from the canonical order so the chips, the stored answer and the
-   *  symptom cards can never disagree about what comes first. */
   const options = useMemo(
     () => WORRY_ANSWERS.map((value) => ({ value, label: t(LABEL_KEYS[value]) })),
     []
@@ -46,9 +40,8 @@ export default function OnboardingWorry() {
 
   function onContinue() {
     if (worries.length === 0) return;
-    // Stored in the question's order rather than the tap order: the findings
-    // screen reads down this list, and two users who picked the same three
-    // things should be shown the same three things.
+    // Stored in the question's order rather than the tap order, so two users
+    // who picked the same things report the same answer.
     const chosen = WORRY_ANSWERS.filter((w) => worries.includes(w));
     setAnswers({ worries: chosen });
     trackQuizAnswer("worry", { worries: chosen });
