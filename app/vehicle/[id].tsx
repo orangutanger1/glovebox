@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, View, Text, FlatList, Pressable } from "react-native";
+import { useCallback, useState } from "react";
+import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
 import { Stack, useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
@@ -10,7 +10,7 @@ import { Panel } from "../../src/design/Surface";
 import { ListRow } from "../../src/design/ListRow";
 import { Badge } from "../../src/design/Badge";
 import { tokens } from "../../src/design/tokens";
-import { getVehicle, softDeleteVehicle, type Vehicle } from "../../src/db/vehicles";
+import { getVehicle, type Vehicle } from "../../src/db/vehicles";
 import {
   listRecords,
   softDeleteRecord,
@@ -34,6 +34,13 @@ import { isRedesign } from "../../src/design/theme";
 import { RedesignVehicle } from "../../src/redesign/VehicleScreen";
 import { CarHero } from "../../src/carlook/CarHero";
 import { explainPath, hasExplainer } from "../../src/explain";
+import {
+  RECENT_FILLS,
+  confirmDeleteVehicle,
+  leaveDeletedVehicle,
+  useUndoableDelete,
+  vehicleSpec,
+} from "../../src/vehicles/actions";
 
 type DueItem = { type: string; status: "due" | "soon"; line: string };
 
@@ -75,14 +82,6 @@ function dueItems(vehicle: Vehicle, records: ServiceRecord[]): DueItem[] {
   return items;
 }
 
-const UNDO_WINDOW_MS = 8000;
-
-/** The recent fills the summary shows before it defers to the full list. Three
- *  rather than ten: this block sits above the service history, which is what
- *  the screen is for. */
-const RECENT_FILLS = 3;
-
-
 function SectionLegend({ children }: { children: string }) {
   return (
     <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>{children}</Text>
@@ -102,8 +101,6 @@ function VehicleDetail() {
   const [records, setRecords] = useState<ServiceRecord[]>([]);
   const [fuel, setFuel] = useState<FuelRow[]>([]);
   const [documents, setDocuments] = useState<GloveboxDocument[]>([]);
-  const [undoId, setUndoId] = useState<string | null>(null);
-  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refresh = useCallback(() => {
     setVehicle(getVehicle(id));
@@ -114,69 +111,19 @@ function VehicleDetail() {
 
   useFocusEffect(refresh);
 
-  // Every control on this screen that opens something goes through here. It
-  // used to ask a subscriber for a rating on their first tap; that ask now
-  // waits for their first saved record (`requestReviewAfterLog`).
-  function open(path: string) {
-    router.push(path as never);
-  }
+  const { undoId, onDelete, onUndo } = useUndoableDelete({
+    remove: softDeleteRecord,
+    restore: undoDelete,
+    refresh,
+  });
 
-  // Without this the pending timer fires after the screen is gone and sets
-  // state on an unmounted component.
-  useEffect(() => {
-    return () => {
-      if (undoTimer.current) clearTimeout(undoTimer.current);
-    };
-  }, []);
-
-  function onDelete(recordId: string) {
-    softDeleteRecord(recordId);
-    refresh();
-    setUndoId(recordId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    undoTimer.current = setTimeout(() => setUndoId(null), UNDO_WINDOW_MS);
-  }
-
-  // Two steps on purpose: this is the one action that takes a whole history
-  // out of the app at once, so it asks by name and the destructive choice is
-  // never the default button. The row is tombstoned, not dropped, so the
-  // records stay in the CSV export.
   function onDeleteVehicle() {
     if (!vehicle) return;
-    Alert.alert(
-      t("vehicle.delete.title", { name: vehicle.name }),
-      t("vehicle.delete.body"),
-      [
-        { text: t("vehicle.delete.cancel"), style: "cancel" },
-        {
-          text: t("vehicle.delete.confirm"),
-          style: "destructive",
-          onPress: () => {
-            softDeleteVehicle(vehicle.id);
-            // Back to the garage that is already underneath, when there is
-            // one; `replace("/")` from there stacked a second garage on top
-            // of the first, with a back chevron into a copy of itself. The
-            // detail screen for a hidden vehicle would render an empty
-            // cluster if it were left on the stack, so a deep link with
-            // nothing beneath still replaces.
-            if (router.canGoBack()) router.back();
-            else router.replace("/");
-          },
-        },
-      ]
-    );
-  }
-
-  function onUndo() {
-    if (!undoId) return;
-    undoDelete(undoId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    setUndoId(null);
-    refresh();
+    confirmDeleteVehicle(vehicle, () => leaveDeletedVehicle(router));
   }
 
   const due = vehicle ? dueItems(vehicle, records) : [];
-  const spec = [vehicle?.year, vehicle?.make, vehicle?.model].filter(Boolean).join(" ");
+  const spec = vehicleSpec(vehicle);
   const lastService = records[0];
 
   return (
@@ -195,7 +142,7 @@ function VehicleDetail() {
           title: vehicle?.name ?? t("vehicle.title"),
           headerTitle: () => (
             <Pressable
-              onPress={vehicle ? () => open(`/vehicle/${id}/edit`) : undefined}
+              onPress={vehicle ? () => router.push(`/vehicle/${id}/edit`) : undefined}
               disabled={!vehicle}
               hitSlop={12}
               accessibilityRole="button"
@@ -291,7 +238,7 @@ function VehicleDetail() {
                   </Text>
                   {vehicle ? (
                     <Pressable
-                      onPress={() => open(`/checkin?vehicle=${id}&source=vehicle`)}
+                      onPress={() => router.push(`/checkin?vehicle=${id}&source=vehicle`)}
                       accessibilityRole="button"
                       hitSlop={8}
                     >
@@ -321,7 +268,7 @@ function VehicleDetail() {
                     subtitle={d.line}
                     status={d.status === "due" ? "overdue" : "soon"}
                     onPress={
-                      hasExplainer(d.type) ? () => open(explainPath(d.type, "due_row", id)) : undefined
+                      hasExplainer(d.type) ? () => router.push(explainPath(d.type, "due_row", id)) : undefined
                     }
                     right={
                       <Badge
@@ -343,8 +290,8 @@ function VehicleDetail() {
             {vehicle ? (
               <GloveboxSection
                 documents={documents}
-                onOpen={(d) => open(`/vehicle/${id}/document?doc=${d.id}`)}
-                onAdd={() => open(`/vehicle/${id}/document`)}
+                onOpen={(d) => router.push(`/vehicle/${id}/document?doc=${d.id}`)}
+                onAdd={() => router.push(`/vehicle/${id}/document`)}
               />
             ) : null}
 
@@ -370,7 +317,7 @@ function VehicleDetail() {
                 // A link-sized label with a finger-sized target, and the same
                 // chevron every other "goes somewhere" row carries.
                 <Pressable
-                  onPress={() => open(`/vehicle/${id}/fuel`)}
+                  onPress={() => router.push(`/vehicle/${id}/fuel`)}
                   accessibilityRole="button"
                   hitSlop={8}
                   style={{ paddingVertical: tokens.space.sm }}
@@ -434,7 +381,7 @@ function VehicleDetail() {
               status="ok"
               onPress={
                 hasExplainer(item.service_type)
-                  ? () => open(explainPath(item.service_type, "service_row", id))
+                  ? () => router.push(explainPath(item.service_type, "service_row", id))
                   : undefined
               }
             />
@@ -484,14 +431,14 @@ function VehicleDetail() {
             <View style={{ flex: 1 }}>
               <Button
                 label={t("vehicle.logService")}
-                onPress={() => open(`/vehicle/${id}/log`)}
+                onPress={() => router.push(`/vehicle/${id}/log`)}
               />
             </View>
             <View style={{ flex: 1 }}>
               <Button
                 label={t("fuel.log")}
                 variant="secondary"
-                onPress={() => open(`/vehicle/${id}/fuel/new`)}
+                onPress={() => router.push(`/vehicle/${id}/fuel/new`)}
               />
             </View>
           </View>

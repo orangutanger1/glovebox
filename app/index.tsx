@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from "react";
-import { Alert, View, Text, Pressable } from "react-native";
+import { useCallback, useState } from "react";
+import { View, Text, Pressable } from "react-native";
 import { Swipeable } from "react-native-gesture-handler";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Screen } from "../src/design/Screen";
@@ -13,26 +13,25 @@ import { PressableScale } from "../src/design/PressableScale";
 import { Panel } from "../src/design/Surface";
 import { nextReminders } from "../src/notify/collect";
 import { tokens } from "../src/design/tokens";
-import { listVehicles, softDeleteVehicle, type Vehicle } from "../src/db/vehicles";
+import { listVehicles, type Vehicle } from "../src/db/vehicles";
 import { listRecords } from "../src/db/records";
 import { dueStates } from "../src/schedule/due";
 import { getIntervals } from "../src/db/intervals";
-import { presentPaywall } from "../src/purchases";
-import { track } from "../src/analytics";
-import { isOnboarded } from "../src/onboarding";
 import { t, formatNumber, formatDate } from "../src/i18n";
 import { getDistanceUnit } from "../src/units";
 import { formatDistance, distanceUnitLabel } from "../src/units/format";
 import { serviceName } from "../src/schedule/names";
 import { isRedesign } from "../src/design/theme";
 import { RedesignHome } from "../src/redesign/Home";
+import {
+  QUICK_LOG,
+  addVehicle,
+  confirmDeleteVehicle,
+  trackLogStart,
+  useHomeFirstView,
+} from "../src/vehicles/actions";
 
 type Summary = { status: "due" | "soon" | "ok"; label: string; detail: string };
-
-/** What the garage offers to log in one tap. The three services that make up
- *  most of what anyone ever records; everything else is behind the full form,
- *  which these chips open with the type already chosen. */
-const QUICK_LOG = ["Oil Change", "Tire Rotation", "Brake Inspection"];
 
 /** How much of the schedule the garage shows. Three rows is a next-up list; the
  *  whole schedule is the vehicle screen's job. */
@@ -109,50 +108,10 @@ function Garage() {
 
   useFocusEffect(useCallback(() => setVehicles(listVehicles()), []));
 
-  /**
-   * The first time the garage is seen in this process.
-   *
-   * The funnel used to stop dead at `onboarding_completed`. Everything after
-   * it — whether someone who finished the flow ever looked at the car it
-   * built, whether they logged anything, whether a subscriber did either — was
-   * unmeasured, so "onboarding works" and "onboarding produces people who
-   * never come back" reported identically.
-   *
-   * A ref rather than a mount effect because `useFocusEffect` re-runs on every
-   * return to this screen, and the question is about the session. The garage is
-   * read again at fire time so the event carries what the user is actually
-   * looking at: an empty garage here is a very different screen from one with a
-   * car in it, and the empty case means something went wrong upstream.
-   */
-  const reportedFirstView = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      if (reportedFirstView.current) return;
-      reportedFirstView.current = true;
-      track("home_first_view", {
-        vehicles: listVehicles().length,
-        onboarded: isOnboarded(),
-      });
-    }, [])
-  );
+  useHomeFirstView();
 
-  async function onAdd() {
-    // Paywall before the form, never after. Making someone fill in a form and
-    // then telling them it costs money is the worst version of this moment.
-    //
-    // Wrapped for the same reason Settings wraps its copy of this gate: the
-    // full-screen route can still leave without an answer (a navigation
-    // reset, an unmount), so this awaits that answer rather than a rejection.
-    if (vehicles.length >= 1) {
-      try {
-        if (!(await presentPaywall("add_vehicle"))) return;
-      } catch {
-        setMsg(t("garage.storeUnreachable"));
-        return;
-      }
-    }
-    setMsg("");
-    router.push("/vehicle/new");
+  function onAdd() {
+    return addVehicle(vehicles.length, router, setMsg);
   }
 
   // One vehicle: skip the picker and go straight to logging. With several,
@@ -160,10 +119,7 @@ function Garage() {
   // screen silently picked one for them.
   function onLog() {
     if (vehicles.length !== 1) return;
-    // The action the whole product is for. Paired with `home_first_view`, this
-    // is the first thing downstream of onboarding that says the flow produced a
-    // user rather than a completion.
-    track("first_core_action", { source: "garage", action: "log_service" });
+    trackLogStart("garage");
     router.push(`/vehicle/${vehicles[0].id}/log`);
   }
 
@@ -184,17 +140,7 @@ function Garage() {
    * tombstoned rather than dropped, so the records stay in the CSV export.
    */
   function onDeleteVehicle(vehicle: Vehicle) {
-    Alert.alert(t("vehicle.delete.title", { name: vehicle.name }), t("vehicle.delete.body"), [
-      { text: t("vehicle.delete.cancel"), style: "cancel" },
-      {
-        text: t("vehicle.delete.confirm"),
-        style: "destructive",
-        onPress: () => {
-          softDeleteVehicle(vehicle.id);
-          setVehicles(listVehicles());
-        },
-      },
-    ]);
+    confirmDeleteVehicle(vehicle, () => setVehicles(listVehicles()));
   }
 
   const single = vehicles.length === 1;
@@ -363,7 +309,7 @@ function Garage() {
                   label={serviceName(type)}
                   selected={false}
                   onPress={() => {
-                    track("first_core_action", { source: "garage_quick", action: "log_service" });
+                    trackLogStart("garage_quick");
                     router.push(
                       `/vehicle/${vehicles[0].id}/log?type=${encodeURIComponent(type)}`
                     );

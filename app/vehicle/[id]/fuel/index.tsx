@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
@@ -15,28 +15,9 @@ import {
   type FuelRow,
 } from "../../../../src/db/fuel";
 import { formatVolume } from "../../../../src/fuel/format";
-import { t, formatDate } from "../../../../src/i18n";
-import { formatMoney } from "../../../../src/money";
-import { formatDistance } from "../../../../src/units/format";
-
-const UNDO_WINDOW_MS = 8000;
-
-/**
- * The facts a fill can carry, as one message per combination — the same rule
- * the service history follows, because the middot between them is punctuation a
- * translator has to be able to move. The existing `vehicle.row.*` messages
- * already say "date · distance · cost", which is exactly a fill, so the fuel
- * catalog does not carry a second drifting copy of them.
- */
-function fillSubtitle(entry: FuelRow): string {
-  const date = formatDate(entry.filled_at);
-  const distance = formatDistance(entry.odometer);
-  // Presence, not truthiness: a fill that cost nothing is priced at zero.
-  const cost = entry.cost !== undefined ? formatMoney(entry.cost) : undefined;
-  return cost
-    ? t("vehicle.row.dateDistanceCost", { date, distance, cost })
-    : t("vehicle.row.dateDistance", { date, distance });
-}
+import { t } from "../../../../src/i18n";
+import { fillSubtitle } from "../../../../src/vehicles/rows";
+import { useUndoableDelete } from "../../../../src/vehicles/actions";
 
 /**
  * Every fill for one vehicle.
@@ -49,36 +30,16 @@ export default function FuelHistory() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const [entries, setEntries] = useState<FuelRow[]>([]);
-  const [undoId, setUndoId] = useState<string | null>(null);
-  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refresh = useCallback(() => setEntries(listFuelEntries(id)), [id]);
 
   useFocusEffect(refresh);
 
-  // Without this the pending timer fires after the screen is gone and sets
-  // state on an unmounted component.
-  useEffect(() => {
-    return () => {
-      if (undoTimer.current) clearTimeout(undoTimer.current);
-    };
-  }, []);
-
-  function onDelete(entryId: string) {
-    softDeleteFuelEntry(entryId);
-    refresh();
-    setUndoId(entryId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    undoTimer.current = setTimeout(() => setUndoId(null), UNDO_WINDOW_MS);
-  }
-
-  function onUndo() {
-    if (!undoId) return;
-    undoDeleteFuelEntry(undoId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    setUndoId(null);
-    refresh();
-  }
+  const { undoId, onDelete, onUndo } = useUndoableDelete({
+    remove: softDeleteFuelEntry,
+    restore: undoDeleteFuelEntry,
+    refresh,
+  });
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.housing }} edges={["bottom"]}>

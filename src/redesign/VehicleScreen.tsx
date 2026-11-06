@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert, FlatList, Pressable, Text, View } from "react-native";
+import { useCallback, useMemo, useState } from "react";
+import { FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
 import {
@@ -15,7 +15,7 @@ import { tokens } from "../design/tokens";
 import { Mascot } from "../mascot/Mascot";
 import { takeLogged } from "../mascot/celebrate";
 import { lifeLeft } from "../mascot/mood";
-import { getVehicle, softDeleteVehicle, type Vehicle } from "../db/vehicles";
+import { getVehicle, type Vehicle } from "../db/vehicles";
 import {
   listRecords,
   softDeleteRecord,
@@ -34,6 +34,13 @@ import { RecallsSection } from "../recalls/RecallsSection";
 import { GloveboxSection } from "../documents/GloveboxSection";
 import { TREAD_SERVICE } from "../tires/tread";
 import { FuelSummary, fillSubtitle, recordSubtitle } from "../vehicles/rows";
+import {
+  RECENT_FILLS,
+  confirmDeleteVehicle,
+  leaveDeletedVehicle,
+  useUndoableDelete,
+  vehicleSpec,
+} from "../vehicles/actions";
 import { UpcomingRow } from "./icons";
 import { ServiceSticker } from "./stickers";
 import { ACCENT_TEXT, AMBER_TEXT, RED_TEXT } from "./HeroCard";
@@ -62,10 +69,6 @@ import {
 
 type Pane = "todo" | "plan" | "history";
 
-/** Same windows as the classic screen: eight seconds to undo, three fills. */
-const UNDO_WINDOW_MS = 8000;
-const RECENT_FILLS = 3;
-
 /**
  * Arm A's vehicle screen, after Planta's plant page: the car's face, one
  * banner for the next thing it needs, and three panes — To-do (what is due,
@@ -84,11 +87,9 @@ export function RedesignVehicle() {
   const [fuel, setFuel] = useState<FuelRow[]>([]);
   const [documents, setDocuments] = useState<GloveboxDocument[]>([]);
   const [pane, setPane] = useState<Pane>("todo");
-  const [undoId, setUndoId] = useState<string | null>(null);
   const [celebrated, setCelebrated] = useState<string | null>(null);
   // The type as logged, for the logged moment to read its next due point.
   const [loggedType, setLoggedType] = useState<string | null>(null);
-  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refresh = useCallback(() => {
     setVehicle(getVehicle(id));
@@ -108,14 +109,12 @@ export function RedesignVehicle() {
     }, [refresh]),
   );
 
-  useEffect(
-    () => () => {
-      if (undoTimer.current) clearTimeout(undoTimer.current);
-    },
-    [],
-  );
+  const { undoId, onDelete, onUndo } = useUndoableDelete({
+    remove: softDeleteRecord,
+    restore: undoDelete,
+    refresh,
+  });
 
-  const open = (path: string) => router.push(path as never);
   const intervals = useMemo(() => getIntervals(), [records]);
   const unit = getDistanceUnit();
   const now = new Date().toISOString();
@@ -125,50 +124,17 @@ export function RedesignVehicle() {
   const tasks = view ? todayTasks([view]) : [];
   const upcoming = view ? upcomingItems([view]) : [];
   const plan = view ? planCompleteness(view) : null;
-  const spec = [vehicle?.year, vehicle?.make, vehicle?.model]
-    .filter(Boolean)
-    .join(" ");
+  const spec = vehicleSpec(vehicle);
   const next = view?.next;
   const lastOfNext = next ? formatDate(next.last.performed_at) : null;
 
-  function onDelete(recordId: string) {
-    softDeleteRecord(recordId);
-    refresh();
-    setUndoId(recordId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    undoTimer.current = setTimeout(() => setUndoId(null), UNDO_WINDOW_MS);
-  }
-
-  function onUndo() {
-    if (!undoId) return;
-    undoDelete(undoId);
-    if (undoTimer.current) clearTimeout(undoTimer.current);
-    setUndoId(null);
-    refresh();
-  }
-
   function onDeleteVehicle() {
     if (!vehicle) return;
-    Alert.alert(
-      t("vehicle.delete.title", { name: vehicle.name }),
-      t("vehicle.delete.body"),
-      [
-        { text: t("vehicle.delete.cancel"), style: "cancel" },
-        {
-          text: t("vehicle.delete.confirm"),
-          style: "destructive",
-          onPress: () => {
-            softDeleteVehicle(vehicle.id);
-            if (router.canGoBack()) router.back();
-            else router.replace("/");
-          },
-        },
-      ],
-    );
+    confirmDeleteVehicle(vehicle, () => leaveDeletedVehicle(router));
   }
 
   function logType(type?: string) {
-    open(
+    router.push(
       type
         ? `/vehicle/${id}/log?type=${encodeURIComponent(type)}`
         : `/vehicle/${id}/log`,
@@ -177,7 +143,7 @@ export function RedesignVehicle() {
 
   const updateOdometer = vehicle ? (
     <Pressable
-      onPress={() => open(`/checkin?vehicle=${id}&source=vehicle`)}
+      onPress={() => router.push(`/checkin?vehicle=${id}&source=vehicle`)}
       accessibilityRole="button"
       hitSlop={8}
       style={{ paddingTop: tokens.space.xs }}
@@ -343,7 +309,7 @@ export function RedesignVehicle() {
               title={serviceName(item.type)}
               when={formatDueIn(item.dueAt)}
               onPress={() =>
-                open(`/vehicle/${id}/log?type=${encodeURIComponent(item.type)}`)
+                router.push(`/vehicle/${id}/log?type=${encodeURIComponent(item.type)}`)
               }
             />
           ))}
@@ -353,8 +319,8 @@ export function RedesignVehicle() {
       {vehicle ? (
         <GloveboxSection
           documents={documents}
-          onOpen={(d) => open(`/vehicle/${id}/document?doc=${d.id}`)}
-          onAdd={() => open(`/vehicle/${id}/document`)}
+          onOpen={(d) => router.push(`/vehicle/${id}/document?doc=${d.id}`)}
+          onAdd={() => router.push(`/vehicle/${id}/document`)}
         />
       ) : null}
     </View>
@@ -373,7 +339,7 @@ export function RedesignVehicle() {
         disabled={!plan.gap}
         onPress={() =>
           plan.gap?.kind === "odometer"
-            ? open(`/checkin?vehicle=${id}&source=plan`)
+            ? router.push(`/checkin?vehicle=${id}&source=plan`)
             : plan.gap?.kind === "service"
               ? logType(plan.gap.type)
               : undefined
@@ -440,7 +406,7 @@ export function RedesignVehicle() {
         <SectionTitle
           right={
             <Pressable
-              onPress={() => open("/intervals")}
+              onPress={() => router.push("/intervals")}
               hitSlop={8}
               accessibilityRole="button"
             >
@@ -478,7 +444,7 @@ export function RedesignVehicle() {
               key={s.type}
               disabled={!explainable}
               onPress={() =>
-                open(
+                router.push(
                   explainPath(
                     s.type,
                     s.status === "ok" ? "service_row" : "due_row",
@@ -585,7 +551,7 @@ export function RedesignVehicle() {
       ))}
       {fuel.length > RECENT_FILLS ? (
         <Pressable
-          onPress={() => open(`/vehicle/${id}/fuel`)}
+          onPress={() => router.push(`/vehicle/${id}/fuel`)}
           accessibilityRole="button"
           hitSlop={8}
         >
@@ -617,7 +583,7 @@ export function RedesignVehicle() {
           title: vehicle?.name ?? t("vehicle.title"),
           headerTitle: () => (
             <Pressable
-              onPress={vehicle ? () => open(`/vehicle/${id}/edit`) : undefined}
+              onPress={vehicle ? () => router.push(`/vehicle/${id}/edit`) : undefined}
               disabled={!vehicle}
               hitSlop={12}
               accessibilityRole="button"
@@ -718,7 +684,7 @@ export function RedesignVehicle() {
               status="ok"
               onPress={
                 hasExplainer(item.service_type)
-                  ? () => open(explainPath(item.service_type, "service_row", id))
+                  ? () => router.push(explainPath(item.service_type, "service_row", id))
                   : undefined
               }
             />
@@ -776,7 +742,7 @@ export function RedesignVehicle() {
               <Button
                 label={t("fuel.log")}
                 variant="secondary"
-                onPress={() => open(`/vehicle/${id}/fuel/new`)}
+                onPress={() => router.push(`/vehicle/${id}/fuel/new`)}
               />
             </View>
           </View>
