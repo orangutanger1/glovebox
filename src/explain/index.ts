@@ -1,7 +1,6 @@
 import { formatDate, formatDueIn, t } from "../i18n";
 import type { Interval } from "../schedule";
 import type { DueState } from "../schedule/due";
-import { intervalText } from "../schedule/names";
 import type { DistanceUnit } from "../units";
 import { formatDistance } from "../units/format";
 
@@ -69,6 +68,21 @@ export function explainStatus(state: DueState | undefined): ExplainStatus {
   if (state.status === "due") return "overdue";
   if (state.status === "soon") return "due_soon";
   return "ok";
+}
+
+/**
+ * "6 months or 5,000 mi", "6 months", "5,000 mi", or null for an interval with
+ * neither. One message per shape rather than a joined list: the word order and
+ * separator belong to the translator.
+ */
+export function intervalText(interval: Interval, unit?: DistanceUnit): string | null {
+  const { months, distance } = interval;
+  if (months !== undefined && distance !== undefined) {
+    return t("intervals.monthsAndDistance", { count: months, distance: formatDistance(distance, unit) });
+  }
+  if (months !== undefined) return t("intervals.months", { count: months });
+  if (distance !== undefined) return formatDistance(distance, unit);
+  return null;
 }
 
 /** "Every 6 months · 5,000 mi", or null when the owner tracks no interval. */
