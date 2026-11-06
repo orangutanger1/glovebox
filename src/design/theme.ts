@@ -1,26 +1,18 @@
-import { getState } from "../db/state";
+import { getVariant } from "../experiments";
 
 /**
- * Whether this install sees the redesign (arm A of `app_design`, registered in
- * src/experiments).
- *
- * Reads the experiment's row directly rather than through `getVariant`: the
- * experiments module imports analytics, which imports the purchases SDK, and
- * every button in the app would then carry that weight (and every screen test
- * a RevenueCat mock).
+ * Whether this install sees the redesign (arm A of `app_design`).
  *
  * Read at render time, never at module scope: the arm is written in the root
  * layout's boot effect, after the first modules — and the first frame — have
  * already been evaluated. A style map built at import would freeze every fresh
  * install into the classic look.
  *
- * Cached once the row exists, because the row is written once and never
- * changes, and buttons render often enough that a SQLite read per render adds
- * up. A missing row is not cached: it is "not assigned yet" on the very first
- * frame of a fresh install, and "classic" for everyone else.
+ * Cached once assigned, because the row is written once and never changes,
+ * and buttons render often enough that a SQLite read per render adds up. No
+ * assignment is not cached: it is "not assigned yet" on the very first frame
+ * of a fresh install, and "classic" for everyone else.
  */
-export const DESIGN_KEY = "experiment.app_design";
-
 let cached: boolean | undefined;
 
 /**
@@ -33,14 +25,9 @@ const PINNED = process.env.EXPO_PUBLIC_APP_DESIGN;
 export function isRedesign(): boolean {
   if (PINNED === "redesign" || PINNED === "classic") return PINNED === "redesign";
   if (cached !== undefined) return cached;
-  let raw: string | null;
-  try {
-    raw = getState(DESIGN_KEY);
-  } catch {
-    return false;
-  }
-  if (raw === null) return false;
-  cached = raw === "redesign";
+  const arm = getVariant("app_design");
+  if (arm === null) return false;
+  cached = arm === "redesign";
   return cached;
 }
 

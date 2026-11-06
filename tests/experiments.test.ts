@@ -91,8 +91,7 @@ test("properties never throw when the database is unavailable", () => {
 });
 
 test("the design arm the experiment writes is the one the screens read", () => {
-  const { isRedesign, resetDesignCache, DESIGN_KEY } = require("../src/design/theme");
-  expect(DESIGN_KEY).toBe("experiment.app_design");
+  const { isRedesign, resetDesignCache } = require("../src/design/theme");
 
   // Before assignment (the first frame of a fresh install, and every install
   // from before the test): classic, and not cached.
