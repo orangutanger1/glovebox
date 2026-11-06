@@ -82,6 +82,61 @@ function fuelProvenance(spend: Spend): string {
   return `${priced} ${t("fuel.card.unpriced", { count: spend.unpricedCount })}`;
 }
 
+/** Twelve months as bars against the busiest one, with an initial under each.
+ *  Both charts on this screen use it: two charts drawn two ways read as two
+ *  screens. Drawn from Views rather than a charting dependency: twelve
+ *  rectangles against a known maximum is the whole requirement, and a chart
+ *  library would ship a second layout system into a screen that already has
+ *  one. */
+function MonthBars({ months }: { months: { key: string; total: number }[] }) {
+  const peak = Math.max(...months.map((m) => m.total), 1);
+  return (
+    <>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "flex-end",
+          height: BAR_MAX,
+          gap: tokens.space.xs,
+        }}
+      >
+        {months.map((m) => (
+          <View key={m.key} style={{ flex: 1, alignItems: "center", justifyContent: "flex-end" }}>
+            <View
+              style={{
+                width: "100%",
+                // A month with spending never renders as nothing: a 2-point
+                // floor keeps a small month distinguishable from an empty
+                // one, which is a difference the reader cares about.
+                height: m.total === 0 ? 1 : Math.max(2, (m.total / peak) * BAR_MAX),
+                backgroundColor: m.total === 0 ? tokens.color.hairline : tokens.color.metalHi,
+                // A column this narrow with a 10pt radius is a lozenge, not
+                // a bar: the corner has to stay smaller than the stem.
+                borderRadius: 4,
+              }}
+            />
+          </View>
+        ))}
+      </View>
+      <View style={{ flexDirection: "row", gap: tokens.space.xs }}>
+        {months.map((m) => (
+          <Text
+            key={m.key}
+            style={{
+              ...tokens.text.caption,
+              color: tokens.color.textFaint,
+              flex: 1,
+              textAlign: "center",
+            }}
+          >
+            {monthInitial(m.key)}
+          </Text>
+        ))}
+      </View>
+    </>
+  );
+}
+
 export default function Insights() {
   const router = useRouter();
   const [records, setRecords] = useState<CostedRecord[]>([]);
@@ -176,12 +231,10 @@ export default function Insights() {
   const perDistance = costPerDistance(fuel);
   const perHundred = perDistance === null ? null : perDistance * 100;
   const fuelByMonth = fuelSpendByMonth(fuel, MONTHS);
-  const fuelPeak = Math.max(...fuelByMonth.map((m) => m.total), 1);
 
   const byVehicle = spendByVehicle(records);
   const byService = spendByService(records);
   const byMonth = spendByMonth(records, MONTHS);
-  const peak = Math.max(...byMonth.map((m) => m.total), 1);
 
   const bucketRow = (b: SpendBucket, label: string) => (
     <ListRow
@@ -218,52 +271,7 @@ export default function Insights() {
         <Text style={{ ...tokens.text.heading, color: tokens.color.text }}>
           {t("insights.byMonth.title")}
         </Text>
-        {/* Bars are drawn from Views rather than a charting dependency: twelve
-            rectangles against a known maximum is the whole requirement, and a
-            chart library would ship a second layout system into a screen that
-            already has one. */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "flex-end",
-            height: BAR_MAX,
-            gap: tokens.space.xs,
-          }}
-        >
-          {byMonth.map((m) => (
-            <View key={m.key} style={{ flex: 1, alignItems: "center", justifyContent: "flex-end" }}>
-              <View
-                style={{
-                  width: "100%",
-                  // A month with spending never renders as nothing: a 2-point
-                  // floor keeps a small month distinguishable from an empty
-                  // one, which is a difference the reader cares about.
-                  height: m.total === 0 ? 1 : Math.max(2, (m.total / peak) * BAR_MAX),
-                  backgroundColor:
-                    m.total === 0 ? tokens.color.hairline : tokens.color.metalHi,
-                  // A column this narrow with a 10pt radius is a lozenge, not
-                  // a bar: the corner has to stay smaller than the stem.
-                  borderRadius: 4,
-                }}
-              />
-            </View>
-          ))}
-        </View>
-        <View style={{ flexDirection: "row", gap: tokens.space.xs }}>
-          {byMonth.map((m) => (
-            <Text
-              key={m.key}
-              style={{
-                ...tokens.text.caption,
-                color: tokens.color.textFaint,
-                flex: 1,
-                textAlign: "center",
-              }}
-            >
-              {monthInitial(m.key)}
-            </Text>
-          ))}
-        </View>
+        <MonthBars months={byMonth} />
       </Card>
 
       {/* One vehicle makes this section a restatement of the total above it. */}
@@ -334,48 +342,7 @@ export default function Insights() {
                   }
                 />
               ) : null}
-              {/* The same bars as the costs chart above, deliberately: two
-                  charts on one screen drawn two ways read as two screens. */}
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "flex-end",
-                  height: BAR_MAX,
-                  gap: tokens.space.xs,
-                }}
-              >
-                {fuelByMonth.map((m) => (
-                  <View
-                    key={m.key}
-                    style={{ flex: 1, alignItems: "center", justifyContent: "flex-end" }}
-                  >
-                    <View
-                      style={{
-                        width: "100%",
-                        height: m.total === 0 ? 1 : Math.max(2, (m.total / fuelPeak) * BAR_MAX),
-                        backgroundColor:
-                          m.total === 0 ? tokens.color.hairline : tokens.color.metalHi,
-                        borderRadius: 4,
-                      }}
-                    />
-                  </View>
-                ))}
-              </View>
-              <View style={{ flexDirection: "row", gap: tokens.space.xs }}>
-                {fuelByMonth.map((m) => (
-                  <Text
-                    key={m.key}
-                    style={{
-                      ...tokens.text.caption,
-                      color: tokens.color.textFaint,
-                      flex: 1,
-                      textAlign: "center",
-                    }}
-                  >
-                    {monthInitial(m.key)}
-                  </Text>
-                ))}
-              </View>
+              <MonthBars months={fuelByMonth} />
             </>
           )
         ) : (
