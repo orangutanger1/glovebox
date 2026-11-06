@@ -1,3 +1,4 @@
+import { SwipeDeleteAction } from "../../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
 import {
   checkinHref,
@@ -367,21 +368,7 @@ function VehicleDetail() {
         renderItem={({ item }) => (
           <Swipeable
             renderRightActions={() => (
-              <Pressable
-                onPress={() => onDelete(item.id)}
-                accessibilityRole="button"
-                style={{
-                  justifyContent: "center",
-                  marginLeft: tokens.space.sm,
-                  paddingHorizontal: tokens.space.md,
-                  backgroundColor: tokens.color.red,
-                  borderRadius: tokens.radius.sm,
-                }}
-              >
-                <Text style={{ ...tokens.text.legend, color: tokens.color.white }}>
-                  {t("vehicle.swipe.delete")}
-                </Text>
-              </Pressable>
+              <SwipeDeleteAction label={t("vehicle.swipe.delete")} onPress={() => onDelete(item.id)} radius="sm" />
             )}
           >
             <ListRow

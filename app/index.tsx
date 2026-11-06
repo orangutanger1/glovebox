@@ -1,5 +1,6 @@
+import { SwipeDeleteAction } from "../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text } from "react-native";
 import { Swipeable } from "react-native-gesture-handler";
 import { useFocusEffect, useRouter } from "expo-router";
 import { logHref, vehicleHref } from "../src/routes";
@@ -190,25 +191,8 @@ function Garage() {
           return (
             <Swipeable
               key={v.id}
-              // The same right-swipe action as a history row, at the same size
-              // and in the same red: one gesture for "take this out of the
-              // list", whichever list it is.
               renderRightActions={() => (
-                <Pressable
-                  onPress={() => onDeleteVehicle(v)}
-                  accessibilityRole="button"
-                  style={{
-                    justifyContent: "center",
-                    marginLeft: tokens.space.sm,
-                    paddingHorizontal: tokens.space.md,
-                    backgroundColor: tokens.color.red,
-                    borderRadius: tokens.radius.md,
-                  }}
-                >
-                  <Text style={{ ...tokens.text.legend, color: tokens.color.white }}>
-                    {t("vehicle.swipe.delete")}
-                  </Text>
-                </Pressable>
+                <SwipeDeleteAction label={t("vehicle.swipe.delete")} onPress={() => onDeleteVehicle(v)} radius="md" />
               )}
             >
               <PressableScale

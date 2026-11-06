@@ -1,3 +1,4 @@
+import { SwipeDeleteAction } from "../../../../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
 import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -62,20 +63,7 @@ export default function FuelHistory() {
         renderItem={({ item }) => (
           <Swipeable
             renderRightActions={() => (
-              <Pressable
-                onPress={() => onDelete(item.id)}
-                style={{
-                  justifyContent: "center",
-                  marginLeft: tokens.space.sm,
-                  paddingHorizontal: tokens.space.md,
-                  backgroundColor: tokens.color.red,
-                  borderRadius: tokens.radius.sm,
-                }}
-              >
-                <Text style={{ ...tokens.text.legend, color: tokens.color.white }}>
-                  {t("fuel.swipe.delete")}
-                </Text>
-              </Pressable>
+              <SwipeDeleteAction label={t("fuel.swipe.delete")} onPress={() => onDelete(item.id)} radius="sm" />
             )}
           >
             <ListRow

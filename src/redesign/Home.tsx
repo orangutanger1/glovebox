@@ -1,3 +1,4 @@
+import { SwipeDeleteAction } from "../design/SwipeDeleteAction";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   ActionSheetIOS,
@@ -600,21 +601,7 @@ function GarageCard({
   return (
     <Swipeable
       renderRightActions={() => (
-        <Pressable
-          onPress={onDelete}
-          accessibilityRole="button"
-          style={{
-            justifyContent: "center",
-            marginLeft: tokens.space.sm,
-            paddingHorizontal: tokens.space.md,
-            backgroundColor: tokens.color.red,
-            borderRadius: tokens.radius.xl,
-          }}
-        >
-          <Text style={{ ...tokens.text.legend, color: tokens.color.onAccent }}>
-            {t("vehicle.swipe.delete")}
-          </Text>
-        </Pressable>
+        <SwipeDeleteAction label={t("vehicle.swipe.delete")} onPress={onDelete} radius="xl" />
       )}
     >
       <PressableScale accessibilityRole="button" onPress={onOpen}>
