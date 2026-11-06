@@ -1,3 +1,4 @@
+import { Chevron } from "../design/Chevron";
 import { Text, View } from "react-native";
 import { ListRow } from "../design/ListRow";
 import { Badge } from "../design/Badge";
@@ -56,7 +57,7 @@ export function GloveboxSection({
               ) : status === "soon" ? (
                 <Badge label={t("documents.badge.soon")} tone="soon" />
               ) : (
-                <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>›</Text>
+                <Chevron />
               )
             }
           />

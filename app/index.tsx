@@ -1,3 +1,4 @@
+import { Chevron } from "../src/design/Chevron";
 import { SwipeDeleteAction } from "../src/design/SwipeDeleteAction";
 import { useCallback, useState } from "react";
 import { View, Text } from "react-native";
@@ -224,7 +225,7 @@ function Garage() {
                           tone={s.status}
                         />
                       )}
-                      <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>›</Text>
+                      <Chevron />
                     </View>
                   </View>
 
@@ -315,7 +316,7 @@ function Garage() {
         <ListRow
           title={t("insights.open")}
           onPress={() => router.push("/insights")}
-          right={<Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>›</Text>}
+          right={<Chevron />}
         />
       ) : null}
     </Screen>

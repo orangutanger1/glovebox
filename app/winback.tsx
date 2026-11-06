@@ -1,3 +1,4 @@
+import { Chevron } from "../src/design/Chevron";
 import { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter } from "expo-router";
@@ -91,7 +92,7 @@ export default function Winback() {
               track("feedback_opened", { source: "winback" });
               void openFeedback();
             }}
-            right={<Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>›</Text>}
+            right={<Chevron />}
           />
         </View>
       </Panel>

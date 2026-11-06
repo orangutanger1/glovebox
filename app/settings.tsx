@@ -1,3 +1,4 @@
+import { Chevron } from "../src/design/Chevron";
 import { useCallback, useRef, useState } from "react";
 import { Alert, AppState, Linking, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -348,8 +349,3 @@ function Section({ legend, children }: { legend: string; children: React.ReactNo
   );
 }
 
-/** The trailing mark on a row that opens something. Same glyph the garage card
- *  uses, so "this goes somewhere" looks the same in both places. */
-function Chevron() {
-  return <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>›</Text>;
-}
