@@ -11,6 +11,7 @@ import {
 import { Swipeable } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
+import { logHref, vehicleHref } from "../routes";
 import { statusInk, statusMark, tokens } from "../design/tokens";
 import { Button } from "../design/Button";
 import { Chip } from "../design/Chip";
@@ -166,11 +167,7 @@ export function RedesignHome() {
 
   function logFor(vehicleId: string, type?: string, source = "today") {
     trackLogStart(source);
-    router.push(
-      type
-        ? `/vehicle/${vehicleId}/log?type=${encodeURIComponent(type)}`
-        : `/vehicle/${vehicleId}/log`,
-    );
+    router.push(logHref(vehicleId, type));
   }
 
   function onAdd() {
@@ -345,7 +342,7 @@ export function RedesignHome() {
                           "today_task",
                         )
                       }
-                      onOpen={() => router.push(`/vehicle/${row.task.vehicleId}`)}
+                      onOpen={() => router.push(vehicleHref(row.task.vehicleId))}
                     />
                   ))}
                 </GlassCard>
@@ -369,7 +366,7 @@ export function RedesignHome() {
                       mood={views.find((v) => v.vehicle.id === r.vehicleId)?.mood ?? "happy"}
                       showName={roadList.length > 1}
                       onCarLayout={i === 0 ? showCar : undefined}
-                      onOpen={() => router.push(`/vehicle/${r.vehicleId}`)}
+                      onOpen={() => router.push(vehicleHref(r.vehicleId))}
                     />
                   ))}
                 </View>
@@ -475,7 +472,7 @@ export function RedesignHome() {
                           "today_task",
                         )
                       }
-                      onPress={() => router.push(`/vehicle/${task.vehicleId}`)}
+                      onPress={() => router.push(vehicleHref(task.vehicleId))}
                     />
                   ))
                 )}
@@ -544,7 +541,7 @@ export function RedesignHome() {
                 <GarageCard
                   key={view.vehicle.id}
                   view={view}
-                  onOpen={() => router.push(`/vehicle/${view.vehicle.id}`)}
+                  onOpen={() => router.push(vehicleHref(view.vehicle.id))}
                   onDelete={() => onDeleteVehicle(view.vehicle)}
                 />
               ))

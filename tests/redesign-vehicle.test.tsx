@@ -66,7 +66,7 @@ jest.mock("expo-haptics", () => ({
 jest.mock("../src/recalls/RecallsSection", () => ({ RecallsSection: () => null }));
 
 import VehicleRoute from "../app/vehicle/[id]";
-import { explainPath } from "../src/explain";
+import { explainHref } from "../src/routes";
 import { ServiceSticker } from "../src/redesign/stickers";
 import { markLogged } from "../src/mascot/celebrate";
 import { Modal } from "react-native";
@@ -170,7 +170,7 @@ describe("arm A's vehicle screen", () => {
     tab(tree, t("redesign.car.tab.plan"));
     navigated.length = 0;
     pressWhere(tree, (n) => n.props.accessibilityRole === "button" && texts(n).includes("Oil Change"));
-    expect(navigated).toEqual([explainPath("Oil Change", "service_row", id())]);
+    expect(navigated).toEqual([explainHref("Oil Change", "service_row", id())]);
   });
 
   test("History rows still open the explainer, with the service's sticker", () => {
@@ -179,7 +179,7 @@ describe("arm A's vehicle screen", () => {
     expect(tree.root.findAllByType(ServiceSticker).length).toBeGreaterThan(0);
     navigated.length = 0;
     pressWhere(tree, (n) => n.props.accessibilityRole !== "tab" && texts(n).includes("Oil Change") && !texts(n).includes(t("redesign.car.tab.history")));
-    expect(navigated).toEqual([explainPath("Oil Change", "service_row", id())]);
+    expect(navigated).toEqual([explainHref("Oil Change", "service_row", id())]);
   });
 });
 

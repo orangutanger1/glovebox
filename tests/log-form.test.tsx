@@ -10,6 +10,7 @@ import TestRenderer from "react-test-renderer";
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 const navigated: string[] = [];
+let mockParams: { id: string; type?: string } = { id: "v1" };
 jest.mock("expo-router", () => ({
   useRouter: () => ({
     push: (to: string) => navigated.push(to),
@@ -17,7 +18,7 @@ jest.mock("expo-router", () => ({
     back: () => navigated.push("back"),
     canGoBack: () => true,
   }),
-  useLocalSearchParams: () => ({ id: "v1" }),
+  useLocalSearchParams: () => mockParams,
   useFocusEffect: (cb: () => void | (() => void)) => {
     const { useEffect } = require("react");
     useEffect(() => cb(), [cb]);
@@ -79,6 +80,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  mockParams = { id: "v1" };
   getDb().runSync("DELETE FROM service_records", []);
   getDb().runSync("DELETE FROM vehicles", []);
   getDb().runSync("INSERT INTO vehicles (id, name, odometer, created_at) VALUES (?, ?, ?, ?)", [
@@ -109,3 +111,21 @@ test("the odometer is prefilled from the vehicle's last known reading", () => {
   expect(field(render(), ODO).props.value).toBe("51771");
 });
 
+
+function chips(tree: TestRenderer.ReactTestRenderer) {
+  return tree.root.findAll((n) => typeof n.type === "function" && n.type.name === "Chip");
+}
+
+test("a preset outside the common six opens on that service, with its own chip", () => {
+  mockParams = { id: "v1", type: "Cabin Air Filter" };
+  const selected = chips(render()).filter((c) => c.props.selected);
+  expect(selected.map((c) => c.props.label)).toEqual([t("service.Cabin Air Filter"), t("vehicleForms.log.today")]);
+});
+
+test("an unknown preset falls back to the first chip and adds none", () => {
+  mockParams = { id: "v1", type: "Flux Capacitor" };
+  const tree = render();
+  const labels = chips(tree).map((c) => c.props.label);
+  expect(labels).not.toContain("Flux Capacitor");
+  expect(chips(tree).find((c) => c.props.selected)?.props.label).toBe(t("service.Oil Change"));
+});

@@ -1,5 +1,13 @@
 import { useCallback, useMemo, useState } from "react";
-import { checkinHref } from "../routes";
+import {
+  checkinHref,
+  documentHref,
+  editHref,
+  explainHref,
+  fuelHref,
+  fuelNewHref,
+  logHref,
+} from "../routes";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
@@ -56,7 +64,7 @@ import {
   vehicleView,
 } from "./model";
 import { taskDetail, taskTitle, whenLabel } from "./copy";
-import { explainPath, hasExplainer } from "../explain";
+import { hasExplainer } from "../explain";
 import {
   GlassCard,
   LifeBar,
@@ -134,11 +142,7 @@ export function RedesignVehicle() {
   }
 
   function logType(type?: string) {
-    router.push(
-      type
-        ? `/vehicle/${id}/log?type=${encodeURIComponent(type)}`
-        : `/vehicle/${id}/log`,
-    );
+    router.push(logHref(id, type));
   }
 
   const updateOdometer = vehicle ? (
@@ -309,7 +313,7 @@ export function RedesignVehicle() {
               title={serviceName(item.type)}
               when={formatDueIn(item.dueAt)}
               onPress={() =>
-                router.push(`/vehicle/${id}/log?type=${encodeURIComponent(item.type)}`)
+                router.push(logHref(id, item.type))
               }
             />
           ))}
@@ -319,8 +323,8 @@ export function RedesignVehicle() {
       {vehicle ? (
         <GloveboxSection
           documents={documents}
-          onOpen={(d) => router.push(`/vehicle/${id}/document?doc=${d.id}`)}
-          onAdd={() => router.push(`/vehicle/${id}/document`)}
+          onOpen={(d) => router.push(documentHref(id, d.id))}
+          onAdd={() => router.push(documentHref(id))}
         />
       ) : null}
     </View>
@@ -445,7 +449,7 @@ export function RedesignVehicle() {
               disabled={!explainable}
               onPress={() =>
                 router.push(
-                  explainPath(
+                  explainHref(
                     s.type,
                     s.status === "ok" ? "service_row" : "due_row",
                     id,
@@ -551,7 +555,7 @@ export function RedesignVehicle() {
       ))}
       {fuel.length > RECENT_FILLS ? (
         <Pressable
-          onPress={() => router.push(`/vehicle/${id}/fuel`)}
+          onPress={() => router.push(fuelHref(id))}
           accessibilityRole="button"
           hitSlop={8}
         >
@@ -583,7 +587,7 @@ export function RedesignVehicle() {
           title: vehicle?.name ?? t("vehicle.title"),
           headerTitle: () => (
             <Pressable
-              onPress={vehicle ? () => router.push(`/vehicle/${id}/edit`) : undefined}
+              onPress={vehicle ? () => router.push(editHref(id)) : undefined}
               disabled={!vehicle}
               hitSlop={12}
               accessibilityRole="button"
@@ -684,7 +688,7 @@ export function RedesignVehicle() {
               status="ok"
               onPress={
                 hasExplainer(item.service_type)
-                  ? () => router.push(explainPath(item.service_type, "service_row", id))
+                  ? () => router.push(explainHref(item.service_type, "service_row", id))
                   : undefined
               }
             />
@@ -742,7 +746,7 @@ export function RedesignVehicle() {
               <Button
                 label={t("fuel.log")}
                 variant="secondary"
-                onPress={() => router.push(`/vehicle/${id}/fuel/new`)}
+                onPress={() => router.push(fuelNewHref(id))}
               />
             </View>
           </View>

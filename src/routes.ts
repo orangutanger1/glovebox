@@ -10,8 +10,51 @@ import type { OfferingId } from "./purchases/offerings";
 
 export const vehicleHref = (vehicleId: string) => `/vehicle/${vehicleId}` as const;
 
-export const documentHref = (vehicleId: string, documentId: string) =>
-  `/vehicle/${vehicleId}/document?doc=${documentId}` as const;
+export const editHref = (vehicleId: string) => `/vehicle/${vehicleId}/edit` as const;
+
+/** The log form, opened on `type` when one is given. */
+export const logHref = (vehicleId: string, type?: string) =>
+  type
+    ? (`/vehicle/${vehicleId}/log?type=${encodeURIComponent(type)}` as const)
+    : (`/vehicle/${vehicleId}/log` as const);
+
+export const fuelHref = (vehicleId: string) => `/vehicle/${vehicleId}/fuel` as const;
+
+export const fuelNewHref = (vehicleId: string) => `/vehicle/${vehicleId}/fuel/new` as const;
+
+/** An existing document when `documentId` is given, the empty form otherwise. */
+export const documentHref = (vehicleId: string, documentId?: string) =>
+  documentId
+    ? (`/vehicle/${vehicleId}/document?doc=${documentId}` as const)
+    : (`/vehicle/${vehicleId}/document` as const);
+
+/** Where a card was opened from, as `explainer_opened.source` reports it. */
+export type ExplainSource = "service_row" | "due_row" | "notification" | "log_form";
+
+const EXPLAIN_SOURCES: readonly ExplainSource[] = ["service_row", "due_row", "notification", "log_form"];
+
+/** The route that opens a service explainer. `vehicle` lets the card read that
+ *  car's own schedule; without it the card shows the interval alone. */
+export function explainHref(type: string, source: ExplainSource, vehicleId?: string) {
+  const params = [`type=${encodeURIComponent(type)}`, `source=${source}`];
+  if (vehicleId) params.push(`vehicle=${encodeURIComponent(vehicleId)}`);
+  return `/explain?${params.join("&")}` as const;
+}
+
+/** An unknown or missing source reads as a service row. */
+export function parseExplainParams(params: { type?: string; vehicle?: string; source?: string }): {
+  type: string;
+  vehicleId: string | undefined;
+  source: ExplainSource;
+} {
+  return {
+    type: params.type ?? "",
+    vehicleId: params.vehicle,
+    source: EXPLAIN_SOURCES.includes(params.source as ExplainSource)
+      ? (params.source as ExplainSource)
+      : "service_row",
+  };
+}
 
 /** Where a check-in was opened from, as `odometer_checkin.source` reports it. */
 export type CheckinSource = "notification" | "vehicle";

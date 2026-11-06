@@ -3,6 +3,7 @@ import { View, Text, FlatList, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
 import { Stack, useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
+import { fuelNewHref } from "../../../../src/routes";
 import { Button } from "../../../../src/design/Button";
 import { Glass } from "../../../../src/design/Glass";
 import { ListRow } from "../../../../src/design/ListRow";
@@ -118,7 +119,7 @@ export default function FuelHistory() {
               </View>
             </Pressable>
           ) : null}
-          <Button label={t("fuel.log")} onPress={() => router.push(`/vehicle/${id}/fuel/new`)} />
+          <Button label={t("fuel.log")} onPress={() => router.push(fuelNewHref(id))} />
         </View>
       </Glass>
     </SafeAreaView>
