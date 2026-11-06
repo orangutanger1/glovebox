@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { View, Text, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Swipeable } from "react-native-gesture-handler";
-import { Stack, useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
+import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 import { fuelNewHref } from "../../../../src/routes";
 import { Button } from "../../../../src/design/Button";
 import { Glass } from "../../../../src/design/Glass";
@@ -46,7 +46,6 @@ export default function FuelHistory() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.housing }} edges={["bottom"]}>
-      <Stack.Screen options={{ title: t("fuel.history.title") }} />
       <FlatList
         data={entries}
         keyExtractor={(e) => e.id}

@@ -1,7 +1,7 @@
 import { FormError } from "../../../src/design/FormError";
 import { useMemo, useState } from "react";
 import { Text } from "react-native";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../../../src/design/Screen";
 import { Card } from "../../../src/design/Card";
 import { Field } from "../../../src/design/Field";
@@ -87,7 +87,6 @@ export default function EditVehicle() {
         </>
       }
     >
-      <Stack.Screen options={{ title: t("vehicle.edit.title") }} />
       <Card>
         <Field
           label={t("vehicleForms.new.name")}

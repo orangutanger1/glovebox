@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../../../src/design/Screen";
 import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
@@ -37,7 +37,6 @@ export default function CarLookScreen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: t("vehicle.look.title") }} />
       <CarImage picture={picture} hex={look.hex} style={{ marginVertical: tokens.space.lg }} />
       <Text style={{ ...tokens.text.caption, color: tokens.color.textFaint, marginBottom: tokens.space.md }}>
         {picture.kind === "model" ? t("vehicle.look.factory") : t("vehicle.look.bodyHint")}

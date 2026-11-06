@@ -578,6 +578,7 @@ function Chrome({
           options={{ title: t("vehicle.edit.title"), headerTitle: "" }}
         />
         {/* The history prints no body title, so its header keeps the text. */}
+        <Stack.Screen name="vehicle/[id]/look" options={{ title: t("vehicle.look.title") }} />
         <Stack.Screen
           name="vehicle/[id]/fuel/index"
           options={{ title: t("fuel.history.title") }}
