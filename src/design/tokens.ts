@@ -210,6 +210,8 @@ const REDESIGN_SHADOW: typeof CLASSIC_SHADOW = {
   lift: REDESIGN_AMBIENT,
 };
 
+const HERO_TEXT = { fontSize: 32, fontWeight: "700" as const, lineHeight: 38, letterSpacing: -0.6 };
+
 /** Classic: squared buttons, 48pt fields. Arm A: every action a pill, taller
  *  fields in a bigger face, rounder option cards. */
 const CLASSIC_SHAPE = {
@@ -225,6 +227,8 @@ const CLASSIC_SHAPE = {
   optionRadius: 14,
   optionBorder: 1,
   saveBadgeText: {} as { fontSize?: number; fontWeight?: "700" },
+  /** An onboarding screen's title. */
+  stepTitle: HERO_TEXT as { fontSize: number; fontWeight: "700"; lineHeight: number; letterSpacing: number },
 };
 
 const REDESIGN_SHAPE: typeof CLASSIC_SHAPE = {
@@ -237,6 +241,7 @@ const REDESIGN_SHAPE: typeof CLASSIC_SHAPE = {
   optionRadius: 22,
   optionBorder: 2,
   saveBadgeText: { fontSize: 12, fontWeight: "700" },
+  stepTitle: { fontSize: 30, fontWeight: "700", lineHeight: 36, letterSpacing: -0.7 },
 };
 
 /**
@@ -296,7 +301,7 @@ export const tokens = {
   radius: { sm: 10, md: 14, lg: 20, xl: 24, pill: 999 },
 
   text: {
-    hero: { fontSize: 32, fontWeight: "700" as const, lineHeight: 38, letterSpacing: -0.6 },
+    hero: HERO_TEXT,
     title: { fontSize: 26, fontWeight: "700" as const, lineHeight: 32, letterSpacing: -0.4 },
     heading: { fontSize: 19, fontWeight: "600" as const, lineHeight: 25, letterSpacing: -0.2 },
     body: { fontSize: 16, fontWeight: "400" as const, lineHeight: 23 },
