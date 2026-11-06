@@ -20,7 +20,6 @@ import {
 import { listFuelEntries, type FuelRow } from "../../src/db/fuel";
 import { formatVolume } from "../../src/fuel/format";
 import { dueStates } from "../../src/schedule/due";
-import { rescheduleAll } from "../../src/notify";
 import { getIntervals } from "../../src/db/intervals";
 import { t, formatNumber, formatDate } from "../../src/i18n";
 import { getDistanceUnit } from "../../src/units";
@@ -130,13 +129,9 @@ function VehicleDetail() {
     };
   }, []);
 
-  // Deleting has to rebuild the schedule for the same reason logging does.
-  // Without it a reminder outlived the record it was derived from, and the
-  // vehicle delete below announced an oil change for a car the user had sold.
   function onDelete(recordId: string) {
     softDeleteRecord(recordId);
     refresh();
-    rescheduleAll().catch(() => {});
     setUndoId(recordId);
     if (undoTimer.current) clearTimeout(undoTimer.current);
     undoTimer.current = setTimeout(() => setUndoId(null), UNDO_WINDOW_MS);
@@ -158,7 +153,6 @@ function VehicleDetail() {
           style: "destructive",
           onPress: () => {
             softDeleteVehicle(vehicle.id);
-            rescheduleAll().catch(() => {});
             // Back to the garage that is already underneath, when there is
             // one; `replace("/")` from there stacked a second garage on top
             // of the first, with a back chevron into a copy of itself. The
@@ -179,7 +173,6 @@ function VehicleDetail() {
     if (undoTimer.current) clearTimeout(undoTimer.current);
     setUndoId(null);
     refresh();
-    rescheduleAll().catch(() => {});
   }
 
   const due = vehicle ? dueItems(vehicle, records) : [];

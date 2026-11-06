@@ -1,5 +1,5 @@
-import { getDb } from "../db/client";
 import { getState, setState } from "../db/state";
+import { convertStoredDistances } from "../db/readings";
 import { deviceRegion } from "../i18n/device";
 
 export const DISTANCE_UNIT_KEY = "distance_unit";
@@ -7,8 +7,6 @@ export const DISTANCE_UNIT_KEY = "distance_unit";
 import { defaultUnitFor, type DistanceUnit } from "./regions";
 
 export { defaultUnitFor, type DistanceUnit } from "./regions";
-
-export const DISTANCE_UNITS: readonly DistanceUnit[] = ["mi", "km"];
 
 /** Exact, by definition: 1 international mile is 1.609344 km. */
 export const KM_PER_MILE = 1.609344;
@@ -72,39 +70,10 @@ export function convertDistance(value: number, from: DistanceUnit, to: DistanceU
  * holds, but a value ending in an odd digit can land a unit off), which is the
  * cost of storing whole numbers and is why the settings row says out loud that
  * the readings are being converted.
- *
- * One transaction: a garage half in miles and half in kilometres, with
- * intervals in the third state, is not a state any screen can render honestly.
  */
 export function changeDistanceUnit(to: DistanceUnit): void {
   const from = getDistanceUnit();
   if (from === to) return;
 
-  const db = getDb();
-  db.withTransactionSync(() => {
-    const factor = to === "km" ? KM_PER_MILE : 1 / KM_PER_MILE;
-    db.runSync(
-      "UPDATE vehicles SET odometer = CAST(ROUND(odometer * ?) AS INTEGER) WHERE odometer IS NOT NULL",
-      [factor]
-    );
-    db.runSync(
-      "UPDATE vehicles SET odometer_dash = CAST(ROUND(odometer_dash * ?) AS INTEGER) WHERE odometer_dash IS NOT NULL",
-      [factor]
-    );
-    db.runSync(
-      "UPDATE service_records SET odometer = CAST(ROUND(odometer * ?) AS INTEGER) WHERE odometer IS NOT NULL",
-      [factor]
-    );
-    db.runSync(
-      "UPDATE service_intervals SET distance = CAST(ROUND(distance * ?) AS INTEGER) WHERE distance IS NOT NULL",
-      [factor]
-    );
-    // Fills too. They were added after this function was written and were
-    // left in the old unit, so a switch put the tank legs in miles under a
-    // vehicle reading in kilometres.
-    db.runSync("UPDATE fuel_entries SET odometer = CAST(ROUND(odometer * ?) AS INTEGER)", [
-      factor,
-    ]);
-    setDistanceUnit(to);
-  });
+  convertStoredDistances(to === "km" ? KM_PER_MILE : 1 / KM_PER_MILE, () => setDistanceUnit(to));
 }

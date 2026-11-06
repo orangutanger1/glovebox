@@ -29,11 +29,6 @@ export function currentFuelUnits(): FuelUnits {
   return { volume: cached, style: efficiencyStyleFor(cached, distance), distance };
 }
 
-/** Tests switch regions; nothing in the app does. */
-export function resetFuelUnits(): void {
-  cached = null;
-}
-
 /**
  * One decimal place, at most.
  *

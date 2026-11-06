@@ -29,9 +29,8 @@ export function currentWidgetProps(): WidgetProps {
 }
 
 /**
- * Pushes the current content to the widget. Called from `rescheduleAll`,
- * which already runs on every launch and after every write, so the widget is
- * as fresh as the reminders. Required lazily: a binary built before the
+ * Pushes the current content to the widget. The root layout calls it on
+ * launch and on every data change. Required lazily: a binary built before the
  * widget extension has no native module, and an OTA must not crash it.
  * Never throws.
  */

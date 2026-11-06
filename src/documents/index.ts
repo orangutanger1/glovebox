@@ -1,3 +1,5 @@
+import { DAY_MS } from "../time";
+
 /**
  * The glovebox: the papers a car carries and when each one lapses.
  *
@@ -20,10 +22,6 @@ export const DOCUMENT_KINDS = [
 
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
-export function isDocumentKind(value: unknown): value is DocumentKind {
-  return typeof value === "string" && (DOCUMENT_KINDS as readonly string[]).includes(value);
-}
-
 /** How far ahead a lapse starts to show as "soon", on the car screen and in
  *  the first reminder. A month is the lead a renewal by post needs. */
 export const EXPIRY_SOON_DAYS = 30;
@@ -32,7 +30,6 @@ export const EXPIRY_SOON_DAYS = 30;
  *  time to shop around, and a week out, for the one that was put off. */
 export const EXPIRY_ALERT_DAYS = [30, 7] as const;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type ExpiryStatus = "expired" | "soon" | "ok";
 

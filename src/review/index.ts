@@ -1,3 +1,4 @@
+import { DAY_MS } from "../time";
 import { track } from "../analytics";
 import { getDb } from "../db/client";
 import { getState, setState } from "../db/state";
@@ -65,7 +66,7 @@ export function recordReviewEvent(kind: ReviewEventKind): void {
 const RELEVANT_DAYS = 30;
 
 function recentEvents(): ReviewEvent[] {
-  const cutoff = new Date(Date.now() - RELEVANT_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const cutoff = new Date(Date.now() - RELEVANT_DAYS * DAY_MS).toISOString();
   getDb().runSync("DELETE FROM review_events WHERE at < ?", [cutoff]);
   return getDb().getAllSync<ReviewEvent>("SELECT kind, at FROM review_events WHERE at >= ?", [
     cutoff,

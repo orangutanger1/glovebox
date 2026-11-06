@@ -1,6 +1,9 @@
 import { getDb } from "./client";
 import type { BodyStyle } from "../vehicles/bodyStyles";
 import { row, rows } from "./row";
+import { newId } from "./id";
+import { dataChanged } from "./changes";
+import { READING_TABLES } from "./readings";
 
 export type Vehicle = {
   id: string;
@@ -17,10 +20,6 @@ export type Vehicle = {
   created_at: string;
   deleted_at?: string;
 };
-
-function id() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
 
 export function listVehicles(): Vehicle[] {
   return rows(
@@ -49,7 +48,7 @@ export function createVehicle(v: {
   body_style?: BodyStyle;
 }): Vehicle {
   const row: Vehicle = {
-    id: id(),
+    id: newId(),
     created_at: new Date().toISOString(),
     ...v,
     // A reading given at creation was read off the dash, same as one typed
@@ -63,6 +62,7 @@ export function createVehicle(v: {
     [row.id, row.name, row.make ?? null, row.model ?? null, row.year ?? null,
      row.odometer ?? null, row.odometer_dash ?? null, row.body_style ?? null, row.created_at]
   );
+  dataChanged();
   return row;
 }
 
@@ -93,6 +93,7 @@ export function updateVehicleIdentity(
   }
   params.push(vehicleId);
   getDb().runSync(`UPDATE vehicles SET ${sets.join(", ")} WHERE id = ?`, params);
+  dataChanged();
 }
 
 /**
@@ -108,12 +109,14 @@ export function updateVehicleIdentity(
  */
 export function renameVehicle(vehicleId: string, name: string): void {
   getDb().runSync("UPDATE vehicles SET name = ? WHERE id = ?", [name, vehicleId]);
+  dataChanged();
 }
 
 /** Separate from updateVehicleIdentity because onboarding sets the body style
  *  without touching the name, make, model or year the previous step wrote. */
 export function setBodyStyle(vehicleId: string, style: BodyStyle): void {
   getDb().runSync("UPDATE vehicles SET body_style = ? WHERE id = ?", [style, vehicleId]);
+  dataChanged();
 }
 
 /**
@@ -131,19 +134,23 @@ export function softDeleteVehicle(vehicleId: string): void {
     new Date().toISOString(),
     vehicleId,
   ]);
+  dataChanged();
 }
 
 export function undoDeleteVehicle(vehicleId: string): void {
   getDb().runSync("UPDATE vehicles SET deleted_at = NULL WHERE id = ?", [vehicleId]);
+  dataChanged();
 }
 
-/** Same guarded high-water-mark update addRecord already relies on — never lowers a reading. */
+/** The high-water mark: a reading attached to a row never lowers the car's,
+ *  so a job or fill logged for an older date cannot walk the odometer back. */
 export function setOdometerIfHigher(vehicleId: string, odometer: number): void {
   getDb().runSync(
     `UPDATE vehicles SET odometer = ?
      WHERE id = ? AND (odometer IS NULL OR odometer < ?)`,
     [odometer, vehicleId, odometer]
   );
+  dataChanged();
 }
 
 /**
@@ -168,22 +175,23 @@ export function setOdometerIfHigher(vehicleId: string, odometer: number): void {
  * deleting that row took the owner's own number off the dash.
  */
 export function rewindOdometer(vehicleId: string, removed: number): void {
+  const surviving = [
+    ...READING_TABLES.map(
+      ({ table }) =>
+        `SELECT odometer AS o FROM ${table}
+          WHERE vehicle_id = ? AND deleted_at IS NULL AND odometer IS NOT NULL`
+    ),
+    `SELECT odometer_dash AS o FROM vehicles
+      WHERE id = ? AND odometer_dash IS NOT NULL`,
+  ];
   getDb().runSync(
     `UPDATE vehicles SET odometer = (
-       SELECT MAX(o) FROM (
-         SELECT odometer AS o FROM service_records
-          WHERE vehicle_id = ? AND deleted_at IS NULL AND odometer IS NOT NULL
-         UNION ALL
-         SELECT odometer AS o FROM fuel_entries
-          WHERE vehicle_id = ? AND deleted_at IS NULL
-         UNION ALL
-         SELECT odometer_dash AS o FROM vehicles
-          WHERE id = ? AND odometer_dash IS NOT NULL
-       )
+       SELECT MAX(o) FROM (${surviving.join(" UNION ALL ")})
      )
      WHERE id = ? AND odometer IS NOT NULL AND odometer <= ?`,
-    [vehicleId, vehicleId, vehicleId, vehicleId, removed]
+    [...READING_TABLES.map(() => vehicleId), vehicleId, vehicleId, removed]
   );
+  dataChanged();
 }
 
 /**
@@ -206,4 +214,5 @@ export function setOdometerReading(vehicleId: string, odometer: number): void {
     odometer,
     vehicleId,
   ]);
+  dataChanged();
 }

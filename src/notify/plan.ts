@@ -1,3 +1,4 @@
+import { DAY_MS, HOUR_MS } from "../time";
 import { DUE_HOUR } from "../schedule";
 
 /**
@@ -42,8 +43,6 @@ export const OVERDUE_STEP_DAYS = 30;
  *  answers the catch-up at 8:55 should not be told about it at 9:00. */
 export const SETTLE_HOURS = 12;
 
-const DAY = 86400000;
-
 export type ServiceDue = {
   vehicleId: string;
   vehicleName: string;
@@ -76,7 +75,7 @@ export function effectiveDueAt(s: ServiceDue, odometer?: Odometer): string | und
   if (s.dueAt) dates.push(new Date(s.dueAt).getTime());
   if (s.dueOdometer !== undefined && odometer && odometer.perYear > 0) {
     const days = ((s.dueOdometer - odometer.reading) / odometer.perYear) * 365;
-    dates.push(atHour(new Date(new Date(odometer.readAt).getTime() + days * DAY)).getTime());
+    dates.push(atHour(new Date(new Date(odometer.readAt).getTime() + days * DAY_MS)).getTime());
   }
   const valid = dates.filter((d) => !Number.isNaN(d));
   return valid.length ? new Date(Math.min(...valid)).toISOString() : undefined;
@@ -106,21 +105,21 @@ export function serviceAlerts(s: ServiceDue, now: number, odometer?: Odometer): 
   const due = effectiveDueAt(s, odometer);
   if (!due) return [];
   const dueAt = new Date(due).getTime();
-  const settled = nextHourAfter(new Date(s.filedAt).getTime() + SETTLE_HOURS * 3600000);
+  const settled = nextHourAfter(new Date(s.filedAt).getTime() + SETTLE_HOURS * HOUR_MS);
   const base = { vehicleId: s.vehicleId, vehicleName: s.vehicleName, serviceType: s.serviceType, dueAt: due, lastPerformedAt: s.lastPerformedAt };
   const out: ServiceAlert[] = [];
 
   if (settled < dueAt) {
     // Ahead of the due date at filing: one heads-up, a week before, or as
     // soon as it settles if the week had already begun.
-    const soon = Math.max(atHour(new Date(dueAt - LEAD_DAYS * DAY)).getTime(), settled);
+    const soon = Math.max(atHour(new Date(dueAt - LEAD_DAYS * DAY_MS)).getTime(), settled);
     if (soon < dueAt) out.push({ ...base, kind: "soon", at: new Date(soon).toISOString() });
     for (let k = 1; k <= OVERDUE_REPEATS; k++) {
-      out.push({ ...base, kind: "overdue", at: atHour(new Date(dueAt + k * OVERDUE_STEP_DAYS * DAY)).toISOString() });
+      out.push({ ...base, kind: "overdue", at: atHour(new Date(dueAt + k * OVERDUE_STEP_DAYS * DAY_MS)).toISOString() });
     }
   } else {
     for (let k = 0; k < OVERDUE_REPEATS; k++) {
-      out.push({ ...base, kind: "overdue", at: atHour(new Date(settled + k * OVERDUE_STEP_DAYS * DAY)).toISOString() });
+      out.push({ ...base, kind: "overdue", at: atHour(new Date(settled + k * OVERDUE_STEP_DAYS * DAY_MS)).toISOString() });
     }
   }
   return out.filter((a) => new Date(a.at).getTime() > now);
@@ -162,5 +161,5 @@ function atHour(d: Date): Date {
 /** The first due hour at or after `t`. */
 function nextHourAfter(t: number): number {
   const today = atHour(new Date(t)).getTime();
-  return today >= t ? today : atHour(new Date(t + DAY)).getTime();
+  return today >= t ? today : atHour(new Date(t + DAY_MS)).getTime();
 }

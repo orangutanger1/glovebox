@@ -10,7 +10,6 @@ import { Gauge } from "../src/design/Gauge";
 import { tokens } from "../src/design/tokens";
 import { getVehicle, setOdometerReading } from "../src/db/vehicles";
 import { lastReadingAt, markOdometerRead } from "../src/db/checkin";
-import { rescheduleAll } from "../src/notify";
 import { track } from "../src/analytics";
 import { parseNumber } from "../src/format";
 import { t, formatDate, formatNumber } from "../src/i18n";
@@ -49,7 +48,6 @@ export default function Checkin() {
   function done(changed: boolean, value?: number) {
     if (!vehicle) return;
     markOdometerRead(vehicle.id);
-    rescheduleAll().catch(() => {});
     track("odometer_checkin", {
       source: from,
       changed,

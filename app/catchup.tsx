@@ -7,7 +7,6 @@ import { ChipRow } from "../src/design/ChipRow";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { addRecord } from "../src/db/records";
-import { rescheduleAll } from "../src/notify";
 import { useOnboardingFindings } from "../src/onboarding/usePlan";
 import { distancePerYearFor, odometerDaysAgo } from "../src/onboarding/plan";
 import {
@@ -100,7 +99,6 @@ export default function Catchup() {
     });
     if (filed > 0) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      rescheduleAll().catch(() => {});
     }
     toCar();
   }

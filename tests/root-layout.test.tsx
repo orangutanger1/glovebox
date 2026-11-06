@@ -77,7 +77,10 @@ jest.mock("../src/analytics", () => ({
   initAnalytics: () => {},
   reportFatals: () => {},
 }));
-jest.mock("../src/notify", () => ({ rescheduleAll: async () => {} }));
+const mockReschedule = jest.fn(async () => {});
+const mockSyncWidget = jest.fn();
+jest.mock("../src/notify", () => ({ rescheduleAll: () => mockReschedule() }));
+jest.mock("../src/widget", () => ({ syncWidget: () => mockSyncWidget() }));
 jest.mock("../src/notify/opened", () => ({ watchNotificationOpens: () => () => {} }));
 jest.mock("../src/onboarding", () => ({ isOnboarded: () => mockOnboarded, getOnboardingStep: () => null }));
 let mockGrandfathered = true;
@@ -102,6 +105,8 @@ jest.mock("../src/units", () => ({ initDistanceUnit: () => {} }));
 jest.mock("../src/money", () => ({ initCurrency: () => {} }));
 
 import RootLayout from "../app/_layout";
+import { dataChanged } from "../src/db/changes";
+import { notifyLocaleChanged } from "../src/i18n/epoch";
 
 describe("the root layout mounts a navigator on the first commit", () => {
   /**
@@ -273,5 +278,51 @@ describe("the header follows the arm assigned at boot", () => {
     await act(async () => {
       tree.unmount();
     });
+  });
+});
+
+/**
+ * The reminders and the widget are rebuilt from the records by the root
+ * layout, on launch and whenever a db write says the data changed — no screen
+ * has to remember to ask.
+ */
+describe("the rebuild after a write", () => {
+  beforeAll(async () => {
+    mockOnboarded = true;
+    let tree!: TestRenderer.ReactTestRenderer;
+    await act(async () => {
+      tree = TestRenderer.create(<RootLayout />);
+    });
+    await act(async () => {
+      tree.unmount();
+    });
+  });
+
+  beforeEach(() => {
+    mockReschedule.mockClear();
+    mockSyncWidget.mockClear();
+  });
+  afterEach(() => {
+    mockOnboarded = true;
+  });
+
+  test("a data change rebuilds the reminders and the widget", async () => {
+    dataChanged();
+    await Promise.resolve();
+    expect(mockReschedule).toHaveBeenCalled();
+    expect(mockSyncWidget).toHaveBeenCalled();
+  });
+
+  test("a write mid-onboarding refreshes the widget and leaves the reminders alone", async () => {
+    mockOnboarded = false;
+    dataChanged();
+    await Promise.resolve();
+    expect(mockReschedule).not.toHaveBeenCalled();
+    expect(mockSyncWidget).toHaveBeenCalled();
+  });
+
+  test("a locale or unit change rebuilds, because the text is baked in", () => {
+    notifyLocaleChanged();
+    expect(mockReschedule).toHaveBeenCalled();
   });
 });

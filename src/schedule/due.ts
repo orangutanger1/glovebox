@@ -1,7 +1,9 @@
 import type { DistanceUnit } from "../units";
 import { dueStatus, nextDue, type Interval } from "./index";
 
-export type DueState = {
+type DueRecord = { service_type: string; performed_at: string; odometer?: number };
+
+export type DueState<R extends Pick<DueRecord, "performed_at" | "odometer"> = Pick<DueRecord, "performed_at" | "odometer">> = {
   type: string;
   status: "due" | "soon" | "ok";
   dueAt?: string;
@@ -10,7 +12,7 @@ export type DueState = {
    *  figure, no reading, or the reading has not reached it yet. */
   overBy?: number;
   /** The record the state was computed from: the latest of its type. */
-  last: { performed_at: string; odometer?: number };
+  last: R;
 };
 
 /**
@@ -36,20 +38,20 @@ export type DueState = {
  * Output order is the order the types were first seen in `records`, which for
  * `listRecords` is most-recent-first. Callers that need another order sort.
  */
-export function dueStates(input: {
-  records: { service_type: string; performed_at: string; odometer?: number }[];
+export function dueStates<R extends DueRecord>(input: {
+  records: R[];
   intervals: Record<string, Interval>;
   odometer?: number;
   unit: DistanceUnit;
   now: string;
-}): DueState[] {
-  const latest = new Map<string, { performed_at: string; odometer?: number }>();
+}): DueState<R>[] {
+  const latest = new Map<string, R>();
   for (const r of input.records) {
     const seen = latest.get(r.service_type);
     if (!seen || r.performed_at > seen.performed_at) latest.set(r.service_type, r);
   }
 
-  const out: DueState[] = [];
+  const out: DueState<R>[] = [];
   for (const [type, last] of latest) {
     const interval = input.intervals[type];
     if (!interval || (interval.months === undefined && interval.distance === undefined)) continue;

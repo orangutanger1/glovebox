@@ -7,7 +7,6 @@ import { Field } from "../../../src/design/Field";
 import { Button } from "../../../src/design/Button";
 import { tokens } from "../../../src/design/tokens";
 import { getVehicle, renameVehicle, setOdometerReading } from "../../../src/db/vehicles";
-import { rescheduleAll } from "../../../src/notify";
 import { parseNumber } from "../../../src/format";
 import { getDistanceUnit } from "../../../src/units";
 import { distanceUnitLabel } from "../../../src/units/format";
@@ -74,7 +73,6 @@ export default function EditVehicle() {
 
     renameVehicle(id, trimmed);
     if (odo !== undefined && odo !== vehicle?.odometer) setOdometerReading(id, odo);
-    rescheduleAll().catch(() => {});
     router.back();
   }
 

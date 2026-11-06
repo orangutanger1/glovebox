@@ -12,7 +12,6 @@ import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
 import { addRecord } from "../../../src/db/records";
 import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
-import { rescheduleAll } from "../../../src/notify";
 import { recordReviewEvent, requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
 import { track } from "../../../src/analytics";
@@ -134,10 +133,6 @@ export default function LogService() {
       return;
     }
 
-    // The record is already committed. Everything past this point is a nicety,
-    // and a notification that fails to schedule must never be reported to the
-    // user as a lost service record.
-    //
     // The service log is what the subscription pays for, and until this event
     // nothing past the paywall said whether anyone used it. What was logged
     // and which fields were filled, never the values.
@@ -150,7 +145,6 @@ export default function LogService() {
       has_tread: treadMm != null,
     });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    rescheduleAll().catch(() => {});
     recordReviewEvent("log_service");
     // The screen underneath shows the celebration (redesign only; classic
     // screens never read it).

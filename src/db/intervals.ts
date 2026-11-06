@@ -1,4 +1,6 @@
 import { getDb } from "./client";
+import { dataChanged } from "./changes";
+import { reportCrash } from "../crash";
 import { defaultIntervals, mergeIntervals, inspectionMonthsFor, type Interval } from "../schedule";
 import { getDistanceUnit } from "../units";
 import { deviceRegion } from "../i18n/device";
@@ -46,9 +48,10 @@ export function getIntervals(): Record<string, Interval> {
   const defaults = getDefaultIntervals();
   try {
     return mergeIntervals(defaults, listIntervalOverrides());
-  } catch {
+  } catch (e) {
     // A due date computed from the shipped defaults is wrong in the user's
     // terms but still useful. A crashed garage screen is not.
+    reportCrash("intervals", e);
     return defaults;
   }
 }
@@ -59,9 +62,9 @@ export function getIntervals(): Record<string, Interval> {
  * is how the form says "put this back to normal", and it is the only way the
  * UI can express a reset.
  */
-export function setInterval(serviceType: string, interval: Interval): void {
+export function setIntervalOverride(serviceType: string, interval: Interval): void {
   if (interval.months === undefined && interval.distance === undefined) {
-    clearInterval(serviceType);
+    clearIntervalOverride(serviceType);
     return;
   }
   getDb().runSync(
@@ -69,13 +72,14 @@ export function setInterval(serviceType: string, interval: Interval): void {
      ON CONFLICT(service_type) DO UPDATE SET months = excluded.months, distance = excluded.distance`,
     [serviceType, interval.months ?? null, interval.distance ?? null]
   );
+  dataChanged();
 }
 
 /**
  * What the intervals screen's Save calls.
  *
  * The editor opens prefilled with the numbers in force, so a Save on an
- * untouched form handed `setInterval` the shipped default. That wrote a row:
+ * untouched form handed `setIntervalOverride` the shipped default. That wrote a row:
  * the service read "Custom" for numbers the user never chose, and a later
  * unit switch converted the row (5,000 mi → 8,047 km) where the default
  * table would have said 10,000. A figure equal to the default is the user
@@ -88,12 +92,13 @@ export function saveInterval(serviceType: string, interval: Interval): void {
     shipped.months === interval.months &&
     shipped.distance === interval.distance
   ) {
-    clearInterval(serviceType);
+    clearIntervalOverride(serviceType);
     return;
   }
-  setInterval(serviceType, interval);
+  setIntervalOverride(serviceType, interval);
 }
 
-export function clearInterval(serviceType: string): void {
+export function clearIntervalOverride(serviceType: string): void {
   getDb().runSync("DELETE FROM service_intervals WHERE service_type = ?", [serviceType]);
+  dataChanged();
 }

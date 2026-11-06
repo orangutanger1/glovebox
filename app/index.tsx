@@ -12,7 +12,6 @@ import { ListRow } from "../src/design/ListRow";
 import { PressableScale } from "../src/design/PressableScale";
 import { Panel } from "../src/design/Surface";
 import { nextReminders } from "../src/notify/collect";
-import { rescheduleAll } from "../src/notify";
 import { tokens } from "../src/design/tokens";
 import { listVehicles, softDeleteVehicle, type Vehicle } from "../src/db/vehicles";
 import { listRecords } from "../src/db/records";
@@ -201,7 +200,6 @@ function Garage() {
         style: "destructive",
         onPress: () => {
           softDeleteVehicle(vehicle.id);
-          rescheduleAll().catch(() => {});
           setVehicles(listVehicles());
         },
       },
