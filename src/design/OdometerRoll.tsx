@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { View, Text, Animated, Easing } from "react-native";
+import { View, Text, Animated, Easing, type TextStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { tokens } from "./tokens";
 import { formatNumber } from "../i18n";
@@ -23,6 +23,14 @@ import { distanceUnitLabel } from "../units/format";
  */
 
 const DIGIT_HEIGHT = 40;
+const DIGIT = {
+  height: DIGIT_HEIGHT,
+  lineHeight: DIGIT_HEIGHT,
+  textAlign: "center",
+  fontSize: 30,
+  fontWeight: "600",
+  fontVariant: ["tabular-nums"],
+} satisfies TextStyle;
 const DIGIT_WIDTH = 26;
 
 /** Digits, most significant first, with no leading zero suppression — a drum
@@ -41,12 +49,7 @@ function StillWheel({ digit }: { digit: number }) {
     <View style={{ width: DIGIT_WIDTH, height: DIGIT_HEIGHT, overflow: "hidden" }}>
       <Text
         style={{
-          height: DIGIT_HEIGHT,
-          lineHeight: DIGIT_HEIGHT,
-          textAlign: "center",
-          fontSize: 30,
-          fontWeight: "600",
-          fontVariant: ["tabular-nums"],
+          ...DIGIT,
           color: tokens.color.text,
         }}
       >
@@ -108,12 +111,7 @@ function Wheel({
           <Text
             key={i}
             style={{
-              height: DIGIT_HEIGHT,
-              lineHeight: DIGIT_HEIGHT,
-              textAlign: "center",
-              fontSize: 30,
-              fontWeight: "600",
-              fontVariant: ["tabular-nums"],
+              ...DIGIT,
               color: tokens.color.text,
             }}
           >

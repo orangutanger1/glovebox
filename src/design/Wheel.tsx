@@ -22,10 +22,10 @@ import { tokens, withAlpha } from "./tokens";
  * shade and click slightly differently.
  */
 
-export const ITEM_HEIGHT = 40;
+const ITEM_HEIGHT = 40;
 /** Odd, so one row is centred with an equal number above and below. */
-export const VISIBLE = 5;
-export const PAD = ((VISIBLE - 1) / 2) * ITEM_HEIGHT;
+const VISIBLE = 5;
+const PAD = ((VISIBLE - 1) / 2) * ITEM_HEIGHT;
 
 export function Drum({
   items,

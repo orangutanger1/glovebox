@@ -60,18 +60,6 @@ function border(variant: Variant): string {
   return variant === "secondary" ? tokens.color.hairline : "transparent";
 }
 
-/**
- * The unavailable face. A control that is not live yet is not a white button
- * turned down — dimming the lit face keeps the shape of something switched on
- * and reads as a rendering bug against a near-black background. It is a
- * surface with nothing on it, one step below the enabled secondary, so coming
- * alive is a real change of material rather than a change of opacity. On arm
- * A's light page the step down is the grey well, not white.
- */
-function faceOff(): string {
-  return tokens.color.controlOff;
-}
-
 type Variant = "primary" | "accent" | "secondary" | "danger";
 
 export function Button({
@@ -135,7 +123,13 @@ export function Button({
         style={{
           transform: [{ scale: press.scale }],
           borderRadius: tokens.shape.buttonRadius,
-          backgroundColor: disabled ? faceOff() : face(variant),
+          // The unavailable face is not a white button turned down: dimming the
+          // lit face keeps the shape of something switched on and reads as a
+          // rendering bug against a near-black background. It is a surface with
+          // nothing on it, one step below the enabled secondary, so coming
+          // alive is a real change of material rather than of opacity. On arm
+          // A's light page the step down is the grey well, not white.
+          backgroundColor: disabled ? tokens.color.controlOff : face(variant),
           borderWidth: 1,
           borderColor: disabled ? tokens.color.hairline : border(variant),
           paddingVertical: tokens.shape.buttonPadding,

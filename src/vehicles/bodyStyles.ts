@@ -1,5 +1,6 @@
 /** The seven bodies, ordered roughly by prevalence so the common answer is the
- *  first thumb reach. */
+ *  first thumb reach. No screen asks for one yet: Classic+ (in reserve, see
+ *  docs/DECISIONS.md) uses them as the picture for models it has no art for. */
 export const BODY_STYLES = [
   "sedan",
   "hatchback",

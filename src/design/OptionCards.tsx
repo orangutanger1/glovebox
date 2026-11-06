@@ -27,7 +27,7 @@ import { Icon } from "./icons";
  * The cards enter staggered on mount, 45ms apart. It is the only decorative
  * motion in the quiz and it earns its place by giving the column a reading
  * order before the user has read anything: the eye is walked down the options
- * once, in the order they are meant to be considered. It is 40ms of delay per
+ * once, in the order they are meant to be considered. It is 45ms of delay per
  * row and never gates a tap — a card is pressable from the frame it mounts.
  */
 export function OptionCards<T extends string>({
@@ -167,11 +167,8 @@ function OptionCard({
             // Arm A: every answer is a white pill on the grey page, and the
             // picked one gets an accent rim and a filled check — Planta's
             // option card, Opal's pill.
-            backgroundColor: disabled
-              ? tokens.color.surface
-              : selected
-                ? tokens.color.optionPicked
-                : tokens.color.surface,
+            backgroundColor:
+              selected && !disabled ? tokens.color.optionPicked : tokens.color.surface,
             borderColor: selected ? tokens.color.selectedEdge : tokens.color.controlEdge,
           }}
         >

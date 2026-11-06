@@ -66,7 +66,6 @@ export function NotifyBanner({
   body: string;
   when: string;
 }) {
-  const c = BANNER;
   return (
     <View
       style={{
@@ -78,15 +77,15 @@ export function NotifyBanner({
         borderRadius: 24,
         // iOS continuous corners; ignored on platforms that lack it.
         borderCurve: "continuous",
-        backgroundColor: c.fill,
+        backgroundColor: BANNER.fill,
         // The lip the system's material catches light on. Without it the
         // capsule dissolves into a dark screen instead of floating over it.
         borderWidth: 1,
-        borderColor: c.lip,
+        borderColor: BANNER.lip,
         // The banner's own drop shadow, softer and wider than the app's ambient
         // one — it is lit by the system, not by the panel above it.
         shadowColor: "#000",
-        shadowOpacity: c.shadow,
+        shadowOpacity: BANNER.shadow,
         shadowRadius: 18,
         shadowOffset: { width: 0, height: 10 },
         elevation: 12,
@@ -99,7 +98,7 @@ export function NotifyBanner({
       />
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start" }}>
-          {/* Title bold, up to two lines, the way iOS truncates a collapsed
+          {/* Title bold on one line, the way iOS truncates a collapsed
               banner; the timestamp sits in the top corner beside it. */}
           <Text
             numberOfLines={1}
@@ -108,7 +107,7 @@ export function NotifyBanner({
               fontSize: 16,
               lineHeight: 21,
               fontWeight: "600",
-              color: c.label,
+              color: BANNER.label,
             }}
           >
             {title}
@@ -117,7 +116,7 @@ export function NotifyBanner({
             style={{
               fontSize: 13,
               lineHeight: 18,
-              color: c.secondary,
+              color: BANNER.secondary,
               marginLeft: 8,
               marginTop: 1,
             }}
@@ -127,7 +126,7 @@ export function NotifyBanner({
         </View>
         <Text
           numberOfLines={1}
-          style={{ fontSize: 16, lineHeight: 21, color: c.body }}
+          style={{ fontSize: 16, lineHeight: 21, color: BANNER.body }}
         >
           {body}
         </Text>

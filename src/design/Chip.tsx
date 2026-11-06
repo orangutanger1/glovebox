@@ -4,7 +4,7 @@ import { tokens } from "./tokens";
 import { usePressScale } from "./press";
 
 /**
- * A pill toggle. Flat: a surface when off, white when on, with the label
+ * A pill toggle. Flat: a surface when off, white when on (the accent in arm A), with the label
  * carrying the state change in weight as well as in colour. The chip has to be
  * a visible object first and a selection second — an unselected chip filled
  * with `transparent` leaves the user looking at bare text where a control is.

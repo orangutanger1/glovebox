@@ -18,8 +18,8 @@ import { tokens } from "./tokens";
  * look like the odometer it mirrors.
  *
  * Focus brightens the hairline rather than adding a coloured ring. Colour in
- * this app means something, and "the cursor is here" is not one of the things
- * it means.
+ * the classic arm means something, and "the cursor is here" is not one of the
+ * things it means. Arm A's edge takes the accent, the rim a picked option has.
  */
 export function Field({
   label,
