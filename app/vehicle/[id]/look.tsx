@@ -6,9 +6,8 @@ import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
 import { t } from "../../../src/i18n";
 import { CarImage } from "../../../src/carlook/CarImage";
-import { BODY_SWATCHES } from "../../../src/carlook/BODY_SWATCHES";
 import { CAR_PICTURES } from "../../../src/carlook/flag";
-import { paintFor, saveLook, savedLook, type SavedLook } from "../../../src/carlook/look";
+import { BODY_SWATCHES, paintFor, saveLook, savedLook, type SavedLook } from "../../../src/carlook/look";
 import { carPicture } from "../../../src/carlook/match";
 
 /**

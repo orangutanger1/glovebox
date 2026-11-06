@@ -3,6 +3,7 @@ import { t, formatDueIn } from "../i18n";
 import { getDistanceUnit } from "../units";
 import { formatDistance } from "../units/format";
 import { serviceName } from "../schedule/names";
+import type { Status } from "../mascot/mood";
 import type { Task } from "./model";
 
 /**
@@ -18,6 +19,11 @@ export function whenLabel(s: DueState): string {
   if (s.status === "due") return t("garage.dueNow");
   if (s.dueAt) return formatDueIn(s.dueAt);
   return s.status === "soon" ? t("garage.dueSoon") : t("garage.onSchedule");
+}
+
+/** The eyebrow over a next-service card: "Overdue", "Due soon" or "Next". */
+export function statusHeading(status: Status | undefined): string {
+  return t(status === "due" ? "redesign.hero.overdue" : status === "soon" ? "redesign.hero.dueSoon" : "redesign.hero.next");
 }
 
 export function taskTitle(task: Task): string {

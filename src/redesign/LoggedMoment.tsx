@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { tokens } from "../design/tokens";
 import { v2 } from "../design/type";
 import { useReduceMotion } from "../design/useReduceMotion";
-import { t, formatNumber, formatShortDate, getLanguage } from "../i18n";
+import { t, formatNumber, formatShortDate } from "../i18n";
 import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
 import { Mascot } from "../mascot/Mascot";
@@ -62,8 +62,7 @@ export function LoggedMoment({
         ? t("redesign.logged.nextBy", { date: formatShortDate(next.dueAt) })
         : null
     : null;
-  // Uppercase only where v2's labels are (not in Japanese or Korean).
-  const upper = v2.label().textTransform === "uppercase" && !["ja", "ko"].includes(getLanguage());
+  const upper = v2.label().textTransform === "uppercase";
 
   return (
     <Modal transparent animationType="none" statusBarTranslucent visible onRequestClose={onDone}>

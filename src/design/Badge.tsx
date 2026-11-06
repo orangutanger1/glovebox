@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import { tokens } from "./tokens";
+import { tokens, withAlpha } from "./tokens";
 
 /**
  * A status label. Only `due` carries colour — a red fill is the app saying
@@ -14,7 +14,7 @@ import { tokens } from "./tokens";
  */
 function tones() {
   return {
-    due: { bg: tokens.color.redWash, fg: tokens.color.red, border: "rgba(229,72,77,0.30)" },
+    due: { bg: tokens.color.redWash, fg: tokens.color.red, border: withAlpha(tokens.color.red, 0.3) },
     soon: { bg: tokens.color.surfaceHi, fg: tokens.color.text, border: tokens.color.hairline },
     ok: { bg: "transparent", fg: tokens.color.textMuted, border: tokens.color.hairline },
   };

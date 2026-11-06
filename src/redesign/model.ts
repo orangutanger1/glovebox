@@ -3,8 +3,8 @@ import type { ServiceRecord } from "../db/records";
 import type { Interval } from "../schedule";
 import type { DistanceUnit } from "../units";
 import { dueStates, type DueState } from "../schedule/due";
-import { lifeLeft, moodFor, type Mood, type Status } from "../mascot/mood";
-import { formatTread, latestTread, treadStatus } from "../tires/tread";
+import { moodFor, type Mood, type Status } from "../mascot/mood";
+import { TREAD_SERVICE, formatTread, latestTread, treadStatus } from "../tires/tread";
 
 /**
  * What the redesign's screens read: one view per vehicle, and the task lists
@@ -34,6 +34,41 @@ export type VehicleView = {
 };
 
 const RANK: Record<Status, number> = { due: 2, soon: 1, ok: 0 };
+
+/**
+ * How much of a service's interval is left, 0–1, by whichever runs out first:
+ * the months or the distance. `null` when the interval gives the app nothing
+ * to measure against (no months, or distance with no reading on either side).
+ *
+ * This is the only "health" figure the redesign draws, and it is arithmetic on
+ * the user's own interval, not a score: 40% means 40% of the gap you set
+ * between oil changes is still ahead of you.
+ */
+export function lifeLeft(input: {
+  lastPerformedAt: string;
+  lastOdometer?: number;
+  months?: number;
+  distance?: number;
+  odometer?: number;
+  now: string;
+}): number | null {
+  const parts: number[] = [];
+  if (input.months !== undefined && input.months > 0) {
+    const start = new Date(input.lastPerformedAt).getTime();
+    const span = input.months * 30.44 * 86_400_000;
+    parts.push(1 - (new Date(input.now).getTime() - start) / span);
+  }
+  if (
+    input.distance !== undefined &&
+    input.distance > 0 &&
+    input.lastOdometer !== undefined &&
+    input.odometer !== undefined
+  ) {
+    parts.push(1 - (input.odometer - input.lastOdometer) / input.distance);
+  }
+  if (parts.length === 0) return null;
+  return Math.max(0, Math.min(1, Math.min(...parts)));
+}
 
 export function vehicleView(input: {
   vehicle: Vehicle;
@@ -94,8 +129,7 @@ export function byUrgency(a: DueState, b: DueState): number {
   const rank = RANK[b.status] - RANK[a.status];
   if (rank !== 0) return rank;
   if (a.overBy !== undefined || b.overBy !== undefined) return (b.overBy ?? 0) - (a.overBy ?? 0);
-  if (a.dueAt && b.dueAt) return a.dueAt.localeCompare(b.dueAt);
-  return a.dueAt ? -1 : b.dueAt ? 1 : 0;
+  return byDueDate(a, b);
 }
 
 /** The garage's mood: the worst car's, or sleepy when nothing is logged anywhere. */
@@ -114,15 +148,22 @@ export type Task = {
   vehicleName: string;
   /** A service type, or "tread" for worn tyres. */
   type: string;
-  status: "due" | "soon";
+  status: Status;
   state?: DueState;
   treadDepth?: string;
 };
 
+/** The service the log form opens on for a task: worn tread logs as a tyre job. */
+export function taskLogType(task: Task): string {
+  return task.type === "tread" ? TREAD_SERVICE : task.type;
+}
+
+type TodayTask = Task & { status: "due" | "soon" };
+
 /** Planta's "Today": every overdue or due-soon service, across all cars,
  *  overdue first. Worn tread is a task too — it is what the tread field is for. */
-export function todayTasks(views: readonly VehicleView[]): Task[] {
-  const out: Task[] = [];
+export function todayTasks(views: readonly VehicleView[]): TodayTask[] {
+  const out: TodayTask[] = [];
   for (const v of views) {
     for (const s of [...v.states].sort(byUrgency)) {
       if (s.status === "ok") continue;
@@ -155,10 +196,7 @@ export type HeroFigure =
 /** A v2's Today leads with one figure: the most urgent next service across
  *  every car, as the single number that says it best. Distance over beats a
  *  date; a date beats distance left, because it needs no odometer to be right. */
-export function heroFigure(
-  views: readonly VehicleView[],
-  odometers: Record<string, number | undefined>,
-): HeroFigure | null {
+export function heroFigure(views: readonly VehicleView[]): HeroFigure | null {
   const ranked = views
     .filter((v): v is VehicleView & { next: DueState } => v.next !== undefined)
     .sort((a, b) => byUrgency(a.next, b.next));
@@ -168,7 +206,7 @@ export function heroFigure(
   const base = { vehicleId: top.vehicle.id, vehicleName: top.vehicle.name, type: s.type };
   if (s.overBy !== undefined) return { ...base, kind: "over", overBy: s.overBy, last: s.last };
   if (s.dueAt) return { ...base, kind: "date", status: s.status, dueAt: s.dueAt };
-  const odo = odometers[top.vehicle.id];
+  const odo = top.vehicle.odometer;
   if (s.dueOdometer !== undefined && odo !== undefined) {
     return { ...base, kind: "distance", status: s.status, left: Math.max(0, s.dueOdometer - odo) };
   }
@@ -199,8 +237,12 @@ export function roadFor(view: VehicleView): Road {
 /** Earliest date first, undated (distance-only) last. Not a sentinel string:
  *  locale collation sorts "~" before digits. */
 function byDueDate(a: DueState, b: DueState): number {
-  if (a.dueAt && b.dueAt) return a.dueAt < b.dueAt ? -1 : a.dueAt > b.dueAt ? 1 : 0;
+  if (a.dueAt && b.dueAt) return byIso(a.dueAt, b.dueAt);
   return a.dueAt ? -1 : b.dueAt ? 1 : 0;
+}
+
+function byIso(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 export type NextUp = { task: Task; life?: number };
@@ -223,7 +265,7 @@ export function nextUpRows(views: readonly VehicleView[], hero: HeroFigure | nul
   for (const { v, s } of later) {
     if (rows.length >= 3) break;
     rows.push({
-      task: { vehicleId: v.vehicle.id, vehicleName: v.vehicle.name, type: s.type, status: "soon", state: s },
+      task: { vehicleId: v.vehicle.id, vehicleName: v.vehicle.name, type: s.type, status: s.status, state: s },
       life: lifeOf(v.vehicle.id, s.type),
     });
   }
@@ -259,7 +301,7 @@ export function upcomingItems(views: readonly VehicleView[]): UpcomingItem[] {
       out.push({ vehicleId: v.vehicle.id, vehicleName: v.vehicle.name, type: s.type, dueAt: s.dueAt });
     }
   }
-  return out.sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+  return out.sort((a, b) => byIso(a.dueAt, b.dueAt));
 }
 
 /** The services the plan is built on. An oil change, the tyres, the brakes and

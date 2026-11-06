@@ -21,12 +21,10 @@ const EASE = Easing.bezier(...tokens.motion.easeOut);
 export function ConvoHeader({
   onBack,
   progress,
-  legend,
   trailing,
 }: {
   onBack?: () => void;
   progress: { step: number; total: number } | null;
-  legend?: ReactNode;
   trailing?: ReactNode;
 }) {
   return (
@@ -44,14 +42,14 @@ export function ConvoHeader({
     >
       {onBack ? <RoundBack onPress={onBack} /> : <View style={{ width: 40 }} />}
       <View style={{ flex: 1, justifyContent: "center" }}>
-        {legend ?? (progress ? <ProgressLine step={progress.step} total={progress.total} /> : null)}
+        {progress ? <ProgressLine step={progress.step} total={progress.total} /> : null}
       </View>
       {trailing ? <View>{trailing}</View> : <View style={{ width: 40 }} />}
     </View>
   );
 }
 
-export function RoundBack({ onPress }: { onPress: () => void }) {
+function RoundBack({ onPress }: { onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
@@ -118,13 +116,12 @@ function ProgressLine({ step, total }: { step: number; total: number }) {
  * after the screen does, as a reply would, and is announced to VoiceOver as
  * what it is — a line of text, not an image.
  */
-export function ConvoStage({ route, say, size = 96 }: { route: OnboardingRoute; say?: string | null; size?: number }) {
+export function ConvoStage({ route }: { route: OnboardingRoute }) {
   const line = useMemo(() => convoLine(route), [route]);
-  const text = say === undefined ? line.say : say;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space.sm }}>
-      <Mascot mood={line.mood} size={size} animate />
-      {text ? <Bubble text={text} /> : null}
+      <Mascot mood={line.mood} size={96} animate />
+      {line.say ? <Bubble text={line.say} /> : null}
     </View>
   );
 }

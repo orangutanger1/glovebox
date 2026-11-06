@@ -1,7 +1,20 @@
 import { View, type ViewStyle, type StyleProp } from "react-native";
 import { BlurView } from "expo-blur";
-import { tokens } from "./tokens";
+import { tokens, withAlpha } from "./tokens";
 import { isRedesign } from "./theme";
+
+/** Arm A's pinned white sheet: rounded top corners lifted off the grey page
+ *  (`top`), or a plain lifted band (`bottom`). */
+export function sheetStyle(edge: "top" | "bottom"): ViewStyle {
+  const sheet = edge === "top";
+  return {
+    backgroundColor: tokens.color.surface,
+    borderTopLeftRadius: sheet ? 28 : 0,
+    borderTopRightRadius: sheet ? 28 : 0,
+    ...tokens.redesign.sheetShadow,
+    shadowOffset: { width: 0, height: sheet ? -6 : 6 },
+  };
+}
 
 /**
  * A blurred pane floating over the content beneath it. Used for sticky footers and headers
@@ -22,24 +35,12 @@ export function Glass({
   style?: StyleProp<ViewStyle>;
 }) {
   if (isRedesign()) {
-    // Arm A of `app_design`: a pinned footer is a white sheet with rounded
-    // top corners lifted off the grey page, as the onboarding plan sheet is.
-    // No blur: on a light page a frosted pane reads as a rendering fault.
-    const sheet = edge === "top";
+    // Arm A of `app_design`: a pinned footer is the white sheet the onboarding
+    // plan sheet is. No blur: on a light page a frosted pane reads as a
+    // rendering fault.
     return (
-      <View
-        style={[
-          {
-            backgroundColor: tokens.color.surface,
-            borderTopLeftRadius: sheet ? 28 : 0,
-            borderTopRightRadius: sheet ? 28 : 0,
-            ...tokens.redesign.sheetShadow,
-            shadowOffset: { width: 0, height: sheet ? -6 : 6 },
-          },
-          style,
-        ]}
-      >
-        <View style={{ paddingTop: sheet ? tokens.space.sm : 0 }}>{children}</View>
+      <View style={[sheetStyle(edge), style]}>
+        <View style={{ paddingTop: edge === "top" ? tokens.space.sm : 0 }}>{children}</View>
       </View>
     );
   }
@@ -50,7 +51,7 @@ export function Glass({
           borderTopWidth: edge === "top" ? 1 : 0,
           borderBottomWidth: edge === "bottom" ? 1 : 0,
           borderColor: tokens.color.hairline,
-          backgroundColor: "rgba(10,11,13,0.60)",
+          backgroundColor: withAlpha(tokens.color.housing, 0.6),
         }}
       >
         {children}

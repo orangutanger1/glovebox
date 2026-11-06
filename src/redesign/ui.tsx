@@ -10,6 +10,7 @@ import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { statusInk, statusMark, tokens, withAlpha } from "../design/tokens";
 import { PressableScale } from "../design/PressableScale";
+import { Panel } from "../design/Surface";
 import { Icon, type IconName } from "../design/icons";
 import { ServiceSticker } from "./stickers";
 import { v2 } from "../design/type";
@@ -21,41 +22,20 @@ import { v2 } from "../design/type";
  * orange is due soon, and nothing else.
  */
 
-/**
- * Bevel's card: white on the grey page, lifted by a soft shadow rather than
- * outlined. `accent` and `alarm` tint the face for the one card on a screen
- * that is about something good or something overdue. iOS drops the shadow of
- * a view that clips, so the clip is an inner view.
- */
+/** Bevel's card: a padded arm-A `Panel`. */
 export function GlassCard({
   children,
   style,
-  padded = true,
-  tone = "neutral",
+  tone,
 }: {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
-  padded?: boolean;
   tone?: "neutral" | "accent" | "alarm";
 }) {
-  const face =
-    tone === "accent" ? tokens.redesign.accentTint : tone === "alarm" ? tokens.redesign.alarmTint : tokens.color.surface;
   return (
-    <View
-      style={[
-        { borderRadius: tokens.radius.xl, backgroundColor: face, ...tokens.shadow.ambient },
-        style,
-      ]}
-    >
-      <View
-        style={[
-          { borderRadius: tokens.radius.xl, borderCurve: "continuous", overflow: "hidden" },
-          padded ? { padding: tokens.space.md + 4, gap: tokens.space.sm } : null,
-        ]}
-      >
-        {children}
-      </View>
-    </View>
+    <Panel tone={tone} style={style} contentStyle={{ padding: tokens.space.md + 4, gap: tokens.space.sm }}>
+      {children}
+    </Panel>
   );
 }
 
@@ -573,13 +553,11 @@ export function SectionTitle({
 export function UpcomingRow({
   type,
   title,
-  caption,
   when,
   onPress,
 }: {
   type: string;
   title: string;
-  caption?: string;
   when: string;
   onPress?: () => void;
 }) {
@@ -617,7 +595,7 @@ export function UpcomingRow({
                 color: tokens.color.textMuted,
               }}
             >
-              {caption ? `${caption} · ${when}` : when}
+              {when}
             </Text>
           </View>
           {onPress ? (

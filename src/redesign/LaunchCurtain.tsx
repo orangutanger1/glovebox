@@ -4,12 +4,11 @@ import { isRedesign } from "../design/theme";
 import { tokens } from "../design/tokens";
 import appJson from "../../app.json";
 
-/** The native splash, exactly as app.json draws it: the gauge, 160pt wide, on
- *  this colour. The curtain's first frame has to be the same picture or the
+/** The native splash, exactly as app.json draws it: the gauge, at its width,
+ *  on its colour. The curtain's first frame has to be the same picture or the
  *  hand-off reads as a flash. */
 const SPLASH_ICON = require("../../assets/splash-icon.png");
-const SPLASH_BG = splashBackground();
-const ICON = 160;
+const SPLASH = splashConfig();
 
 /** The iris, and the point in it where the page underneath is far enough in
  *  that the welcome intro can start moving: the two overlap rather than queue,
@@ -17,13 +16,13 @@ const ICON = 160;
 const IRIS_MS = 560;
 const HANDOFF_AT = 0.6;
 
-function splashBackground(): string {
+function splashConfig(): { backgroundColor: string; imageWidth: number } {
   for (const plugin of appJson.expo.plugins) {
     if (Array.isArray(plugin) && plugin[0] === "expo-splash-screen") {
-      return (plugin[1] as { backgroundColor: string }).backgroundColor;
+      return plugin[1] as { backgroundColor: string; imageWidth: number };
     }
   }
-  throw new Error("app.json has no expo-splash-screen backgroundColor");
+  throw new Error("app.json has no expo-splash-screen config");
 }
 
 type Phase = "pending" | "playing" | "done";
@@ -161,7 +160,7 @@ export function LaunchCurtain() {
         right: 0,
         bottom: 0,
         left: 0,
-        backgroundColor: SPLASH_BG,
+        backgroundColor: SPLASH.backgroundColor,
         alignItems: "center",
         justifyContent: "center",
         opacity: fade,
@@ -170,8 +169,8 @@ export function LaunchCurtain() {
       <Animated.Image
         source={SPLASH_ICON}
         style={{
-          width: ICON,
-          height: ICON,
+          width: SPLASH.imageWidth,
+          height: SPLASH.imageWidth,
           opacity: icon,
           transform: [{ scale: icon.interpolate({ inputRange: [0, 1], outputRange: [0.82, 1] }) }],
         }}

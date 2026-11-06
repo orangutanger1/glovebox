@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { StepLamps } from "../design/StepLamps";
+import { sheetStyle } from "../design/Glass";
 import { tokens } from "../design/tokens";
 import { isRedesign } from "../design/theme";
 import { t } from "../i18n";
@@ -233,7 +234,7 @@ export function OnboardingScreen({
         <View style={{ gap: tokens.space.sm }}>
           {overline}
           {title ? (
-            <Text style={{ ...tokens.text.hero, color: tokens.color.text }}>{title}</Text>
+            <Text style={{ ...tokens.shape.stepTitle, color: tokens.color.text }}>{title}</Text>
           ) : null}
           {subtitle ? (
             <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{subtitle}</Text>
@@ -312,43 +313,11 @@ export function OnboardingScreen({
             onContentSizeChange={gated ? onContentSizeChange : undefined}
           >
             {stage ? <ConvoStage route={route} /> : null}
-            {center ? <View style={{ flex: 1 }} /> : null}
-            {title || subtitle || overline ? (
-              <View style={{ gap: tokens.space.sm }}>
-                {overline}
-                {title ? (
-                  <Text
-                    style={{
-                      fontSize: 30,
-                      lineHeight: 36,
-                      fontWeight: "700",
-                      letterSpacing: -0.7,
-                      color: tokens.color.text,
-                    }}
-                  >
-                    {title}
-                  </Text>
-                ) : null}
-                {subtitle ? (
-                  <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{subtitle}</Text>
-                ) : null}
-              </View>
-            ) : null}
-            {children}
-            <View style={{ flex: 1 }} />
+            {body}
           </ScrollView>
           {footerNode ? (
             sheet ? (
-              <SafeAreaView
-                edges={["bottom"]}
-                style={{
-                  backgroundColor: tokens.color.surface,
-                  borderTopLeftRadius: 28,
-                  borderTopRightRadius: 28,
-                  ...tokens.redesign.sheetShadow,
-                  shadowOffset: { width: 0, height: -6 },
-                }}
-              >
+              <SafeAreaView edges={["bottom"]} style={sheetStyle("top")}>
                 <View
                   style={{
                     ...tokens.layout.column,

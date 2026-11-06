@@ -51,23 +51,33 @@ export function Well({
   );
 }
 
-/** A surface holding content. Cards and list containers. */
+/** A surface holding content. Cards and list containers.
+ *
+ *  `tone` tints the face for the one card on a screen that is about something
+ *  good (`accent`) or something overdue (`alarm`). `contentStyle` lays out
+ *  what is inside the clip. */
 export function Panel({
   children,
   radius,
+  tone = "neutral",
   style,
+  contentStyle,
 }: {
   children: React.ReactNode;
   radius?: number;
+  tone?: "neutral" | "accent" | "alarm";
   style?: StyleProp<ViewStyle>;
+  contentStyle?: StyleProp<ViewStyle>;
 }) {
+  const face =
+    tone === "accent" ? tokens.redesign.accentTint : tone === "alarm" ? tokens.redesign.alarmTint : tokens.color.surface;
   if (isRedesign()) {
     // Arm A: Bevel's white card, lifted by a soft shadow instead of outlined.
     // iOS drops the shadow of a view that clips, so the clip is a second view.
     const r = radius ?? tokens.radius.xl;
     return (
-      <View style={[{ borderRadius: r, backgroundColor: tokens.color.surface, ...tokens.shadow.ambient }, style]}>
-        <View style={{ borderRadius: r, borderCurve: "continuous", overflow: "hidden" }}>{children}</View>
+      <View style={[{ borderRadius: r, backgroundColor: face, ...tokens.shadow.ambient }, style]}>
+        <View style={[{ borderRadius: r, borderCurve: "continuous", overflow: "hidden" }, contentStyle]}>{children}</View>
       </View>
     );
   }
@@ -76,12 +86,13 @@ export function Panel({
       style={[
         {
           borderRadius: radius ?? tokens.radius.md,
-          backgroundColor: tokens.color.surface,
+          backgroundColor: face,
           borderWidth: 1,
           borderColor: tokens.color.hairline,
           overflow: "hidden",
         },
         style,
+        contentStyle,
       ]}
     >
       {children}

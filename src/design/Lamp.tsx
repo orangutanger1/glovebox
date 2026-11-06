@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { tokens } from "./tokens";
+import { tokens, withAlpha } from "./tokens";
 
 /**
  * A dashboard warning lamp. The only element in the app that glows, which is
@@ -33,7 +33,7 @@ export function Lamp({ lit, size = 10 }: { lit: boolean; size?: number }) {
           borderRadius: size / 2,
           backgroundColor: lit ? tokens.color.red : tokens.color.unlitBulb,
           borderWidth: 1,
-          borderColor: lit ? "rgba(255,255,255,0.25)" : tokens.color.hairlineLit,
+          borderColor: lit ? withAlpha(tokens.color.onAccent, 0.25) : tokens.color.hairlineLit,
         }}
       />
     </View>

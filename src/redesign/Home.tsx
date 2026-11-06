@@ -17,7 +17,7 @@ import { Button } from "../design/Button";
 import { Chip } from "../design/Chip";
 import { PressableScale } from "../design/PressableScale";
 import { Mascot } from "../mascot/Mascot";
-import { takeLogged } from "../mascot/celebrate";
+import { useLoggedMoment } from "../mascot/celebrate";
 import { listVehicles, type Vehicle } from "../db/vehicles";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
@@ -26,7 +26,6 @@ import { t, getLanguage } from "../i18n";
 import { Bubble } from "../onboarding/Convo";
 import { getDistanceUnit } from "../units";
 import { serviceName } from "../schedule/names";
-import { TREAD_SERVICE } from "../tires/tread";
 import { taskDetail, taskTitle, whenLabel } from "./copy";
 import {
   garageMood,
@@ -34,6 +33,7 @@ import {
   nextFor,
   nextUpRows,
   roads,
+  taskLogType,
   todayTasks,
   vehicleView,
   type NextUp,
@@ -102,9 +102,8 @@ export function RedesignHome() {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [epoch, setEpoch] = useState(0);
   const [msg, setMsg] = useState("");
-  const [celebrated, setCelebrated] = useState<string | null>(null);
-  // What was logged, on which car, for the logged moment.
-  const [loggedRaw, setLoggedRaw] = useState<{ vehicleId: string; service: string } | null>(null);
+  const moment = useLoggedMoment();
+  const takeMoment = moment.take;
   const scroll = useRef<ScrollView>(null);
   // The road: where it starts in the scroll, and whether the user has moved
   // since it was opened (then it is left where they put it).
@@ -119,12 +118,8 @@ export function RedesignHome() {
     useCallback(() => {
       setVehicles(listVehicles());
       setEpoch((n) => n + 1);
-      const logged = takeLogged();
-      if (logged) {
-        setCelebrated(serviceName(logged.service));
-        setLoggedRaw(logged);
-      }
-    }, []),
+      takeMoment();
+    }, [takeMoment]),
   );
 
   useHomeFirstView();
@@ -147,21 +142,22 @@ export function RedesignHome() {
   }, [vehicles, epoch]);
 
   const tasks = todayTasks(views);
-  const mood = celebrated ? "celebrating" : garageMood(views);
+  const garage = garageMood(views);
+  const mood = moment.logged ? "celebrating" : garage;
   const overdue = tasks.filter((x) => x.status === "due").length;
   const soon = tasks.length - overdue;
   const logged = views.reduce((n, v) => n + v.records.length, 0);
   const single = vehicles.length === 1;
-  const hero = heroFigure(views, Object.fromEntries(views.map((v) => [v.vehicle.id, v.vehicle.odometer])));
+  const hero = heroFigure(views);
   const nextUp = nextUpRows(views, hero);
   const roadList = roads(views);
 
   const status =
-    logged === 0
+    garage === "sleepy"
       ? t("redesign.status.sleepy")
-      : overdue > 0
+      : garage === "worried"
         ? t("redesign.status.worried", { count: overdue })
-        : soon > 0
+        : garage === "heads-up"
           ? t("redesign.status.headsUp", { count: soon })
           : t("redesign.status.happy");
 
@@ -335,13 +331,7 @@ export function RedesignHome() {
                       key={`${row.task.vehicleId}:${row.task.type}`}
                       row={row}
                       single={single}
-                      onLog={() =>
-                        logFor(
-                          row.task.vehicleId,
-                          row.task.type === "tread" ? TREAD_SERVICE : row.task.type,
-                          "today_task",
-                        )
-                      }
+                      onLog={() => logFor(row.task.vehicleId, taskLogType(row.task), "today_task")}
                       onOpen={() => router.push(vehicleHref(row.task.vehicleId))}
                     />
                   ))}
@@ -465,13 +455,7 @@ export function RedesignHome() {
                       checkLabel={t("redesign.check", {
                         service: taskTitle(task),
                       })}
-                      onCheck={() =>
-                        logFor(
-                          task.vehicleId,
-                          task.type === "tread" ? TREAD_SERVICE : task.type,
-                          "today_task",
-                        )
-                      }
+                      onCheck={() => logFor(task.vehicleId, taskLogType(task), "today_task")}
                       onPress={() => router.push(vehicleHref(task.vehicleId))}
                     />
                   ))
@@ -579,16 +563,14 @@ export function RedesignHome() {
       />
 
       <LoggedMoment
-        visible={celebrated !== null && loggedRaw !== null}
-        service={loggedRaw?.service ?? ""}
+        visible={moment.logged !== null}
+        service={moment.logged?.service ?? ""}
         next={(() => {
-          const v = loggedRaw ? views.find((x) => x.vehicle.id === loggedRaw.vehicleId) : undefined;
-          return v && loggedRaw ? nextFor(v, loggedRaw.service) : null;
+          const logged = moment.logged;
+          const v = logged ? views.find((x) => x.vehicle.id === logged.vehicleId) : undefined;
+          return v && logged ? nextFor(v, logged.service) : null;
         })()}
-        onDone={() => {
-          setCelebrated(null);
-          setLoggedRaw(null);
-        }}
+        onDone={moment.clear}
       />
     </View>
   );
@@ -710,7 +692,7 @@ function NextUpRow({
   onOpen: () => void;
 }) {
   const { task, life } = row;
-  const status = task.state?.status ?? task.status;
+  const status = task.status;
   const when = taskDetail(task);
   const tone = statusInk(status);
   return (

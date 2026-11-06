@@ -8,8 +8,12 @@ import type { CarPicture } from "./match";
  */
 export type SavedLook = { paint: string; hex: string };
 
+/** Colours offered for a body-type picture, where no factory list exists:
+ *  graphite first (the default), then the common US colours, light to dark. */
+export const BODY_SWATCHES = ["#3A3D42", "#F2F2EF", "#B9BCC0", "#7C8086", "#16181B", "#9E1B22", "#1F3F78", "#2F5640", "#8A6A48"];
+
 /** Graphite: the body-type picture's colour until the owner picks one. */
-export const DEFAULT_HEX = "#3A3D42";
+export const DEFAULT_HEX = BODY_SWATCHES[0];
 
 const key = (vehicleId: string) => `carlook.${vehicleId}`;
 
