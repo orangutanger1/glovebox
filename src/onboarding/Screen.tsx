@@ -20,7 +20,8 @@ import { isRedesign } from "../design/theme";
 import { t } from "../i18n";
 import { setOnboardingStep } from ".";
 import { trackStepBack, trackStepViewed } from "../analytics";
-import { isAskStep, previousRoute, quizStep, type OnboardingRoute } from "./flow";
+import { previousRoute, quizStep } from "./flow";
+import { isAskStep, type OnboardingRoute } from "./routes";
 import { scheduleOnboardingNudges } from "./nudges";
 import { ConvoStage, ConvoHeader } from "./Convo";
 

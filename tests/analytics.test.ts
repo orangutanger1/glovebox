@@ -142,7 +142,7 @@ test("every helper is a no-op without a key rather than a crash", () => {
   const analytics = load();
 
   expect(() => {
-    analytics.track("onboarding_step_viewed", { route: "welcome", quiz_step: null });
+    analytics.trackStepViewed("welcome", null);
     analytics.trackQuizAnswer("drive", { drive: "high" });
     analytics.trackNotificationPermission("deferred");
     analytics.trackVehicleEntry("odometer", "skipped");
@@ -252,7 +252,7 @@ test("a client that throws on capture takes nothing down with it", () => {
   });
 
   expect(() => {
-    analytics.track("onboarding_step_viewed", { route: "welcome" });
+    analytics.trackStepViewed("welcome", null);
     analytics.trackQuizAnswer("drive", { drive: "high", worries: ["bills"] });
     analytics.trackNotificationPermission("granted");
     analytics.trackVehicleEntry("make", "invalid");
@@ -276,10 +276,10 @@ test("a capture that rejects never surfaces as an unhandled rejection", async ()
 test("the second view of a route is marked as a repeat instead of vanishing", () => {
   const analytics = load("phc_test");
 
-  analytics.track("onboarding_step_viewed", { route: "vehicle", quiz_step: 3 });
-  analytics.track("onboarding_step_viewed", { route: "odometer", quiz_step: 4 });
+  analytics.trackStepViewed("vehicle", 3);
+  analytics.trackStepViewed("odometer", 4);
   // Back, then forward again.
-  analytics.track("onboarding_step_viewed", { route: "vehicle", quiz_step: 3 });
+  analytics.trackStepViewed("vehicle", 3);
 
   expect(mockCapture.mock.calls).toEqual([
     ["onboarding_step_viewed", { route: "vehicle", quiz_step: 3, first_view: true }],
@@ -289,11 +289,11 @@ test("the second view of a route is marked as a repeat instead of vanishing", ()
 });
 
 test("the repeat flag covers an app session, so a relaunch starts clean", () => {
-  load("phc_test").track("onboarding_step_viewed", { route: "welcome" });
+  load("phc_test").trackStepViewed("welcome", null);
   expect(onlyEvent().properties.first_view).toBe(true);
 
   mockCapture.mockReset();
-  load("phc_test").track("onboarding_step_viewed", { route: "welcome" });
+  load("phc_test").trackStepViewed("welcome", null);
   expect(onlyEvent().properties.first_view).toBe(true);
 });
 
@@ -366,7 +366,7 @@ test("a vehicle entry event carries the field and what happened, never a value",
 describe("leaving a step", () => {
   test("advancing reports the screen and how long it was on the glass", () => {
     const analytics = load("phc_test");
-    analytics.track("onboarding_step_viewed", { route: "cost", quiz_step: null });
+    analytics.trackStepViewed("cost", null);
     analytics.trackStepAdvanced("cost");
 
     const [event, properties] = mockCapture.mock.calls[1];

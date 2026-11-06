@@ -8,7 +8,7 @@ import { tokens } from "../../src/design/tokens";
 import { formatNumber, t } from "../../src/i18n";
 import { formatDistance } from "../../src/units/format";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
-import { useOnboardingFindings } from "../../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../../src/onboarding/findings";
 import { useAdvance } from "../../src/onboarding/nav";
 
 /**

@@ -19,7 +19,7 @@ import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { isRedesign } from "../../src/design/theme";
 import { Journey } from "../../src/paywall/Journey";
 import type { IconName } from "../../src/design/icons";
-import { useOnboardingFindings } from "../../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../../src/onboarding/findings";
 import { tNamed } from "../../src/onboarding";
 import { useAdvance, useFinish } from "../../src/onboarding/nav";
 

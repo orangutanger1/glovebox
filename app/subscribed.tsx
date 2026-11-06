@@ -8,7 +8,7 @@ import { Check } from "../src/design/Check";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { features } from "../src/onboarding/features";
-import { useOnboardingFindings } from "../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../src/onboarding/findings";
 import { nextUp } from "../src/onboarding/plan";
 import { catchupServices } from "../src/onboarding/catchup";
 import { track } from "../src/analytics";

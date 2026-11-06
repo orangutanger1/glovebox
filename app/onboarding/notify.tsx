@@ -16,7 +16,7 @@ import { canAskPermission, reminderStatus, requestPermission, rescheduleAll } fr
 import { nextDueDate } from "../../src/notify/collect";
 import { trackNotificationPermission } from "../../src/analytics";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
-import { useOnboardingFindings } from "../../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../../src/onboarding/findings";
 import { useAdvance } from "../../src/onboarding/nav";
 import { isRedesign } from "../../src/design/theme";
 

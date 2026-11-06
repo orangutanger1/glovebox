@@ -33,7 +33,7 @@ import { getState, setState } from "../db/state";
 // yearly-only offer for everyone: 1/99 vs 0/73 paid per viewer, and none of
 // the 9 monthly buy taps paid. Installs keep their
 // `experiment.*` rows; nothing reads them. See docs/DECISIONS.md.
-export const EXPERIMENTS: Readonly<Record<string, readonly string[]>> = {
+export const EXPERIMENTS = {
   // The whole look, 2026-10-12. `classic` (B) is the app as it was: the flat
   // dark garage, white buttons, no mascot. `redesign` (A) is the Planta-shaped
   // app — a Today list of service tasks and a Garage, a floating tab bar, a
@@ -43,7 +43,7 @@ export const EXPERIMENTS: Readonly<Record<string, readonly string[]>> = {
   // only their surfaces change (blue pill buttons, rounder cards, the mascot).
   // An install with no row (everyone before this build) stays classic.
   app_design: ["classic", "redesign"],
-};
+} as const satisfies Record<string, readonly string[]>;
 
 export type ExperimentName = keyof typeof EXPERIMENTS;
 export type Variant<E extends ExperimentName> = (typeof EXPERIMENTS)[E][number];

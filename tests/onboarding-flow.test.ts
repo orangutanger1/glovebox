@@ -1,12 +1,5 @@
-import {
-  FLOW,
-  QUIZ,
-  nextRoute,
-  previousRoute,
-  quizStep,
-  resumeRoute,
-  isOnboardingRoute,
-} from "../src/onboarding/flow";
+import { nextRoute, previousRoute, quizStep, resumeRoute } from "../src/onboarding/flow";
+import { FLOW, QUIZ, isOnboardingRoute } from "../src/onboarding/routes";
 
 test("the flow is a single chain with a start and an end", () => {
   expect(previousRoute("welcome")).toBeNull();

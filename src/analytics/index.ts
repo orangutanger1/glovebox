@@ -106,9 +106,12 @@ type Props = Parameters<PostHog["capture"]>[1];
 const STEP_VIEWED = "onboarding_step_viewed";
 
 /** A screen of the flow arrived on the glass. `quizStep` is its place in the
- *  quiz, null outside it. First views are flagged by `track`. */
+ *  quiz, null outside it. Repeat views are flagged (see `viewedRoutes`). */
 export function trackStepViewed(route: OnboardingRoute, quizStep: number | null): void {
-  track(STEP_VIEWED, { route, quiz_step: quizStep });
+  const first = !viewedRoutes.has(route);
+  if (first) viewedRoutes.add(route);
+  arrivedAt.set(route, Date.now());
+  track(STEP_VIEWED, { route, quiz_step: quizStep, first_view: first });
 }
 
 /**
@@ -127,15 +130,6 @@ export function trackStepViewed(route: OnboardingRoute, quizStep: number | null)
  * exactly where the answer is.
  */
 const viewedRoutes = new Set<string>();
-
-function withFirstView(properties?: Props): Props {
-  const route = properties?.route;
-  const key = typeof route === "string" ? route : "unknown";
-  const first = !viewedRoutes.has(key);
-  if (first) viewedRoutes.add(key);
-  arrivedAt.set(key, Date.now());
-  return { ...properties, first_view: first };
-}
 
 /**
  * When each route was last arrived at, so the event that leaves a screen can
@@ -196,7 +190,7 @@ export function track(event: string, properties?: Props): void {
     // say "unassigned" for the whole install. "unassigned" still means the
     // install was never eligible — or the event fired before assignment.
     const props = {
-      ...(event === STEP_VIEWED ? withFirstView(properties) : properties),
+      ...properties,
       ...experimentProperties(),
       // Where the install came from, once the onboarding question is answered.
       ...sourceProperties(),

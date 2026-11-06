@@ -1,11 +1,11 @@
 import { View, Text } from "react-native";
 import { Button } from "../../src/design/Button";
 import { Panel } from "../../src/design/Surface";
-import { DotGrid } from "../../src/design/DotGrid";
+import { DOT_STEP_MS, DotGrid } from "../../src/design/DotGrid";
 import { tokens } from "../../src/design/tokens";
 import { formatNumber, t } from "../../src/i18n";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
-import { useOnboardingFindings } from "../../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../../src/onboarding/findings";
 import { useAdvance } from "../../src/onboarding/nav";
 
 /**
@@ -50,9 +50,8 @@ export default function OnboardingCompare() {
 
   const total = plan.items.length;
   const logged = plan.logged;
-  /** Where the second grid starts: after the first has seated its last stud.
-   *  `DotGrid` steps 40ms a dot, so this tracks whatever it is showing. */
-  const afterFirst = logged * 40 + 240;
+  /** Where the second grid starts: after the first has seated its last stud. */
+  const afterFirst = logged * DOT_STEP_MS + 240;
 
   return (
     <OnboardingScreen

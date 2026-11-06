@@ -3,7 +3,8 @@ import { useRouter } from "expo-router";
 import { completeOnboarding, setOnboardingStep } from ".";
 import { track, trackStepAdvanced } from "../analytics";
 import { cancelOnboardingNudges } from "./nudges";
-import { nextRoute, type OnboardingRoute } from "./flow";
+import { nextRoute } from "./flow";
+import type { OnboardingRoute } from "./routes";
 
 /**
  * Moving through the flow, in the two directions that are not Back.

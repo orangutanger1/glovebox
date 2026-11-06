@@ -6,7 +6,7 @@ import { Button } from "../src/design/Button";
 import { ChipRow } from "../src/design/ChipRow";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
-import { useOnboardingFindings } from "../src/onboarding/usePlan";
+import { useOnboardingFindings } from "../src/onboarding/findings";
 import { CATCHUP_WHEN, catchupServices, type CatchupWhen } from "../src/onboarding/catchup";
 import { WHEN_ANSWERS, fileRecordDaysAgo } from "../src/onboarding/when";
 import { serviceName } from "../src/schedule/names";

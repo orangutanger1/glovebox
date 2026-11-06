@@ -1,5 +1,30 @@
-/** The route list. `flow.ts` builds the navigation on it and re-exports all of
- *  this. */
+/**
+ * The onboarding route graph.
+ *
+ * The flow used to be six screens of setup: ask for the car, ask for the
+ * mileage, ask for one service, show it back, ask for notifications, present
+ * the paywall. It collected the data the app needs and then asked for money
+ * having never once told the user what the money was for.
+ *
+ * The shape here is the conversion structure the product was modelled on:
+ * quiz, then a computed result, then the gap the app closes, then evidence,
+ * then the offer. Every screen after the quiz is built from the user's own
+ * answers, so none of it is a feature tour.
+ *
+ * The tail is a ladder, and the order of it is the whole conversion argument.
+ * "paywall" asks for money and offers no way past itself except the sheet.
+ * "offer" catches the user who closed that sheet and gives them the trial,
+ * which is worth more here than it is up front: a trial shown first is handed
+ * to everyone who would have paid outright. A user who closes that one too has
+ * declined twice, and the flow keeps them on it: there is nothing left to sell,
+ * and both of the screens that used to follow — a free-tier landing and then a
+ * wall repeating the same argument with the offer taken off it — were the app
+ * spending its last screen on something other than the ask.
+ *
+ * One ordered array is the whole navigation model: Back is the entry before
+ * you, Continue is the entry after you, and no screen hard-codes the name of
+ * its neighbour. Inserting or removing a screen is a one-line edit to FLOW.
+ */
 export const FLOW = [
   "welcome",
   // Who the driver is, before anything is asked about the car. One field, and

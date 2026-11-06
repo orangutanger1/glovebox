@@ -19,6 +19,11 @@ import { tokens } from "./tokens";
  * service reads as a fitting that has not been filled rather than as a dot
  * someone forgot to colour in.
  */
+/** 40ms apart. Fast enough that twelve dots are seated inside half a second,
+ *  slow enough that the eye is walked along the count instead of shown a block
+ *  of colour arriving. */
+export const DOT_STEP_MS = 40;
+
 export function DotGrid({
   total,
   filled,
@@ -56,10 +61,7 @@ export function DotGrid({
           lit={i < filled}
           tone={tone}
           size={size}
-          // 40ms apart. Fast enough that twelve of them are seated inside half
-          // a second, slow enough that the eye is walked along the count
-          // instead of shown a block of colour arriving.
-          delay={delay + i * 40}
+          delay={delay + i * DOT_STEP_MS}
         />
       ))}
     </View>

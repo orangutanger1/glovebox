@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { t } from "../i18n";
 import { vehicleSentenceName } from "../format";
 import { getDistanceUnit } from "../units";
@@ -44,4 +45,10 @@ export function readFindings(): OnboardingFindings {
     unit: getDistanceUnit(),
   });
   return { vehicle, vehicleName, vehiclePhrase, plan, answers };
+}
+
+/** Memoised per mount: the underlying rows cannot change while the flow is on
+ *  screen. */
+export function useOnboardingFindings(): OnboardingFindings {
+  return useMemo(readFindings, []);
 }
