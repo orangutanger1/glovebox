@@ -93,7 +93,7 @@ export default function OnboardingService() {
       subtitle={t("onboardingB.service.subtitle")}
       footer={
         <Button
-          label={t("onboardingB.continue")}
+          label={t("onboardingA.continue")}
           onPress={onContinue}
           disabled={!valid}
           // One screen, two questions. Which of the two is unanswered is the

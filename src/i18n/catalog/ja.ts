@@ -214,7 +214,6 @@ export const ja: Fragment = {
   // back on both ask screens and in every reminder, and nowhere else.
   "onboardingA.name.title": "お名前を教えてください",
   "onboardingA.name.label": "お名前",
-  "onboardingA.name.continue": "続ける",
 
   "onboardingA.vehicle.title": "どの車に乗っていますか？",
   "onboardingA.vehicle.year": "年式",
@@ -246,7 +245,6 @@ export const ja: Fragment = {
   "onboardingA.drive.caption": "おおよそで構いません。",
 
   // onboardingB
-  "onboardingB.continue": "続ける",
 
   "onboardingB.service.title": "最後にやった整備は何ですか？",
   "onboardingB.service.subtitle": "だいたいで構いません。",

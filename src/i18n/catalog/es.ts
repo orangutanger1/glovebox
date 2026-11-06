@@ -229,7 +229,6 @@ export const es: Fragment = {
   // back on both ask screens and in every reminder, and nowhere else.
   "onboardingA.name.title": "¿Cómo te llamamos?",
   "onboardingA.name.label": "Tu nombre",
-  "onboardingA.name.continue": "Continuar",
 
   "onboardingA.vehicle.title": "¿Qué coche conduces?",
   "onboardingA.vehicle.year": "Año",
@@ -262,7 +261,6 @@ export const es: Fragment = {
   "onboardingA.drive.caption": "Más o menos basta.",
 
   // onboardingB
-  "onboardingB.continue": "Continuar",
 
   "onboardingB.service.title": "¿Qué te han hecho la última vez?",
   "onboardingB.service.subtitle": "Con que se acerque basta.",

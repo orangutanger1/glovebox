@@ -10,7 +10,6 @@ import type { Fragment } from "../types";
  * renders rather than being the value itself.
  */
 export const onboardingB: Fragment = {
-  "onboardingB.continue": "Continue",
 
   "onboardingB.service.title": "What did you last get done?",
   "onboardingB.service.subtitle": "Close enough is fine.",

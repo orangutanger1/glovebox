@@ -227,7 +227,6 @@ export const ko: Fragment = {
   // back on both ask screens and in every reminder, and nowhere else.
   "onboardingA.name.title": "어떻게 불러 드릴까요?",
   "onboardingA.name.label": "이름",
-  "onboardingA.name.continue": "계속",
 
   "onboardingA.vehicle.title": "어떤 차를 타세요?",
   "onboardingA.vehicle.year": "연식",
@@ -259,7 +258,6 @@ export const ko: Fragment = {
   "onboardingA.drive.caption": "대충이어도 괜찮아요.",
 
   // onboardingB
-  "onboardingB.continue": "계속",
 
   "onboardingB.service.title": "마지막으로 받은 정비가 뭐예요?",
   "onboardingB.service.subtitle": "대충 맞으면 돼요.",

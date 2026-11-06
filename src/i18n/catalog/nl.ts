@@ -387,7 +387,6 @@ export const nl: Fragment = {
   // back on both ask screens and in every reminder, and nowhere else.
   "onboardingA.name.title": "Hoe mogen we je noemen?",
   "onboardingA.name.label": "Je naam",
-  "onboardingA.name.continue": "Verder",
 
   "onboardingA.vehicle.title": "Wat rijd je?",
   "onboardingA.vehicle.year": "Bouwjaar",
@@ -419,7 +418,6 @@ export const nl: Fragment = {
   "onboardingA.drive.caption": "Ongeveer is prima.",
 
   // onboardingB
-  "onboardingB.continue": "Verder",
 
   "onboardingB.service.title": "Wat heb je als laatste laten doen?",
   "onboardingB.service.subtitle": "Bij benadering is prima.",

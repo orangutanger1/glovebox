@@ -55,7 +55,7 @@ export default function OnboardingWorry() {
       subtitle={t("onboardingB.worry.subtitle")}
       footer={
         <Button
-          label={t("onboardingB.continue")}
+          label={t("onboardingA.continue")}
           onPress={onContinue}
           disabled={worries.length === 0}
           onBlockedPress={() => trackStepBlocked("worry", "unanswered")}

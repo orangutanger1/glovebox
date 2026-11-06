@@ -1166,15 +1166,15 @@ test("the name screen will not let an empty answer through", () => {
   // Gated on the field, not on the tap. `press` refuses a disabled control, so
   // this is the assertion that Continue is actually dead rather than merely
   // ignored.
-  expect(() => press(tree, t("onboardingA.name.continue"))).toThrow();
+  expect(() => press(tree, t("onboardingA.continue"))).toThrow();
 
   // Three spaces is not an answer either, and this is the one that a naive
   // `value.length > 0` would have let past.
   type(tree, t("onboardingA.name.label"), "   ");
-  expect(() => press(tree, t("onboardingA.name.continue"))).toThrow();
+  expect(() => press(tree, t("onboardingA.continue"))).toThrow();
 
   type(tree, t("onboardingA.name.label"), "  Alex ");
-  press(tree, t("onboardingA.name.continue"));
+  press(tree, t("onboardingA.continue"));
   expect(getOnboardingName()).toBe("Alex");
   expect(navigated).toContain("/onboarding/vehicle");
 });

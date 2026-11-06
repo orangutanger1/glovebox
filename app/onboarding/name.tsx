@@ -54,7 +54,7 @@ export default function OnboardingName() {
       title={t("onboardingA.name.title")}
       footer={
         <Button
-          label={t("onboardingA.name.continue")}
+          label={t("onboardingA.continue")}
           onPress={onContinue}
           // Disabled rather than validating on tap. There is exactly one field
           // and one rule; a button that waits until it is pressed to say the

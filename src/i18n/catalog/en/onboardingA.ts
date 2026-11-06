@@ -33,7 +33,6 @@ export const onboardingA: Fragment = {
   // for their own — the one field in the app where an example is a person.
   "onboardingA.name.title": "What should we call you?",
   "onboardingA.name.label": "Your name",
-  "onboardingA.name.continue": "Continue",
 
   "onboardingA.vehicle.title": "What are you driving?",
   "onboardingA.vehicle.year": "Year",

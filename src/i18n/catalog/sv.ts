@@ -229,7 +229,6 @@ export const sv: Fragment = {
   // back on both ask screens and in every reminder, and nowhere else.
   "onboardingA.name.title": "Vad ska vi kalla dig?",
   "onboardingA.name.label": "Ditt namn",
-  "onboardingA.name.continue": "Fortsätt",
 
   "onboardingA.vehicle.title": "Vad kör du?",
   "onboardingA.vehicle.year": "Årsmodell",
@@ -260,7 +259,6 @@ export const sv: Fragment = {
   "onboardingA.drive.projection": "Ungefär {distance} den här tiden nästa år.",
   "onboardingA.drive.caption": "Ungefär räcker.",
 
-  "onboardingB.continue": "Fortsätt",
 
   "onboardingB.service.title": "Vad gjordes senast?",
   "onboardingB.service.subtitle": "Nära nog räcker.",
