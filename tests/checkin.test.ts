@@ -14,7 +14,7 @@ jest.mock("../src/db/client", () => {
 });
 
 import { getDb } from "../src/db/client";
-import { CHECKIN_DAYS, latest, nextCheckinAt } from "../src/checkin";
+import { latest, nextCheckinAt } from "../src/checkin";
 import { lastReadingAt, markOdometerRead } from "../src/db/checkin";
 import { addRecord } from "../src/db/records";
 import { addFuelEntry } from "../src/db/fuel";
@@ -25,7 +25,7 @@ describe("nextCheckinAt", () => {
   test("a month after the last reading, at 10am local", () => {
     const anchor = new Date(2026, 0, 1, 15, 30).toISOString();
     const at = new Date(nextCheckinAt(anchor, new Date(2026, 0, 2).getTime()));
-    expect(at).toEqual(new Date(2026, 0, 1 + CHECKIN_DAYS, 10, 0, 0, 0));
+    expect(at).toEqual(new Date(2026, 0, 31, 10, 0, 0, 0));
   });
 
   test("an ignored check-in comes back a month later, not tomorrow", () => {
@@ -33,7 +33,7 @@ describe("nextCheckinAt", () => {
     // 45 days on: the first check-in has passed unanswered.
     const now = new Date(2026, 0, 1).getTime() + 45 * DAY;
     const at = new Date(nextCheckinAt(anchor, now));
-    expect(at).toEqual(new Date(2026, 0, 1 + 2 * CHECKIN_DAYS, 10, 0, 0, 0));
+    expect(at).toEqual(new Date(2026, 2, 2, 10, 0, 0, 0));
     // And asking again the next day gives the same answer.
     expect(nextCheckinAt(anchor, now + DAY)).toBe(at.toISOString());
   });

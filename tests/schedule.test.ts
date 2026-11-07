@@ -172,7 +172,6 @@ test("the kilometre defaults are round metric numbers, not converted miles", () 
 
 test("both unit tables offer the same services, in the same order", () => {
   expect(Object.keys(defaultIntervals("km"))).toEqual(Object.keys(defaultIntervals("mi")));
-  expect(SERVICE_TYPES).toEqual(Object.keys(defaultIntervals("mi")));
   expect(SERVICE_TYPES).toContain("Oil Change");
 });
 

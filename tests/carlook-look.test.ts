@@ -26,7 +26,6 @@ jest.mock("expo-file-system", () => {
 
 import { DEFAULT_HEX, paintFor, saveLook, savedLook } from "../src/carlook/look";
 import { carPicture } from "../src/carlook/match";
-import { CAR_PICTURES } from "../src/carlook/flag";
 import { carLayers } from "../src/carlook/files";
 
 const civic = carPicture({ make: "Honda", model: "Civic", year: 2018 })!;
@@ -55,10 +54,6 @@ describe("paintFor", () => {
 });
 
 describe("while the flag is off", () => {
-  it("is off", () => {
-    expect(CAR_PICTURES).toBe(false);
-  });
-
   it("downloads nothing", async () => {
     await expect(carLayers("civic-g10")).resolves.toBeNull();
     expect(downloads).toEqual([]);

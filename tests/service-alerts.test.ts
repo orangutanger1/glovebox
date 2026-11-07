@@ -1,5 +1,4 @@
 import {
-  LEAD_DAYS,
   OVERDUE_REPEATS,
   effectiveDueAt,
   groupAlerts,
@@ -26,7 +25,7 @@ function service(over: Partial<ServiceDue> = {}): ServiceDue {
 test("a due date ahead gets a heads-up a week before it, at the due hour", () => {
   const [soon] = serviceAlerts(service(), NOW);
   expect(soon.kind).toBe("soon");
-  expect(new Date(soon.at)).toEqual(new Date(2026, 11, 1 - LEAD_DAYS, DUE_HOUR));
+  expect(new Date(soon.at)).toEqual(new Date(2026, 10, 24, DUE_HOUR));
 });
 
 test("then up to three overdue reminders a month apart, and nothing after", () => {

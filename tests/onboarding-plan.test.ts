@@ -31,7 +31,7 @@ import {
   UNSTATED_DISTANCE_PER_YEAR,
 } from "../src/onboarding/plan";
 import { getIntervals } from "../src/db/intervals";
-import { setLanguage } from "../src/i18n";
+import { setLanguage, t } from "../src/i18n";
 
 // `planItemLine` is catalog copy and a formatted distance, so the strings
 // asserted at the bottom of this file are English's only once English is set.
@@ -158,6 +158,14 @@ test("how far the user drives changes when a distance-only service comes due", (
   expect(light.distancePerYear).toBe(DISTANCE_PER_YEAR.mi.low);
 });
 
+/** "Under 5,000" / "5,000 to 10,000" / "Over 15,000" as [low, high]. */
+function chipRange(copy: string): [number, number] {
+  const [a, b] = (copy.match(/[\d,]+/g) ?? []).map((n) => Number(n.replace(/,/g, "")));
+  if (copy.startsWith("Under")) return [0, a];
+  if (copy.startsWith("Over")) return [a, Infinity];
+  return [a, b];
+}
+
 test("the annual-distance buckets are the metric question's own ranges, not converted miles", () => {
   // The kilometre question offers "under 8,000 km" because that is a round
   // number a European recognises; its midpoint has to be the number the plan
@@ -165,8 +173,17 @@ test("the annual-distance buckets are the metric question's own ranges, not conv
   const answers = { drive: "high" } as const;
   expect(distancePerYearFor(answers, "mi")).toBe(12500);
   expect(distancePerYearFor(answers, "km")).toBe(20000);
-  expect(DISTANCE_PER_YEAR.mi).toEqual({ low: 4000, average: 7500, high: 12500, very_high: 18000 });
-  expect(DISTANCE_PER_YEAR.km).toEqual({ low: 6000, average: 12000, high: 20000, very_high: 30000 });
+
+  // Each bucket sits inside the range its chip offers, read from the copy the
+  // user taps, so retuning a number or rewording a range cannot leave the plan
+  // projecting with a figure the answer never covered.
+  for (const unit of ["mi", "km"] as const) {
+    for (const drive of ["low", "average", "high", "very_high"] as const) {
+      const [lo, hi] = chipRange(t(`onboardingA.drive.${drive}.${unit}`));
+      expect(DISTANCE_PER_YEAR[unit][drive]).toBeGreaterThanOrEqual(lo);
+      expect(DISTANCE_PER_YEAR[unit][drive]).toBeLessThanOrEqual(hi);
+    }
+  }
 
   // Every bucket differs between the two systems, so no screen can be reading
   // one table and labelling it with the other unit.

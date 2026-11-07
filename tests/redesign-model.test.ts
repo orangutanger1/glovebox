@@ -133,9 +133,8 @@ describe("Today's one figure", () => {
   test("an overdue-by-distance service shows how far over", () => {
     const v = view(car("a", 48210), [rec("Oil Change", "2026-03-16T00:00:00.000Z", 41000)]);
     const fig = heroFigure([v]);
-    expect(fig?.kind).toBe("over");
-    expect(fig?.type).toBe("Oil Change");
-    if (fig?.kind === "over") expect(fig.overBy).toBe(v.next?.overBy);
+    // 48,210 on the dash, done at 41,000, due every 5,000.
+    expect(fig).toMatchObject({ kind: "over", type: "Oil Change", overBy: 2210 });
   });
 
   test("a car with no odometer shows a date", () => {

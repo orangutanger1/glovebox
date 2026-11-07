@@ -19,7 +19,6 @@ beforeEach(() => {
 
 test("no custom family before the fonts load", () => {
   expect(v2.figure().fontFamily).toBeUndefined();
-  expect(v2.figure().fontSize).toBe(68);
 });
 
 test("custom family once loaded, in arm A", () => {

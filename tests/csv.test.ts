@@ -39,6 +39,8 @@ beforeEach(() => setDistanceUnit("mi"));
 const HEADER = "Vehicle,Service,Date,Odometer (mi),Cost,Notes,Deleted,Tread (mm)\n";
 
 test("writes a header row even when there are no records", () => {
+  // Its column set is a contract someone's spreadsheet keys off, which is the
+  // whole reason fuel went into a second file.
   expect(toCsv([])).toBe(HEADER);
 });
 
@@ -114,14 +116,9 @@ test("marks soft-deleted rows instead of omitting them", () => {
 const FUEL_HEADER = "Vehicle,Date,Odometer (mi),Fuel (gal),Cost,Full tank,Deleted\n";
 
 test("the fuel export writes a header row even with no fills", () => {
+  // The unit labels are the point: 40 is a large tank in gallons and a small
+  // one in litres.
   expect(toFuelCsv([])).toBe(FUEL_HEADER);
-});
-
-test("the fuel columns say which units their numbers are in", () => {
-  // Bare numbers are unreadable once the app can store either unit: 40 is a
-  // large tank in gallons and a small one in litres.
-  expect(toFuelCsv([])).toContain("Odometer (mi)");
-  expect(toFuelCsv([])).toContain("Fuel (gal)");
 });
 
 test("an unpriced fill exports an empty cost cell, never a zero", () => {
@@ -167,11 +164,6 @@ test("a deleted fill is still exported, and marked", () => {
   expect(csv).toContain(",deleted\n");
 });
 
-test("the existing service export is untouched", () => {
-  // Its column set is a contract someone's spreadsheet keys off, which is the
-  // whole reason fuel went into a second file.
-  expect(toCsv([])).toBe(HEADER);
-});
 
 test("the date column is the reader's own calendar day, as the log prints it", () => {
   // 03:00Z on 1 March is the evening of 28 February in New York. Records are

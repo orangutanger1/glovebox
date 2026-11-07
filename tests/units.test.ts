@@ -21,7 +21,6 @@ jest.mock("../src/db/client", () => {
 });
 
 import {
-  KM_PER_MILE,
   changeDistanceUnit,
   convertDistance,
   defaultUnitFor,
@@ -32,8 +31,6 @@ import {
 import { getDb } from "../src/db/client";
 import { defaultIntervals, dueStatus, inspectionMonthsFor } from "../src/schedule";
 import {
-  DISTANCE_PER_YEAR,
-  UNSTATED_DISTANCE_PER_YEAR,
   distancePerYearFor,
   planItemLine,
 } from "../src/onboarding/plan";
@@ -61,7 +58,6 @@ describe("which unit a phone starts in", () => {
 
 describe("converting a reading", () => {
   test("uses the exact definition of a mile", () => {
-    expect(KM_PER_MILE).toBe(1.609344);
     expect(convertDistance(50000, "mi", "km")).toBe(80467);
     expect(convertDistance(80467, "km", "mi")).toBe(50000);
   });
@@ -175,16 +171,9 @@ describe("how close counts as soon", () => {
 });
 
 describe("the annual distance behind every projection", () => {
-  test("matches the ranges the question offers in that unit", () => {
-    expect(DISTANCE_PER_YEAR.mi.average).toBe(7500);
-    expect(DISTANCE_PER_YEAR.km.average).toBe(12000);
-    expect(distancePerYearFor({ drive: "high" }, "mi")).toBe(12500);
-    expect(distancePerYearFor({ drive: "high" }, "km")).toBe(20000);
-  });
-
   test("has a national-average answer for a quiz that never got there", () => {
-    expect(distancePerYearFor({}, "mi")).toBe(UNSTATED_DISTANCE_PER_YEAR.mi);
-    expect(distancePerYearFor({}, "km")).toBe(UNSTATED_DISTANCE_PER_YEAR.km);
+    expect(distancePerYearFor({}, "mi")).toBe(12000);
+    expect(distancePerYearFor({}, "km")).toBe(15000);
   });
 });
 

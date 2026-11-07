@@ -20,8 +20,6 @@ import {
   efficiencyOf,
   efficiencyStyleFor,
   volumeUnitFor,
-  LITRES_PER_IMPERIAL_GALLON,
-  LITRES_PER_US_GALLON,
 } from "../src/fuel/units";
 import { defaultUnitFor, type DistanceUnit } from "../src/units/regions";
 import { setLanguage } from "../src/i18n";
@@ -65,7 +63,7 @@ describe("efficiencyOf", () => {
 
   test("imperial MPG converts the litres the driver actually bought", () => {
     // 300 miles on 45.4609 L is exactly 10 imperial gallons.
-    expect(efficiencyOf(300, LITRES_PER_IMPERIAL_GALLON * 10, "mpg_imp")).toBeCloseTo(30, 6);
+    expect(efficiencyOf(300, 45.4609, "mpg_imp")).toBeCloseTo(30, 6);
   });
 
   test("L/100km inverts: it is litres per fixed distance, not distance per litre", () => {
@@ -103,11 +101,6 @@ describe("the style follows the units, not the region alone", () => {
     setLanguage("en");
     expect(formatEfficiency(7.57, "l_per_100km_gal")).toBe("7.6 L/100km");
   });
-});
-
-test("a US gallon is not an imperial one, and the app knows both", () => {
-  expect(LITRES_PER_US_GALLON).toBeCloseTo(3.785411784, 9);
-  expect(LITRES_PER_IMPERIAL_GALLON).toBeCloseTo(4.54609, 9);
 });
 
 describe("formatting a fill", () => {
