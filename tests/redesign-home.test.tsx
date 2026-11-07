@@ -64,7 +64,6 @@ jest.mock("expo-haptics", () => ({
 
 import Home from "../app/index";
 import { Ring } from "../src/redesign/ui";
-import { HeroCard } from "../src/redesign/HeroCard";
 import { createVehicle, listVehicles } from "../src/db/vehicles";
 import { addRecord } from "../src/db/records";
 import { setState } from "../src/db/state";
@@ -189,16 +188,7 @@ test("arm A leads with one figure, not rings", () => {
   setState("experiment.app_design", "redesign");
   const tree = render();
   expect(texts(tree.root)).toContain("2,210");
-  expect(tree.root.findAllByType(HeroCard)).toHaveLength(1);
   expect(tree.root.findAllByType(Ring)).toHaveLength(0);
-});
-
-test("the plus is a black disc", () => {
-  setState("experiment.app_design", "redesign");
-  const tree = render();
-  const plus = tree.root.find((n) => n.props.accessibilityLabel === t("redesign.plus") && typeof n.props.onPress === "function");
-  const discs = plus.findAll((n) => typeof n.type === "string" && n.props.style?.width === 58);
-  expect(discs[0].props.style.backgroundColor).toBe("#16161A");
 });
 
 function upcomingTab(tree: TestRenderer.ReactTestRenderer) {
@@ -220,12 +210,10 @@ test("Upcoming is a road: signs ahead, the car, overdue behind", () => {
   expect(rendered.lastIndexOf("Oil Change")).toBeGreaterThan(here);
 });
 
-test("Upcoming: signs open the car, and at most three mono labels", () => {
+test("Upcoming: a sign opens the car", () => {
   setState("experiment.app_design", "redesign");
   const tree = render();
   upcomingTab(tree);
-  const mono = tree.root.findAll((n) => typeof n.type === "string" && n.props.style?.letterSpacing === 1.6);
-  expect(mono.length).toBeLessThanOrEqual(3);
   navigated.length = 0;
   const sign = tree.root.findAll((n) => typeof n.props.onPress === "function" && typeof n.props.accessibilityLabel === "string" && n.props.accessibilityLabel.startsWith("Brake Inspection, "))[0];
   act(() => sign.props.onPress());

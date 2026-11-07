@@ -1,5 +1,5 @@
 import { act } from "react";
-import { Animated, Text } from "react-native";
+import { Animated, StyleSheet, Text } from "react-native";
 import TestRenderer from "react-test-renderer";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -17,6 +17,45 @@ import { setLanguage } from "../src/i18n";
 
 beforeAll(() => setLanguage("en"));
 
+/** [r, g, b, a] from "#RRGGBB" or "rgba(r, g, b, a)", channels 0–255. */
+function rgba(colour: string): [number, number, number, number] {
+  if (colour.startsWith("#")) {
+    return [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)).concat(1) as never;
+  }
+  const [r, g, b, a = 1] = colour.match(/[\d.]+/g)!.map(Number);
+  return [r, g, b, a];
+}
+
+/** WCAG relative luminance of an opaque colour. */
+function luminance([r, g, b]: number[]): number {
+  const [R, G, B] = [r, g, b].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+/** Contrast of the text reading `printed` against the nearest fill behind it,
+ *  with translucent ink blended over that fill the way the screen draws it. */
+function contrastOf(tree: TestRenderer.ReactTestRenderer, printed: string): number {
+  let node: TestRenderer.ReactTestInstance | null = tree.root
+    .findAllByType(Text)
+    .find((n) => String(n.props.children).includes(printed))!;
+  const ink = rgba(StyleSheet.flatten(node.props.style).color);
+  let fill: string | undefined;
+  while (node && !fill) {
+    node = node.parent;
+    fill = node && StyleSheet.flatten(node.props.style)?.backgroundColor;
+  }
+  const back = rgba(fill!);
+  const seen = ink.slice(0, 3).map((c, i) => c * ink[3] + back[i] * (1 - ink[3]));
+  const [hi, lo] = [luminance(seen), luminance(back)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** WCAG AA for text under 18pt. */
+const SMALL_TEXT = 4.5;
+
 function mount(el: React.ReactElement) {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
@@ -29,14 +68,12 @@ test("an on-schedule hero label is dark enough for small text", () => {
   const tree = mount(
     <HeroCard showCar={false} fig={{ kind: "date", vehicleId: "a", vehicleName: "A", type: "Oil Change", status: "ok", dueAt: "2027-03-01T00:00:00.000Z" }} />,
   );
-  const label = tree.root.findAllByType(Text).find((n) => String(n.props.children).includes("Next up"))!;
-  expect(label.props.style.color).toBe("#3A64E0");
+  expect(contrastOf(tree, "Next up")).toBeGreaterThanOrEqual(SMALL_TEXT);
 });
 
-test("the logged moment's next line is plain white", () => {
+test("the logged moment's next line is readable on its card", () => {
   const tree = mount(<LoggedMoment visible service="Oil Change" next={{ dueOdometer: 53000 }} onDone={() => {}} />);
-  const line = tree.root.findAllByType(Text).find((n) => String(n.props.children).startsWith("Next at"))!;
-  expect(line.props.style.color).toBe("#FFFFFF");
+  expect(contrastOf(tree, "Next at")).toBeGreaterThanOrEqual(SMALL_TEXT);
 });
 
 test("road signs settle at once when Reduce Motion turns on after mount", () => {
