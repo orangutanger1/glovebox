@@ -107,6 +107,7 @@ import {
 } from "../src/onboarding";
 import { setLanguage, t } from "../src/i18n";
 import { serviceName } from "../src/schedule/names";
+import { WHEN_ANSWERS, type WhenAnswer } from "../src/onboarding/when";
 import { setDistanceUnit } from "../src/units";
 import { OVERDUE } from "../src/onboarding/cost";
 import { getDb } from "../src/db/client";
@@ -1098,11 +1099,24 @@ describe("the screen after a purchase", () => {
  * the common services with nothing on file.
  */
 describe("the catch-up after a purchase", () => {
-  function answer(tree: TestRenderer.ReactTestRenderer, service: string, when: string): void {
-    const row = tree.root.findAll(
-      (n) => typeof n.type === "function" && n.type.name === "ChipRow" && n.props.legend === serviceName(service),
-    )[0];
-    act(() => row.props.onPress(when));
+  /** Taps the `when` chip in the row headed by this service's name. */
+  function answer(tree: TestRenderer.ReactTestRenderer, service: string, when: WhenAnswer): void {
+    const label = t(WHEN_ANSWERS[when].key);
+    let node: TestRenderer.ReactTestInstance | null = tree.root.find(
+      (n) => typeof n.type === "string" && stringsIn(n).join("") === serviceName(service),
+    );
+    // Up from the row's heading to the first container holding the chip.
+    while (node) {
+      const chips = node.findAll(
+        (n) => typeof n.props.onPress === "function" && stringsIn(n).includes(label),
+      );
+      if (chips.length > 0) {
+        act(() => chips[chips.length - 1].props.onPress());
+        return;
+      }
+      node = node.parent;
+    }
+    throw new Error(`no "${label}" chip under ${service}`);
   }
 
   test("files a record for each answered service, at the stated age, and lands on the car", () => {
