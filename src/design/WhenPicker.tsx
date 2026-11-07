@@ -19,6 +19,8 @@ const QUICK = [
  *  anything older is dialled in on the wheel. */
 export function useWhen() {
   const [daysAgo, setDaysAgo] = useState<number | typeof CUSTOM>(0);
+  // Opens on today, so the wheels start somewhere true and the user rolls back
+  // from it rather than building a date from nothing.
   const [customDate, setCustomDate] = useState(() => partsFromDate(new Date()));
   return {
     daysAgo,

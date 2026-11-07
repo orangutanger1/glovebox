@@ -50,8 +50,6 @@ export default function LogService() {
   // The first chip is the default, so the two cannot drift apart.
   const [type, setType] = useState(preset ?? COMMON[0]);
   const when = useWhen();
-  // Opens on today, so the wheels start somewhere true and the user rolls back
-  // from it rather than building a date from nothing.
   // Prefilled with the last reading, so the user edits three digits instead of
   // typing six. This field gets autofocus, not the type chips — the chips are
   // already answered.
