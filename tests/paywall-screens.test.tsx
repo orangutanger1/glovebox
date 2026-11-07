@@ -180,6 +180,7 @@ describe("BuyFooter", () => {
     const onBuy = jest.fn();
     const tree = render(createElement(BuyFooter, { plan: null, busy: false, onBuy, onRestore: () => {} }));
     expect(texts(tree)).toContain(t("paywall.loading"));
+    act(() => pressable(tree, t("paywall.loading")).props.onPress());
     expect(onBuy).not.toHaveBeenCalled();
   });
 });

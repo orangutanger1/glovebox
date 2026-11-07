@@ -65,7 +65,9 @@ jest.mock("expo-notifications", () => ({
 jest.mock("expo-haptics", () => ({
   selectionAsync: jest.fn(async () => {}),
   notificationAsync: jest.fn(async () => {}),
+  impactAsync: jest.fn(async () => {}),
   NotificationFeedbackType: { Success: "success" },
+  ImpactFeedbackStyle: { Light: "light", Heavy: "heavy" },
 }));
 
 // The US region makes the figures gallons and MPG, which is what the numbers
@@ -82,6 +84,7 @@ import { addRecord } from "../src/db/records";
 import { formatEfficiency } from "../src/fuel/format";
 import { t, setLanguage } from "../src/i18n";
 import { setDistanceUnit } from "../src/units";
+import { press, pressable, texts } from "./screen";
 
 beforeAll(() => {
   setLanguage("en");
@@ -119,34 +122,8 @@ function render(): TestRenderer.ReactTestRenderer {
   return tree;
 }
 
-function ownText(node: TestRenderer.ReactTestInstance): string {
-  const kids: unknown = node.props.children;
-  return (Array.isArray(kids) ? kids : [kids])
-    .filter((k): k is string => typeof k === "string")
-    .join("");
-}
-
-function texts(node: TestRenderer.ReactTestInstance): string[] {
-  return node
-    .findAll((n) => typeof n.type === "string")
-    .map(ownText)
-    .filter((s) => s.length > 0);
-}
-
-function pressables(node: TestRenderer.ReactTestInstance) {
-  return node.findAll(
-    (n) => typeof n.type === "function" && n.type.name === "Pressable"
-  );
-}
-
-function rows(tree: TestRenderer.ReactTestRenderer) {
-  return tree.root.findAll(
-    (n) => typeof n.type === "function" && n.type.name === "ListRow"
-  );
-}
-
 test("with no fills the section says what to do rather than showing a dash", () => {
-  const printed = texts(render().root);
+  const printed = texts(render());
   expect(printed).toContain(t("fuel.summary.needFirst"));
   expect(printed).not.toContain(t("fuel.summary.last"));
 });
@@ -155,27 +132,25 @@ test("with one full fill it says the figure is one tank away", () => {
   // The state that reads as a broken app if it is not explained: the user
   // logged a fill and got no number back.
   fill(1200, 12);
-  const printed = texts(render().root);
+  const printed = texts(render());
   expect(printed).toContain(t("fuel.summary.needSecond"));
 });
 
 test("with two full fills it shows the last tank and the average", () => {
   fill(1000, 10);
   fill(1300, 10);
-  const printed = texts(render().root);
+  const printed = texts(render());
   expect(printed).toContain(t("fuel.summary.last"));
   expect(printed).toContain(formatEfficiency(30, "mpg_us"));
   expect(printed).toContain(t("fuel.summary.average"));
 });
 
-test("at most three recent fills are shown, with a way to see the rest", () => {
+test("at most three recent fills are shown, with a way to see the rest", async () => {
   for (const odo of [1000, 1300, 1600, 1900, 2200]) fill(odo, 10);
   const tree = render();
-  const fuelRows = rows(tree).filter((r) => r.props.title.includes("gal"));
-  expect(fuelRows).toHaveLength(3);
+  expect(texts(tree).filter((s) => s.includes("gal"))).toHaveLength(3);
 
-  const seeAll = pressables(tree.root).find((p) => texts(p).includes(t("fuel.seeAll")))!;
-  act(() => seeAll.props.onPress());
+  await press(tree, t("fuel.seeAll"));
   expect(navigated).toEqual(["/vehicle/v1/fuel"]);
 });
 
@@ -189,28 +164,23 @@ test("the fuel section is separate from the service history", () => {
     odometer: 900,
   });
   fill(1200, 12);
-  const tree = render();
-  const printed = texts(tree.root);
+  const printed = texts(render());
   expect(printed).toContain(t("fuel.title"));
-  expect(printed).toContain(t("vehicle.history"));
 
-  // The FlatList's data is the service history alone: a fuel row rendered
-  // inside it would carry a volume in its title.
-  const list = tree.root.find((n) => typeof n.type === "function" && n.type.name === "FlatList");
-  expect(list.props.data).toHaveLength(1);
-  expect(list.props.data[0].service_type).toBe("Oil Change");
+  // Fills above the history heading, the oil change below it, and no fill
+  // (a row carrying a volume) among the history.
+  const history = printed.indexOf(t("vehicle.history"));
+  expect(history).toBeGreaterThan(-1);
+  expect(printed.findIndex((s) => s.includes("gal"))).toBeLessThan(history);
+  expect(printed.lastIndexOf("Oil Change")).toBeGreaterThan(history);
+  expect(printed.slice(history).some((s) => s.includes("gal"))).toBe(false);
 });
 
-test("Log fuel routes to the form, beside Log service", () => {
+test("Log fuel routes to the form, beside Log service", async () => {
   const tree = render();
-  const buttons = tree.root.findAll(
-    (n) => typeof n.type === "function" && n.type.name === "Button"
-  );
-  const labels = buttons.map((b) => b.props.label);
-  expect(labels).toContain(t("vehicle.logService"));
-  expect(labels).toContain(t("fuel.log"));
+  expect(() => pressable(tree, t("vehicle.logService"))).not.toThrow();
 
-  act(() => buttons.find((b) => b.props.label === t("fuel.log"))!.props.onPress());
+  await press(tree, t("fuel.log"));
   expect(navigated).toEqual(["/vehicle/v1/fuel/new"]);
 });
 
@@ -226,14 +196,14 @@ test("a service that cost nothing prints its price rather than hiding it", () =>
     cost: 0,
   });
   fill(1200, 12, { cost: 0 });
-  const printed = texts(render().root);
+  const printed = texts(render());
   const priced = printed.filter((s) => s.includes("$0"));
   expect(priced).toHaveLength(2);
 });
 
 test("a reading of zero is a reading, not 'not set'", () => {
   getDb().runSync("UPDATE vehicles SET odometer = 0 WHERE id = 'v1'", []);
-  const printed = texts(render().root);
+  const printed = texts(render());
   expect(printed).not.toContain(t("vehicle.odometer.notSet"));
   expect(printed).toContain("0");
 });

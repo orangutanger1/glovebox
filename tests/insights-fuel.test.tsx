@@ -77,6 +77,7 @@ import { formatEfficiency } from "../src/fuel/format";
 import { t, setLanguage } from "../src/i18n";
 import { formatMoney } from "../src/money";
 import { setDistanceUnit } from "../src/units";
+import { pressable, texts } from "./screen";
 
 beforeAll(() => {
   setLanguage("en");
@@ -117,26 +118,6 @@ function render(): TestRenderer.ReactTestRenderer {
   return tree;
 }
 
-function ownText(node: TestRenderer.ReactTestInstance): string {
-  const kids: unknown = node.props.children;
-  return (Array.isArray(kids) ? kids : [kids])
-    .filter((k): k is string => typeof k === "string")
-    .join("");
-}
-
-function texts(node: TestRenderer.ReactTestInstance): string[] {
-  return node
-    .findAll((n) => typeof n.type === "string")
-    .map(ownText)
-    .filter((s) => s.length > 0);
-}
-
-function button(tree: TestRenderer.ReactTestRenderer, label: string) {
-  return tree.root.find(
-    (n) => typeof n.type === "function" && n.type.name === "Button" && n.props.label === label
-  );
-}
-
 test("a free user sees the locked card, not a blank space", () => {
   fill(1000, 10, 40);
   fill(1300, 10, 45);
@@ -154,7 +135,7 @@ test("tapping the locked card presents the paywall and records the event", async
   };
   const tree = render();
   await act(async () => {
-    await button(tree, t("fuel.card.locked.cta")).props.onPress();
+    await pressable(tree, t("fuel.card.locked.cta")).props.onPress();
   });
   expect(presented).toBe(true);
   expect(mockTracked).toContain("fuel_card_paywall");
@@ -180,7 +161,7 @@ test("a store that cannot be reached becomes a message, not a dead button", asyn
   };
   const tree = render();
   await act(async () => {
-    await button(tree, t("fuel.card.locked.cta")).props.onPress();
+    await pressable(tree, t("fuel.card.locked.cta")).props.onPress();
   });
   const printed = texts(tree.root);
   expect(printed).toContain(t("settings.store.error"));
@@ -224,6 +205,6 @@ test("the empty screen's way out is Back, not a second garage on the stack", () 
   // Insights is pushed from the garage. `replace("/")` put a new garage on
   // top of the one underneath, with a back chevron into a copy of itself.
   const tree = render();
-  act(() => button(tree, t("insights.empty.cta")).props.onPress());
+  act(() => pressable(tree, t("insights.empty.cta")).props.onPress());
   expect(navigated).toEqual(["back"]);
 });

@@ -61,6 +61,7 @@ import { Mascot } from "../src/mascot/Mascot";
 import { getDb } from "../src/db/client";
 import { t, setLanguage } from "../src/i18n";
 import { setDistanceUnit } from "../src/units";
+import { pressable } from "./screen";
 
 beforeAll(() => {
   setLanguage("en");
@@ -95,10 +96,7 @@ function texts(tree: TestRenderer.ReactTestRenderer): string[] {
 }
 
 function press(tree: TestRenderer.ReactTestRenderer, label: string): void {
-  const button = tree.root.find(
-    (n) => typeof n.type === "function" && n.type.name === "Button" && n.props.label === label,
-  );
-  act(() => button.props.onPress());
+  act(() => pressable(tree, label).props.onPress());
 }
 
 test("shows the service's copy and says it has never been logged", () => {

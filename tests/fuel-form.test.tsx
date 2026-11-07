@@ -223,6 +223,7 @@ test("save is refused, with a message, when the volume is missing", async () => 
   // Both odometer and volume are NOT NULL in the schema. The form says so
   // rather than letting SQLite throw at the driver.
   const tree = render();
+  act(() => field(tree, ODO).props.onChangeText("52071"));
   act(() => field(tree, VOL()).props.onChangeText(""));
   await act(async () => {
     await saveButton(tree).props.onPress();
