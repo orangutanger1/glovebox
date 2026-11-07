@@ -98,7 +98,17 @@ describe("lookupRecalls", () => {
   test("a failed lookup falls back to a stale answer, or throws with none", async () => {
     mockFetch({});
     await expect(lookupRecalls(CIVIC, "US")).rejects.toThrow();
-    mockState.set("recalls:honda|civic|2014", JSON.stringify({ at: 0, result: { status: "none", model: "CIVIC" } }));
+
+    // An answer from eight days ago, past its week, then NHTSA goes down.
+    const now = Date.now();
+    const clock = jest.spyOn(Date, "now").mockReturnValue(now - 8 * 86_400_000);
+    mockFetch({ "/products/vehicle/models": { results: [{ model: "CIVIC" }] }, "/recalls/recallsByVehicle": { results: [] } });
+    await lookupRecalls(CIVIC, "US");
+    clock.mockReturnValue(now);
+    const calls = mockFetch({});
     expect(await lookupRecalls(CIVIC, "US")).toEqual({ status: "none", model: "CIVIC" });
+    // Stale, so it did ask again before falling back.
+    expect(calls.length).toBeGreaterThan(0);
+    clock.mockRestore();
   });
 });
