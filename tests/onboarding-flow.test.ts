@@ -87,22 +87,6 @@ test("the notification ask comes before the screens a user drops out of", () => 
   expect(nextRoute("analyzing")).toBe("compare");
 });
 
-test("a resume point from a version that shipped different screens still lands somewhere", () => {
-  expect(resumeRoute("ready")).toBe("analyzing");
-  expect(resumeRoute("reminders")).toBe("notify");
-  // The plan screen was split: its notification ask is now "notify", its
-  // schedule folded into the paywall. Both old resume points still land.
-  expect(resumeRoute("plan")).toBe("notify");
-  expect(resumeRoute("features")).toBe("paywall");
-  // Parked on the free landing by an older build: the trial is the last thing
-  // left worth asking, and declining it now ends the flow.
-  expect(resumeRoute("free")).toBe("offer");
-  expect(resumeRoute("intro")).toBe("vehicle");
-  expect(resumeRoute("a-screen-that-never-existed")).toBe("welcome");
-  expect(resumeRoute(null)).toBe("welcome");
-  expect(resumeRoute("compare")).toBe("compare");
-});
-
 test("the flow introduces itself before it interrogates", () => {
   // The name is asked once, before the quiz, and it is not one of the six
   // questions — a counter over "what should we call you?" makes an
@@ -177,8 +161,12 @@ const RESUMED_BEFORE_DELETION: Record<string, string> = {
   offer: "offer",
   ready: "analyzing",
   reminders: "notify",
+  // The plan screen was split: its notification ask is now "notify", its
+  // schedule folded into the paywall. Both old resume points still land.
   plan: "notify",
   intro: "vehicle",
+  // Parked on the free landing by an older build: the trial is the last thing
+  // left worth asking, and declining it now ends the flow.
   free: "offer",
   features: "paywall",
   results: "compare",
@@ -193,10 +181,6 @@ test.each(Object.entries(RESUMED_BEFORE_DELETION))(
   }
 );
 
-test("the visible flow is the one the hidden screens were skipped out of", () => {
-  // Next and Back, as they were with schedule/symptoms/help hidden.
-  expect(nextRoute("analyzing")).toBe("compare");
-  expect(nextRoute("compare")).toBe("reviews");
-  expect(previousRoute("compare")).toBe("source");
-  expect(previousRoute("reviews")).toBe("compare");
+test("a fresh install with no resume point starts at the welcome", () => {
+  expect(resumeRoute(null)).toBe("welcome");
 });

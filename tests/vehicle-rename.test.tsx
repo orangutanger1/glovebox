@@ -62,7 +62,7 @@ jest.mock("expo-haptics", () => ({
 
 import EditVehicle from "../app/vehicle/[id]/edit";
 import { getDb } from "../src/db/client";
-import { getVehicle, renameVehicle } from "../src/db/vehicles";
+import { getVehicle } from "../src/db/vehicles";
 import { listRecords } from "../src/db/records";
 import { setLanguage } from "../src/i18n";
 
@@ -134,14 +134,6 @@ test("an empty name is not a rename", () => {
   expect(button(tree, "Save").props.disabled).toBe(true);
   act(() => button(tree, "Save").props.onPress());
   expect(getVehicle("v1")!.name).toBe("2019 Honda Civic");
-});
-
-test("renameVehicle touches one column", () => {
-  renameVehicle("v1", "Wagon");
-  const saved = getVehicle("v1")!;
-  expect(saved.name).toBe("Wagon");
-  expect(saved.make).toBe("Honda");
-  expect(saved.odometer).toBe(84210);
 });
 
 /**

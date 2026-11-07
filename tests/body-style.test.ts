@@ -14,11 +14,12 @@ jest.mock("../src/db/client", () => {
 
 import { BODY_STYLES, isBodyStyle } from "../src/vehicles/bodyStyles";
 import { createVehicle, getVehicle } from "../src/db/vehicles";
+import { carPicture } from "../src/carlook/match";
 
-test("there are exactly seven body styles and they are the ones the art covers", () => {
-  expect(BODY_STYLES).toEqual([
-    "sedan", "hatchback", "coupe", "wagon", "suv", "pickup", "van",
-  ]);
+test("every body style the picker offers has a picture", () => {
+  for (const s of BODY_STYLES) {
+    expect(carPicture({ body_style: s })).toMatchObject({ kind: "body", id: s });
+  }
 });
 
 test("rejects a value that is not a body style", () => {
