@@ -1,17 +1,11 @@
 import { useMemo, useState } from "react";
 import { Button } from "../../src/design/Button";
 import { ChipRow } from "../../src/design/ChipRow";
-import { softDeleteRecord } from "../../src/db/records";
 import { t } from "../../src/i18n";
 import { serviceName } from "../../src/schedule/names";
-import {
-  getAnswers,
-  getOnboardingServiceRecordId,
-  getOnboardingVehicle,
-  setAnswers,
-  setOnboardingServiceRecordId,
-} from "../../src/onboarding";
-import { WHEN_ANSWERS, fileRecordDaysAgo } from "../../src/onboarding/when";
+import { getAnswers } from "../../src/onboarding";
+import { answerService, recordType } from "../../src/onboarding/answer";
+import { WHEN_ANSWERS } from "../../src/onboarding/when";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
 import { trackQuizAnswer, trackStepBlocked } from "../../src/analytics";
@@ -21,12 +15,6 @@ import {
   type ServiceTypeAnswer,
   type ServiceWhenAnswer,
 } from "../../src/onboarding/state";
-
-/** "Something else" is a chip, not a service. It lands in the same catch-all
- *  bucket the log form uses, and the plan leaves that bucket out of the list. */
-function recordType(answer: ServiceTypeAnswer): string {
-  return answer === "Something else" ? "Other" : answer;
-}
 
 export default function OnboardingService() {
   const advance = useAdvance("service");
@@ -60,28 +48,7 @@ export default function OnboardingService() {
 
   function onContinue() {
     if (!valid) return;
-    const daysAgo = WHEN_ANSWERS[when].daysAgo;
-    const vehicle = getOnboardingVehicle();
-
-    if (vehicle) {
-      // Stepping back into this screen and answering again must correct the
-      // record rather than stack a second one, whatever type it carried, so
-      // the row this run wrote last time is cleared — and only that row. It
-      // used to clear every record of the chosen type on the car, which on a
-      // replay over a car with a year of oil changes deleted the lot.
-      // Clearing runs even for "Not sure", which writes nothing, or a user who
-      // downgraded their answer kept a date they had just taken back.
-      const chosen = recordType(type);
-      const written = getOnboardingServiceRecordId();
-      if (written) softDeleteRecord(written);
-      setOnboardingServiceRecordId(null);
-
-      if (daysAgo !== null) {
-        setOnboardingServiceRecordId(fileRecordDaysAgo(vehicle, chosen, daysAgo, saved).id);
-      }
-    }
-
-    setAnswers({ service: type, serviceWhen: when });
+    answerService(type, when);
     trackQuizAnswer("service", { service: recordType(type), when });
     advance();
   }

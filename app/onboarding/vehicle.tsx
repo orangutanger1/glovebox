@@ -6,12 +6,9 @@ import { Panel } from "../../src/design/Surface";
 import { Wheel } from "../../src/design/Wheel";
 import { Chip } from "../../src/design/Chip";
 import { tokens } from "../../src/design/tokens";
-import {
-  createVehicle,
-  listVehicles,
-  updateVehicleIdentity,
-} from "../../src/db/vehicles";
-import { getOnboardingVehicle, setOnboardingVehicleId } from "../../src/onboarding";
+import { listVehicles } from "../../src/db/vehicles";
+import { getOnboardingVehicle } from "../../src/onboarding";
+import { answerVehicle } from "../../src/onboarding/answer";
 import { isGrandfathered } from "../../src/paywall";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
 import { useAdvance } from "../../src/onboarding/nav";
@@ -144,30 +141,7 @@ export default function OnboardingVehicle() {
       name: parts.make === undefined ? t("system.vehicle.fallback") : vehicleDisplayName(parts),
       ...parts,
     };
-    // Stepping back to this screen and forward again must correct the car, not
-    // add a second one to the garage, but only the car this run of onboarding
-    // created. Reaching for the first vehicle in the garage instead is how
-    // "Replay onboarding" came to rename a car the user had owned for a year.
-    const existing = getOnboardingVehicle();
-    if (existing) {
-      updateVehicleIdentity(existing.id, identity);
-      advance();
-      return;
-    }
-
-    // A replay that this run does not own a car for. The settings screen
-    // promises that one adds a vehicle, and for a subscriber it does. The one
-    // exception is the grandfathered free garage, which holds a single car:
-    // writing a new row here was the way around the gate on the garage's own
-    // Add button, so that user re-describes the car they have — the one the
-    // form was prefilled from, so nothing they leave alone changes.
-    if (saved) {
-      updateVehicleIdentity(saved.id, identity);
-      setOnboardingVehicleId(saved.id);
-    } else {
-      setOnboardingVehicleId(createVehicle(identity).id);
-    }
-
+    answerVehicle(identity, saved);
     advance();
   }
 

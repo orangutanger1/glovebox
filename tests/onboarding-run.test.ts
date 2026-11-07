@@ -24,27 +24,20 @@ jest.mock("../src/db/client", () => {
   };
 });
 
-import {
-  createVehicle,
-  getVehicle,
-  setOdometerReading,
-  updateVehicleIdentity,
-} from "../src/db/vehicles";
-import { addRecord, listRecords, softDeleteRecord } from "../src/db/records";
+import { getVehicle, setOdometerReading } from "../src/db/vehicles";
+import { listRecords } from "../src/db/records";
 import { getDb } from "../src/db/client";
 import {
   getAnswers,
   getOnboardingVehicleId,
   setAnswers,
-  setOnboardingVehicleId,
   resetOnboarding,
 } from "../src/onboarding";
+import { answerService, answerVehicle } from "../src/onboarding/answer";
 import { readFindings } from "../src/onboarding/findings";
-import { DISTANCE_PER_YEAR, distancePerYearFor, odometerDaysAgo } from "../src/onboarding/plan";
 import { vehicleDisplayName } from "../src/format";
 import { setLanguage } from "../src/i18n";
 import { getDistanceUnit } from "../src/units";
-import type { ServiceTypeAnswer } from "../src/onboarding/state";
 
 /**
  * A fresh install with no stored unit reads as miles — the unit every install
@@ -57,52 +50,16 @@ const UNIT = "mi";
 // The vehicle fallback is catalog copy.
 beforeAll(() => setLanguage("en"));
 
-/** What `app/onboarding/vehicle.tsx` does on Continue. */
-function answerVehicle(name: string, year: number) {
-  const ownedId = getOnboardingVehicleId();
-  const existing = ownedId ? getVehicle(ownedId) : null;
-  const identity = { name, year, make: "Honda", model: "Civic" };
-  if (existing) updateVehicleIdentity(existing.id, identity);
-  else setOnboardingVehicleId(createVehicle(identity).id);
-}
-
-/**
- * What `app/onboarding/service.tsx` does on Continue.
- *
- * The record is dated noon local and filed at the mileage the car was showing
- * then, counted back from today's reading at the rate the previous question
- * established. Both the type now chosen and the type answered last time are
- * cleared first, so changing the answer corrects the run's one record instead
- * of leaving the old service behind.
- */
-function answerService(type: ServiceTypeAnswer, daysAgo: number | null) {
-  const vehicle = getVehicle(getOnboardingVehicleId()!)!;
-  const answeredBefore = getAnswers().service;
-  for (const r of listRecords(vehicle.id)) {
-    if (r.service_type === type || r.service_type === answeredBefore) softDeleteRecord(r.id);
-  }
-  if (daysAgo !== null) {
-    const performed = new Date();
-    performed.setDate(performed.getDate() - daysAgo);
-    performed.setHours(12, 0, 0, 0);
-    addRecord({
-      vehicle_id: vehicle.id,
-      service_type: type,
-      performed_at: performed.toISOString(),
-      odometer:
-        vehicle.odometer === undefined
-          ? undefined
-          : odometerDaysAgo(vehicle.odometer, distancePerYearFor(getAnswers(), UNIT), daysAgo),
-    });
-  }
-  setAnswers({ service: type });
+/** The vehicle question, answered with a Civic of the given year. */
+function car(name: string, year: number) {
+  answerVehicle({ name, year, make: "Honda", model: "Civic" }, null);
 }
 
 function walkTheQuiz() {
-  answerVehicle("2019 Honda Civic", 2019);
+  car("2019 Honda Civic", 2019);
   setOdometerReading(getOnboardingVehicleId()!, 84210);
   setAnswers({ drive: "high" });
-  answerService("Oil Change", 400);
+  answerService("Oil Change", "6 months ago");
   setAnswers({ tracking: "memory" });
   setAnswers({ worries: ["bills", "resale"] });
 }
@@ -122,15 +79,16 @@ test("the quiz produces a plan built from the answers, not from defaults", () =>
     tracking: "memory",
     worries: ["bills", "resale"],
     service: "Oil Change",
+    serviceWhen: "6 months ago",
   });
 
   // The flow ran in miles, and the plan says so rather than leaving the caller
   // to guess which table its numbers came out of.
   expect(getDistanceUnit()).toBe(UNIT);
   expect(plan.unit).toBe(UNIT);
-  expect(plan.distancePerYear).toBe(DISTANCE_PER_YEAR[UNIT].high);
-  expect(plan.projectedOdometer).toBe(84210 + DISTANCE_PER_YEAR[UNIT].high);
-  // One service logged, and it was logged more than a year ago against a
+  expect(plan.distancePerYear).toBe(12500);
+  expect(plan.projectedOdometer).toBe(96710);
+  // One service logged, and it was logged six months and ~6,000 miles ago against a
   // 5,000-mile interval, so it is the overdue one.
   expect(plan.logged).toBe(1);
   expect(plan.items[0]).toMatchObject({ type: "Oil Change", status: "due", logged: true });
@@ -140,8 +98,8 @@ test("stepping back and correcting an answer edits the car instead of adding one
   walkTheQuiz();
   const first = getOnboardingVehicleId();
 
-  answerVehicle("2018 Honda Civic", 2018);
-  answerService("Oil Change", 5);
+  car("2018 Honda Civic", 2018);
+  answerService("Oil Change", "Last month");
 
   expect(getOnboardingVehicleId()).toBe(first);
   const after = readFindings();
@@ -156,11 +114,11 @@ test("a body style survives stepping back to the car and forward again", () => {
   // The body step writes a column the vehicle screen's own save does not own.
   // A save that cleared it would lose the answer silently, and only on the
   // path where the user corrected a typo.
-  answerVehicle("2019 Honda Civic", 2019);
+  car("2019 Honda Civic", 2019);
   const id = getOnboardingVehicleId()!;
   getDb().runSync("UPDATE vehicles SET body_style = ? WHERE id = ?", ["pickup", id]);
 
-  answerVehicle("2018 Honda Civic", 2018);
+  car("2018 Honda Civic", 2018);
 
   expect(getVehicle(id)?.body_style).toBe("pickup");
   expect(getVehicle(id)?.name).toBe("2018 Honda Civic");
@@ -174,6 +132,7 @@ test("a changed attitude answer does not blank the ones around it", () => {
     tracking: "spreadsheet",
     worries: ["bills", "resale"],
     service: "Oil Change",
+    serviceWhen: "6 months ago",
   });
 });
 
@@ -217,7 +176,7 @@ test("a mistyped odometer can be corrected downwards", () => {
 
 test("changing which service was logged does not leave the first one behind", () => {
   walkTheQuiz();
-  answerService("Air Filter", 30);
+  answerService("Air Filter", "Last month");
 
   const records = listRecords(getOnboardingVehicleId()!);
   expect(records.map((r) => r.service_type)).toEqual(["Air Filter"]);
@@ -228,60 +187,51 @@ test("changing which service was logged does not leave the first one behind", ()
 
 test("answering \"not sure\" takes back a date already given", () => {
   walkTheQuiz();
-  answerService("Oil Change", null);
+  answerService("Oil Change", "Not sure");
 
   expect(listRecords(getOnboardingVehicleId()!)).toHaveLength(0);
   expect(readFindings().plan.logged).toBe(0);
 });
 
 test("a service is filed at the mileage the car was showing when it happened", () => {
-  answerVehicle("2019 Honda Civic", 2019);
+  car("2019 Honda Civic", 2019);
   setOdometerReading(getOnboardingVehicleId()!, 84210);
   setAnswers({ drive: "high" });
-  answerService("Oil Change", 180);
+  answerService("Oil Change", "6 months ago");
 
   // 12,500 mi a year for half a year is ~6,164 miles ago, so the oil change
   // was done around 78,046 and the next one falls due 5,000 miles after that,
   // which is behind today's reading. Filing it at 84,210 instead claimed the
   // car had not moved since and put the next change 5,000 miles from today.
-  const back = odometerDaysAgo(84210, DISTANCE_PER_YEAR[UNIT].high, 180);
-  expect(back).toBe(78046);
   const [record] = listRecords(getOnboardingVehicleId()!);
-  expect(record.odometer).toBe(back);
+  expect(record.odometer).toBe(78046);
   // Noon local, the same as every other date this app writes.
   expect(new Date(record.performed_at).getHours()).toBe(12);
 
   const oil = readFindings().plan.items.find((i) => i.type === "Oil Change")!;
-  expect(oil.dueOdometer).toBe(back + 5000);
+  expect(oil.dueOdometer).toBe(83046);
   expect(oil.status).toBe("due");
 });
 
 test("taking back a 'Just now' answer leaves the typed reading on the dash", () => {
-  answerVehicle("2019 Honda Civic", 2019);
+  car("2019 Honda Civic", 2019);
   setOdometerReading(getOnboardingVehicleId()!, 84210);
   setAnswers({ drive: "high" });
   // "Just now" files the service at today's reading exactly — a row that
   // equals the mark without having raised it. Stepping back and answering
   // again deletes that row, and the dash reading has to survive the delete.
-  answerService("Oil Change", 0);
-  answerService("Oil Change", 180);
+  answerService("Oil Change", "Just now");
+  answerService("Oil Change", "6 months ago");
   expect(getVehicle(getOnboardingVehicleId()!)?.odometer).toBe(84210);
-  answerService("Oil Change", null);
+  answerService("Oil Change", "Not sure");
   expect(getVehicle(getOnboardingVehicleId()!)?.odometer).toBe(84210);
 });
 
-/**
- * What `app/onboarding/vehicle.tsx` does on Continue for a user who tapped a
- * year and a make and left the model alone. The model is optional now: nothing
- * but the name reads it, and the name is a car without it.
- */
-function answerVehicleWithoutModel(year: number, make: string) {
-  const parts = { year, make };
-  setOnboardingVehicleId(createVehicle({ name: vehicleDisplayName(parts), ...parts }).id);
-}
-
 test("a car with no model is still a car with a name", () => {
-  answerVehicleWithoutModel(2019, "Toyota");
+  // A year and a make tapped, the model left alone. The model is optional:
+  // nothing but the name reads it, and the name is a car without it.
+  const parts = { year: 2019, make: "Toyota" };
+  answerVehicle({ name: vehicleDisplayName(parts), ...parts }, null);
   setOdometerReading(getOnboardingVehicleId()!, 84210);
   setAnswers({ drive: "high", tracking: "memory" });
 
