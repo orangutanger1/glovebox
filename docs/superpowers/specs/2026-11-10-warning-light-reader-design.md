@@ -234,6 +234,7 @@ Albumentations (MIT), probabilities in the config:
 
 ### 5. Proving it helps
 
+- Training runs on a rented vast.ai GPU (user's call, 11-10), cheapest reliable offer at rent time, destroyed right after; cost logged in `RESULTS.md`.
 - Three runs, same model and schedule: real only, real + synthetic, real +
   synthetic + full camera realism. Each scored on the held-out real set
   (mAP@0.5, red-symbol recall, red → non-red confusions). Keep the best;
