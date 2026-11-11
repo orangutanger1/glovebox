@@ -47,3 +47,26 @@ def contact_sheet(samples, n: int, out, names: list[str] | None = None, seed: in
         sheet.save(page)
         pages.append(page)
     return pages
+
+
+def overview_sheet(samples, out, names: list[str] | None = None, cols: int = 4, tile: tuple = (480, 400)) -> Path:
+    """Whole images in a grid (each fit into `tile`) with their boxes and class names drawn
+    (synthetic-data QA)."""
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tw, th = tile
+    rows = (len(samples) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw, rows * th), (20, 20, 20))
+    for i, s in enumerate(samples):
+        with Image.open(s.image_path) as im:
+            im = im.convert("RGB")
+        k = min(tw / im.width, th / im.height)
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.BILINEAR)
+        d = ImageDraw.Draw(im)
+        for cid, x, y, w, h in s.boxes:
+            X, Y, X1, Y1 = x * im.width, y * im.height, (x + w) * im.width, (y + h) * im.height
+            d.rectangle([X, Y, X1, Y1], outline=(255, 0, 255))
+            d.text((X, Y1 + 1), names[cid] if names else str(cid), fill=(255, 0, 255))
+        sheet.paste(im, ((i % cols) * tw, (i // cols) * th))
+    sheet.save(out, quality=90)
+    return out

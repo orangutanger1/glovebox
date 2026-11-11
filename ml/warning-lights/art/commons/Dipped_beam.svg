@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg width="200" height="200" version="1.1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+ 
+ <g transform="translate(0 -244.08)">
+  <rect y="244.08" width="200" height="200" fill="#0a0"/>
+  <g fill="none" stroke="#fff" stroke-width="10">
+   <path d="m85 344.08c0-14.24 0.76-40 15-40 30 0 75 10 75 40s-45 40-75 40c-14.24 0-15-25.76-15-40z"/>
+   <g stroke-linecap="round">
+    <path d="m70 344.08-50 14.706"/>
+    <path d="m71.097 363.76-51.097 15.029"/>
+    <path d="m78.347 381.63-58.347 17.161"/>
+    <path d="m71.197 323.73-51.197 15.058"/>
+    <path d="m78.446 301.6-58.446 17.19"/>
+   </g>
+  </g>
+ </g>
+</svg>

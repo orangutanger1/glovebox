@@ -1,0 +1,173 @@
+# Symbol art per detector class: 2-4 style variants, each an SVG under art/ plus a
+# style (plain | bold | thin | outline | plus_off: the drawing with "OFF" under it). Licences: ART_LICENCES.csv.
+# negatives: real dashboard symbols that are NOT detector classes, used as lit
+# look-alikes that are never labelled. Glyphs close to a class (wiper ~ washer
+# fluid, rear defrost ~ battery) are left out on purpose. Commons drawings on a
+# coloured plate (Ehsnils A01/A02/A05/A06/A16L/B02) are not used: the plate is ink.
+classes:
+  oil_pressure:
+    - {file: commons/ISO_7000_Ref_No_0248.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Oeldruck.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0248.svg, style: bold}
+  coolant_temp:
+    - {file: commons/ISO_7000_Ref_No_0246.svg, style: plain}
+    - {file: own/coolant_temp_b.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0246.svg, style: bold}
+  brake_system:
+    - {file: commons/ISO_7000_Ref_No_0239.svg, style: plain}
+    - {file: commons/B01_Brake_failure.svg, style: plain}
+    - {file: commons/Braking_system_alert.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Parkbremse.svg, style: plain}
+  charging:
+    - {file: commons/ISO_7000_Ref_No_0247.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Generator.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0247.svg, style: bold}
+  power_steering:
+    - {file: own/power_steering_a.svg, style: plain}
+    - {file: own/power_steering_a.svg, style: bold}
+    - {file: own/power_steering_b.svg, style: plain}
+  master_warning:
+    - {file: commons/ISO_7000_Ref_No_0434B.svg, style: plain}
+    - {file: own/master_warning_b.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0434B.svg, style: bold}
+  fuel_water:
+    - {file: commons/ISO_7000_Ref_No_3452.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_3452.svg, style: bold}
+    - {file: commons/ISO_7000_Ref_No_3452.svg, style: thin}
+  tpms:
+    - {file: commons/ISO_7000_Ref_No_1434A.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_1434B.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_1434A.svg, style: bold}
+  check_engine:
+    - {file: commons/ISO_7000_Ref_No_0640.svg, style: plain}
+    - {file: commons/Motorkontrollleuchte.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0640.svg, style: bold}
+  abs:
+    - {file: commons/Antilock_Braking_System.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_1407.svg, style: plain}
+    - {file: commons/B05_Anti_lock_brake_system_failure.svg, style: plain}
+  airbag:
+    - {file: commons/ISO_7000_Ref_No_2108.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2108.svg, style: bold}
+    - {file: commons/ISO_7000_Ref_No_2108.svg, style: thin}
+  traction_fault:
+    - {file: own/traction_fault_a.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2048.svg, style: plain}
+    - {file: own/traction_fault_a.svg, style: bold}
+  low_fuel:
+    - {file: commons/ISO_7000_Ref_No_0245.svg, style: plain}
+    - {file: own/low_fuel_b.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0245.svg, style: bold}
+  service_wrench:
+    - {file: own/service_wrench_a.svg, style: plain}
+    - {file: own/service_wrench_b.svg, style: plain}
+    - {file: own/service_wrench_a.svg, style: bold}
+  glow_plug:
+    - {file: commons/Kontrollleuchte_Vorgluehen.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0457.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0457.svg, style: bold}
+  dpf:
+    - {file: commons/Kontrollleuchte_DPF.svg, style: plain}
+    - {file: commons/Kontrollleuchte_DPF.svg, style: bold}
+  adblue_def:
+    - {file: own/adblue_def_a.svg, style: plain}
+    - {file: own/adblue_def_b.svg, style: plain}
+    - {file: own/adblue_def_a.svg, style: bold}
+  oil_level:
+    - {file: own/oil_level_a.svg, style: plain}
+    - {file: own/oil_level_b.svg, style: plain}
+  immobiliser:
+    - {file: commons/Kontrollleuchte_Wegfahrsperre.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Wegfahrsperre.svg, style: bold}
+  forward_collision_off:
+    - {file: commons/ISO_7000_Ref_No_2681.svg, style: plus_off}
+    - {file: commons/ISO_7000_Ref_No_2681.svg, style: plain}
+  parking_brake:
+    - {file: commons/ISO_7000_Ref_No_0238.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0238.svg, style: bold}
+    - {file: commons/ISO_7000_Ref_No_0238.svg, style: thin}
+  seat_belt:
+    - {file: commons/ISO_7000_Ref_No_0249.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0249.svg, style: bold}
+    - {file: commons/ISO_7000_Ref_No_0249.svg, style: thin}
+  traction_off:
+    - {file: commons/ISO_7000_Ref_No_2649.svg, style: plain}
+    - {file: own/traction_fault_a.svg, style: plus_off}
+    - {file: commons/ISO_7000_Ref_No_2649.svg, style: bold}
+  high_beam:
+    - {file: commons/ISO_7000_Ref_No_0082.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Fernlicht.svg, style: plain}
+    - {file: commons/Main_beam.svg, style: plain}
+  low_beam:
+    - {file: commons/ISO_7000_Ref_No_0083.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Fahrlicht.svg, style: plain}
+    - {file: commons/Dipped_beam.svg, style: plain}
+  auto_high_beam:
+    - {file: commons/ISO_7000_Ref_No_2956.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2956.svg, style: bold}
+  fog_front:
+    - {file: commons/ISO_7000_Ref_No_0633.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0633.svg, style: bold}
+    - {file: commons/ISO_7000_Ref_No_0633.svg, style: thin}
+  fog_rear:
+    - {file: commons/ISO_7000_Ref_No_0634.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Nebelschlussleuchte.svg, style: plain}
+    - {file: commons/Rear_foglamp.svg, style: plain}
+  turn_signal:
+    - {file: commons/ISO_7000_Ref_No_0084.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Blinker.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0084.svg, style: bold}
+  cruise:
+    - {file: commons/ISO_7000_Ref_No_2047.svg, style: plain}
+    - {file: commons/Kontrollleuchte_Geschwindigkeitsregelanlage.svg, style: plain}
+    - {file: commons/Cruise_Control.svg, style: plain}
+  lane_assist:
+    - {file: commons/ISO_7000_Ref_No_2682.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_3128.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2682.svg, style: bold}
+  eco_mode:
+    - {file: own/eco_mode_a.svg, style: plain}
+    - {file: own/eco_mode_b.svg, style: plain}
+  hill_descent:
+    - {file: commons/ISO_7000_Ref_No_2648.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2648.svg, style: bold}
+  auto_start_stop:
+    - {file: commons/ISO_7000_Ref_No_3127.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_3127.svg, style: bold}
+  frost_warning:
+    - {file: own/frost_warning_a.svg, style: plain}
+    - {file: own/frost_warning_b.svg, style: plain}
+  door_open:
+    - {file: own/door_open_a.svg, style: plain}
+    - {file: own/door_open_b.svg, style: plain}
+  hood_open:
+    - {file: commons/ISO_7000_Ref_No_0241.svg, style: plain}
+    - {file: own/hood_open_b.svg, style: plain}
+  trunk_open:
+    - {file: commons/ISO_7000_Ref_No_0242.svg, style: plain}
+    - {file: own/trunk_open_b.svg, style: plain}
+  washer_fluid:
+    - {file: commons/Kontrollleuchte_Waschwasserstand.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_0088.svg, style: plain}
+  passenger_airbag_off:
+    - {file: own/passenger_airbag_off_a.svg, style: plain}
+    - {file: own/passenger_airbag_off_b.svg, style: plain}
+    - {file: commons/ISO_7000_Ref_No_2108.svg, style: plus_off}
+negatives:
+  - commons/ISO_7000_Ref_No_0089.svg
+  - commons/ISO_7000_Ref_No_0649A.svg
+  - commons/ISO_7000_Ref_No_0244.svg
+  - commons/ISO_7000_Ref_No_3028.svg
+  - commons/ISO_7000_Ref_No_0635A.svg
+  - commons/ISO_7000_Ref_No_1166A.svg
+# Background photos (not committed; run.py synth --fetch-photos puts them in raw/photos/).
+# Each was checked by eye at full size. `avoid` = normalised [x0, y0, x1, y1] areas holding a
+# lit symbol (or an LCD glyph of a class); crops never include them.
+photos:
+  - {file: photos/honda_fit_2009_night.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Instrument_Cluster_and_Dashboard_of_Honda_Fit_2009.jpg", author: Atharv Chandel, licence: CC BY 4.0,
+     avoid: [[0.77, 0.63, 0.84, 0.71], [0.885, 0.57, 0.96, 0.645]]}
+  - {file: photos/setra_s431dt.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Setra_S_431_DT_kombiinstrument.jpg", author: Christian Giersing, licence: CC BY-SA 4.0}
+  - {file: photos/vw_passat_b6.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Volkswagen_Passat_Variant_B6_(2010)_%E2%80%93_instrument_cluster.jpg", author: Acgskup, licence: CC0,
+     avoid: [[0.78, 0.48, 0.85, 0.555], [0.44, 0.35, 0.65, 0.71]]}
+  - {file: photos/bmw_e30_a.jpg, source_url: "https://commons.wikimedia.org/wiki/File:BMW_320i_Walke_Instrumententafel.jpg", author: Passat-32b, licence: CC BY-SA 3.0}
+  - {file: photos/bmw_e30_b.jpg, source_url: "https://commons.wikimedia.org/wiki/File:BMW_320i_Walke_Instrumententafel_II.jpg", author: Passat-32b, licence: CC BY-SA 3.0}

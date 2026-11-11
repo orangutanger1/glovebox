@@ -25,3 +25,13 @@ intake:
   # Roboflow flip-augmented sources: a variant is kept only if its boxes look upright
   # (summed template vote below -margin; see wl/mirror.py).
   mirror_margin: 0.05
+
+synth:
+  # Synthetic composites go to data/<out>/ (train split only), a sibling of the real
+  # data/v1, so training runs can take real only, or real + synthetic.
+  out: v1-synth
+  count: 500
+  workers: 3            # processes; output is identical for any worker count
+  photo_prob: 0.3       # share of images on a cluster photo (if any are in raw/photos)
+  rare_below: 50        # classes with fewer real train boxes than this...
+  rare_weight: 3        # ...are drawn this many times as often

@@ -3,8 +3,9 @@
     python run.py <step> [--config config.yaml]
 
 Steps: catalog | intake | synth | testset | train | eval | export.
-`catalog` and `intake` exist so far; the others exit 2. Run intake isolated:
+`catalog`, `intake` and `synth` exist so far; the others exit 2. Run data steps isolated:
     .venv/bin/python -I run.py intake
+    .venv/bin/python -I run.py synth --count 500
 """
 
 from __future__ import annotations
@@ -111,10 +112,63 @@ def step_intake(cfg: dict) -> int:
     return 0
 
 
+def step_synth(cfg: dict, count: int | None, workers: int | None, fetch: bool) -> int:
+    """Synthetic composites -> data/<synth.out> (train only), contact sheets in runs/synth/."""
+    import json
+    import shutil
+    import time
+
+    from wl.catalog import class_index, load_catalog
+    from wl.compose import generate
+    from wl.contact import contact_sheet, overview_sheet
+    from wl.photos import available_photos, fetch_photos
+
+    sc = cfg["synth"]
+    catalog = load_catalog(HERE / cfg["catalog"]["classes"])
+    names = list(class_index(catalog))
+    raw = HERE / cfg["paths"]["raw"]
+    if fetch:
+        print(f"synth: fetched {fetch_photos(raw / 'photos')} background photos")
+    photos = available_photos(raw / "photos")
+    print(f"synth: {len(photos)} background photos available (procedural otherwise)")
+    # classes the real training data barely covers are drawn more often
+    weights = None
+    real = HERE / cfg["paths"]["data"] / "v1" / "labels" / "train" / "annotations.json"
+    if real.exists():
+        counts = [0] * len(catalog)
+        for a in json.loads(real.read_text(encoding="utf-8"))["annotations"]:
+            counts[a["category_id"]] += 1
+        weights = [float(sc["rare_weight"]) if c < int(sc["rare_below"]) else 1.0 for c in counts]
+        print(f"synth: {sum(1 for w in weights if w > 1)} classes with < {sc['rare_below']} real train boxes "
+              f"weighted x{sc['rare_weight']}")
+    out = HERE / cfg["paths"]["data"] / sc["out"]
+    if out.exists():
+        shutil.rmtree(out)
+    n = int(count if count is not None else sc["count"])
+    t0 = time.time()
+    info = generate(out, n, seed=int(cfg["seed"]), catalog=catalog, photos=photos, class_weights=weights,
+                    workers=int(workers if workers is not None else sc["workers"]), photo_prob=float(sc["photo_prob"]))
+    dt = time.time() - t0
+    samples = info.pop("samples")
+    runs = HERE / cfg["paths"]["runs"] / "synth"
+    runs.mkdir(parents=True, exist_ok=True)
+    overview_sheet(samples[:24], runs / "contact.jpg", names)
+    contact_sheet(samples, 200, runs / "crops.png", names, seed=int(cfg["seed"]))
+    info["seconds"] = round(dt, 1)
+    info["images_per_sec"] = round(n / dt, 2)
+    (runs / "stats.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+    print(f"synth: wrote {n} images, {info['boxes']} boxes to {out} in {dt:.0f}s "
+          f"({info['images_per_sec']} img/s); sheets in {runs}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=STEPS)
     ap.add_argument("--config", type=Path, default=HERE / "config.yaml")
+    ap.add_argument("--count", type=int, default=None, help="synth: number of images")
+    ap.add_argument("--workers", type=int, default=None, help="synth: processes (<= 4)")
+    ap.add_argument("--fetch-photos", action="store_true", help="synth: download missing background photos")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     seed_everything(int(cfg["seed"]))
@@ -122,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         return step_catalog(cfg)
     if args.step == "intake":
         return step_intake(cfg)
+    if args.step == "synth":
+        return step_synth(cfg, args.count, args.workers, args.fetch_photos)
     print(f"{args.step}: not implemented yet", file=sys.stderr)
     return 2
 
