@@ -9,7 +9,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PD=/workspace/PaddleDetection
-WORKERS=${WORKERS:-$(( $(nproc) > 14 ? 12 : $(nproc) - 2 ))}
+# CPUs this container may really use: the cgroup quota, not nproc (one 11-11 host showed nproc 48 with a
+# 2-CPU quota and an advertised cpu_cores_effective of 16; mosaic dataloading then ran at ~25 img/s).
+cpus() {
+  local q p
+  if [ -r /sys/fs/cgroup/cpu.max ]; then read -r q p < /sys/fs/cgroup/cpu.max
+  else q=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us 2>/dev/null || echo -1); p=$(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us 2>/dev/null || echo 100000); fi
+  if [ "$q" = max ] || [ "${q:--1}" -le 0 ] 2>/dev/null; then nproc; else echo $(( q / p )); fi
+}
+NCPU=$(cpus)
+WORKERS=${WORKERS:-$(( NCPU > 14 ? 14 : (NCPU > 3 ? NCPU - 1 : 2) ))}
 mkdir -p runs
 log() { echo "[$(date -u +%H:%M:%S)] $*" | tee -a runs/box.log; }
 
@@ -17,6 +26,7 @@ case "${1:-}" in
 setup)
   [ -d "$PD" ] || git clone -q --depth 1 --branch v2.8.1 https://github.com/PaddlePaddle/PaddleDetection "$PD"
   (cd "$PD" && git rev-parse HEAD) | tee -a runs/box.log
+  log "cgroup CPUs $NCPU (nproc $(nproc)), dataloader workers $WORKERS"
   # the PaddleDetection requirements that ppdet imports at load time (MOT/lane extras included), numpy < 2
   pip install -q "numpy<2" opencv-python-headless==4.10.0.84 pycocotools typeguard terminaltables shapely tqdm \
     scipy scikit-image scikit-learn matplotlib pandas cloudpickle pyyaml six imageio 2>&1 | tail -3

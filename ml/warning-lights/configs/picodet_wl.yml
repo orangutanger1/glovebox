@@ -15,7 +15,7 @@
 #     offline augmentation output and what the app must do at inference.
 #   * Input 416, not the stock 320 (Task 6): symbols in the harvested test photos are a median 2.9% of the long
 #     side, about 9 px at 320 and 12 px at 416 (the smallest PicoDet stride is 8).
-#   * Shorter schedule and base_lr scaled for one GPU (0.32 is for 4 GPUs x 64; 0.08 for one at 64).
+#   * Shorter schedule and base_lr scaled for one GPU (0.32 is for 4 GPUs x 64; 0.08 for one at 64; 0.04 at 32, which fits the 12 GB card: 64 ran out of memory).
 #
 # The three runs share everything here. They differ only in TrainDataset, which is set by the small configs
 # next to this file (picodet_wl_real_only.yml, picodet_wl_real_synth.yml, picodet_wl_real_synth_aug.yml).
@@ -107,7 +107,7 @@ PicoHeadV2:
 
 # ---- optimizer (optimizer_300e.yml, 120 epochs, one-GPU lr)
 LearningRate:
-  base_lr: 0.08
+  base_lr: 0.04
   schedulers:
   - name: CosineDecay
     max_epochs: 120
@@ -167,7 +167,7 @@ TrainReader:
   - NormalizeImage: {is_scale: true, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
   - Permute: {}
   - PadGT: {}
-  batch_size: 64
+  batch_size: 32
   shuffle: true
   drop_last: true
   mosaic_epoch: 100   # mosaic and mixup only for epochs < 100 of 120
