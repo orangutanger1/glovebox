@@ -24,7 +24,7 @@ train:
 intake:
   # Roboflow flip-augmented sources: a variant is kept only if its boxes look upright
   # (summed template vote below -margin; see wl/mirror.py).
-  mirror_margin: 0.05
+  mirror_margin: 0.2
 
 synth:
   # Synthetic composites go to data/<out>/ (train split only), a sibling of the real
@@ -33,8 +33,11 @@ synth:
   count: 500
   workers: 3            # processes; output is identical for any worker count
   photo_prob: 0.3       # share of images on a cluster photo (if any are in raw/photos)
+  # Spec 4: at least ~1,500 synthetic instances per class, red (stop) classes 2x. Equal draw weight per
+  # class, red_weight for stop classes. The full set is --count 18500 (~4.15 boxes per image).
+  red_weight: 2
   rare_below: 50        # classes with fewer real train boxes than this...
-  rare_weight: 3        # ...are drawn this many times as often
+  rare_weight: 1        # ...are drawn this many times as often (1 = off; 3 skewed the 1,500 floor)
 
 # Offline camera realism (wl/augment.py), TRAIN images only. Never val/test. Writes sibling datasets,
 # never over data/v1 or data/v1-synth:  run.py augment [--source real|synth|both]

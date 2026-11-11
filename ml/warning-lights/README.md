@@ -32,7 +32,10 @@ One entry point; every step reads `config.yaml` and its global `seed`.
 .venv/bin/python -I run.py augment                 # camera-realism train copies -> data/v1-aug, data/v1-synth-aug
 .venv/bin/python run.py mix --run real_synth_aug   # one COCO train file per run -> data/mix/<run>/train.json
 .venv/bin/python -I run.py testset [--fetch]       # held-out real test set -> data/v1 test split
-.venv/bin/python run.py train|eval|export          # not implemented yet (exit 2)
+.venv/bin/python run.py mix --run stage2           # stage-2 real-heavy mix (v1 + v1-aug + every 4th v1-synth-aug)
+python run.py train --run real_only --epochs N     # GPU box only (tools/vast_box.sh); writes runs/<run>/pred_{val,test}
+.venv/bin/python run.py eval                       # local: score runs/*/pred_*, gate, runs/best/ (exit 0 pass, 1 fail)
+.venv/bin/python run.py export                     # not implemented yet (exit 2)
 ```
 
 ## Symbol catalog
@@ -164,3 +167,22 @@ non-red). Photos only, all from free-licence online sources (no photos taken by 
   rewrites the `data/v1` test split from `testset/` and writes `runs/testset/stats.json`.
 - **One photo, one entry.** Openverse returns Flickr uploads that are also mirrored on Commons; `testset`
   reports any two test images within 2 phash bits (`find_repeats`) and a test fails until one is dropped.
+
+
+## Training and the acceptance gate (`run.py train`, `run.py eval`)
+
+- **Where:** a rented vast.ai GPU (offer ranked by full cost: GPU + storage + bandwidth), image
+  `paddlepaddle/paddle:3.0.0-gpu-cuda11.8-cudnn8.9-trt8.6`, PaddleDetection v2.8.1 cloned on the box.
+  `tools/vast_box.sh setup|smoke|full|stage2` runs there in tmux from an unpacked tarball of code + `data/`;
+  `runs/` is rsynced back and the instance destroyed. Log and costs: `RESULTS.md`.
+- **`wl/train.py`:** seeds PaddleDetection (`set_random_seed(config seed)`), writes a derived config per run
+  with the epoch schedule (cosine LR over the run, static assigner for the first third, mosaic off for the
+  last sixth), trains with `--eval` on `data/v1` val (best_model by val COCO mAP), then saves best_model's
+  COCO predictions on val and test (`runs/<run>/pred_{val,test}/bbox.json`).
+- **`wl/evaluate.py`:** mAP@0.5, red recall and red → non-red on the test set, with `ignore` regions as
+  don't-care; per-class thresholds tuned on **val only**; `confusion.png` and `worst20.png` per run.
+  Decision = `gate()` (red recall >= 0.90 and zero red → non-red) on the full test set **and** red recall
+  >= 0.90 on the harvested photos alone (non-Roboflow). Rules are in the module docstring.
+- **Input 416**, not 320: harvested test symbols are a median 2.9% of the long side (about 12 px at 416).
+- `TrainDataset.data_fields` has no `is_crowd`: in v2.8.1 `PadResize` drops sub-pixel boxes without
+  dropping their `is_crowd`, which crashes `PadGT`.

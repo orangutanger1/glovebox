@@ -16,6 +16,9 @@ RUNS = {
     "real_only": ["v1"],
     "real_synth": ["v1", "v1-synth"],
     "real_synth_aug": ["v1-aug", "v1-synth-aug"],
+    # stage 2 fine-tune (spec 4): real-heavy. Both real forms plus every 4th camera-augmented synthetic image,
+    # about 70% real images.
+    "stage2": ["v1", "v1-aug", "v1-synth-aug/4"],
 }
 
 
@@ -23,7 +26,9 @@ def build_mix(data: Path, run: str) -> dict:
     data = Path(data)
     images, anns, cats = [], [], None
     iid = aid = 0
-    for d in RUNS[run]:
+    for entry in RUNS[run]:
+        d, _, every = entry.partition("/")  # "set/k" = every k-th image of the set
+        every = int(every or 1)
         coco = json.loads((data / d / "labels" / "train" / "annotations.json").read_text(encoding="utf-8"))
         if cats is None:
             cats = coco["categories"]
@@ -32,7 +37,7 @@ def build_mix(data: Path, run: str) -> dict:
         by = {}
         for a in coco["annotations"]:
             by.setdefault(a["image_id"], []).append(a)
-        for im in coco["images"]:
+        for im in coco["images"][::every]:
             iid += 1
             images.append({**im, "id": iid, "file_name": f"{d}/images/train/{im['file_name']}"})
             for a in by.get(im["id"], []):

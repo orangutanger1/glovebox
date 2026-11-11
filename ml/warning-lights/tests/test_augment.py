@@ -316,7 +316,8 @@ def test_paddle_run_configs_and_mix(tmp_path):
     for run, sets in RUNS.items():
         info = build_mix(data, run)
         coco = json.loads((data / "mix" / run / "train.json").read_text())
-        assert info["images"] == 3 * len(sets) == len(coco["images"])
+        every = [int(s.partition("/")[2] or 1) for s in sets]  # "set/k" = every k-th image (stage 2)
+        assert info["images"] == sum(-(-3 // k) for k in every) == len(coco["images"])
         assert len({i["id"] for i in coco["images"]}) == len(coco["images"])
         assert all((data / i["file_name"]).is_file() for i in coco["images"])
         assert {a["image_id"] for a in coco["annotations"]} <= {i["id"] for i in coco["images"]}

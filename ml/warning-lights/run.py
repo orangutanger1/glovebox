@@ -3,7 +3,8 @@
     python run.py <step> [--config config.yaml]
 
 Steps: catalog | intake | synth | augment | mix | testset | train | eval | export.
-`catalog`, `intake`, `synth`, `augment`, `mix` and `testset` exist so far; the others exit 2. Run data steps isolated:
+`export` is not implemented yet (exit 2). `train` runs on the GPU box; `eval` scores its predictions locally
+(exit 0 when the acceptance gate passes, 1 when it fails). Run data steps isolated:
     .venv/bin/python -I run.py intake
     .venv/bin/python -I run.py synth --count 500
 """
@@ -151,8 +152,10 @@ def step_synth(cfg: dict, count: int | None, workers: int | None, fetch: bool) -
         for a in json.loads(real.read_text(encoding="utf-8"))["annotations"]:
             counts[a["category_id"]] += 1
         weights = [float(sc["rare_weight"]) if c < int(sc["rare_below"]) else 1.0 for c in counts]
-        print(f"synth: {sum(1 for w in weights if w > 1)} classes with < {sc['rare_below']} real train boxes "
-              f"weighted x{sc['rare_weight']}")
+        weights = [w * (float(sc.get("red_weight", 1)) if s.severity == "stop" else 1.0)
+                   for w, s in zip(weights, catalog)]
+        print(f"synth: class draw weights (rare < {sc['rare_below']} real boxes x{sc['rare_weight']}, "
+              f"stop x{sc.get('red_weight', 1)}): {weights}")
     out = HERE / cfg["paths"]["data"] / sc["out"]
     if out.exists():
         shutil.rmtree(out)
@@ -281,18 +284,106 @@ def step_mix(cfg: dict, run: str) -> int:
     return 0
 
 
+EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2")
+
+
+def step_train(cfg: dict, run: str, epochs: int | None, smoke: int | None, init: str | None, pd: Path | None,
+               workers: int | None) -> int:
+    """Train one run with PaddleDetection (GPU box) and write its val/test predictions to runs/<run>/."""
+    from wl.train import train_run
+
+    info = train_run(HERE, cfg, run, pd=pd or HERE.parent / "PaddleDetection", epochs=epochs, smoke=smoke,
+                     init=init, workers=int(workers or 8))
+    print(f"train: {run}: {info['seconds']:.0f}s, weights {info['weights']}")
+    return 0
+
+
+def step_eval(cfg: dict) -> int:
+    """Score every trained run's predictions (thresholds from val, scores on test), write metrics, confusion.png
+    and worst20.png per run, copy the chosen model to runs/best/, and exit by the acceptance decision."""
+    import json
+    import math
+
+    from wl.catalog import load_catalog
+    from wl.evaluate import confusion_png, score_run, worst_sheet
+    from wl.train import copy_best, find_weights
+
+    catalog = load_catalog(HERE / cfg["catalog"]["classes"])
+    names = [s.id for s in catalog]
+    data = HERE / cfg["paths"]["data"] / "v1"
+    runs = HERE / cfg["paths"]["runs"]
+    val_gts = json.loads((data / "labels" / "val" / "annotations.json").read_text(encoding="utf-8"))
+    test_gts = json.loads((data / "labels" / "test" / "annotations.json").read_text(encoding="utf-8"))
+    rows = {}
+    for run in EVAL_RUNS:
+        pv, pt = runs / run / "pred_val" / "bbox.json", runs / run / "pred_test" / "bbox.json"
+        if not (pv.exists() and pt.exists()):
+            continue
+        r = score_run(json.loads(pv.read_text()), val_gts, json.loads(pt.read_text()), test_gts, catalog)
+        confusion_png(r["test"]["confusion"], names, runs / run / "confusion.png", title=f"{run} test")
+        worst_sheet(r["test"]["misses"], test_gts, data / "images" / "test", names, runs / run / "worst20.png")
+        slim = {k: ({kk: vv for kk, vv in v.items() if kk != "misses"} if isinstance(v, dict) and "misses" in v else v)
+                for k, v in r.items()}
+        slim["worst20"] = r["test"]["misses"][:20]
+        (runs / run / "metrics.json").write_text(json.dumps(slim, indent=1), encoding="utf-8")
+        rows[run] = r
+    if not rows:
+        print("eval: no predictions under runs/<run>/pred_{val,test}/bbox.json (run `run.py train` first)",
+              file=sys.stderr)
+        return 1
+    print(f"{'run':16} {'val mAP50':>9} {'test mAP50':>10} {'red rec full':>12} {'harvested':>9} {'unambig':>8} "
+          f"{'red->non':>8} {'pass':>5}")
+    for run, r in rows.items():
+        t, h, u = r["test"], r["harvested"], r["unambiguous"]
+        print(f"{run:16} {r['val']['map50']:9.3f} {t['map50']:10.3f} "
+              f"{t['red_recall']:6.3f} {t['red_found']:>2}/{t['red_total']:<3} {h['red_recall']:9.3f} "
+              f"{u['red_recall']:8.3f} {t['red_to_nonred']:8d} {str(r['pass']):>5}")
+
+    def key(run):
+        r = rows[run]
+        nz = lambda x: -1.0 if math.isnan(x) else x  # noqa: E731
+        return (r["pass"], nz(r["harvested"]["red_recall"]), -r["test"]["red_to_nonred"],
+                nz(r["test"]["red_recall"]), nz(r["test"]["map50"]))
+
+    best = max(rows, key=key)
+    summary = {"chosen": best, "pass": rows[best]["pass"], "thresholds": rows[best]["thresholds"],
+               "runs": {k: {"val_map50": v["val"]["map50"], "test_map50": v["test"]["map50"],
+                            "red_recall": v["test"]["red_recall"], "red_found": v["test"]["red_found"],
+                            "red_total": v["test"]["red_total"], "red_to_nonred": v["test"]["red_to_nonred"],
+                            "harvested_red_recall": v["harvested"]["red_recall"],
+                            "harvested_red": f"{v['harvested']['red_found']}/{v['harvested']['red_total']}",
+                            "harvested_red_to_nonred": v["harvested"]["red_to_nonred"],
+                            "unambiguous_red_recall": v["unambiguous"]["red_recall"],
+                            "unambiguous_red": f"{v['unambiguous']['red_found']}/{v['unambiguous']['red_total']}",
+                            "gate_full": v["gate_full"], "gate_harvested_recall": v["gate_harvested_recall"],
+                            "pass": v["pass"]} for k, v in rows.items()}}
+    w = find_weights(runs / best)
+    if w.exists():
+        copy_best(w, runs / "best")
+        (runs / "best" / "thresholds.json").write_text(json.dumps(rows[best]["thresholds"], indent=1))
+        summary["weights"] = str(runs / "best" / "best_model.pdparams")
+    (runs / "eval_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(f"eval: chosen {best}; acceptance {'PASS' if rows[best]['pass'] else 'FAIL'} "
+          f"(full gate {rows[best]['gate_full']}, harvested recall >= 0.90 {rows[best]['gate_harvested_recall']})")
+    return 0 if rows[best]["pass"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=STEPS)
     ap.add_argument("--config", type=Path, default=HERE / "config.yaml")
     ap.add_argument("--count", type=int, default=None, help="synth: number of images")
-    ap.add_argument("--workers", type=int, default=None, help="synth: processes (<= 4)")
+    ap.add_argument("--workers", type=int, default=None, help="synth: processes (<= 4); train: dataloader workers")
     ap.add_argument("--fetch-photos", action="store_true", help="synth: download missing background photos")
     ap.add_argument("--source", choices=("real", "synth", "both"), default="both", help="augment: which set")
     ap.add_argument("--limit", type=int, default=None, help="augment: only the first N train images")
-    ap.add_argument("--run", default="real_synth_aug", help="mix: real_only | real_synth | real_synth_aug")
+    ap.add_argument("--run", default="real_synth_aug", help="mix / train: real_only | real_synth | real_synth_aug | stage2")
     ap.add_argument("--fetch", action="store_true", help="testset: download missing harvested images")
     ap.add_argument("--augment", action="store_true", help="intake / synth: also write the -aug copy afterwards")
+    ap.add_argument("--epochs", type=int, default=None, help="train: epochs (default 120)")
+    ap.add_argument("--smoke", type=int, default=None, help="train: 1 epoch on N images (throughput check)")
+    ap.add_argument("--init", default=None, help="train: start weights (stage 2: the winner's best_model)")
+    ap.add_argument("--pd", type=Path, default=None, help="train: PaddleDetection checkout (cloned if missing)")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     seed_everything(int(cfg["seed"]))
@@ -310,6 +401,10 @@ def main(argv: list[str] | None = None) -> int:
         return step_mix(cfg, args.run)
     if args.step == "testset":
         return step_testset(cfg, args.fetch)
+    if args.step == "train":
+        return step_train(cfg, args.run, args.epochs, args.smoke, args.init, args.pd, args.workers)
+    if args.step == "eval":
+        return step_eval(cfg)
     print(f"{args.step}: not implemented yet", file=sys.stderr)
     return 2
 

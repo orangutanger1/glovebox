@@ -1,0 +1,21 @@
+# Stage 2 (spec 4): fine-tune the winning run on real-heavy data at 0.1x the stage-1 learning rate.
+# Build its COCO file first:  .venv/bin/python run.py mix --run stage2   (v1 + v1-aug + every 4th v1-synth-aug)
+# Start from the winner:      run.py train --run stage2 --init runs/<winner>/model/picodet_wl_<winner>/best_model
+# The epoch count and schedule are set by wl/train.py (static assigner off: the weights are already trained).
+_BASE_: [picodet_wl.yml]
+weights: output/picodet_wl_stage2/best_model
+save_dir: output/picodet_wl_stage2
+LearningRate:
+  base_lr: 0.008
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 30
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 100
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/stage2/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class']  # no is_crowd: PadResize drops <1 px boxes but not their is_crowd (v2.8.1)

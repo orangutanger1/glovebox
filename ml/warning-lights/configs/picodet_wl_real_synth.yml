@@ -8,4 +8,4 @@ TrainDataset:
   dataset_dir: data
   image_dir: ''
   anno_path: mix/real_synth/train.json
-  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+  data_fields: ['image', 'gt_bbox', 'gt_class']  # no is_crowd: PadResize drops <1 px boxes but not their is_crowd (v2.8.1)
