@@ -13,8 +13,8 @@ import pytest
 import yaml
 from PIL import Image
 
-from wl.augment import (augment, augment_arrays, augment_dataset, bbox_params, build_pipeline, flat_transforms,
-                        _letterbox_only)
+from wl.augment import (FilledOpticalDistortion, MIN_VISIBILITY, augment, augment_arrays, augment_dataset, build_pipeline,
+                        flat_transforms, keypoint_params, visible_boxes, _letterbox_only)
 from wl.catalog import load_catalog
 from wl.intake import Sample
 
@@ -81,7 +81,7 @@ def test_no_grayscale_or_channel_shuffle_in_pipeline():
         for attr in ("hue_shift_limit", "hue"):
             if hasattr(t, attr):
                 raise AssertionError(f"{type(t).__name__} has a hue knob; use the capped wl transform")
-    assert pipe.processors["bboxes"].params.min_visibility == 0.6
+    assert MIN_VISIBILITY == 0.6
 
 
 def _asym(n=320):
@@ -118,14 +118,66 @@ def test_flip_only_when_all_flip_safe():
     assert 60 < flipped < 140
 
 
+def _track(transforms, boxes_px, size=200, use_mask=False):
+    """Run corner keypoints of pixel boxes (x, y, w, h) through `transforms`; return visible_boxes()."""
+    t = A.Compose(transforms, keypoint_params=keypoint_params())
+    kps = []
+    for x, y, w, h in boxes_px:
+        kps += [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+    r = t(image=np.zeros((size, size, 3), np.uint8), keypoints=kps, mask=np.ones((size, size), np.uint8))
+    pts = [tuple(k[:2]) for k in r["keypoints"]]
+    h, w = r["image"].shape[:2]  # Crop shrinks the frame
+    return visible_boxes([pts[4 * i: 4 * i + 4] for i in range(len(boxes_px))], (w, h),
+                         valid=r["mask"] if use_mask else None)
+
+
 def test_boxes_below_60_visible_dropped():
-    params = bbox_params()
-    assert params.min_visibility == 0.6 and params.format == "coco"
-    t = A.Compose([A.Crop(x_min=0, y_min=0, x_max=100, y_max=100)], bbox_params=params)
-    img = np.zeros((200, 200, 3), np.uint8)
-    # box a: 50% inside the crop (dropped); box b: 80% inside (kept); box c: fully inside
-    r = t(image=img, bboxes=[(80, 10, 40, 20), (60, 40, 50, 20), (10, 10, 20, 20)], cls=[1, 2, 3])
-    assert list(r["cls"]) == [2, 3]
+    # single clip: 50% inside dropped, 80% kept, fully inside kept
+    r = _track([A.Crop(x_min=0, y_min=0, x_max=100, y_max=100)], [(80, 10, 40, 20), (60, 40, 50, 20), (10, 10, 20, 20)])
+    assert r[0] is None and r[1] is not None and r[2] is not None
+
+
+def test_cumulative_visibility_across_two_clips():
+    """x 80..160. Crop to x<140 leaves 75%, then crop to x<120 leaves 67% of what was left, both above 60%
+    step by step, but only 50% of the original: dropped. (Per-step filtering kept it.)"""
+    two = [A.Crop(x_min=0, y_min=0, x_max=140, y_max=200), A.Crop(x_min=0, y_min=0, x_max=120, y_max=200)]
+    assert _track(two, [(80, 50, 80, 40)]) == [None]
+    # the same box seen by per-step bbox filtering is kept, which is the bug this replaces
+    old = A.Compose(two, bbox_params=A.BboxParams(format="coco", label_fields=["c"], min_visibility=0.6,
+                                                   check_each_transform=True))
+    assert len(old(image=np.zeros((200, 200, 3), np.uint8), bboxes=[(80, 50, 80, 40)], c=[1])["bboxes"]) == 1
+    # 70% cumulative: kept, and the returned box is the visible part
+    ok = _track([A.Crop(x_min=0, y_min=0, x_max=150, y_max=200), A.Crop(x_min=0, y_min=0, x_max=136, y_max=200)],
+                [(80, 50, 80, 40)])[0]
+    assert ok is not None and ok[2] == pytest.approx(136) and ok[0] == pytest.approx(80)
+
+
+def test_box_over_cropped_away_pixels_dropped():
+    """Crop to the left half, then pad back to 200 wide: a box in the right half has its corners inside the
+    final frame but no pixels under it. Keypoints alone cannot see that; the content mask does."""
+    steps = [A.Crop(x_min=0, y_min=0, x_max=100, y_max=200), A.PadIfNeeded(200, 200, position="top_left",
+                                                                          border_mode=0, fill=114)]
+    box = [(120, 50, 40, 40)]
+    assert _track(steps, box)[0] is not None  # without the mask it looks visible
+    assert _track(steps, box, use_mask=True) == [None]
+    assert _track(steps, [(20, 50, 40, 40)], use_mask=True)[0] is not None
+
+
+def test_default_pipeline_keeps_every_box_or_falls_back():
+    pipe = build_pipeline({"out_size": 320})
+    img = np.full((320, 320, 3), 30, np.uint8)
+    boxes = [(SAFE[0], 0.02 + 0.1 * i, 0.05 + 0.08 * (i % 5), 0.06, 0.06) for i in range(8)]
+    rng = random.Random(2)
+    for _ in range(40):
+        _, out = augment_arrays(img, boxes, pipe, rng)
+        assert len(out) == len(boxes)
+
+
+def test_lens_distortion_leaves_no_black_wedges():
+    t = A.Compose([FilledOpticalDistortion(distort_limit=(0.3, 0.3), p=1.0)])
+    out = t(image=np.full((200, 200, 3), 255, np.uint8))["image"]
+    assert out.min() > 0, "uncovered corners must be filled, not black"
+    assert (out < 200).any()  # but the distortion did uncover something (grey fill)
 
 
 def test_boxes_stay_aligned_with_pixels():
@@ -241,7 +293,8 @@ def test_paddle_config_hue_cap():
             distort = op["RandomDistort"]
     assert distort is not None
     lo, hi = distort["hue"][:2]
-    assert max(abs(lo), abs(hi)) <= 5
+    # PaddleDetection's RandomDistort adds to PIL HSV hue, 0..255 for 360 degrees
+    assert max(abs(lo), abs(hi)) * 360 / 256 <= 5.0
     assert any("Mosaic" in op or "mosaic" in str(op).lower() for op in cfg["TrainReader"]["sample_transforms"]) or \
         any("Mosaic" in str(op) for op in cfg["TrainReader"].get("batch_transforms", []))
 

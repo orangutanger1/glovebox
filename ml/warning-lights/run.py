@@ -195,7 +195,7 @@ def step_augment(cfg: dict, source: str, workers: int | None, limit: int | None 
         overview_sheet(samples[:50], sheet / f"contact_{key}.jpg", names)
         info["seconds"] = round(time.time() - t0, 1)
         (sheet / f"stats_{key}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
-        print(f"augment: {src.name} -> {out}: {info}")
+        print(f"augment: {src.name} -> {out}: " + str({k: v for k, v in info.items() if k != "per_class"}))
     return 0
 
 

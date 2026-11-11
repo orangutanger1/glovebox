@@ -15,8 +15,10 @@ How colour is protected
   ColorJitter, FancyPCA, Solarize, Equalize, ToSepia, InvertImg, ISONoise.
 - Horizontal flip is applied per image, and only when every box's class is `flip_safe`.
 
-Boxes are albumentations 'coco' pixel boxes, filtered at the end with `min_visibility=0.6`
-(per transform step). Output is letterboxed
+Boxes are tracked through the geometry as their four corners (albumentations keypoints, which are
+never clipped), so the final visibility is exact and cumulative: area(quad inside the frame) / area(quad),
+a box below `min_visibility=0.6` of the original is dropped. A draw that would drop any box is
+redrawn (keep_all); after `tries` the photometric-only pipeline is used, which keeps every box. Output is letterboxed
 (top-left aligned, grey 114 padding, as PaddleDetection's PadResize) to `out_size` square.
 """
 
@@ -44,7 +46,7 @@ MIN_VISIBILITY = 0.6
 DEFAULTS: dict = {
     "out_size": 640,
     "copies": 1,
-    "tries": 6,  # redraws if every box would be lost
+    "tries": 8,  # redraws while any box would drop below 60% visible; then photometric-only
     # per-transform probabilities
     "p": {
         "flip": 0.5, "perspective": 0.6, "affine": 0.8, "crop": 0.3, "motion_blur": 0.2, "defocus": 0.2,
@@ -84,12 +86,81 @@ def _merge(base: dict, over: dict | None) -> dict:
     return out
 
 
-def bbox_params() -> A.BboxParams:
-    # Checked after every transform: with check_each_transform=False boxes that leave the frame early are
-    # carried as out-of-frame coordinates through perspective / lens distortion, which maps them to garbage
-    # (measured: 13% of boxes landing on empty pixels). Cost: the 60% rule is per step, not cumulative.
-    return A.BboxParams(format="coco", label_fields=["cls"], min_visibility=MIN_VISIBILITY,
-                        check_each_transform=True)
+def keypoint_params() -> A.KeypointParams:
+    # remove_invisible=False: corners outside the frame are kept so visibility can be computed at the end.
+    return A.KeypointParams(format="xy", remove_invisible=False, check_each_transform=False)
+
+
+def _clip_poly(poly, size):
+    """Sutherland-Hodgman clip of a polygon to the frame [0, W] x [0, H] (size = (W, H) or a square side)."""
+    W, H = (size, size) if isinstance(size, (int, float)) else size
+    def clip(pts, inside, inter):
+        out = []
+        for k in range(len(pts)):
+            a, b = pts[k - 1], pts[k]
+            if inside(b):
+                if not inside(a):
+                    out.append(inter(a, b))
+                out.append(b)
+            elif inside(a):
+                out.append(inter(a, b))
+        return out
+
+    def ix(v):
+        return lambda a, b: (v, a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0]))
+
+    def iy(v):
+        return lambda a, b: (a[0] + (b[0] - a[0]) * (v - a[1]) / (b[1] - a[1]), v)
+
+    pts = list(poly)
+    for inside, inter in ((lambda q: q[0] >= 0, ix(0)), (lambda q: q[0] <= W, ix(W)),
+                          (lambda q: q[1] >= 0, iy(0)), (lambda q: q[1] <= H, iy(H))):
+        if not pts:
+            break
+        pts = clip(pts, inside, inter)
+    return pts
+
+
+def _area(poly) -> float:
+    return abs(sum(poly[k - 1][0] * poly[k][1] - poly[k][0] * poly[k - 1][1] for k in range(len(poly)))) / 2.0
+
+
+def _valid_fraction(quad, valid: np.ndarray, area: float) -> float:
+    """Share of the quad's area that lies on real image content (inside the frame AND on pixels that
+    survived every earlier crop; `valid` is a 0/1 mask pushed through the same geometry)."""
+    h, w = valid.shape[:2]
+    canvas = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(canvas, [np.round(np.array(quad)).astype(np.int32)], 1)
+    return min(1.0, float((canvas & (valid > 0)).sum()) / area)
+
+
+def visible_boxes(corners: list, size, min_visibility: float = MIN_VISIBILITY, valid: np.ndarray | None = None):
+    """corners: per box, its 4 transformed corners [(x, y)] x4. Returns, per box, an axis-aligned
+    (x0, y0, x1, y1) of the part inside the frame, or None if less than min_visibility of the
+    transformed box is inside (cumulative over the whole pipeline) or it is under 2 px."""
+    out = []
+    for quad in corners:
+        a = _area(quad)
+        clipped = _clip_poly(quad, size) if a > 1e-6 else []
+        if len(clipped) < 3 or _area(clipped) / a < min_visibility:
+            out.append(None)
+            continue
+        if valid is not None and _valid_fraction(quad, valid, a) < min_visibility:
+            out.append(None)  # inside the frame, but over fill: those pixels were cropped away earlier
+            continue
+        xs, ys = [q[0] for q in clipped], [q[1] for q in clipped]
+        box = (min(xs), min(ys), max(xs), max(ys))
+        out.append(box if box[2] - box[0] >= 2 and box[3] - box[1] >= 2 else None)
+    return out
+
+
+class FilledOpticalDistortion(A.OpticalDistortion):
+    """OpticalDistortion that fills the uncovered wedges with grey (albumentations 1.4.24 ignores
+    border_mode/value/fill here and leaves black)."""
+
+    def apply(self, img, map_x, map_y, **params):
+        from albumentations.augmentations.geometric import functional as fgeometric
+        return fgeometric.remap(img, map_x, map_y, self.interpolation, cv2.BORDER_CONSTANT, (PAD, PAD, PAD))
 
 
 # ---------------------------------------------------------------- colour-safe light/sensor ops
@@ -338,9 +409,13 @@ def flat_transforms(compose) -> list:
     return out
 
 
-def build_pipeline(cfg: dict | None = None, catalog=None) -> A.Compose:
+_GEOMETRY = ("perspective", "affine", "crop", "lens")
+
+
+def build_pipeline(cfg: dict | None = None, catalog=None, _fallback: bool = True) -> A.Compose:
     """`cfg` is the `augment:` block of config.yaml (anything missing takes DEFAULTS).
-    The returned Compose carries `.flip_safe_ids`, `.p_flip` and `.out_size` for `augment_arrays`."""
+    The returned Compose carries `.flip_safe_ids`, `.p_flip`, `.out_size` and `.fallback` (the same
+    pipeline without geometry) for `augment_arrays`."""
     c = _merge(DEFAULTS, cfg)
     p = c["p"]
     S = int(c["out_size"])
@@ -352,14 +427,13 @@ def build_pipeline(cfg: dict | None = None, catalog=None) -> A.Compose:
     t = [
         A.LongestMaxSize(max_size=S, p=1.0),
         A.PadIfNeeded(S, S, position="top_left", border_mode=cv2.BORDER_CONSTANT, fill=PAD, p=1.0),
-        # geometry
+        # geometry. Lens distortion first: its keypoint mapping is only trustworthy for points inside the frame.
+        FilledOpticalDistortion(distort_limit=(-c["lens_distort"], c["lens_distort"]), p=p["lens"]),
         A.Perspective(scale=tuple(c["perspective_scale"]), keep_size=True, fit_output=False, p=p["perspective"], **fill),
         A.Affine(scale=tuple(c["scale"]), rotate=(-rot, rot), translate_percent=(-0.08, 0.08), p=p["affine"],
                  **fill),
         A.RandomResizedCrop(size=(S, S), scale=tuple(c["crop_scale"]), ratio=(0.9, 1.1), p=p["crop"]),
         # optics
-        A.OpticalDistortion(distort_limit=(-c["lens_distort"], c["lens_distort"]), p=p["lens"],
-                            border_mode=cv2.BORDER_CONSTANT, value=PAD),
         A.OneOf([A.MotionBlur(blur_limit=tuple(c["motion_blur_px"]), p=1.0)], p=p["motion_blur"]),
         A.Defocus(radius=tuple(c["defocus_radius"]), alias_blur=(0.1, 0.4), p=p["defocus"]),
         ChromaticAberration(max_px=c["chromatic_px"], p=p["chromatic"]),
@@ -378,11 +452,15 @@ def build_pipeline(cfg: dict | None = None, catalog=None) -> A.Compose:
                     p=p["downscale"]),
         A.ImageCompression(quality_range=tuple(c["jpeg"]), p=p["jpeg"]),
     ]
-    pipe = A.Compose(t, bbox_params=bbox_params())
+    pipe = A.Compose(t, keypoint_params=keypoint_params())
     pipe.out_size = S
     pipe.p_flip = float(p["flip"])
     pipe.flip_safe_ids = frozenset(i for i, s in enumerate(catalog) if s.flip_safe)
     pipe.tries = int(c["tries"])
+    pipe.fallback = None
+    if _fallback:
+        nogeo = _merge(c, {"p": {k: 0.0 for k in _GEOMETRY}})
+        pipe.fallback = build_pipeline(nogeo, catalog, _fallback=False)
     return pipe
 
 
@@ -404,40 +482,52 @@ def _once(image, boxes, pipe, rng):
         image = np.ascontiguousarray(image[:, ::-1])
         boxes = [(c, 1.0 - x - bw, y, bw, bh) for c, x, y, bw, bh in boxes]
     pipe.set_random_seed(rng.getrandbits(32))
-    coco = [(x * w, y * h, bw * w, bh * h) for _, x, y, bw, bh in boxes]
-    # the sanitiser rejects boxes with zero area or beyond the frame; clamp to the image
-    coco = [(max(0.0, a), max(0.0, b), min(c, w - max(0.0, a)), min(d, h - max(0.0, b))) for a, b, c, d in coco]
-    r = pipe(image=image, bboxes=coco, cls=[b[0] for b in boxes])
+    kps = []
+    for _, x, y, bw, bh in boxes:
+        x0, y0, x1, y1 = x * w, y * h, (x + bw) * w, (y + bh) * h
+        kps += [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    r = pipe(image=image, keypoints=kps, mask=np.ones(image.shape[:2], np.uint8))
     S = r["image"].shape[0]
-    out = []
-    for (x, y, bw, bh), c in zip(r["bboxes"], r["cls"]):
-        x0, y0 = max(0.0, x), max(0.0, y)
-        x1, y1 = min(float(S), x + bw), min(float(S), y + bh)
-        if x1 - x0 < 2 or y1 - y0 < 2:
+    pts = [tuple(map(float, k[:2])) for k in r["keypoints"]]
+    quads = [pts[4 * i: 4 * i + 4] for i in range(len(boxes))]
+    out, dropped = [], 0
+    for b, vis in zip(boxes, visible_boxes(quads, S, valid=r["mask"])):
+        if vis is None:
+            dropped += 1
             continue
-        out.append((int(c), x0 / S, y0 / S, (x1 - x0) / S, (y1 - y0) / S))
-    return r["image"], out
+        out.append((int(b[0]), vis[0] / S, vis[1] / S, (vis[2] - vis[0]) / S, (vis[3] - vis[1]) / S))
+    return r["image"], out, dropped
 
 
-def augment_arrays(image: np.ndarray, boxes: list, pipe: A.Compose, rng: random.Random):
+def augment_arrays(image: np.ndarray, boxes: list, pipe: A.Compose, rng: random.Random, info: dict | None = None):
     """image uint8 HWC RGB, boxes normalised (cls, x, y, w, h) -> augmented (image, boxes).
-    Redraws up to pipe.tries times if every box would be lost; after that returns the plain
-    letterboxed image so no labelled image silently becomes a negative."""
+    keep_all: a draw that drops any box (under 60% of it visible) is redrawn up to pipe.tries times;
+    then the photometric-only pipeline (no geometry) is used, which keeps every box. `info["fallback"]`
+    says which happened."""
     for _ in range(pipe.tries):
-        img, out = _once(image, boxes, pipe, rng)
-        if out or not boxes:
+        img, out, dropped = _once(image, boxes, pipe, rng)
+        if not dropped:
+            if info is not None:
+                info["fallback"] = False
+            return img, out
+    if info is not None:
+        info["fallback"] = True
+    if pipe.fallback is not None:
+        img, out, dropped = _once(image, boxes, pipe.fallback, rng)
+        if not dropped:
             return img, out
     return _letterbox_only(image, boxes, pipe.out_size)
 
 
-def augment(sample: Sample, pipe: A.Compose, rng: random.Random, out_dir, name: str | None = None) -> Sample:
+def augment(sample: Sample, pipe: A.Compose, rng: random.Random, out_dir, name: str | None = None,
+            info: dict | None = None) -> Sample:
     """Read the sample's image, augment, write a JPEG into out_dir, return the new Sample
     (same source, licence, attribution and group_key)."""
     from PIL import Image
 
     with Image.open(sample.image_path) as im:
         arr = np.asarray(im.convert("RGB"))
-    img, boxes = augment_arrays(arr, sample.boxes, pipe, rng)
+    img, boxes = augment_arrays(arr, sample.boxes, pipe, rng, info)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     dst = out_dir / (name or (Path(sample.image_path).stem + "_aug.jpg"))
@@ -459,7 +549,8 @@ def _work(job):
     i, k, sample, out_dir, name = job
     h = hashlib.sha256(f"{_W['seed']}:{i}:{k}".encode()).digest()
     rng = random.Random(int.from_bytes(h[:8], "little"))
-    return i, k, augment(sample, _W["pipe"], rng, out_dir, name)
+    info: dict = {}
+    return i, k, augment(sample, _W["pipe"], rng, out_dir, name, info), info
 
 
 def read_train(src: Path):
@@ -521,10 +612,11 @@ def augment_dataset(src, out, cfg: dict | None, seed: int, names: list, workers:
         with mp.get_context("fork").Pool(workers, _init_worker, (c, seed)) as pool:
             results = list(pool.imap(_work, jobs, chunksize=8))
     results.sort(key=lambda r: (r[0], r[1]))
+    fallbacks = sum(1 for r in results if r[3].get("fallback"))
     images, anns, new, rel = [], [], [], {}
     aid = 1
     S = int(c["out_size"])
-    for n, (_, _, s) in enumerate(results, 1):
+    for n, (_, _, s, _) in enumerate(results, 1):
         name = Path(s.image_path).name
         images.append({"id": n, "file_name": name, "width": S, "height": S})
         for cid, x, y, bw, bh in s.boxes:
@@ -539,5 +631,17 @@ def augment_dataset(src, out, cfg: dict | None, seed: int, names: list, workers:
         "images": images, "annotations": anns,
         "categories": [{"id": i, "name": n} for i, n in enumerate(names)]}), encoding="utf-8")
     write_manifest(new, "train", out / "manifest.csv", rel_to=rel)
-    return {"images": len(images), "boxes": len(anns), "src_boxes": sum(len(s.boxes) for s in samples),
-            "samples": new}
+    src_pc: dict = {}
+    kept_pc: dict = {}
+    for s in samples:
+        for b in s.boxes:
+            src_pc[b[0]] = src_pc.get(b[0], 0) + 1
+    for s in new:
+        for b in s.boxes:
+            kept_pc[b[0]] = kept_pc.get(b[0], 0) + 1
+    per_class = {names[c]: {"src": n, "kept": kept_pc.get(c, 0), "retention": round(kept_pc.get(c, 0) / n, 4)}
+                 for c, n in sorted(src_pc.items())}
+    nsrc = sum(src_pc.values())
+    return {"images": len(images), "boxes": len(anns), "src_boxes": nsrc,
+            "retention": round(len(anns) / max(1, nsrc), 4), "fallback_images": fallbacks,
+            "per_class": per_class, "samples": new}
