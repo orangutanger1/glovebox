@@ -1,0 +1,104 @@
+# Real-data sources for the detector. role: train | test | drop.
+#  - test sources are whole projects held out from training (never mixed into train).
+#  - drop sources are kept here for the record; intake skips them, `reason` says why.
+# Licences are the "license" field Roboflow serves for each project (the value
+# its Universe page shows; the Universe HTML itself returns 403 to scripts, so
+# the page was not opened in a browser). Only CC BY 4.0 / CC BY-SA / CC0 /
+# public domain are accepted. Checked 2026-11-10.
+# CC BY 4.0 needs an attribution line in the app (Settings -> About).
+sources:
+  - name: Car Dashboard Icons (ts)
+    slug: ts-car-dashboard-icons
+    workspace: ts-rek4f
+    project: car-dashboard-icons-gsrxy
+    version: 1
+    url: https://universe.roboflow.com/ts-rek4f/car-dashboard-icons-gsrxy
+    licence: CC BY 4.0
+    attribution: "ts (Roboflow Universe workspace ts-rek4f), project Car Dashboard Icons"
+    role: train
+
+  - name: Car Dashboard Icons 2
+    slug: car-dashboard-icons-2
+    workspace: space-kreca
+    project: car-dashboard-icons-2
+    version: 1
+    url: https://universe.roboflow.com/space-kreca/car-dashboard-icons-2
+    licence: CC BY 4.0
+    attribution: "Space (Roboflow Universe workspace space-kreca), project Car Dashboard Icons 2"
+    role: train
+
+  - name: Car Dashboard Icons (start)
+    slug: start-car-dashboard-icons
+    workspace: start-yxp7s
+    project: car-dashboard-icons-n3qk4
+    version: null
+    url: https://universe.roboflow.com/start-yxp7s/car-dashboard-icons-n3qk4
+    licence: CC BY 4.0
+    attribution: "Start (Roboflow Universe workspace start-yxp7s), project Car Dashboard Icons"
+    role: drop
+    reason: "No dataset version is generated (versions: 0), so Roboflow offers no export; version 1 returns 404. Same 10 classes as the Car Dashboard Icons 2 / ts projects, which are in."
+
+  - name: teletale
+    slug: teletale
+    workspace: viki-6ntqb
+    project: teletale-k4kac
+    version: null
+    url: https://universe.roboflow.com/viki-6ntqb/teletale-k4kac
+    licence: unknown (project not reachable through the API)
+    attribution: "Viki (Roboflow Universe workspace viki-6ntqb), project teletale"
+    role: drop
+    reason: "The project is not served by the Roboflow API for this key (404, not in the workspace listing), so the licence cannot be verified and nothing can be downloaded. Replaced by Tell-Tale Detection - 2 and AutoCare below (both CC BY 4.0, 15-40 classes)."
+
+  - name: Tell-Tale Detection - 2
+    slug: tell-tale-detection-2
+    workspace: pm-sxjpn
+    project: tell-tale-detection-2
+    version: 1
+    url: https://universe.roboflow.com/pm-sxjpn/tell-tale-detection-2
+    licence: CC BY 4.0
+    attribution: "PM (Roboflow Universe workspace pm-sxjpn), project Tell-Tale Detection - 2"
+    role: train
+    note: "Replacement for teletale. about 40 classes, version 1 has 3x augmented copies of each training image."
+
+  - name: AutoCare
+    slug: autocare
+    workspace: ts-rek4f
+    project: autocare
+    version: 1
+    url: https://universe.roboflow.com/ts-rek4f/autocare
+    licence: CC BY 4.0
+    attribution: "ts (Roboflow Universe workspace ts-rek4f), project AutoCare"
+    role: train
+    note: "Added as a second replacement for teletale; 15 classes, version 1 has augmented copies."
+
+  - name: Dashboard icons
+    slug: dashboard-icons
+    workspace: shourya-chambial-axqy0
+    project: dashboard-icons
+    version: 1
+    url: https://universe.roboflow.com/shourya-chambial-axqy0/dashboard-icons
+    licence: CC BY 4.0
+    attribution: "Shourya Chambial (Roboflow Universe workspace shourya-chambial-axqy0), project Dashboard icons"
+    role: test
+
+  - name: warning light
+    slug: warning-light
+    workspace: embeddedfinalproject
+    project: warning-light-puyi9
+    version: null
+    url: https://universe.roboflow.com/embeddedfinalproject/warning-light-puyi9
+    licence: CC BY 4.0
+    attribution: "embeddedfinalproject (Roboflow Universe workspace), project warning light"
+    role: drop
+    reason: "The project is empty (0 images, 0 versions, 0 classes); nothing to download. Replaced as a test source by Real Time Telltale Detection below."
+
+  - name: Real Time Telltale Detection
+    slug: real-time-telltale-detection
+    workspace: mugunthan-j-ligku
+    project: real-time-telltale-detection
+    version: 1
+    url: https://universe.roboflow.com/mugunthan-j-ligku/real-time-telltale-detection
+    licence: CC BY 4.0
+    attribution: "Mugunthan J (Roboflow Universe workspace mugunthan-j-ligku), project Real Time Telltale Detection"
+    role: test
+    note: "Replacement for the empty warning light project. 60 images, 12 classes, no augmentation."

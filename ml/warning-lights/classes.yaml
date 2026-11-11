@@ -35,7 +35,7 @@
 symbols:
   # ---- stop ---------------------------------------------------------------
   - id: oil_pressure
-    names_seen: [Engine oil pressure warning light, Low engine oil pressure warning light, Oil pressure, Engine oil pressure too low]
+    names_seen: [Engine oil pressure warning light, Low engine oil pressure warning light, Oil pressure, Engine oil pressure too low, Low Engine Oil Warning Light, Low Oil Pressure, Low Engine Oil Warning, Oil Pressure Low]
     severity: stop
     colours: [red]
     colour_decides: false
@@ -50,7 +50,7 @@ symbols:
       - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
 
   - id: coolant_temp
-    names_seen: [Engine coolant temperature warning light, High coolant temperature warning light, Fault in engine coolant system]
+    names_seen: [Engine coolant temperature warning light, High coolant temperature warning light, Fault in engine coolant system, Engine Overheating Warning Light, Engine Overheating Warning, Engine Temperature Warning, High Engine Coolant Temperature]
     severity: stop
     colours: [red]
     colour_decides: false
@@ -65,7 +65,7 @@ symbols:
       - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
 
   - id: brake_system
-    names_seen: [Brake system warning light, Brake system fault, Low brake fluid level]
+    names_seen: [Brake system warning light, Brake system fault, Low brake fluid level, Braking System Issue, Brake System Issue, Brake Warning Light, Braking System]
     severity: stop
     colours: [red, amber]
     colour_decides: true
@@ -81,7 +81,7 @@ symbols:
       - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
 
   - id: charging
-    names_seen: [Charging system warning light, Battery, Fault in the 12-volt power supply system]
+    names_seen: [Charging system warning light, Battery, Fault in the 12-volt power supply system, Charging System Issue, Battery Alert Light, Battery Issue, Battery Warning, Vehicle charging system]
     severity: stop
     colours: [red]
     colour_decides: false
@@ -97,7 +97,7 @@ symbols:
       - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
 
   - id: power_steering
-    names_seen: [Electric power steering system warning light, Motor Driven Power Steering (MDPS) warning light, Electronic Power Steering (EPS) warning light, Fault in steering]
+    names_seen: [Electric power steering system warning light, Motor Driven Power Steering (MDPS) warning light, Electronic Power Steering (EPS) warning light, Fault in steering, Power Steering, Electronic Power Steering Warning, Electronic Power Steering]
     severity: stop
     colours: [red, amber]
     colour_decides: true
@@ -140,7 +140,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
 
   - id: tpms
-    names_seen: [Low tire pressure warning light, Tire pressure warning light, Tire Pressure Light, Low tyre pressure]
+    names_seen: [Low tire pressure warning light, Tire pressure warning light, Tire Pressure Light, Low tyre pressure, Tyre pressure monitoring, Tyre Pressure Low]
     severity: stop
     colours: [amber]
     colour_decides: false
@@ -157,7 +157,7 @@ symbols:
 
   # ---- soon ---------------------------------------------------------------
   - id: check_engine
-    names_seen: [Malfunction indicator lamp, Check Engine Light, MIL, Fault in engine management system]
+    names_seen: [Malfunction indicator lamp, Check Engine Light, MIL, Fault in engine management system, Check Engine, Engine Warning Light (Check Engine Light), Emission control-Engine management lamp]
     severity: soon
     colours: [amber]
     colour_decides: false
@@ -173,7 +173,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
 
   - id: abs
-    names_seen: [Anti-lock Brake System (ABS) warning light, ABS warning light, Anti-Lock Brake System]
+    names_seen: [Anti-lock Brake System (ABS) warning light, ABS warning light, Anti-Lock Brake System, Anti Lock Braking System, Anti-lock Braking System (ABS) Warning Light, Anti-lock brake system ABS]
     severity: soon
     colours: [amber]
     colour_decides: false
@@ -189,7 +189,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
 
   - id: airbag
-    names_seen: [SRS warning light, Airbag warning light, Airbag Readiness Light, Fault in airbag or belt tensioner system]
+    names_seen: [SRS warning light, Airbag warning light, Airbag Readiness Light, Fault in airbag or belt tensioner system, SRS-Airbag]
     severity: soon
     colours: [red]
     colour_decides: false
@@ -204,7 +204,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
 
   - id: traction_fault
-    names_seen: [Traction Control System (TCS)/StabiliTrak Light, Slip indicator, Electronic Stability Control (ESC) indicator light, Stability Control and Traction Control]
+    names_seen: [Traction Control System (TCS)/StabiliTrak Light, Slip indicator, Electronic Stability Control (ESC) indicator light, Stability Control and Traction Control, Electronic Stability Problem (ESP), ESP]
     severity: soon
     colours: [amber]
     colour_decides: false
@@ -343,7 +343,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17 (Electronic parking brake)"}
 
   - id: seat_belt
-    names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt]
+    names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt, Seatbelt]
     severity: info
     colours: [red]
     colour_decides: false
@@ -477,7 +477,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
 
   - id: lane_assist
-    names_seen: [Lane Keep Assist (LKA) Light, LDA (Lane Departure Alert) indicator, Lane Departure Warning (LDW) Indicator Light, Lane Assist active]
+    names_seen: [Lane Keep Assist (LKA) Light, LDA (Lane Departure Alert) indicator, Lane Departure Warning (LDW) Indicator Light, Lane Assist active, Lane Departure Warning Light, Lane Departure]
     severity: info
     colours: [green, white, amber]
     colour_decides: false
