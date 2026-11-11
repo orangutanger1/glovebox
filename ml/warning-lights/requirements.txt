@@ -1,0 +1,22 @@
+# Warning light reader, Part A (detector pipeline). Python 3.10.
+#
+# CPU paddle on purpose: this venv runs tests, data prep and ONNX export
+# locally. Training runs on rented vast.ai GPUs inside the official Paddle GPU
+# docker image, which carries its own paddlepaddle-gpu of the same version
+# (see README).
+#
+# PaddleDetection is not a pip dependency. It is pinned as a git tag and
+# cloned where it is needed:
+#   https://github.com/PaddlePaddle/PaddleDetection  tag v2.8.1
+#   (commit 59d5f5ebebc2a380f5f07dd413a056b75af01f2a)
+paddlepaddle==3.0.0
+paddle2onnx==2.0.1
+onnxruntime==1.20.1
+numpy==1.26.4
+albumentations==1.4.24
+cairosvg==2.7.1
+imagehash==4.3.1
+pillow==11.0.0
+pyyaml==6.0.2
+requests==2.32.3
+pytest==8.3.4

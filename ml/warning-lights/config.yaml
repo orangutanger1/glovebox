@@ -1,0 +1,22 @@
+# Warning light reader, Part A. Every step of run.py reads this file.
+seed: 1110
+
+catalog:
+  classes: classes.yaml
+  # The app's generated catalog, relative to this directory.
+  ts_out: ../../src/warnings/catalog.ts
+
+paths:
+  raw: raw        # untracked: downloaded real photos and manuals
+  data: data      # untracked: built datasets
+  runs: runs      # untracked: training runs and exports
+
+# PaddleDetection is cloned at this tag where training or export needs it;
+# it is not a pip dependency.
+paddledetection:
+  repo: https://github.com/PaddlePaddle/PaddleDetection
+  tag: v2.8.1
+
+train:
+  # The local machine has 7 GB of RAM; keep dataloader workers at 4 or fewer.
+  workers: 4

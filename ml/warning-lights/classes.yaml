@@ -1,0 +1,608 @@
+# Warning light symbol catalog: the single source of truth for the detector's
+# classes (index = order in this file) and for the app's src/warnings/catalog.ts
+# (regenerate with `python run.py catalog`; never hand-edit the TS).
+#
+# Fields
+#   id               snake_case class name; also the i18n key stem (copy lives
+#                    in the app's i18n catalogs, not here)
+#   names_seen       what owner's manuals call the light (for intake labelling)
+#   severity         stop | soon | info. Where manuals disagree the more urgent
+#                    level wins. For colour_decides symbols it is the level of
+#                    the most urgent colour (red).
+#   colours          colours the light is lit in across makes
+#   colour_decides   the same glyph means different levels by colour (red =
+#                    stop, amber = soon); the result card asks the colour
+#   flashing_question the result card asks whether it is flashing
+#   flip_safe        a horizontal mirror is still this symbol (no text, no
+#                    handedness), so flip augmentation may be used
+#   todo             the result offers a To-do (info never does)
+#   sources          owner's manuals checked: {make, manual, page}. Page is the
+#                    printed page (or section) in that manual.
+#
+# Manuals used (all read from the makers' own PDFs unless noted):
+#   Toyota  2017 Camry Owner's Manual (OM33D37U)
+#   Toyota  2024 Highlander Hybrid Owner's Manual, short version (OM0E233U)
+#   Ford    2023 F-150 Owner's Manual
+#   Chevrolet 2023 Silverado 1500 Owner Manual (GM print 84883873 B; copy hosted by gm-trucks.com)
+#   Hyundai 2024 Elantra Owner's Manual (CN7, en_US)
+#   Hyundai Tucson Owner's Manual (NX4, India, (c)2023), petrol and diesel
+#   Kia     2018 Owner's Manual YB (Rio/Stonic, en_GB), petrol and diesel
+#   Volkswagen Tiguan / Tiguan R Owner's Manual, edition 11.2021 (India)
+
+symbols:
+  # ---- stop ---------------------------------------------------------------
+  - id: oil_pressure
+    names_seen: [Engine oil pressure warning light, Low engine oil pressure warning light, Oil pressure, Engine oil pressure too low]
+    severity: stop
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-67"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-13"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "124-125"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
+
+  - id: coolant_temp
+    names_seen: [Engine coolant temperature warning light, High coolant temperature warning light, Fault in engine coolant system]
+    severity: stop
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "123"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-15"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
+
+  - id: brake_system
+    names_seen: [Brake system warning light, Parking brake & brake fluid warning light, Brake system fault, Low brake fluid level]
+    severity: stop
+    colours: [red, amber]
+    colour_decides: true
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "356-357 (red: stop immediately; yellow: regenerative/electronic brake or EPB fault, inspect)"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "119"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-8"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-64"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+
+  - id: charging
+    names_seen: [Charging system warning light, Battery, Fault in the 12-volt power supply system]
+    severity: stop
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-12"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-67"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "117"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+
+  - id: power_steering
+    names_seen: [Electric power steering system warning light, Motor Driven Power Steering (MDPS) warning light, Electronic Power Steering (EPS) warning light, Fault in steering]
+    severity: stop
+    colours: [red, amber]
+    colour_decides: true
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "359 (red/yellow)"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17-18 (red: do not drive on; yellow)"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-11"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-66"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447, 451"}
+
+  - id: master_warning
+    names_seen: [Master warning light, Central warning lamp]
+    severity: stop
+    colours: [red, amber]
+    colour_decides: true
+    flashing_question: false
+    flip_safe: true
+    todo: true
+    sources:
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17 (red: do not drive on; yellow)"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447, 454"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-13"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-70"}
+
+  - id: fuel_water
+    names_seen: [Water in fuel, Fuel filter warning light, Water in the diesel fuel]
+    severity: stop
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173 (requires immediate draining)"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-69"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-16"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: tpms
+    names_seen: [Low tire pressure warning light, Tire pressure warning light, Tire Pressure Light, Low tyre pressure]
+    severity: stop
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: true
+    sources:
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18 (do not drive on)"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "124 (stop as soon as possible and inflate)"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "448, 451 (stop in a safe place as soon as possible)"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-14"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-68 to 4-69"}
+
+  # ---- soon ---------------------------------------------------------------
+  - id: check_engine
+    names_seen: [Malfunction indicator lamp, Check Engine Light, MIL, Fault in engine management system]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: true
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "117-118 (flashing vs steady)"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173 (if it flashes, checked immediately)"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "446, 449"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-15 to 4-16 (diesel: blinking)"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-66"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: abs
+    names_seen: [Anti-lock Brake System (ABS) warning light, ABS warning light, Anti-Lock Brake System]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "171"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "120"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "446, 451"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-9"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-65"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: airbag
+    names_seen: [SRS warning light, Airbag warning light, Airbag Readiness Light, Fault in airbag or belt tensioner system]
+    severity: soon
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "116"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "446"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-8"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-64"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+
+  - id: traction_fault
+    names_seen: [Traction Control System (TCS)/StabiliTrak Light, Slip indicator, Electronic Stability Control (ESC) indicator light, Stability Control and Traction Control]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "123 (flashes while working; steady = not fully operational)"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-14"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-71"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+
+  - id: low_fuel
+    names_seen: [Low fuel level warning light, Low Fuel Warning Light, Fuel tank almost empty]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "125"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-13"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-68"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: service_wrench
+    names_seen: [Service due, Powertrain Malfunction / Reduced Power (wrench)]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19, 33 (service interval display)"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173 (powertrain requires service; checked as soon as possible)"}
+
+  - id: glow_plug
+    names_seen: [Glow indicator light, Diesel engine is getting pre-heated]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: true
+    sources:
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-73"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-22"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: dpf
+    names_seen: [Exhaust system (DPF) warning light, Particulate filter clogged with soot]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: true
+    sources:
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-70"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-17"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: adblue_def
+    names_seen: [Diesel Exhaust Fluid, SCR warning light, AdBlue level low, Selective catalytic reduction system fault]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-17"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17-19"}
+
+  - id: oil_level
+    names_seen: [Engine oil level warning light, Engine oil level too low]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-12"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-68"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17-18"}
+
+  - id: immobiliser
+    names_seen: [Immobilizer indicator light, Security Light, Security indicator]
+    severity: soon
+    colours: [red, green]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-15 (blinks: immobilizer malfunction)"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-71 to 4-72"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "125"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+
+  - id: forward_collision_off
+    names_seen: [Automatic Emergency Braking (AEB) Disabled Light, Forward Safety warning light, Pre-collision system warning light, Switching off Front Assist]
+    severity: soon
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "121"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-17"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: parking_brake
+    names_seen: [Electric Parking Brake Light, Electronic Parking Brake (EPB) warning light, Parking brake indicator, Electronic parking brake fault]
+    severity: soon
+    colours: [red, amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: true
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "119-120"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-10"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "68"}
+
+  # ---- info ---------------------------------------------------------------
+  - id: seat_belt
+    names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt]
+    severity: info
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "115"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-8"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-64"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
+
+  - id: traction_off
+    names_seen: [Traction Off Light, StabiliTrak OFF Light, VSC OFF indicator, ESC OFF indicator light, Traction control system (TCS) switched off]
+    severity: info
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "122"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-14"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-71"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: high_beam
+    names_seen: [High beam indicator light, High-Beam On Light, Headlight high beam indicator, Main beam]
+    severity: info
+    colours: [blue]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "125"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-16"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "174"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: low_beam
+    names_seen: [Low beam indicator light, Headlight indicator, Lamps On Reminder, Lamps On, Light ON indicator light]
+    severity: info
+    colours: [green]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-23"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-72"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "126"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "174"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+
+  - id: auto_high_beam
+    names_seen: [Automatic High Beam indicator, High Beam Assist indicator light, IntelliBeam Light, Main-beam control active]
+    severity: info
+    colours: [green, white]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-17"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "125"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: fog_front
+    names_seen: [Front fog light indicator, Front Fog Lamp Light, Front Fog Indicator Light]
+    severity: info
+    colours: [green]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "126"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "174"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-73"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "68"}
+
+  - id: fog_rear
+    names_seen: [Rear fog indicator light, Rear fog light switched on]
+    severity: info
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-23"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-73"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: turn_signal
+    names_seen: [Turn signal indicator light, Turn Signal Lamps, Turn signals]
+    severity: info
+    colours: [green]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: false
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-16"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-72"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "174"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: cruise
+    names_seen: [Cruise control indicator, Cruise Control Light, Cruise indicator light, Cruise control system switched on]
+    severity: info
+    colours: [green, white]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "126"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-18"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-73"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: lane_assist
+    names_seen: [Lane Keep Assist (LKA) Light, LDA (Lane Departure Alert) indicator, Lane Departure Warning (LDW) Indicator Light, Lane Assist active]
+    severity: info
+    colours: [green, white, amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "121"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-73 to 4-74"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: eco_mode
+    names_seen: [Eco driving indicator, ECO Mode Indicator Light, Economical mode]
+    severity: info
+    colours: [green]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75, 79"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-24"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: hill_descent
+    names_seen: [Hill Descent Control Light, Hill Descent, Downhill Brake Control (DBC) indicator light, Hill Descent Control is active]
+    severity: info
+    colours: [green, white]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "121"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "174"}
+      - {make: Hyundai, manual: Tucson Owner's Manual (India), page: "4-22"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: auto_start_stop
+    names_seen: [AUTO STOP indicator light, Auto-Start-Stop, Start/stop system active]
+    severity: info
+    colours: [green, white]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-15"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-71"}
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: frost_warning
+    names_seen: [Icy road warning light, Low outside temperature indicator, Outside temperature colder than +4°C]
+    severity: info
+    colours: [amber, white]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: false
+    sources:
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-19"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-63"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75, 77"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
+
+  - id: door_open
+    names_seen: [Door Ajar, Door Ajar Light, Door Ajar Warning Light, Door open indicator]
+    severity: info
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: false
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "127"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-70"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-20"}
+
+  - id: hood_open
+    names_seen: [Hood Ajar, Hood open indicator]
+    severity: info
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-20"}
+
+  - id: trunk_open
+    names_seen: [Tailgate Ajar, Tailgate Open Warning Light, Trunk open indicator]
+    severity: info
+    colours: [red]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-70"}
+      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-20"}
+
+  - id: washer_fluid
+    names_seen: [Low Washer Fluid Level, Washer Fluid Warning Light, Washer fluid level too low]
+    severity: info
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: true
+    todo: false
+    sources:
+      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
+      - {make: Kia, manual: 2018 Owner's Manual YB (Rio/Stonic) en_GB, page: "4-70"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
+
+  - id: passenger_airbag_off
+    names_seen: [Passenger Airbag Status Indicator, PASS AIR BAG ON/OFF indicator, Front passenger front airbag switched off]
+    severity: info
+    colours: [amber]
+    colour_decides: false
+    flashing_question: false
+    flip_safe: false
+    todo: false
+    sources:
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "116-117"}
+      - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "75"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
