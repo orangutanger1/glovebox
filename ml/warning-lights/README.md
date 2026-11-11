@@ -110,9 +110,10 @@ per-transform probabilities are in `config.yaml` under `augment:`. Output is a t
   (`test_no_grayscale_or_channel_shuffle_in_pipeline`, `test_hue_shift_capped`).
 - **Flip** only per image and only if every box's class is `flip_safe`; PaddleDetection's own
   `RandomFlip` is removed from the training config for the same reason.
-- **Boxes** are filtered with `min_visibility=0.6` after every geometry step (so the rule is per step,
-  not cumulative; with `check_each_transform=False` boxes that left the frame early came back wrong).
-  A draw that loses every box is redrawn; after 6 tries the plain letterboxed image is used.
+- **Boxes** are tracked as corner keypoints plus a content mask through the whole geometry chain, so the
+  `min_visibility=0.6` rule is cumulative against the original box. A draw that would drop any box is
+  redrawn (8 tries), then the photometric-only pipeline is used, so retention is 100% (per class in
+  `runs/augment/stats_*.json`).
 - **Storage.** `run.py augment [--source real|synth|both]` reads the *train* split of `data/v1` and
   `data/v1-synth` and writes `data/v1-aug` and `data/v1-synth-aug` (train only, one augmented copy per
   image, same licence and attribution in `manifest.csv`). It never writes into the source sets and
