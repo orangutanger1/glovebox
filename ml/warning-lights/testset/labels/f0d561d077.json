@@ -1,0 +1,80 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     900.0,
+     331.0
+    ],
+    [
+     961.0,
+     381.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1132.0,
+     330.0
+    ],
+    [
+     1194.0,
+     381.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "abs",
+   "colour": "amber",
+   "points": [
+    [
+     980.0,
+     441.0
+    ],
+    [
+     1079.0,
+     514.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "f0d561d077.jpg",
+ "imageData": null,
+ "imageHeight": 1066,
+ "imageWidth": 1600,
+ "make": "Dodge",
+ "ignore": [
+  {
+   "points": [
+    [
+     963.0,
+     337.0
+    ],
+    [
+     1130.0,
+     377.0
+    ]
+   ],
+   "note": "BRAKE text between the glyphs"
+  }
+ ]
+}

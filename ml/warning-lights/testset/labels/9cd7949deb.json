@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     712.0,
+     245.0
+    ],
+    [
+     812.0,
+     338.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "9cd7949deb.jpg",
+ "imageData": null,
+ "imageHeight": 667,
+ "imageWidth": 1000,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     655.0,
+     430.0
+    ],
+    [
+     745.0,
+     523.0
+    ]
+   ],
+   "note": "gauge fuel icon"
+  }
+ ]
+}

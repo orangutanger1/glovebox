@@ -1,0 +1,129 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     354.0,
+     211.0
+    ],
+    [
+     394.0,
+     238.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     197.0,
+     335.0
+    ],
+    [
+     229.0,
+     380.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "traction_off",
+   "colour": "amber",
+   "points": [
+    [
+     386.0,
+     345.0
+    ],
+    [
+     415.0,
+     390.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     727.0,
+     495.0
+    ],
+    [
+     765.0,
+     524.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "cruise",
+   "colour": "green",
+   "points": [
+    [
+     1304.0,
+     293.0
+    ],
+    [
+     1343.0,
+     324.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6cd1a25b0f.jpg",
+ "imageData": null,
+ "imageHeight": 748,
+ "imageWidth": 1600,
+ "make": "Škoda",
+ "ignore": [
+  {
+   "points": [
+    [
+     294.0,
+     213.0
+    ],
+    [
+     335.0,
+     235.0
+    ]
+   ],
+   "note": "EPC text"
+  },
+  {
+   "points": [
+    [
+     727.0,
+     390.0
+    ],
+    [
+     775.0,
+     434.0
+    ]
+   ],
+   "note": "display speed-limiter icon"
+  }
+ ]
+}

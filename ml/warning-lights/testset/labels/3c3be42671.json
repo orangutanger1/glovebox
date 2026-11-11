@@ -1,0 +1,101 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     295.0,
+     448.0
+    ],
+    [
+     335.0,
+     476.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "low_beam",
+   "colour": "green",
+   "points": [
+    [
+     785.0,
+     272.0
+    ],
+    [
+     820.0,
+     291.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "3c3be42671.jpg",
+ "imageData": null,
+ "imageHeight": 680,
+ "imageWidth": 1024,
+ "make": "Renault",
+ "ignore": [
+  {
+   "points": [
+    [
+     300.0,
+     427.0
+    ],
+    [
+     335.0,
+     442.0
+    ]
+   ],
+   "note": "red lamp blurred"
+  },
+  {
+   "points": [
+    [
+     820.0,
+     254.0
+    ],
+    [
+     850.0,
+     268.0
+    ]
+   ],
+   "note": "sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     225.0,
+     480.0
+    ],
+    [
+     260.0,
+     495.0
+    ]
+   ],
+   "note": "ECO text"
+  },
+  {
+   "points": [
+    [
+     860.0,
+     340.0
+    ],
+    [
+     895.0,
+     375.0
+    ]
+   ],
+   "note": "display fuel icon"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     700.0,
+     733.0
+    ],
+    [
+     753.0,
+     757.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     788.0,
+     732.0
+    ],
+    [
+     830.0,
+     759.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     873.0,
+     730.0
+    ],
+    [
+     916.0,
+     762.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     835.0,
+     797.0
+    ],
+    [
+     874.0,
+     832.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "750956d695.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Fiat",
+ "ignore": [
+  {
+   "points": [
+    [
+     730.0,
+     650.0
+    ],
+    [
+     885.0,
+     700.0
+    ]
+   ],
+   "note": "STOP text lamp"
+  },
+  {
+   "points": [
+    [
+     1555.0,
+     755.0
+    ],
+    [
+     1585.0,
+     785.0
+    ]
+   ],
+   "note": "small red lamp, no glyph visible"
+  }
+ ]
+}

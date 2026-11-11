@@ -1,0 +1,75 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     500.0,
+     457.0
+    ],
+    [
+     542.0,
+     489.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "cruise",
+   "colour": "green",
+   "points": [
+    [
+     251.0,
+     499.0
+    ],
+    [
+     287.0,
+     526.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "459f741b9b.jpg",
+ "imageData": null,
+ "imageHeight": 692,
+ "imageWidth": 1024,
+ "make": "Mercedes-Benz",
+ "ignore": [
+  {
+   "points": [
+    [
+     250.0,
+     527.0
+    ],
+    [
+     295.0,
+     555.0
+    ]
+   ],
+   "note": "set speed digits"
+  },
+  {
+   "points": [
+    [
+     700.0,
+     550.0
+    ],
+    [
+     920.0,
+     620.0
+    ]
+   ],
+   "note": "display text"
+  }
+ ]
+}

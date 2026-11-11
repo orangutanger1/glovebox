@@ -1,0 +1,142 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "fog_rear",
+   "colour": "amber",
+   "points": [
+    [
+     856.0,
+     318.0
+    ],
+    [
+     912.0,
+     370.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     1030.0,
+     328.0
+    ],
+    [
+     1090.0,
+     354.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "low_beam",
+   "colour": "green",
+   "points": [
+    [
+     770.0,
+     446.0
+    ],
+    [
+     830.0,
+     490.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     1292.0,
+     445.0
+    ],
+    [
+     1346.0,
+     481.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     1465.0,
+     444.0
+    ],
+    [
+     1520.0,
+     481.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "3d4697bd53.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Renault",
+ "ignore": [
+  {
+   "points": [
+    [
+     935.0,
+     300.0
+    ],
+    [
+     1010.0,
+     380.0
+    ]
+   ],
+   "note": "brake pad wear lamp, not a class"
+  },
+  {
+   "points": [
+    [
+     860.0,
+     440.0
+    ],
+    [
+     915.0,
+     495.0
+    ]
+   ],
+   "note": "sidelight lamp"
+  },
+  {
+   "points": [
+    [
+     880.0,
+     850.0
+    ],
+    [
+     960.0,
+     905.0
+    ]
+   ],
+   "note": "rear window heater indicator"
+  }
+ ]
+}

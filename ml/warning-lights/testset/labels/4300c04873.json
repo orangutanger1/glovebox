@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     328.0,
+     700.0
+    ],
+    [
+     437.0,
+     805.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "4300c04873.jpg",
+ "imageData": null,
+ "imageHeight": 960,
+ "imageWidth": 1037,
+ "make": "Honda",
+ "ignore": []
+}

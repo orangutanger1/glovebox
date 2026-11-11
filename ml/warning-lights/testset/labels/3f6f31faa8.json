@@ -1,0 +1,70 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     778.0,
+     527.0
+    ],
+    [
+     826.0,
+     564.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "3f6f31faa8.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Ford",
+ "ignore": [
+  {
+   "points": [
+    [
+     433.0,
+     569.0
+    ],
+    [
+     484.0,
+     599.0
+    ]
+   ],
+   "note": "green sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     650.0,
+     120.0
+    ],
+    [
+     960.0,
+     230.0
+    ]
+   ],
+   "note": "out-of-focus red reflection"
+  },
+  {
+   "points": [
+    [
+     650.0,
+     1000.0
+    ],
+    [
+     900.0,
+     1100.0
+    ]
+   ],
+   "note": "out-of-focus reflection"
+  }
+ ]
+}

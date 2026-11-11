@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     255.0,
+     336.0
+    ],
+    [
+     288.0,
+     378.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "06ec1cbe62.jpg",
+ "imageData": null,
+ "imageHeight": 683,
+ "imageWidth": 1024,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     775.0,
+     350.0
+    ],
+    [
+     945.0,
+     430.0
+    ]
+   ],
+   "note": "odometer display"
+  }
+ ]
+}

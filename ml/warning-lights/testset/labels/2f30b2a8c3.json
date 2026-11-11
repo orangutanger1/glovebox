@@ -1,0 +1,449 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     656.0,
+     219.0
+    ],
+    [
+     696.0,
+     261.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     721.0,
+     227.0
+    ],
+    [
+     751.0,
+     256.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     867.0,
+     227.0
+    ],
+    [
+     899.0,
+     256.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     921.0,
+     219.0
+    ],
+    [
+     963.0,
+     263.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "master_warning",
+   "colour": "red",
+   "points": [
+    [
+     772.0,
+     219.0
+    ],
+    [
+     847.0,
+     286.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "amber",
+   "points": [
+    [
+     719.0,
+     292.0
+    ],
+    [
+     756.0,
+     339.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     859.0,
+     299.0
+    ],
+    [
+     908.0,
+     336.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     106.0,
+     747.0
+    ],
+    [
+     151.0,
+     776.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     167.0,
+     744.0
+    ],
+    [
+     211.0,
+     778.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "glow_plug",
+   "colour": "amber",
+   "points": [
+    [
+     227.0,
+     747.0
+    ],
+    [
+     269.0,
+     781.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "high_beam",
+   "colour": "blue",
+   "points": [
+    [
+     464.0,
+     499.0
+    ],
+    [
+     513.0,
+     541.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "fog_front",
+   "colour": "green",
+   "points": [
+    [
+     1097.0,
+     499.0
+    ],
+    [
+     1141.0,
+     531.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "fog_rear",
+   "colour": "amber",
+   "points": [
+    [
+     1151.0,
+     499.0
+    ],
+    [
+     1196.0,
+     531.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1329.0,
+     501.0
+    ],
+    [
+     1363.0,
+     531.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1329.0,
+     667.0
+    ],
+    [
+     1363.0,
+     701.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "abs",
+   "colour": "amber",
+   "points": [
+    [
+     1277.0,
+     749.0
+    ],
+    [
+     1326.0,
+     789.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "abs",
+   "colour": "amber",
+   "points": [
+    [
+     1337.0,
+     751.0
+    ],
+    [
+     1386.0,
+     786.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "2f30b2a8c3.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Volvo",
+ "ignore": [
+  {
+   "points": [
+    [
+     771.0,
+     295.0
+    ],
+    [
+     849.0,
+     336.0
+    ]
+   ],
+   "note": "CHECK text"
+  },
+  {
+   "points": [
+    [
+     769.0,
+     339.0
+    ],
+    [
+     849.0,
+     381.0
+    ]
+   ],
+   "note": "info lamp"
+  },
+  {
+   "points": [
+    [
+     778.0,
+     388.0
+    ],
+    [
+     838.0,
+     418.0
+    ]
+   ],
+   "note": "lamp, not a class"
+  },
+  {
+   "points": [
+    [
+     282.0,
+     745.0
+    ],
+    [
+     332.0,
+     782.0
+    ]
+   ],
+   "note": "retarder lamp"
+  },
+  {
+   "points": [
+    [
+     338.0,
+     745.0
+    ],
+    [
+     515.0,
+     782.0
+    ]
+   ],
+   "note": "diff-lock lamps"
+  },
+  {
+   "points": [
+    [
+     403.0,
+     495.0
+    ],
+    [
+     452.0,
+     542.0
+    ]
+   ],
+   "note": "lamp, not a class"
+  },
+  {
+   "points": [
+    [
+     1105.0,
+     745.0
+    ],
+    [
+     1265.0,
+     793.0
+    ]
+   ],
+   "note": "T and air-suspension lamps"
+  },
+  {
+   "points": [
+    [
+     120.0,
+     680.0
+    ],
+    [
+     160.0,
+     720.0
+    ]
+   ],
+   "note": "gauge warning dot"
+  },
+  {
+   "points": [
+    [
+     470.0,
+     660.0
+    ],
+    [
+     510.0,
+     700.0
+    ]
+   ],
+   "note": "gauge warning dot"
+  },
+  {
+   "points": [
+    [
+     1100.0,
+     660.0
+    ],
+    [
+     1140.0,
+     700.0
+    ]
+   ],
+   "note": "gauge warning dot"
+  }
+ ]
+}

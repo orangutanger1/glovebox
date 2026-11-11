@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     100.0,
+     26.0
+    ],
+    [
+     544.0,
+     609.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "rf-dashboard-icons-30dc7bd3.jpg",
+ "imageData": null,
+ "imageHeight": 640,
+ "imageWidth": 640,
+ "make": "",
+ "ignore": []
+}

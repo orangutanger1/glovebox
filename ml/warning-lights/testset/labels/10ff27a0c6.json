@@ -1,0 +1,114 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     193.0,
+     271.0
+    ],
+    [
+     216.0,
+     289.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "tpms",
+   "colour": "amber",
+   "points": [
+    [
+     299.0,
+     334.0
+    ],
+    [
+     321.0,
+     354.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "10ff27a0c6.jpg",
+ "imageData": null,
+ "imageHeight": 500,
+ "imageWidth": 500,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     184.0,
+     298.0
+    ],
+    [
+     211.0,
+     320.0
+    ]
+   ],
+   "note": "amber round lamp, unreadable"
+  },
+  {
+   "points": [
+    [
+     219.0,
+     298.0
+    ],
+    [
+     240.0,
+     320.0
+    ]
+   ],
+   "note": "amber lamp, unreadable"
+  },
+  {
+   "points": [
+    [
+     276.0,
+     298.0
+    ],
+    [
+     306.0,
+     323.0
+    ]
+   ],
+   "note": "BRAKE text lamp"
+  },
+  {
+   "points": [
+    [
+     412.0,
+     302.0
+    ],
+    [
+     440.0,
+     320.0
+    ]
+   ],
+   "note": "EPS text"
+  },
+  {
+   "points": [
+    [
+     230.0,
+     240.0
+    ],
+    [
+     260.0,
+     260.0
+    ]
+   ],
+   "note": "ECO text"
+  }
+ ]
+}

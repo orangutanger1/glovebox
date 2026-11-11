@@ -1,0 +1,57 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     319.0,
+     174.0
+    ],
+    [
+     371.0,
+     238.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6d99820f70.jpg",
+ "imageData": null,
+ "imageHeight": 1010,
+ "imageWidth": 1600,
+ "make": "Abarth",
+ "ignore": [
+  {
+   "points": [
+    [
+     640.0,
+     620.0
+    ],
+    [
+     720.0,
+     700.0
+    ]
+   ],
+   "note": "display fuel icon"
+  },
+  {
+   "points": [
+    [
+     930.0,
+     620.0
+    ],
+    [
+     1010.0,
+     700.0
+    ]
+   ],
+   "note": "display temperature icon"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "frost_warning",
+   "colour": "white",
+   "points": [
+    [
+     831.0,
+     390.0
+    ],
+    [
+     848.0,
+     407.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "264d72fec0.jpg",
+ "imageData": null,
+ "imageHeight": 900,
+ "imageWidth": 1600,
+ "make": "Volkswagen",
+ "ignore": []
+}

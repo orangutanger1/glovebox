@@ -1,0 +1,57 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1050.0,
+     408.0
+    ],
+    [
+     1102.0,
+     443.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "e3c97c5b37.jpg",
+ "imageData": null,
+ "imageHeight": 960,
+ "imageWidth": 1280,
+ "make": "Škoda",
+ "ignore": [
+  {
+   "points": [
+    [
+     200.0,
+     408.0
+    ],
+    [
+     250.0,
+     450.0
+    ]
+   ],
+   "note": "green lamp, unidentified"
+  },
+  {
+   "points": [
+    [
+     690.0,
+     310.0
+    ],
+    [
+     725.0,
+     345.0
+    ]
+   ],
+   "note": "gauge fuel icon"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "low_fuel",
+   "colour": "amber",
+   "points": [
+    [
+     271.0,
+     361.0
+    ],
+    [
+     387.0,
+     467.5
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "rf-real-time-telltale-detection-0d0f74ca.jpg",
+ "imageData": null,
+ "imageHeight": 640,
+ "imageWidth": 640,
+ "make": "",
+ "ignore": []
+}

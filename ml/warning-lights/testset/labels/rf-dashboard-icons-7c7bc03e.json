@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     236.0,
+     206.0
+    ],
+    [
+     436.0,
+     466.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "rf-dashboard-icons-7c7bc03e.jpg",
+ "imageData": null,
+ "imageHeight": 640,
+ "imageWidth": 640,
+ "make": "",
+ "ignore": []
+}

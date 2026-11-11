@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "power_steering",
+   "colour": "red",
+   "points": [
+    [
+     109.0,
+     155.0
+    ],
+    [
+     534.0,
+     504.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "rf-real-time-telltale-detection-7e4a5932.jpg",
+ "imageData": null,
+ "imageHeight": 640,
+ "imageWidth": 640,
+ "make": "",
+ "ignore": []
+}

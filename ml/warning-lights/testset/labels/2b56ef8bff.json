@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     59.0,
+     92.0
+    ],
+    [
+     182.0,
+     221.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "2b56ef8bff.jpg",
+ "imageData": null,
+ "imageHeight": 1305,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

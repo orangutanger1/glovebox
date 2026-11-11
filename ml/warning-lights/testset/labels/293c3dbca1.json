@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     1267.0,
+     365.0
+    ],
+    [
+     1305.0,
+     394.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "293c3dbca1.jpg",
+ "imageData": null,
+ "imageHeight": 688,
+ "imageWidth": 1600,
+ "make": "Mercedes-Benz",
+ "ignore": []
+}

@@ -1,0 +1,132 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "auto_high_beam",
+   "colour": "white",
+   "points": [
+    [
+     115.0,
+     533.0
+    ],
+    [
+     169.0,
+     566.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     964.0,
+     849.0
+    ],
+    [
+     996.0,
+     888.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "lane_assist",
+   "colour": "white",
+   "points": [
+    [
+     300.0,
+     860.0
+    ],
+    [
+     344.0,
+     891.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6cf1e6c2de.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Volkswagen",
+ "ignore": [
+  {
+   "points": [
+    [
+     1000.0,
+     722.0
+    ],
+    [
+     1110.0,
+     900.0
+    ]
+   ],
+   "note": "seat-belt/door status diagram"
+  },
+  {
+   "points": [
+    [
+     1336.0,
+     774.0
+    ],
+    [
+     1394.0,
+     810.0
+    ]
+   ],
+   "note": "lane/travel assist icon, uncertain"
+  },
+  {
+   "points": [
+    [
+     262.0,
+     760.0
+    ],
+    [
+     335.0,
+     840.0
+    ]
+   ],
+   "note": "speed limit display"
+  },
+  {
+   "points": [
+    [
+     638.0,
+     852.0
+    ],
+    [
+     704.0,
+     888.0
+    ]
+   ],
+   "note": "READY text"
+  },
+  {
+   "points": [
+    [
+     790.0,
+     770.0
+    ],
+    [
+     890.0,
+     815.0
+    ]
+   ],
+   "note": "assist display icon"
+  }
+ ]
+}

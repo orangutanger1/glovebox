@@ -31,7 +31,8 @@ One entry point; every step reads `config.yaml` and its global `seed`.
 .venv/bin/python -I run.py synth --count 500       # synthetic -> data/v1-synth
 .venv/bin/python -I run.py augment                 # camera-realism train copies -> data/v1-aug, data/v1-synth-aug
 .venv/bin/python run.py mix --run real_synth_aug   # one COCO train file per run -> data/mix/<run>/train.json
-.venv/bin/python run.py testset|train|eval|export   # not implemented yet (exit 2)
+.venv/bin/python -I run.py testset [--fetch]       # held-out real test set -> data/v1 test split
+.venv/bin/python run.py train|eval|export          # not implemented yet (exit 2)
 ```
 
 ## Symbol catalog
@@ -131,3 +132,35 @@ per-transform probabilities are in `config.yaml` under `augment:`. Output is a t
 - **Paddle versions.** PaddleDetection v2.8.1 (2025-02-14) documents paddle >= 2.3.2 and has no upper
   bound; community reports (issues #9478, #9450) say it trains and exports on paddle 3.0 but export
   breaks on 3.2/3.3. Keep paddle 3.0.0 on the GPU box too.
+
+
+## Held-out real test set (`run.py testset`)
+
+The only set the acceptance gate is judged on (>= 90% red-symbol recall, no red symbol labelled
+non-red). Photos only, all from free-licence online sources (no photos taken by hand):
+
+- **Sources.** Wikimedia Commons (search + make/cluster categories) and Openverse (Flickr and others),
+  no API keys, plus the 43 test images of the CC BY 4.0 Roboflow projects. `wl/harvest.py` accepts only
+  CC0, public domain, CC BY and CC BY-SA; NC, ND, GFDL-only and unknown licences are rejected in code.
+  `tools/harvest_testset.py collect|thumbs|score|sheets|fetch` finds, ranks and fetches candidates
+  into `raw/testset/` (untracked; read with `python -I`).
+- **Committed:** `testset/manifest.csv` (file, source, url, page, author, licence, title, make, raw)
+  and `testset/labels/<stem>.json`. Images are not committed; `run.py testset --fetch` re-downloads
+  missing ones from the manifest URLs (Roboflow rows come from `raw/<slug>/`, see intake).
+- **Labels** are labelme 5.2.1 JSON (`wl/label.py`): one rectangle per **lit** symbol, `label` = class
+  id from `classes.yaml`, extra `colour` per shape (observed lit colour: red/amber/green/blue/white),
+  top-level `make` and `ignore`. Unlit ghosts are not labelled. `ignore` holds regions that must be
+  **don't-care in eval** (Task 6): text lamps (EPC, BRAKE, VSA...), symbols outside the 40 classes,
+  lamps that are unreadable, cut off or blown out, display icons, reflections. A detection overlapping
+  an ignore region is neither a TP nor an FP. `tools/label_view.py grid|check` renders zoomed crops
+  with a pixel grid and draws labels back for verification.
+- **Red** (for the gate): class severity `stop`, or lit colour red on a `colour_decides` class
+  (brake_system, power_steering, master_warning). The test COCO file carries `colour` and `red` per
+  annotation and a top-level `ignore_regions` list.
+- **Leak rule (test wins).** `run.py testset` removes every `data/v1` train/val image within 6 phash
+  bits of a test image (and its copy in `data/v1-aug`); `run.py intake` puts the test images into
+  dedupe first, so they stay removed on rebuild. An augmented copy can drift within 6 bits of a test
+  image even when its original did not (one did), so run `testset` again after `augment`. It then
+  rewrites the `data/v1` test split from `testset/` and writes `runs/testset/stats.json`.
+- **One photo, one entry.** Openverse returns Flickr uploads that are also mirrored on Commons; `testset`
+  reports any two test images within 2 phash bits (`find_repeats`) and a test fails until one is dropped.

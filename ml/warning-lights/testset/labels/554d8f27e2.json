@@ -1,0 +1,106 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     691.0,
+     196.0
+    ],
+    [
+     737.0,
+     228.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     927.0,
+     190.0
+    ],
+    [
+     957.0,
+     228.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "low_beam",
+   "colour": "green",
+   "points": [
+    [
+     465.0,
+     533.0
+    ],
+    [
+     503.0,
+     565.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "554d8f27e2.jpg",
+ "imageData": null,
+ "imageHeight": 798,
+ "imageWidth": 1600,
+ "make": "Citroën",
+ "ignore": [
+  {
+   "points": [
+    [
+     376.0,
+     530.0
+    ],
+    [
+     417.0,
+     571.0
+    ]
+   ],
+   "note": "green sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     1056.0,
+     435.0
+    ],
+    [
+     1085.0,
+     467.0
+    ]
+   ],
+   "note": "display fuel icon"
+  },
+  {
+   "points": [
+    [
+     330.0,
+     395.0
+    ],
+    [
+     385.0,
+     445.0
+    ]
+   ],
+   "note": "speed limiter icon"
+  }
+ ]
+}

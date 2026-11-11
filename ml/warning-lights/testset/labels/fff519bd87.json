@@ -1,0 +1,268 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     722.0,
+     240.0
+    ],
+    [
+     767.0,
+     295.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "tpms",
+   "colour": "amber",
+   "points": [
+    [
+     793.0,
+     248.0
+    ],
+    [
+     841.0,
+     293.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "amber",
+   "points": [
+    [
+     686.0,
+     308.0
+    ],
+    [
+     734.0,
+     353.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "traction_fault",
+   "colour": "amber",
+   "points": [
+    [
+     653.0,
+     372.0
+    ],
+    [
+     701.0,
+     417.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "abs",
+   "colour": "amber",
+   "points": [
+    [
+     722.0,
+     378.0
+    ],
+    [
+     777.0,
+     419.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     652.0,
+     512.0
+    ],
+    [
+     703.0,
+     539.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "coolant_temp",
+   "colour": "red",
+   "points": [
+    [
+     929.0,
+     382.0
+    ],
+    [
+     978.0,
+     424.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     997.0,
+     395.0
+    ],
+    [
+     1053.0,
+     420.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     1026.0,
+     452.0
+    ],
+    [
+     1079.0,
+     492.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     922.0,
+     513.0
+    ],
+    [
+     971.0,
+     546.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     989.0,
+     512.0
+    ],
+    [
+     1043.0,
+     552.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "low_fuel",
+   "colour": "amber",
+   "points": [
+    [
+     1317.0,
+     735.0
+    ],
+    [
+     1357.0,
+     776.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "fff519bd87.jpg",
+ "imageData": null,
+ "imageHeight": 960,
+ "imageWidth": 1600,
+ "make": "SEAT",
+ "ignore": [
+  {
+   "points": [
+    [
+     723.0,
+     512.0
+    ],
+    [
+     776.0,
+     538.0
+    ]
+   ],
+   "note": "EPC (electronic power control) text, not a class"
+  },
+  {
+   "points": [
+    [
+     908.0,
+     668.0
+    ],
+    [
+     943.0,
+     685.0
+    ]
+   ],
+   "note": "display segments"
+  },
+  {
+   "points": [
+    [
+     765.0,
+     658.0
+    ],
+    [
+     834.0,
+     688.0
+    ]
+   ],
+   "note": "INSP service text, not the wrench glyph"
+  }
+ ]
+}

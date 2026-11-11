@@ -1,0 +1,57 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     419.0,
+     623.0
+    ],
+    [
+     575.0,
+     862.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6f2723253e.jpg",
+ "imageData": null,
+ "imageHeight": 1600,
+ "imageWidth": 1068,
+ "make": "Volkswagen",
+ "ignore": [
+  {
+   "points": [
+    [
+     450.0,
+     910.0
+    ],
+    [
+     530.0,
+     985.0
+    ]
+   ],
+   "note": "display speed icon"
+  },
+  {
+   "points": [
+    [
+     0.0,
+     822.0
+    ],
+    [
+     20.0,
+     872.0
+    ]
+   ],
+   "note": "symbol cut off at the frame edge"
+  }
+ ]
+}

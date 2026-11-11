@@ -1,0 +1,80 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     989.0,
+     66.0
+    ],
+    [
+     1055.0,
+     107.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     1150.0,
+     93.0
+    ],
+    [
+     1209.0,
+     137.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     3.0,
+     412.0
+    ],
+    [
+     106.0,
+     447.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "1bd0c0a61e.jpg",
+ "imageData": null,
+ "imageHeight": 692,
+ "imageWidth": 1280,
+ "make": "Honda",
+ "ignore": [
+  {
+   "points": [
+    [
+     105.0,
+     135.0
+    ],
+    [
+     185.0,
+     170.0
+    ]
+   ],
+   "note": "EPS text lamp"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     393.0,
+     343.0
+    ],
+    [
+     1074.0,
+     857.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "58b424c5c4.jpg",
+ "imageData": null,
+ "imageHeight": 1280,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

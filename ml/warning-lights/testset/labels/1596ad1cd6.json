@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     767.0,
+     740.0
+    ],
+    [
+     819.0,
+     788.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "1596ad1cd6.jpg",
+ "imageData": null,
+ "imageHeight": 1067,
+ "imageWidth": 1600,
+ "make": "Daihatsu",
+ "ignore": [
+  {
+   "points": [
+    [
+     740.0,
+     960.0
+    ],
+    [
+     800.0,
+     1010.0
+    ]
+   ],
+   "note": "red reflection"
+  }
+ ]
+}

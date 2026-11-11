@@ -1,0 +1,70 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1306.0,
+     889.0
+    ],
+    [
+     1344.0,
+     921.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "d784c4a2e0.jpg",
+ "imageData": null,
+ "imageHeight": 1067,
+ "imageWidth": 1600,
+ "make": "Honda",
+ "ignore": [
+  {
+   "points": [
+    [
+     1225.0,
+     928.0
+    ],
+    [
+     1266.0,
+     965.0
+    ]
+   ],
+   "note": "amber lamp, glyph blown out"
+  },
+  {
+   "points": [
+    [
+     1325.0,
+     770.0
+    ],
+    [
+     1375.0,
+     800.0
+    ]
+   ],
+   "note": "sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     200.0,
+     0.0
+    ],
+    [
+     1400.0,
+     200.0
+    ]
+   ],
+   "note": "out-of-focus lights"
+  }
+ ]
+}

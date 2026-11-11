@@ -1,0 +1,147 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "glow_plug",
+   "colour": "amber",
+   "points": [
+    [
+     1144.0,
+     700.0
+    ],
+    [
+     1177.0,
+     724.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     1190.0,
+     669.0
+    ],
+    [
+     1219.0,
+     690.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     1234.0,
+     684.0
+    ],
+    [
+     1269.0,
+     707.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1232.0,
+     727.0
+    ],
+    [
+     1266.0,
+     754.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     695.0,
+     573.0
+    ],
+    [
+     733.0,
+     610.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     1008.0,
+     568.0
+    ],
+    [
+     1042.0,
+     603.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "9e9ec3aa91.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Fiat",
+ "ignore": [
+  {
+   "points": [
+    [
+     855.0,
+     575.0
+    ],
+    [
+     890.0,
+     600.0
+    ]
+   ],
+   "note": "sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     700.0,
+     410.0
+    ],
+    [
+     990.0,
+     540.0
+    ]
+   ],
+   "note": "display"
+  }
+ ]
+}

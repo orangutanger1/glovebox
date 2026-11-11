@@ -1,0 +1,75 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "master_warning",
+   "colour": "amber",
+   "points": [
+    [
+     128.0,
+     198.0
+    ],
+    [
+     145.0,
+     213.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "tpms",
+   "colour": "amber",
+   "points": [
+    [
+     277.0,
+     238.0
+    ],
+    [
+     293.0,
+     255.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "b7c9ae9534.jpg",
+ "imageData": null,
+ "imageHeight": 499,
+ "imageWidth": 373,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     104.0,
+     146.0
+    ],
+    [
+     124.0,
+     160.0
+    ]
+   ],
+   "note": "sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     95.0,
+     235.0
+    ],
+    [
+     155.0,
+     315.0
+    ]
+   ],
+   "note": "display text"
+  }
+ ]
+}

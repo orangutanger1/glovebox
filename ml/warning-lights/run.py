@@ -3,7 +3,7 @@
     python run.py <step> [--config config.yaml]
 
 Steps: catalog | intake | synth | augment | mix | testset | train | eval | export.
-`catalog`, `intake`, `synth`, `augment` and `mix` exist so far; the others exit 2. Run data steps isolated:
+`catalog`, `intake`, `synth`, `augment`, `mix` and `testset` exist so far; the others exit 2. Run data steps isolated:
     .venv/bin/python -I run.py intake
     .venv/bin/python -I run.py synth --count 500
 """
@@ -98,6 +98,14 @@ def step_intake(cfg: dict) -> int:
               f"({mst['dropped_originals']} originals dropped as mirrored/undecidable)")
         flip_samples = kept_flip
     train = clean_samples + flip_samples
+    testset = HERE / "testset"
+    if (testset / "manifest.csv").exists():
+        # the committed test set (held-out Roboflow projects + harvested photos) is the test split;
+        # its images take part in dedupe, so train near-duplicates of them stay removed (test wins)
+        from wl.testset import testset_samples
+
+        test = testset_samples(testset, raw, catalog)
+        print(f"intake: test split = testset/ ({len(test)} images with local files)")
     kept, removed, groups = dedupe_samples(train, test)
     print(f"intake: dedupe removed {len(removed)} train images that duplicate test images")
     out = HERE / cfg["paths"]["data"] / "v1"
@@ -106,6 +114,10 @@ def step_intake(cfg: dict) -> int:
 
         shutil.rmtree(out)
     info = build_dataset(kept, test, out, catalog, seed=int(cfg["seed"]), groups=groups)
+    if (testset / "manifest.csv").exists():
+        from wl.testset import write_test_split
+
+        info["test"] = write_test_split(testset, raw, out, catalog)  # adds colour + ignore regions
     report["_dataset"] = {"images": info, "removed_by_test_dedupe": len(removed)}
     (runs / "stats.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(f"intake: wrote {out}: {info}")
@@ -199,6 +211,63 @@ def step_augment(cfg: dict, source: str, workers: int | None, limit: int | None 
     return 0
 
 
+def step_testset(cfg: dict, fetch: bool) -> int:
+    """testset/ -> data/v1 test split. Fetches missing harvested images (--fetch), removes train/val
+    near-duplicates of test images from data/v1 and data/v1-aug (test wins), writes stats."""
+    import json
+
+    from wl.catalog import load_catalog
+    from wl.harvest import Candidate, download
+    from wl.label import load_labels
+    from wl.testset import (find_leaks, find_repeats, read_manifest, remove_from_dataset, resolve_images, split_paths,
+                            testset_stats, write_test_split)
+
+    catalog = load_catalog(HERE / cfg["catalog"]["classes"])
+    ts = HERE / "testset"
+    raw = HERE / cfg["paths"]["raw"]
+    data = HERE / cfg["paths"]["data"]
+    runs = HERE / cfg["paths"]["runs"] / "testset"
+    runs.mkdir(parents=True, exist_ok=True)
+    rows = read_manifest(ts / "manifest.csv")
+    for r in rows:
+        load_labels(ts / "labels" / f"{Path(r['file']).stem}.json").validate(catalog)
+        dst = raw / r["raw"]
+        if fetch and not dst.exists() and not r["source"].startswith("roboflow:"):
+            size = download(Candidate(url=r["url"], licence=r["licence"], author=r["author"], title=r["title"]), dst)
+            print(f"testset: fetched {r['file']} {size}")
+    have = resolve_images(ts, raw)
+    if len(have) < len(rows):
+        print(f"testset: {len(rows) - len(have)} images missing under raw/ (run with --fetch, or intake for the "
+              f"Roboflow ones)", file=sys.stderr)
+    v1, aug = data / "v1", data / "v1-aug"
+    report: dict = {"leaks": [], "removed": {}}
+    if (v1 / "labels" / "train" / "annotations.json").exists():
+        others = split_paths(v1, "train") + split_paths(v1, "val")
+        if (aug / "labels" / "train" / "annotations.json").exists():
+            others += split_paths(aug, "train")
+        leaks = find_leaks([str(p) for _, p in have], others, cache=runs / "phash_cache.json")
+        drop: dict[str, set] = {"train": set(), "val": set()}
+        for t, o, dist in leaks:
+            op = Path(o)
+            drop[op.parent.name].add(op.name)  # an aug leak drops its v1 original too (same file name)
+            report["leaks"].append({"test": Path(t).name, "other": str(op.relative_to(data)), "distance": dist})
+        report["removed"]["v1"] = remove_from_dataset(v1, {k: sorted(v) for k, v in drop.items()})
+        if (aug / "labels" / "train" / "annotations.json").exists():
+            report["removed"]["v1-aug"] = remove_from_dataset(aug, {"train": sorted(drop["train"])})
+        print(f"testset: {len(leaks)} near-duplicate pairs; removed {report['removed']} train/val images (test wins)")
+    report["repeats"] = [(Path(a).name, Path(b).name, d)
+                         for a, b, d in find_repeats([str(p) for _, p in have], cache=runs / "phash_cache.json")]
+    if report["repeats"]:
+        print(f"testset: same photo twice in testset/ (drop one of each pair): {report['repeats']}", file=sys.stderr)
+    report["test_split"] = write_test_split(ts, raw, v1, catalog)
+    report["stats"] = testset_stats(ts, catalog)
+    (runs / "stats.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    st = report["stats"]
+    print(f"testset: {st['photos']} photos, {st['makes']} makes, {st['red_instances']} red instances, "
+          f"{st['boxes']} boxes, {st['ignore_regions']} ignore regions -> {v1 / 'labels' / 'test'}")
+    return 0
+
+
 def step_mix(cfg: dict, run: str) -> int:
     """Merge train sets into data/mix/<run>/ for PaddleDetection (one COCO file per run)."""
     from wl.mix import RUNS, build_mix
@@ -222,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--source", choices=("real", "synth", "both"), default="both", help="augment: which set")
     ap.add_argument("--limit", type=int, default=None, help="augment: only the first N train images")
     ap.add_argument("--run", default="real_synth_aug", help="mix: real_only | real_synth | real_synth_aug")
+    ap.add_argument("--fetch", action="store_true", help="testset: download missing harvested images")
     ap.add_argument("--augment", action="store_true", help="intake / synth: also write the -aug copy afterwards")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
@@ -238,6 +308,8 @@ def main(argv: list[str] | None = None) -> int:
         return step_augment(cfg, args.source, args.workers, args.limit)
     if args.step == "mix":
         return step_mix(cfg, args.run)
+    if args.step == "testset":
+        return step_testset(cfg, args.fetch)
     print(f"{args.step}: not implemented yet", file=sys.stderr)
     return 2
 

@@ -1,0 +1,83 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "lane_assist",
+   "colour": "green",
+   "points": [
+    [
+     935.0,
+     214.0
+    ],
+    [
+     998.0,
+     259.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "7bf1454723.jpg",
+ "imageData": null,
+ "imageHeight": 652,
+ "imageWidth": 1600,
+ "make": "Opel",
+ "ignore": [
+  {
+   "points": [
+    [
+     873.0,
+     219.0
+    ],
+    [
+     925.0,
+     261.0
+    ]
+   ],
+   "note": "green vehicle-ahead car icon, not a class"
+  },
+  {
+   "points": [
+    [
+     569.0,
+     152.0
+    ],
+    [
+     625.0,
+     205.0
+    ]
+   ],
+   "note": "speed-limit sign"
+  },
+  {
+   "points": [
+    [
+     621.0,
+     217.0
+    ],
+    [
+     665.0,
+     271.0
+    ]
+   ],
+   "note": "display icon"
+  },
+  {
+   "points": [
+    [
+     1084.0,
+     518.0
+    ],
+    [
+     1156.0,
+     579.0
+    ]
+   ],
+   "note": "READY car icon and text"
+  }
+ ]
+}

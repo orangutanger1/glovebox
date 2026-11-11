@@ -1,0 +1,155 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     373.0,
+     557.0
+    ],
+    [
+     408.0,
+     580.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     385.0,
+     710.0
+    ],
+    [
+     422.0,
+     740.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1138.0,
+     459.0
+    ],
+    [
+     1176.0,
+     488.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     1203.0,
+     713.0
+    ],
+    [
+     1235.0,
+     750.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "frost_warning",
+   "colour": "white",
+   "points": [
+    [
+     734.0,
+     610.0
+    ],
+    [
+     760.0,
+     636.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "fdbc2eff5d.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "Škoda",
+ "ignore": [
+  {
+   "points": [
+    [
+     515.0,
+     555.0
+    ],
+    [
+     559.0,
+     585.0
+    ]
+   ],
+   "note": "EPC text"
+  },
+  {
+   "points": [
+    [
+     728.0,
+     538.0
+    ],
+    [
+     757.0,
+     567.0
+    ]
+   ],
+   "note": "display fuel icon"
+  },
+  {
+   "points": [
+    [
+     724.0,
+     661.0
+    ],
+    [
+     748.0,
+     691.0
+    ]
+   ],
+   "note": "display P icon"
+  },
+  {
+   "points": [
+    [
+     448.0,
+     492.0
+    ],
+    [
+     482.0,
+     518.0
+    ]
+   ],
+   "note": "dull green low-beam glyph, lit state uncertain"
+  }
+ ]
+}

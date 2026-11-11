@@ -1,0 +1,80 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "fog_front",
+   "colour": "green",
+   "points": [
+    [
+     393.0,
+     294.0
+    ],
+    [
+     426.0,
+     322.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "high_beam",
+   "colour": "blue",
+   "points": [
+    [
+     483.0,
+     287.0
+    ],
+    [
+     521.0,
+     315.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "fog_rear",
+   "colour": "amber",
+   "points": [
+    [
+     578.0,
+     294.0
+    ],
+    [
+     611.0,
+     321.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "dbbcbe6762.jpg",
+ "imageData": null,
+ "imageHeight": 768,
+ "imageWidth": 1024,
+ "make": "BMW",
+ "ignore": [
+  {
+   "points": [
+    [
+     425.0,
+     555.0
+    ],
+    [
+     450.0,
+     585.0
+    ]
+   ],
+   "note": "display fuel icon"
+  }
+ ]
+}

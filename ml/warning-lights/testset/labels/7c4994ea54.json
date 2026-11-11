@@ -1,0 +1,163 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     1114.0,
+     89.0
+    ],
+    [
+     1156.0,
+     120.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     629.0,
+     540.0
+    ],
+    [
+     660.0,
+     579.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "traction_fault",
+   "colour": "amber",
+   "points": [
+    [
+     688.0,
+     545.0
+    ],
+    [
+     717.0,
+     581.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     951.0,
+     542.0
+    ],
+    [
+     991.0,
+     580.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "7c4994ea54.jpg",
+ "imageData": null,
+ "imageHeight": 765,
+ "imageWidth": 1600,
+ "make": "Chrysler",
+ "ignore": [
+  {
+   "points": [
+    [
+     588.0,
+     522.0
+    ],
+    [
+     612.0,
+     562.0
+    ]
+   ],
+   "note": "red lamp half hidden by gauge rim"
+  },
+  {
+   "points": [
+    [
+     1006.0,
+     522.0
+    ],
+    [
+     1030.0,
+     562.0
+    ]
+   ],
+   "note": "red lamp half hidden by gauge rim"
+  },
+  {
+   "points": [
+    [
+     606.0,
+     380.0
+    ],
+    [
+     628.0,
+     425.0
+    ]
+   ],
+   "note": "red lamp half hidden by gauge rim"
+  },
+  {
+   "points": [
+    [
+     462.0,
+     84.0
+    ],
+    [
+     514.0,
+     111.0
+    ]
+   ],
+   "note": "green sidelight indicator"
+  },
+  {
+   "points": [
+    [
+     711.0,
+     384.0
+    ],
+    [
+     741.0,
+     428.0
+    ]
+   ],
+   "note": "display icon"
+  },
+  {
+   "points": [
+    [
+     843.0,
+     609.0
+    ],
+    [
+     935.0,
+     634.0
+    ]
+   ],
+   "note": "SPORT text"
+  }
+ ]
+}

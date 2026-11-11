@@ -1,0 +1,116 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     787.0,
+     375.0
+    ],
+    [
+     822.0,
+     397.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     885.0,
+     377.0
+    ],
+    [
+     928.0,
+     398.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     365.0,
+     780.0
+    ],
+    [
+     397.0,
+     813.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1195.0,
+     747.0
+    ],
+    [
+     1242.0,
+     787.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     555.0,
+     745.0
+    ],
+    [
+     675.0,
+     803.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "3f0fa23e1b.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "BMW",
+ "ignore": [
+  {
+   "points": [
+    [
+     1075.0,
+     740.0
+    ],
+    [
+     1145.0,
+     815.0
+    ]
+   ],
+   "note": "gear P display"
+  }
+ ]
+}

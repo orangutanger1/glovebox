@@ -1,0 +1,114 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     377.0,
+     455.0
+    ],
+    [
+     430.0,
+     490.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     379.0,
+     502.0
+    ],
+    [
+     444.0,
+     529.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "8a021c068d.jpg",
+ "imageData": null,
+ "imageHeight": 932,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     178.0,
+     334.0
+    ],
+    [
+     254.0,
+     390.0
+    ]
+   ],
+   "note": "BRAKE (!) dim, lit state uncertain"
+  },
+  {
+   "points": [
+    [
+     173.0,
+     284.0
+    ],
+    [
+     288.0,
+     302.0
+    ]
+   ],
+   "note": "ANTI-LOCK text"
+  },
+  {
+   "points": [
+    [
+     370.0,
+     293.0
+    ],
+    [
+     454.0,
+     337.0
+    ]
+   ],
+   "note": "CHECK ENGINE text"
+  },
+  {
+   "points": [
+    [
+     368.0,
+     404.0
+    ],
+    [
+     400.0,
+     441.0
+    ]
+   ],
+   "note": "fuel gauge icon (always lit)"
+  },
+  {
+   "points": [
+    [
+     167.0,
+     405.0
+    ],
+    [
+     212.0,
+     443.0
+    ]
+   ],
+   "note": "temp gauge icon (always lit)"
+  }
+ ]
+}

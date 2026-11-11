@@ -1,0 +1,80 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "low_fuel",
+   "colour": "amber",
+   "points": [
+    [
+     336.0,
+     342.0
+    ],
+    [
+     361.0,
+     372.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     793.0,
+     254.0
+    ],
+    [
+     819.0,
+     276.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     750.0,
+     599.0
+    ],
+    [
+     786.0,
+     622.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "ec166dd98c.jpg",
+ "imageData": null,
+ "imageHeight": 768,
+ "imageWidth": 1024,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     781.0,
+     238.0
+    ],
+    [
+     831.0,
+     255.0
+    ]
+   ],
+   "note": "BRAKE text"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     581.0,
+     402.0
+    ],
+    [
+     665.0,
+     469.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "4888689a29.jpg",
+ "imageData": null,
+ "imageHeight": 640,
+ "imageWidth": 1024,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     0.0,
+     170.0
+    ],
+    [
+     325.0,
+     290.0
+    ]
+   ],
+   "note": "gear display"
+  },
+  {
+   "points": [
+    [
+     845.0,
+     250.0
+    ],
+    [
+     885.0,
+     295.0
+    ]
+   ],
+   "note": "gauge fuel icon"
+  }
+ ]
+}

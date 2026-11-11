@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     464.0,
+     419.0
+    ],
+    [
+     491.0,
+     445.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "057e80d7cf.jpg",
+ "imageData": null,
+ "imageHeight": 683,
+ "imageWidth": 1024,
+ "make": "Infiniti",
+ "ignore": [
+  {
+   "points": [
+    [
+     425.0,
+     370.0
+    ],
+    [
+     470.0,
+     420.0
+    ]
+   ],
+   "note": "red reflection"
+  }
+ ]
+}

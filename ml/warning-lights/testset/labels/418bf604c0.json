@@ -1,0 +1,75 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     764.0,
+     391.0
+    ],
+    [
+     792.0,
+     428.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     1211.0,
+     776.0
+    ],
+    [
+     1243.0,
+     797.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "418bf604c0.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     590.0,
+     220.0
+    ],
+    [
+     710.0,
+     290.0
+    ]
+   ],
+   "note": "out-of-focus red reflection"
+  },
+  {
+   "points": [
+    [
+     1180.0,
+     860.0
+    ],
+    [
+     1260.0,
+     920.0
+    ]
+   ],
+   "note": "red reflection"
+  }
+ ]
+}

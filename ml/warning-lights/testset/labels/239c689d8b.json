@@ -1,0 +1,170 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "abs",
+   "colour": "amber",
+   "points": [
+    [
+     648.0,
+     163.0
+    ],
+    [
+     693.0,
+     198.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     719.0,
+     166.0
+    ],
+    [
+     761.0,
+     198.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     861.0,
+     160.0
+    ],
+    [
+     897.0,
+     205.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "amber",
+   "points": [
+    [
+     929.0,
+     159.0
+    ],
+    [
+     970.0,
+     200.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     615.0,
+     218.0
+    ],
+    [
+     659.0,
+     251.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     686.0,
+     221.0
+    ],
+    [
+     726.0,
+     249.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     751.0,
+     222.0
+    ],
+    [
+     800.0,
+     246.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     893.0,
+     219.0
+    ],
+    [
+     936.0,
+     249.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "239c689d8b.jpg",
+ "imageData": null,
+ "imageHeight": 720,
+ "imageWidth": 1600,
+ "make": "Lada",
+ "ignore": [
+  {
+   "points": [
+    [
+     1425.0,
+     396.0
+    ],
+    [
+     1478.0,
+     438.0
+    ]
+   ],
+   "note": "amber S! lamp, meaning unsure"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     81.0,
+     16.0
+    ],
+    [
+     136.0,
+     76.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "master_warning",
+   "colour": "red",
+   "points": [
+    [
+     88.0,
+     96.0
+    ],
+    [
+     188.0,
+     183.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     17.0,
+     139.0
+    ],
+    [
+     66.0,
+     188.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "turn_signal",
+   "colour": "green",
+   "points": [
+    [
+     950.0,
+     7.0
+    ],
+    [
+     1006.0,
+     68.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "high_beam",
+   "colour": "blue",
+   "points": [
+    [
+     1024.0,
+     4.0
+    ],
+    [
+     1080.0,
+     44.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1166.0,
+     1.0
+    ],
+    [
+     1222.0,
+     44.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "c5cd8816be.jpg",
+ "imageData": null,
+ "imageHeight": 200,
+ "imageWidth": 1250,
+ "make": "Toyota",
+ "ignore": [
+  {
+   "points": [
+    [
+     245.0,
+     40.0
+    ],
+    [
+     275.0,
+     80.0
+    ]
+   ],
+   "note": "P shift indicator"
+  },
+  {
+   "points": [
+    [
+     583.0,
+     45.0
+    ],
+    [
+     640.0,
+     72.0
+    ]
+   ],
+   "note": "READY text"
+  }
+ ]
+}

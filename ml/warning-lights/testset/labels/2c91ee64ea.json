@@ -1,0 +1,129 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     758.0,
+     184.0
+    ],
+    [
+     796.0,
+     212.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     438.0,
+     318.0
+    ],
+    [
+     479.0,
+     336.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     233.0,
+     338.0
+    ],
+    [
+     263.0,
+     359.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "check_engine",
+   "colour": "amber",
+   "points": [
+    [
+     230.0,
+     482.0
+    ],
+    [
+     269.0,
+     508.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     751.0,
+     505.0
+    ],
+    [
+     773.0,
+     531.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "2c91ee64ea.jpg",
+ "imageData": null,
+ "imageHeight": 660,
+ "imageWidth": 1600,
+ "make": "Nissan",
+ "ignore": [
+  {
+   "points": [
+    [
+     779.0,
+     492.0
+    ],
+    [
+     820.0,
+     509.0
+    ]
+   ],
+   "note": "4WD text"
+  },
+  {
+   "points": [
+    [
+     465.0,
+     440.0
+    ],
+    [
+     625.0,
+     500.0
+    ]
+   ],
+   "note": "start/shift display icons"
+  }
+ ]
+}
