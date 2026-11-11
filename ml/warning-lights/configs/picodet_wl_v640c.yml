@@ -1,0 +1,20 @@
+# Run "v640c" (2026-11-11): v640's 640-input recipe on the cleaned real set (intake v2) plus a second synthetic
+# set (data/v1-synth2: new seed, 13 photo backgrounds, photo_prob 0.6, red classes 3x). Fine-tuned from v640.
+# Build: run.py mix --run v640c.  Start: run.py train --run v640c --init runs/v640/model/best_model --epochs 12
+_BASE_: [picodet_wl_v640.yml]
+weights: output/picodet_wl_v640c/best_model
+save_dir: output/picodet_wl_v640c
+LearningRate:
+  base_lr: 0.006
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 12
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 100
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/v640c/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class']

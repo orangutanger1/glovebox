@@ -61,5 +61,13 @@ stage2)
   log "stage2 done $(( $(date +%s) - t0 ))s"
   touch runs/DONE_stage2
   ;;
-*) echo "usage: $0 setup|smoke [N]|full EPOCHS|stage2 WINNER EPOCHS" >&2; exit 2 ;;
+finetune)
+  R=${2:?run}; W=${3:?init run}; E=${4:?epochs}
+  INIT=$(python -c "from pathlib import Path; from wl.train import find_weights; print(find_weights(Path('runs/$W')))")
+  log "$R from $W ($INIT), $E epochs"; t0=$(date +%s)
+  python run.py train --run "$R" --epochs "$E" --init "$INIT" --pd "$PD" --workers "$WORKERS" || { log "$R FAILED"; exit 1; }
+  log "$R done $(( $(date +%s) - t0 ))s"
+  touch "runs/DONE_$R"
+  ;;
+*) echo "usage: $0 setup|smoke [N]|full EPOCHS|stage2 WINNER EPOCHS|finetune RUN INIT_RUN EPOCHS" >&2; exit 2 ;;
 esac

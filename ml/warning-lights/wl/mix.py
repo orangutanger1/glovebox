@@ -19,6 +19,9 @@ RUNS = {
     # stage 2 fine-tune (spec 4): real-heavy. Both real forms plus every 4th camera-augmented synthetic image,
     # about 70% real images.
     "stage2": ["v1", "v1-aug", "v1-synth-aug/4"],
+    # 2026-11-11: intake v2 (red lamps the sources named differently now mapped, images with unmapped lamps
+    # dropped) + a second synthetic set on 13 photo backgrounds (config_synth2.yaml).
+    "v640c": ["v1", "v1-synth", "v1-synth2"],
 }
 
 

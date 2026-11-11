@@ -82,3 +82,6 @@ research/store-pages/
 store/v5/
 store/screenshots-v4/
 store/screenshots-v5/
+
+# PaddleDetection checkout cloned by ml/warning-lights (pinned tag, not vendored)
+ml/PaddleDetection/

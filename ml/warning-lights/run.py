@@ -78,7 +78,8 @@ def step_intake(cfg: dict) -> int:
             n = download(src["workspace"], src["project"], int(src["version"]), raw / src["slug"])
             print(f"intake: downloaded {src['name']}: {n} files")
         stats: dict = {}
-        samples = intake(src, catalog, raw, stats=stats, drop_partial=src["role"] == "test")
+        samples = intake(src, catalog, raw, stats=stats, drop_partial=src["role"] == "test",
+                         drop_unmapped=src["role"] == "train")
         stats["role"] = src["role"]
         report[src["name"]] = stats
         print(f"intake: {src['name']} [{src['role']}] images {stats['images_kept']}/{stats['images_in']} "
@@ -284,7 +285,7 @@ def step_mix(cfg: dict, run: str) -> int:
     return 0
 
 
-EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2")
+EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c")
 
 
 def step_train(cfg: dict, run: str, epochs: int | None, smoke: int | None, init: str | None, pd: Path | None,

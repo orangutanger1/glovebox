@@ -171,3 +171,17 @@ photos:
      avoid: [[0.78, 0.48, 0.85, 0.555], [0.44, 0.35, 0.65, 0.71]]}
   - {file: photos/bmw_e30_a.jpg, source_url: "https://commons.wikimedia.org/wiki/File:BMW_320i_Walke_Instrumententafel.jpg", author: Passat-32b, licence: CC BY-SA 3.0}
   - {file: photos/bmw_e30_b.jpg, source_url: "https://commons.wikimedia.org/wiki/File:BMW_320i_Walke_Instrumententafel_II.jpg", author: Passat-32b, licence: CC BY-SA 3.0}
+  - {file: photos/audi_a4_b9_allroad.jpg, source_url: "https://commons.wikimedia.org/wiki/File:2023_Audi_A4_B9_Avant_Allroad_instrument_cluster_with_road_view.jpg", author: "Acgskup", licence: CC BY 4.0,
+     avoid: [[0.33, 0.4, 0.43, 0.52], [0.37, 0.72, 0.47, 0.86]]}
+  - {file: photos/yaris_gr_digital.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Digital_instrument_cluster_of_a_Toyota_Yaris_Hybrid_GR_Sport.jpg", author: "Acgskup", licence: CC BY 4.0,
+     avoid: [[0.6, 0.64, 0.84, 0.82], [0.08, 0.54, 0.18, 0.72], [0.15, 0.72, 0.22, 0.8], [0.38, 0.4, 0.47, 0.5]]}
+  - {file: photos/yaris_hybrid_power.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Digital_instrument_cluster_of_a_Toyota_Yaris_Hybrid_displaying_the_%E2%80%9CPOWER%E2%80%9D_screen_with_vehicle_graphic.jpg", author: "Acgskup", licence: CC BY 4.0,
+     avoid: [[0.6, 0.6, 0.82, 0.78], [0.05, 0.38, 0.13, 0.48], [0.28, 0.7, 0.4, 0.8]]}
+  - {file: photos/kombiinstrument_silko.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Kombiinstrument.jpg", author: "SilkoMüller", licence: CC BY-SA 3.0}
+  - {file: photos/lexus_is300.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Lexus_IS_300_instrument_cluster.jpg", author: "Blueck (talk)", licence: CC BY-SA 3.0,
+     avoid: [[0.84, 0.6, 0.92, 0.72]]}
+  - {file: photos/dashboard_night_pp.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Car_Dashboard_at_Night.JPG", author: "ParentingPatch", licence: CC BY-SA 3.0,
+     avoid: [[0.0, 0.36, 0.08, 0.66], [0.9, 0.38, 1.0, 0.6]]}
+  - {file: photos/corolla_ae92_night.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Night_Panel_Dashboard_1990_Toyota_Corolla_(AE92)_GTi_Sedans_THDM_(Thailand_Domasitc_Markets)_Spec_01.jpg", author: "M.rJirapat", licence: CC BY-SA 4.0}
+  - {file: photos/golf4_night.jpg, source_url: "https://commons.wikimedia.org/wiki/File:Speedometer_of_a_VW_Golf_IV_at_night.jpg", author: "Nakonana", licence: CC BY-SA 4.0,
+     avoid: [[0.0, 0.12, 0.12, 0.34], [0.15, 0.0, 0.45, 0.12]]}

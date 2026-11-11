@@ -79,9 +79,12 @@ def remap(name: str, catalog) -> str | None:
     return next(iter(hits)) if hits else None
 
 
-def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_partial: bool = False) -> list[Sample]:
+def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_partial: bool = False,
+           drop_unmapped: bool = False) -> list[Sample]:
     """Read raw/<slug>/**/_annotations.coco.json (all Roboflow splits pooled) into Samples.
     Unsupported class names: that box is dropped. Images left with no box are skipped.
+    drop_unmapped (used for train sources): skip any image holding a box of a class we do not map, so no
+    lit lamp is left in a training image unlabelled (the model would learn it as background).
     drop_partial (used for test sources): also skip any image that lost a box, so the held-out
     set never contains a visible but unlabelled symbol."""
     check_licence(source["licence"])
@@ -108,6 +111,7 @@ def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_part
             W, H = float(im["width"]), float(im["height"])
             boxes = []
             lost = 0
+            unmapped_here = 0
             for a in by_img.get(im["id"], []):
                 name = cats.get(a["category_id"], "")
                 cid = cache.get(name)
@@ -118,6 +122,7 @@ def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_part
                 x0, y0, x1, y1 = max(x, 0.0), max(y, 0.0), min(x + w, W), min(y + h, H)
                 if cid < 0:
                     lost += 1
+                    unmapped_here += 1
                     st["boxes_dropped"] += 1
                     st["unmapped"][name] = st["unmapped"].get(name, 0) + 1
                     continue
@@ -129,6 +134,9 @@ def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_part
                 boxes.append((cid, x0 / W, y0 / H, (x1 - x0) / W, (y1 - y0) / H))
                 st["boxes_kept"] += 1
                 st["per_class"][cid] = st["per_class"].get(cid, 0) + 1
+            if drop_unmapped and unmapped_here:
+                st["images_skipped_unmapped"] = st.get("images_skipped_unmapped", 0) + 1
+                continue
             if drop_partial and lost:
                 st["images_skipped_partial"] = st.get("images_skipped_partial", 0) + 1
                 continue

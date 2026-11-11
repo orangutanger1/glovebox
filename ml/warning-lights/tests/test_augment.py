@@ -308,10 +308,17 @@ def test_paddle_run_configs_and_mix(tmp_path):
     assert rd["random_channel"] is False
     for run in RUNS:
         c = yaml.safe_load((ROOT / "configs" / f"picodet_wl_{run}.yml").read_text())
-        assert c["_BASE_"] == ["picodet_wl.yml"]
         assert c["TrainDataset"]["anno_path"] == f"mix/{run}/train.json"
+        chain, seen = c, 0  # every run config descends from picodet_wl.yml; any reader it redefines keeps the rules
+        while chain["_BASE_"] != ["picodet_wl.yml"]:
+            assert seen < 3 and len(chain["_BASE_"]) == 1 and chain["_BASE_"][0].startswith("picodet_wl_")
+            chain, seen = yaml.safe_load((ROOT / "configs" / chain["_BASE_"][0]).read_text()), seen + 1
+        for cc in (c, chain):
+            ops = (cc.get("TrainReader") or {}).get("sample_transforms") or []
+            assert not any("RandomFlip" in op for op in ops)
+            assert all(op["RandomDistort"]["random_channel"] is False for op in ops if "RandomDistort" in op)
     data = tmp_path / "data"
-    for d in ("v1", "v1-synth", "v1-aug", "v1-synth-aug"):
+    for d in ("v1", "v1-synth", "v1-synth2", "v1-aug", "v1-synth-aug"):
         _fixture(data / d)
     for run, sets in RUNS.items():
         info = build_mix(data, run)

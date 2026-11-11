@@ -50,7 +50,7 @@ symbols:
       - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
 
   - id: coolant_temp
-    names_seen: [Engine coolant temperature warning light, High coolant temperature warning light, Fault in engine coolant system, Engine Overheating Warning Light, Engine Overheating Warning, Engine Temperature Warning, High Engine Coolant Temperature]
+    names_seen: [Engine cooling system, Engine coolant temperature warning light, High coolant temperature warning light, Fault in engine coolant system, Engine Overheating Warning Light, Engine Overheating Warning, Engine Temperature Warning, High Engine Coolant Temperature]
     severity: stop
     colours: [red]
     colour_decides: false
@@ -65,7 +65,7 @@ symbols:
       - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
 
   - id: brake_system
-    names_seen: [Brake system warning light, Brake system fault, Low brake fluid level, Braking System Issue, Brake System Issue, Brake Warning Light, Braking System]
+    names_seen: [BrakeFluid, Brake system warning light, Brake system fault, Low brake fluid level, Braking System Issue, Brake System Issue, Brake Warning Light, Braking System]
     severity: stop
     colours: [red, amber]
     colour_decides: true
@@ -97,7 +97,7 @@ symbols:
       - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
 
   - id: power_steering
-    names_seen: [Electric power steering system warning light, Motor Driven Power Steering (MDPS) warning light, Electronic Power Steering (EPS) warning light, Fault in steering, Power Steering, Electronic Power Steering Warning, Electronic Power Steering]
+    names_seen: [Steering, Electric power steering system warning light, Motor Driven Power Steering (MDPS) warning light, Electronic Power Steering (EPS) warning light, Fault in steering, Power Steering, Electronic Power Steering Warning, Electronic Power Steering]
     severity: stop
     colours: [red, amber]
     colour_decides: true
@@ -330,7 +330,7 @@ symbols:
   # Parking brake applied: the (P) status light. Fault and brake-fluid meanings
   # belong to brake_system; a normal applied-brake photo never makes a To-do.
   - id: parking_brake
-    names_seen: [Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
+    names_seen: [Parking, Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
     severity: info
     colours: [red]
     colour_decides: false

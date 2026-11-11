@@ -8,6 +8,7 @@
   writes COCO-format predictions of best_model for val and test (`--save_prediction_only`) to
   runs/<run>/pred_val/bbox.json and runs/<run>/pred_test/bbox.json, which `run.py eval` scores locally.
 * `--smoke N`: 1 epoch on the first N train images (a cut train.json), for throughput and cost checks.
+* v640 (`--run v640 --init runs/real_synth/model/best_model`): 640 input + zoom-out, fine-tuned.
 * Stage 2 (`--run stage2 --init runs/<winner>/model/best_model`): fine-tune on the real-heavy mix at 0.1x LR.
 """
 
@@ -20,7 +21,9 @@ import sys
 import time
 from pathlib import Path
 
-RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2")
+RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c")
+FINETUNE = ("stage2", "v640", "v640c")  # start from trained weights (--init), LR from their own config
+SMOKE_MIX = {"stage2": "real_only", "v640": "real_synth"}  # v640c has its own mix
 
 
 def ensure_paddledetection(pd: Path, repo: str, tag: str) -> Path:
@@ -88,17 +91,17 @@ def train_run(here: Path, cfg: dict, run: str, *, pd: Path, epochs: int | None =
     seed = int(cfg["seed"])
     base = here / "configs" / f"picodet_wl_{run}.yml"
     lr0 = yaml.safe_load((here / "configs" / "picodet_wl.yml").read_text())["LearningRate"]["base_lr"]
-    if run == "stage2":
+    if run in FINETUNE:
         lr0 = yaml.safe_load(base.read_text())["LearningRate"]["base_lr"]
     keys = schedule(1 if smoke else int(epochs or 120), float(base_lr or lr0),
-                    warmup_steps=20 if smoke else (100 if run == "stage2" else 300))
-    if run == "stage2":
+                    warmup_steps=20 if smoke else (100 if run in FINETUNE else 300))
+    if run in FINETUNE:
         keys["PicoHeadV2"]["static_assigner_epoch"] = 0  # starts from trained weights: task-aligned from epoch 0
     conf = derived_config(base, out / "config", keys)
     opts = [f"TrainDataset.dataset_dir={data}", f"EvalDataset.dataset_dir={data / 'v1'}",
             f"save_dir={out / 'model'}", f"worker_num={workers}", f"use_gpu={str(use_gpu).lower()}"]
     if smoke:
-        opts += [f"TrainDataset.anno_path={smoke_subset(data, run if run != 'stage2' else 'real_only', smoke)}"]
+        opts += [f"TrainDataset.anno_path={smoke_subset(data, SMOKE_MIX.get(run, run), smoke)}"]
     if init:
         # absolute: PaddleDetection runs with cwd = its checkout, so a relative runs/... path would not resolve
         opts += [f"pretrain_weights={str(Path(init).resolve()).removesuffix('.pdparams')}"]
