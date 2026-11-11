@@ -100,7 +100,8 @@ def train_run(here: Path, cfg: dict, run: str, *, pd: Path, epochs: int | None =
     if smoke:
         opts += [f"TrainDataset.anno_path={smoke_subset(data, run if run != 'stage2' else 'real_only', smoke)}"]
     if init:
-        opts += [f"pretrain_weights={str(init).removesuffix('.pdparams')}"]
+        # absolute: PaddleDetection runs with cwd = its checkout, so a relative runs/... path would not resolve
+        opts += [f"pretrain_weights={str(Path(init).resolve()).removesuffix('.pdparams')}"]
     opts += list(extra or [])
     log = out / "train.log"
     t0 = time.time()

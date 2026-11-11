@@ -48,3 +48,21 @@ Shortfalls and caveats, stated plainly:
 - Blown-out lamps with a red halo and a white/yellow core are recorded as red.
 - Leak rule (> 6 phash bits from every train/val and v1-aug image, test wins): 1 near-duplicate pair
   found, removing `autocare_000043.jpg` from v1 train and its v1-aug copy. Current run: 0 pairs.
+
+## Training runs (Task 6), 2026-11-11
+
+vast.ai instance `60169242` (RTX 3080 Ti, $0.140/h all-in), PP-PicoDet-S, input 416, seed fixed, 36 epochs per
+stage-1 run; stage 2 = 10 epochs from `real_synth` at 0.1x LR on the real-heavy mix. Wall time: real_only 54 min,
+real_synth 3.6 h, real_synth_aug 3.6 h, stage2 42 min. Instance up ~12.7 h (incl. setup, smoke and idle) ≈ $1.8.
+
+| run | val mAP@0.5 | test mAP@0.5 | red recall (full) | red recall (harvested) | red → non-red | gate |
+|---|---|---|---|---|---|---|
+| real_only | 0.595 | 0.099 | 0.247 (21/85) | 0.217 (15/69) | 8 | fail |
+| real_synth | 0.636 | 0.369 | 0.565 (48/85) | 0.580 (40/69) | 8 | fail |
+| real_synth_aug | 0.600 | 0.419 | 0.471 (40/85) | 0.507 (35/69) | 6 | fail |
+| stage2 | 0.635 | 0.381 | 0.553 (47/85) | 0.594 (41/69) | 11 | fail |
+
+**Acceptance gate: FAIL** (needs red recall ≥ 0.90 and zero red → non-red). `run.py eval` picked `stage2` for
+`runs/best/`. Synthetic data is the big win (test mAP 0.10 → 0.37; real-only does not transfer from val to the
+held-out photos). Camera-realism augmentation raised test mAP but lowered red recall. Stage 2 did not help and
+added red → non-red confusions. The gap to 0.90 is far beyond what more epochs close.
