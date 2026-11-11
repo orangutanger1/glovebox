@@ -58,7 +58,8 @@ sources:
     licence: CC BY 4.0
     attribution: "PM (Roboflow Universe workspace pm-sxjpn), project Tell-Tale Detection - 2"
     role: train
-    note: "Replacement for teletale. about 40 classes, version 1 has 3x augmented copies of each training image."
+    flip_augmented: true   # export bakes in random horizontal flips: one unmirrored variant per original is kept
+    note: "Replacement for teletale. about 40 classes, version 1 has 3x augmented copies of each training image (no un-augmented version exists)."
 
   - name: AutoCare
     slug: autocare

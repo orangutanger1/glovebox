@@ -20,3 +20,8 @@ paddledetection:
 train:
   # The local machine has 7 GB of RAM; keep dataloader workers at 4 or fewer.
   workers: 4
+
+intake:
+  # Roboflow flip-augmented sources: a variant is kept only if its boxes look upright
+  # (summed template vote below -margin; see wl/mirror.py).
+  mirror_margin: 0.05

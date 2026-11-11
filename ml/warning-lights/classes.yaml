@@ -343,7 +343,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17 (Electronic parking brake)"}
 
   - id: seat_belt
-    names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt, Seatbelt]
+    names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt, Seatbelt, Seat belt buckles]
     severity: info
     colours: [red]
     colour_decides: false
@@ -546,7 +546,7 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19"}
 
   - id: door_open
-    names_seen: [Door Ajar, Door Ajar Light, Door Ajar Warning Light, Door open indicator]
+    names_seen: [Door Ajar, Door Ajar Light, Door Ajar Warning Light, Door open indicator, Doors]
     severity: info
     colours: [red]
     colour_decides: false

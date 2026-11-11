@@ -18,6 +18,7 @@ from pathlib import Path
 from .catalog import class_index
 from .dedupe import phash_groups
 from .manifest import write_manifest
+from .mirror import stem_of
 
 _OK_LICENCES = re.compile(r"^(CC BY( 4\.0)?|CC BY-SA( 4\.0)?|CC0( 1\.0)?|Public Domain)$", re.IGNORECASE)
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
@@ -30,6 +31,7 @@ class Sample:
     source: str
     licence: str
     attribution: str
+    group_key: str = ""  # original image: same key = augmented copies of one picture
 
 
 def check_licence(licence: str) -> str:
@@ -132,7 +134,8 @@ def intake(source: dict, catalog, raw_root, stats: dict | None = None, drop_part
                 continue
             if boxes:
                 st["images_kept"] += 1
-                out.append(Sample(str(path), boxes, source["name"], source["licence"], source["attribution"]))
+                out.append(Sample(str(path), boxes, source["name"], source["licence"], source["attribution"],
+                                  group_key=f"{source['slug']}:{stem_of(str(path))}"))
     return out
 
 
@@ -157,7 +160,7 @@ def build_dataset(train, test, out, catalog, seed: int, groups=None, val_frac: f
 
     out = Path(out)
     if groups is None:
-        groups = phash_groups([s.image_path for s in train])
+        groups = phash_groups([s.image_path for s in train], keys=[s.group_key or s.image_path for s in train])
     by_path = {s.image_path: s for s in train}
     tgroups = [[by_path[p] for p in g if p in by_path] for g in groups]
     tgroups = [g for g in tgroups if g]

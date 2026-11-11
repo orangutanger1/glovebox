@@ -22,8 +22,10 @@ def phash64(path: str) -> int:
     return int("".join("1" if b else "0" for b in bits), 2)
 
 
-def phash_groups(paths: Iterable[str], max_distance: int = 6) -> list[list[str]]:
-    """Connected components of images whose 64-bit phashes differ by <= max_distance bits.
+def phash_groups(paths: Iterable[str], max_distance: int = 6, keys: Iterable[str] | None = None) -> list[list[str]]:
+    """Connected components of images whose 64-bit phashes differ by <= max_distance bits, or that
+    share a key (keys: one per path, e.g. the original image name that Roboflow's augmented copies
+    keep, which phash does not link once shear/flip/blur are applied).
 
     Groups are ordered by their first member's position in `paths`; members keep input order.
     """
@@ -38,6 +40,15 @@ def phash_groups(paths: Iterable[str], max_distance: int = 6) -> list[list[str]]
             i = parent[i]
         return i
 
+    if keys is not None:
+        first: dict[str, int] = {}
+        for i, k in enumerate(keys):
+            if k in first:
+                a, b = find(first[k]), find(i)
+                if a != b:
+                    parent[max(a, b)] = min(a, b)
+            else:
+                first[k] = i
     for i in range(n - 1):
         x = hashes[i + 1 :] ^ hashes[i]
         dist = _POP16[x.view(np.uint16).reshape(-1, 4)].sum(axis=1)
@@ -53,7 +64,9 @@ def phash_groups(paths: Iterable[str], max_distance: int = 6) -> list[list[str]]
 
 def dedupe_samples(train: list, test: list, max_distance: int = 6):
     """Return (kept_train, removed_train, groups). groups = phash groups over train+test paths."""
-    groups = phash_groups([s.image_path for s in train] + [s.image_path for s in test], max_distance)
+    both = train + test
+    groups = phash_groups([s.image_path for s in both], max_distance,
+                          keys=[s.group_key or s.image_path for s in both])
     test_paths = {s.image_path for s in test}
     banned = set()
     for g in groups:

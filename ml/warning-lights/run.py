@@ -64,7 +64,9 @@ def step_intake(cfg: dict) -> int:
     runs = HERE / cfg["paths"]["runs"] / "intake"
     runs.mkdir(parents=True, exist_ok=True)
     sources = yaml.safe_load((HERE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    flip_safe = {i for i, s in enumerate(catalog) if s.flip_safe}
     train, test, report = [], [], {}
+    flip_samples, clean_samples = [], []
     for src in sources:
         if src["role"] == "drop":
             print(f"intake: skip {src['name']} (drop: {src['reason'][:70]})")
@@ -80,7 +82,21 @@ def step_intake(cfg: dict) -> int:
         print(f"intake: {src['name']} [{src['role']}] images {stats['images_kept']}/{stats['images_in']} "
               f"boxes kept {stats['boxes_kept']} dropped {stats['boxes_dropped']}")
         contact_sheet(samples, 200, runs / f"contact_{src['slug']}.png", names, seed=int(cfg["seed"]))
-        (train if src["role"] == "train" else test).extend(samples)
+        if src["role"] == "train":
+            (flip_samples if src.get("flip_augmented") else clean_samples).extend(samples)
+        else:
+            test.extend(samples)
+    if flip_samples:
+        from wl.mirror import TemplateBank, select_variants
+
+        bank = TemplateBank.from_samples(clean_samples, set(range(len(catalog))) - flip_safe, seed=int(cfg["seed"]))
+        kept_flip, mst = select_variants(flip_samples, bank, flip_safe, float(cfg["intake"]["mirror_margin"]))
+        mst["classes_with_templates"] = sorted(names[c] for c in bank.direct)
+        report["_mirror"] = mst
+        print(f"intake: flip-augmented sources: {mst['variants_in']} variants -> {mst['kept']} kept "
+              f"({mst['dropped_originals']} originals dropped as mirrored/undecidable)")
+        flip_samples = kept_flip
+    train = clean_samples + flip_samples
     kept, removed, groups = dedupe_samples(train, test)
     print(f"intake: dedupe removed {len(removed)} train images that duplicate test images")
     out = HERE / cfg["paths"]["data"] / "v1"

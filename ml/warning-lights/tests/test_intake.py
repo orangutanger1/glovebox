@@ -156,3 +156,115 @@ def test_build_dataset_val_is_group_split_and_layout(tmp_path):
     # same seed, same split
     info2 = build_dataset(tr, te, tmp_path / "data" / "v1b", CATALOG, seed=1110)
     assert info2 == info
+
+
+# ---- fix round 1: Roboflow augmented copies and mirrored variants ----
+
+from PIL import ImageOps  # noqa: E402
+
+from wl.mirror import TemplateBank, choose_variant, select_variants, stem_of  # noqa: E402
+
+
+def test_stem_of_strips_roboflow_suffix():
+    assert stem_of("/x/train/0-1-870x580_png_jpg.rf.26f10b256551e76944f74c66999b22e7.jpg") == "0-1-870x580_png_jpg"
+    assert stem_of("plain.png") == "plain"
+
+
+def test_intake_sets_group_key_from_rf_stem(tmp_path):
+    raw = tmp_path / "raw" / "src" / "train"
+    raw.mkdir(parents=True)
+    names = ["pic_jpg.rf.aaa111.jpg", "pic_jpg.rf.bbb222.jpg", "other_jpg.rf.ccc333.jpg"]
+    for i, n in enumerate(names):
+        make_image(raw / n, i)
+    coco = {"images": [{"id": i, "file_name": n, "width": 160, "height": 120} for i, n in enumerate(names)],
+            "categories": [{"id": 1, "name": "Check Engine"}],
+            "annotations": [{"id": i, "image_id": i, "category_id": 1, "bbox": [16, 12, 32, 24]} for i in range(3)]}
+    (raw / "_annotations.coco.json").write_text(json.dumps(coco))
+    source = {"name": "src", "slug": "src", "licence": "CC BY 4.0", "attribution": "x", "role": "train"}
+    s = intake(source, CATALOG, tmp_path / "raw")
+    assert [x.group_key for x in s] == ["src:pic_jpg", "src:pic_jpg", "src:other_jpg"]
+
+
+def test_phash_groups_uses_keys_for_dissimilar_copies(tmp_path):
+    a, b = make_image(tmp_path / "a.png", 1), make_image(tmp_path / "b.png", 2)
+    assert len(phash_groups([str(a), str(b)])) == 2
+    assert len(phash_groups([str(a), str(b)], keys=["k", "k"])) == 1
+
+
+def test_test_stem_wins_even_when_augmented_copy_differs_visually(tmp_path):
+    t = make_image(tmp_path / "t_jpg.rf.t1.jpg", 5)
+    aug = make_image(tmp_path / "t_jpg.rf.t2.jpg", 77)  # sheared/flipped copy: far in phash
+    other = make_image(tmp_path / "o.png", 9)
+    train = [sample(aug, "tr"), sample(other, "tr")]
+    train[0].group_key = "te:t_jpg"
+    test = [sample(t, "te")]
+    test[0].group_key = "te:t_jpg"
+    kept, removed, _ = dedupe_samples(train, test)
+    assert [Path(s.image_path).name for s in kept] == ["o.png"] and len(removed) == 1
+
+
+def test_val_never_splits_an_augmented_group(tmp_path):
+    tr = []
+    for i in range(10):  # 10 originals x 3 visually different copies; `source` names the original
+        for j in range(3):
+            s = sample(make_image(tmp_path / f"o{i}_jpg.rf.{j}.jpg", 1000 + i * 10 + j), f"orig{i}")
+            s.group_key = f"tr:o{i}_jpg"
+            tr.append(s)
+    te = [sample(make_image(tmp_path / "t.png", 7), "te")]
+    out = tmp_path / "d"
+    info = build_dataset(tr, te, out, CATALOG, seed=1110)
+    assert info["val"] == 3 and info["train"] == 27
+    splits = {}
+    for r in csv.DictReader((out / "manifest.csv").open()):
+        splits.setdefault(r["source"], set()).add(r["split"])
+    assert all(len(v) == 1 for v in splits.values())
+
+
+def _glyph(seed: int, mirrored: bool, size=(120, 120)) -> Image.Image:
+    """Asymmetric glyph (an F with a hook) on a dark ground, slight jitter by seed."""
+    rng = random.Random(seed)
+    im = Image.new("RGB", size, (10, 10, 10))
+    d = ImageDraw.Draw(im)
+    j = lambda: rng.randrange(-2, 3)  # noqa: E731
+    d.rectangle([30 + j(), 20, 42 + j(), 100], fill=(240, 200, 0))
+    d.rectangle([30, 20 + j(), 90 + j(), 32], fill=(240, 200, 0))
+    d.rectangle([30, 54, 70 + j(), 64 + j()], fill=(240, 200, 0))
+    d.rectangle([80 + j(), 20, 90, 44], fill=(240, 200, 0))
+    return ImageOps.mirror(im) if mirrored else im
+
+
+def _glyph_sample(tmp_path, name, seed, mirrored, cid):
+    p = tmp_path / name
+    _glyph(seed, mirrored).save(p, quality=95)
+    s = sample(p, "g", boxes=((cid, 0.1, 0.1, 0.8, 0.8),))
+    s.group_key = "g:stem"
+    return s
+
+
+def test_mirror_rule_keeps_upright_variant_of_non_flip_safe_class(tmp_path):
+    cid = class_index(CATALOG)["check_engine"]  # flip_safe False
+    safe = {class_index(CATALOG)["master_warning"]}
+    templates = [_glyph_sample(tmp_path, f"t{i}.png", i, False, cid) for i in range(8)]
+    bank = TemplateBank.from_samples(templates, {cid}, per_class=8)
+    up = _glyph_sample(tmp_path, "up.png", 50, False, cid)
+    mir = _glyph_sample(tmp_path, "mir.png", 51, True, cid)
+    assert choose_variant([mir, up], bank, safe, 0.05) is up
+    assert choose_variant([mir], bank, safe, 0.05) is None          # mirrored non-flip-safe: dropped
+    kept, st = select_variants([mir, up], bank, safe, 0.05)
+    assert kept == [up] and st["dropped_originals"] == 0
+
+
+def test_mirror_rule_allows_either_orientation_for_flip_safe_only_boxes(tmp_path):
+    cid = class_index(CATALOG)["check_engine"]
+    safe_cid = class_index(CATALOG)["master_warning"]
+    bank = TemplateBank.from_samples([_glyph_sample(tmp_path, f"t{i}.png", i, False, cid) for i in range(8)], {cid}, per_class=8)
+    mir = _glyph_sample(tmp_path, "m.png", 60, True, safe_cid)
+    assert choose_variant([mir], bank, {safe_cid}, 0.05) is mir
+
+
+def test_mirror_rule_drops_undecidable_when_class_has_no_templates(tmp_path):
+    cid = class_index(CATALOG)["check_engine"]
+    other = class_index(CATALOG)["low_beam"]
+    bank = TemplateBank.from_samples([_glyph_sample(tmp_path, f"t{i}.png", i, False, cid) for i in range(8)], {cid}, per_class=8)
+    v = _glyph_sample(tmp_path, "v.png", 61, False, other)
+    assert choose_variant([v], bank, set(), 0.05) is None
