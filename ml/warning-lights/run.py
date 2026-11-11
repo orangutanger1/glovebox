@@ -2,8 +2,8 @@
 
     python run.py <step> [--config config.yaml]
 
-Steps: catalog | intake | synth | testset | train | eval | export.
-`catalog`, `intake` and `synth` exist so far; the others exit 2. Run data steps isolated:
+Steps: catalog | intake | synth | augment | mix | testset | train | eval | export.
+`catalog`, `intake`, `synth`, `augment` and `mix` exist so far; the others exit 2. Run data steps isolated:
     .venv/bin/python -I run.py intake
     .venv/bin/python -I run.py synth --count 500
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-STEPS = ("catalog", "intake", "synth", "testset", "train", "eval", "export")
+STEPS = ("catalog", "intake", "synth", "augment", "mix", "testset", "train", "eval", "export")
 
 
 def load_config(path: Path) -> dict:
@@ -162,6 +162,56 @@ def step_synth(cfg: dict, count: int | None, workers: int | None, fetch: bool) -
     return 0
 
 
+def step_augment(cfg: dict, source: str, workers: int | None, limit: int | None = None) -> int:
+    """Camera-realism copies of the *train* split -> data/v1-aug and data/v1-synth-aug (train only).
+    Source datasets are read, never modified; val/test are never read."""
+    import json
+    import time
+
+    from wl.augment import augment_dataset
+    from wl.catalog import class_index, load_catalog
+    from wl.contact import overview_sheet
+
+    ac = cfg["augment"]
+    names = list(class_index(load_catalog(HERE / cfg["catalog"]["classes"])))
+    data = Path(cfg["paths"]["data"])
+    data = data if data.is_absolute() else HERE / data
+    runs = Path(cfg["paths"]["runs"])
+    runs = runs if runs.is_absolute() else HERE / runs
+    rc = {k: v for k, v in ac.items() if k not in ("sets", "workers")}
+    todo = [k for k in ("real", "synth") if source in (k, "both")]
+    for key in todo:
+        src, out = data / ac["sets"][key]["src"], data / ac["sets"][key]["out"]
+        if not (src / "labels" / "train" / "annotations.json").exists():
+            print(f"augment: {src} has no train split (run the {'intake' if key == 'real' else 'synth'} step first)",
+                  file=sys.stderr)
+            return 1
+        t0 = time.time()
+        info = augment_dataset(src, out, rc, seed=int(cfg["seed"]), names=names,
+                               workers=int(workers if workers is not None else ac.get("workers", 3)), limit=limit)
+        samples = info.pop("samples")
+        sheet = runs / "augment"
+        sheet.mkdir(parents=True, exist_ok=True)
+        overview_sheet(samples[:50], sheet / f"contact_{key}.jpg", names)
+        info["seconds"] = round(time.time() - t0, 1)
+        (sheet / f"stats_{key}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+        print(f"augment: {src.name} -> {out}: {info}")
+    return 0
+
+
+def step_mix(cfg: dict, run: str) -> int:
+    """Merge train sets into data/mix/<run>/ for PaddleDetection (one COCO file per run)."""
+    from wl.mix import RUNS, build_mix
+
+    data = Path(cfg["paths"]["data"])
+    data = data if data.is_absolute() else HERE / data
+    if run not in RUNS:
+        print(f"mix: --run must be one of {sorted(RUNS)}", file=sys.stderr)
+        return 1
+    print(f"mix: {run}: {build_mix(data, run)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=STEPS)
@@ -169,15 +219,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--count", type=int, default=None, help="synth: number of images")
     ap.add_argument("--workers", type=int, default=None, help="synth: processes (<= 4)")
     ap.add_argument("--fetch-photos", action="store_true", help="synth: download missing background photos")
+    ap.add_argument("--source", choices=("real", "synth", "both"), default="both", help="augment: which set")
+    ap.add_argument("--limit", type=int, default=None, help="augment: only the first N train images")
+    ap.add_argument("--run", default="real_synth_aug", help="mix: real_only | real_synth | real_synth_aug")
+    ap.add_argument("--augment", action="store_true", help="intake / synth: also write the -aug copy afterwards")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     seed_everything(int(cfg["seed"]))
     if args.step == "catalog":
         return step_catalog(cfg)
     if args.step == "intake":
-        return step_intake(cfg)
+        rc = step_intake(cfg)
+        return rc or (step_augment(cfg, "real", args.workers) if args.augment else 0)
     if args.step == "synth":
-        return step_synth(cfg, args.count, args.workers, args.fetch_photos)
+        rc = step_synth(cfg, args.count, args.workers, args.fetch_photos)
+        return rc or (step_augment(cfg, "synth", args.workers) if args.augment else 0)
+    if args.step == "augment":
+        return step_augment(cfg, args.source, args.workers, args.limit)
+    if args.step == "mix":
+        return step_mix(cfg, args.run)
     print(f"{args.step}: not implemented yet", file=sys.stderr)
     return 2
 

@@ -1,0 +1,11 @@
+# Run "real_synth_aug": same model, schedule and online transforms as picodet_wl.yml; only the train set differs.
+# Build its COCO file first:  .venv/bin/python run.py mix --run real_synth_aug
+_BASE_: [picodet_wl.yml]
+weights: output/picodet_wl_real_synth_aug/best_model
+save_dir: output/picodet_wl_real_synth_aug
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/real_synth_aug/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']

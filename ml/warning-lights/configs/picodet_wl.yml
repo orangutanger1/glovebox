@@ -1,0 +1,192 @@
+# PP-PicoDet-S 320 (LCNet x0.75 + LCPAN + PicoHeadV2) for Wrenchy dashboard warning symbols.
+#
+# PaddleDetection v2.8.1 config format (commit 59d5f5ebebc2a380f5f07dd413a056b75af01f2a). Self-contained: this
+# inlines configs/picodet/picodet_s_320_coco_lcnet.yml and its _BASE_ files (picodet_v2.yml,
+# optimizer_300e.yml, picodet_320_reader.yml, datasets/coco_detection.yml, runtime.yml) at that tag.
+# Differences from the stock config, each on purpose:
+#   * RandomFlip removed. A mirrored symbol can be a different or nonsense symbol, so flips happen
+#     offline, per image, and only for flip-safe classes (wl/augment.py).
+#   * Mosaic (prob 0.5, 4 images) with low-rate mixup (mixup_prob 0.2 inside mosaic, about 10% of samples),
+#     switched off for the last epochs (mosaic_epoch) so the model finishes on whole frames.
+#   * RandomDistort hue capped at +-3 (PIL HSV units, 256 = 360 degrees, so +-4.2 degrees; the cap is 5 degrees):
+#     the lit colour carries severity. random_channel stays False (no channel swaps). Saturation/contrast/
+#     brightness tightened. NOTE the third number in each RandomDistort entry is the chance of SKIPPING it.
+#   * Letterbox (PadResize / Resize keep_ratio + Pad, top-left, 114 grey) instead of a stretch, matching the
+#     offline augmentation output and what the app must do at inference.
+#   * Shorter schedule and base_lr scaled for one GPU (0.32 is for 4 GPUs x 64; 0.08 for one at 64).
+#
+# The three runs share everything here. They differ only in TrainDataset, which is set by the small configs
+# next to this file (picodet_wl_real_only.yml, picodet_wl_real_synth.yml, picodet_wl_real_synth_aug.yml).
+# Point at the data root with `-o TrainDataset.dataset_dir=/abs/data EvalDataset.dataset_dir=/abs/data/v1`.
+
+architecture: PicoDet
+pretrain_weights: https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/legendary_models/PPLCNet_x0_75_pretrained.pdparams
+weights: output/picodet_wl/best_model
+find_unused_parameters: True
+use_ema: true
+epoch: 120
+snapshot_epoch: 5
+
+# ---- runtime.yml
+use_gpu: true
+use_xpu: false
+use_mlu: false
+use_npu: false
+use_gcu: false
+log_iter: 20
+save_dir: output
+print_flops: false
+print_params: false
+export:
+  post_process: True
+  nms: True
+  benchmark: False
+  fuse_conv_bn: False
+
+# ---- model (picodet_v2.yml with the S overrides from picodet_s_320_coco_lcnet.yml)
+PicoDet:
+  backbone: LCNet
+  neck: LCPAN
+  head: PicoHeadV2
+
+LCNet:
+  scale: 0.75
+  feature_maps: [3, 4, 5]
+
+LCPAN:
+  out_channels: 96
+  use_depthwise: True
+  num_features: 4
+
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 96
+    feat_out: 96
+    num_convs: 2
+    num_fpn_stride: 4
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  fpn_stride: [8, 16, 32, 64]
+  feat_in_chan: 96
+  prior_prob: 0.01
+  reg_max: 7
+  cell_offset: 0.5
+  grid_cell_scale: 5.0
+  static_assigner_epoch: 40   # stock: 100 of 300 epochs
+  use_align_head: True
+  static_assigner:
+    name: ATSSAssigner
+    topk: 9
+    force_gt_matching: False
+  assigner:
+    name: TaskAlignedAssigner
+    topk: 13
+    alpha: 1.0
+    beta: 6.0
+  loss_class:
+    name: VarifocalLoss
+    use_sigmoid: False
+    iou_weighted: True
+    loss_weight: 1.0
+  loss_dfl:
+    name: DistributionFocalLoss
+    loss_weight: 0.5
+  loss_bbox:
+    name: GIoULoss
+    loss_weight: 2.5
+  nms:
+    name: MultiClassNMS
+    nms_top_k: 1000
+    keep_top_k: 100
+    score_threshold: 0.025
+    nms_threshold: 0.6
+
+# ---- optimizer (optimizer_300e.yml, 120 epochs, one-GPU lr)
+LearningRate:
+  base_lr: 0.08
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 120
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+OptimizerBuilder:
+  optimizer:
+    momentum: 0.9
+    type: Momentum
+  regularizer:
+    factor: 0.00004
+    type: L2
+
+# ---- data (coco_detection.yml). 40 classes in classes.yaml order = category ids 0..N-1.
+metric: COCO
+num_classes: 40
+
+# Default = real_only. The run configs override TrainDataset (see wl/mix.py: data/mix/<run>/train.json).
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/real_only/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
+
+# Held-out real images. Never augmented, never mixed with synthetic.
+EvalDataset:
+  name: COCODataSet
+  dataset_dir: data/v1
+  image_dir: images/val
+  anno_path: labels/val/annotations.json
+  allow_empty: true
+
+TestDataset:
+  name: ImageFolder
+  dataset_dir: data/v1
+  anno_path: labels/test/annotations.json
+
+# ---- readers (picodet_320_reader.yml, edited as described at the top)
+worker_num: 4   # 7 GB local RAM; on the GPU box raise to the CPU count
+eval_height: &eval_height 320
+eval_width: &eval_width 320
+eval_size: &eval_size [*eval_height, *eval_width]
+
+TrainReader:
+  sample_transforms:
+  - Decode: {}
+  - Mosaic: {prob: 0.5, input_dim: [320, 320], degrees: [-10, 10], translate: [-0.1, 0.1], scale: [0.5, 1.5],
+             shear: [-2, 2], enable_mixup: True, mixup_prob: 0.2, mixup_scale: [0.5, 1.5]}
+  - RandomDistort: {hue: [-3, 3, 0.5], saturation: [0.8, 1.2, 0.5], contrast: [0.7, 1.3, 0.5],
+                    brightness: [0.7, 1.3, 0.5], random_apply: True, count: 4, random_channel: False}
+  - PadResize: {target_size: 320, fill_value: 114}
+  batch_transforms:
+  - BatchRandomResize: {target_size: [256, 288, 320, 352, 384], random_size: True, random_interp: True, keep_ratio: False}
+  - NormalizeImage: {is_scale: true, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+  - Permute: {}
+  - PadGT: {}
+  batch_size: 64
+  shuffle: true
+  drop_last: true
+  mosaic_epoch: 100   # mosaic and mixup only for epochs < 100 of 120
+
+EvalReader:
+  sample_transforms:
+  - Decode: {}
+  - Resize: {interp: 2, target_size: *eval_size, keep_ratio: True}
+  - Pad: {size: *eval_size, pad_mode: 0, fill_value: [114., 114., 114.]}
+  - NormalizeImage: {is_scale: true, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+  - Permute: {}
+  batch_size: 8
+  shuffle: false
+
+TestReader:
+  inputs_def:
+    image_shape: [1, 3, *eval_height, *eval_width]
+  sample_transforms:
+  - Decode: {}
+  - Resize: {interp: 2, target_size: *eval_size, keep_ratio: True}
+  - Pad: {size: *eval_size, pad_mode: 0, fill_value: [114., 114., 114.]}
+  - NormalizeImage: {is_scale: true, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+  - Permute: {}
+  batch_size: 1

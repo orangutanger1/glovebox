@@ -1,0 +1,45 @@
+"""One COCO train file per training run (PaddleDetection's COCODataSet reads a single file).
+
+Image paths in the merged file are relative to the data root (`data/`), e.g. `v1/images/train/x.jpg`,
+so the Paddle config uses `dataset_dir: <data>`, `image_dir: ''`. Image and annotation ids are
+renumbered; categories are checked to be identical. Only train splits are ever merged.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+# run -> train sets (directories under data/). real_synth_aug *replaces* each image by its
+# camera-augmented copy, so all three runs see the same number of images per epoch pass.
+RUNS = {
+    "real_only": ["v1"],
+    "real_synth": ["v1", "v1-synth"],
+    "real_synth_aug": ["v1-aug", "v1-synth-aug"],
+}
+
+
+def build_mix(data: Path, run: str) -> dict:
+    data = Path(data)
+    images, anns, cats = [], [], None
+    iid = aid = 0
+    for d in RUNS[run]:
+        coco = json.loads((data / d / "labels" / "train" / "annotations.json").read_text(encoding="utf-8"))
+        if cats is None:
+            cats = coco["categories"]
+        elif coco["categories"] != cats:
+            raise ValueError(f"{d}: categories differ from the first set")
+        by = {}
+        for a in coco["annotations"]:
+            by.setdefault(a["image_id"], []).append(a)
+        for im in coco["images"]:
+            iid += 1
+            images.append({**im, "id": iid, "file_name": f"{d}/images/train/{im['file_name']}"})
+            for a in by.get(im["id"], []):
+                aid += 1
+                anns.append({**a, "id": aid, "image_id": iid})
+    out = data / "mix" / run
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "train.json").write_text(json.dumps({"images": images, "annotations": anns, "categories": cats}),
+                                    encoding="utf-8")
+    return {"sets": RUNS[run], "images": len(images), "boxes": len(anns), "file": str(out / "train.json")}

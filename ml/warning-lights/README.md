@@ -29,6 +29,8 @@ One entry point; every step reads `config.yaml` and its global `seed`.
 .venv/bin/python run.py catalog   # classes.yaml -> src/warnings/catalog.ts
 .venv/bin/python -I run.py intake                  # real data -> data/v1
 .venv/bin/python -I run.py synth --count 500       # synthetic -> data/v1-synth
+.venv/bin/python -I run.py augment                 # camera-realism train copies -> data/v1-aug, data/v1-synth-aug
+.venv/bin/python run.py mix --run real_synth_aug   # one COCO train file per run -> data/mix/<run>/train.json
 .venv/bin/python run.py testset|train|eval|export   # not implemented yet (exit 2)
 ```
 
@@ -92,3 +94,39 @@ Lit dashboard symbols composited onto instrument-cluster backgrounds
 
 `raw/`, `data/`, `runs/` and `.venv/` are untracked.
 
+
+## Camera-realism augmentation (`run.py augment`)
+
+`wl/augment.py` (albumentations, offline) makes training images look like phone photos: perspective
+(up to ~35 degrees), rotation +-15, scale 0.6-1.4, bbox-aware crop, lens distortion, motion/defocus blur,
+vignette, chromatic aberration, exposure +-1.5 EV, gamma, contrast, mild white balance, windshield glare,
+sun streaks, low-light noise (worse when dark), JPEG 40-95, down-then-up scale, LCD moire. Ranges and
+per-transform probabilities are in `config.yaml` under `augment:`. Output is a top-left letterboxed
+640 px square (grey 114, same as PaddleDetection `PadResize`), so inference must letterbox too.
+
+- **Colour is protected.** Tonal ops are scalar per-pixel gains (hue unchanged); glare blends toward
+  white; hue shift is capped at 3 degrees (hard cap 5); white balance +-5%; saturation 0.85-1.15. No
+  grayscale, channel shuffle, RGBShift, ColorJitter, HueSaturationValue, FancyPCA, Solarize, etc.
+  (`test_no_grayscale_or_channel_shuffle_in_pipeline`, `test_hue_shift_capped`).
+- **Flip** only per image and only if every box's class is `flip_safe`; PaddleDetection's own
+  `RandomFlip` is removed from the training config for the same reason.
+- **Boxes** are filtered with `min_visibility=0.6` after every geometry step (so the rule is per step,
+  not cumulative; with `check_each_transform=False` boxes that left the frame early came back wrong).
+  A draw that loses every box is redrawn; after 6 tries the plain letterboxed image is used.
+- **Storage.** `run.py augment [--source real|synth|both]` reads the *train* split of `data/v1` and
+  `data/v1-synth` and writes `data/v1-aug` and `data/v1-synth-aug` (train only, one augmented copy per
+  image, same licence and attribution in `manifest.csv`). It never writes into the source sets and
+  never reads val/test. `run.py intake --augment` / `run.py synth --augment` run it right after the
+  step. Deterministic per image for any `--workers`. QA sheets: `runs/augment/contact_{real,synth}.jpg`.
+- **Three runs** (`wl/mix.py`, `run.py mix --run NAME` builds `data/mix/NAME/train.json`, paths relative
+  to `data/`): `real_only` = `v1`; `real_synth` = `v1` + `v1-synth` (no offline augmentation);
+  `real_synth_aug` = `v1-aug` + `v1-synth-aug` (every image replaced by its camera-augmented copy).
+  Eval is always `data/v1` val (test for the final score), never augmented.
+- **PaddleDetection config** (`configs/`, tag v2.8.1): `picodet_wl.yml` is self-contained (the shared
+  model, schedule, online mosaic + low-rate mixup + `RandomDistort` hue +-3 PIL units = 4.2 degrees,
+  letterbox); `picodet_wl_{real_only,real_synth,real_synth_aug}.yml` inherit it and only swap
+  `TrainDataset.anno_path`. Pass the data root: `-o TrainDataset.dataset_dir=/abs/data
+  EvalDataset.dataset_dir=/abs/data/v1`.
+- **Paddle versions.** PaddleDetection v2.8.1 (2025-02-14) documents paddle >= 2.3.2 and has no upper
+  bound; community reports (issues #9478, #9450) say it trains and exports on paddle 3.0 but export
+  breaks on 3.2/3.3. Keep paddle 3.0.0 on the GPU box too.

@@ -1,0 +1,11 @@
+# Run "real_only": same model, schedule and online transforms as picodet_wl.yml; only the train set differs.
+# Build its COCO file first:  .venv/bin/python run.py mix --run real_only
+_BASE_: [picodet_wl.yml]
+weights: output/picodet_wl_real_only/best_model
+save_dir: output/picodet_wl_real_only
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/real_only/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class', 'is_crowd']
