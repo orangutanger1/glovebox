@@ -19,14 +19,17 @@
 #   sources          owner's manuals checked: {make, manual, page}. Page is the
 #                    printed page (or section) in that manual.
 #
-# Manuals used (all read from the makers' own PDFs unless noted):
+# Manuals used (the makers' own PDFs, except the Ford and Chevrolet copies,
+# which are third-party mirrors as noted):
 #   Toyota  2017 Camry Owner's Manual (OM33D37U)
 #   Toyota  2024 Highlander Hybrid Owner's Manual, short version (OM0E233U)
-#   Ford    2023 F-150 Owner's Manual
+#   Ford    2023 F-150 Owner's Manual (copy hosted by dealer site ford.infoauto.ee;
+#           Ford's own fordservicecontent.com PDFs refused automated download)
 #   Chevrolet 2023 Silverado 1500 Owner Manual (GM print 84883873 B; copy hosted by gm-trucks.com)
 #   Hyundai 2024 Elantra Owner's Manual (CN7, en_US)
 #   Hyundai Tucson Owner's Manual (NX4, India, (c)2023), petrol and diesel
 #   Kia     2018 Owner's Manual YB (Rio/Stonic, en_GB), petrol and diesel
+#   Honda   2023 Civic Hatchback Type R Owner's Manual (honda.ca, Canada)
 #   Volkswagen Tiguan / Tiguan R Owner's Manual, edition 11.2021 (India)
 
 symbols:
@@ -62,7 +65,7 @@ symbols:
       - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "357"}
 
   - id: brake_system
-    names_seen: [Brake system warning light, Parking brake & brake fluid warning light, Brake system fault, Low brake fluid level]
+    names_seen: [Brake system warning light, Brake system fault, Low brake fluid level]
     severity: stop
     colours: [red, amber]
     colour_decides: true
@@ -232,16 +235,16 @@ symbols:
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
 
   - id: service_wrench
-    names_seen: [Service due, Powertrain Malfunction / Reduced Power (wrench)]
+    names_seen: [Service due, Maintenance due now, Maintenance Minder]
     severity: soon
-    colours: [amber]
+    colours: [amber, white]
     colour_decides: false
     flashing_question: false
     flip_safe: false
     todo: true
     sources:
-      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19, 33 (service interval display)"}
-      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "173 (powertrain requires service; checked as soon as possible)"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "19 (symbol table, wrench = Service due), 33"}
+      - {make: Honda, manual: 2023 Civic Hatchback Type R Owner's Manual (Canada), page: "699 (Maintenance Minder: wrench with 'Maintenance due now')"}
 
   - id: glow_plug
     names_seen: [Glow indicator light, Diesel engine is getting pre-heated]
@@ -323,22 +326,22 @@ symbols:
       - {make: Toyota, manual: 2017 Camry Owner's Manual, page: "447"}
       - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "18"}
 
+  # ---- info ---------------------------------------------------------------
+  # Parking brake applied: the (P) status light. Fault and brake-fluid meanings
+  # belong to brake_system; a normal applied-brake photo never makes a To-do.
   - id: parking_brake
-    names_seen: [Electric Parking Brake Light, Electronic Parking Brake (EPB) warning light, Parking brake indicator, Electronic parking brake fault]
-    severity: soon
-    colours: [red, amber]
+    names_seen: [Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
+    severity: info
+    colours: [red]
     colour_decides: false
     flashing_question: false
     flip_safe: false
-    todo: true
+    todo: false
     sources:
-      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "119-120"}
-      - {make: Ford, manual: 2023 F-150 Owner's Manual, page: "172"}
-      - {make: Hyundai, manual: 2024 Elantra Owner's Manual, page: "4-10"}
-      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17"}
-      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "68"}
+      - {make: Chevrolet, manual: 2023 Silverado 1500 Owner Manual, page: "119 (comes on when the parking brake is applied)"}
+      - {make: Toyota, manual: 2024 Highlander Hybrid Owner's Manual (short), page: "68 (Indicators: parking brake indicator)"}
+      - {make: Volkswagen, manual: Tiguan Owner's Manual 11.2021, page: "17 (Electronic parking brake)"}
 
-  # ---- info ---------------------------------------------------------------
   - id: seat_belt
     names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt]
     severity: info

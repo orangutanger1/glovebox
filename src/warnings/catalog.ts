@@ -122,7 +122,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "service_wrench",
     severity: "soon",
-    colours: ["amber"],
+    colours: ["amber", "white"],
     colourDecides: false,
     flashingQuestion: false,
     todo: true,
@@ -177,11 +177,11 @@ export const SYMBOLS: readonly SymbolDef[] = [
   },
   {
     id: "parking_brake",
-    severity: "soon",
-    colours: ["red", "amber"],
+    severity: "info",
+    colours: ["red"],
     colourDecides: false,
     flashingQuestion: false,
-    todo: true,
+    todo: false,
   },
   {
     id: "seat_belt",

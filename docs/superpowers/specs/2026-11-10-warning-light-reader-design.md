@@ -85,8 +85,8 @@ per-symbol table, never from the model alone:
 
 | Level | Meaning to user | Examples | To-do due |
 |---|---|---|---|
-| **Stop** (red) | Pull over safely / don't drive far; get it seen today | oil pressure, coolant temperature, brake system, charging, flashing check engine, power steering failure | today |
-| **Soon** (amber) | Get it checked within about a week | steady check engine, tire pressure, ABS, airbag/SRS, traction fault, low fuel (no To-do), service due | +7 days |
+| **Stop** (red) | Pull over safely / don't drive far; get it seen today | oil pressure, coolant temperature, brake system, charging, flashing check engine, power steering failure, tire pressure (stop: VW/GM/Toyota manuals say stop or do not drive on; more urgent wins, 11-10) | today |
+| **Soon** (amber) | Get it checked within about a week | steady check engine, ABS, airbag/SRS, traction fault, low fuel (no To-do), service due | +7 days |
 | **Info** (green/blue/grey) | Nothing wrong; just a status | headlights, high beam, fog lights, cruise, eco, seat belt reminder (safety note, no To-do) | none |
 
 The table is content, written per symbol and reviewed against owner's-manual
