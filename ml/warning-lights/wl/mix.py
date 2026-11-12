@@ -25,6 +25,7 @@ RUNS = {
     # + backlit-tile lamps and full-frame close-ups (config_synth3.yaml); the first synthetic set is left out
     # to keep an epoch near 29k images.
     "v640d": ["v1", "v1-synth2", "v1-synth3"],
+    "v640e": ["v1", "v1-synth2", "v1-synth3"],  # v1 without the autocare Parking images
 }
 
 

@@ -21,8 +21,8 @@ import sys
 import time
 from pathlib import Path
 
-RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c", "v640d")
-FINETUNE = ("stage2", "v640", "v640c", "v640d")  # start from trained weights (--init), LR from their own config
+RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c", "v640d", "v640e")
+FINETUNE = ("stage2", "v640", "v640c", "v640d", "v640e")  # start from trained weights (--init), LR from their own config
 SMOKE_MIX = {"stage2": "real_only", "v640": "real_synth"}  # v640c has its own mix
 
 

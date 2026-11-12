@@ -1,0 +1,28 @@
+# Run "v640e" (2026-11-12): v640d data minus the 21 autocare "Parking" images (real (P) lamps that taught v640c
+# "glowing red circle = parking_brake", so 3 harvested brake (!) lamps read as info). Fine-tunes the better of
+# v640c/v640d at a lower LR. Build: run.py mix --run v640e.
+_BASE_: [picodet_wl_v640.yml]
+weights: output/picodet_wl_v640e/best_model
+save_dir: output/picodet_wl_v640e
+LearningRate:
+  base_lr: 0.003
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 5
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 100
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/v640e/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class']
+# Best-epoch selection on val + its zoomed-out copy (wl/valzoom.py): val alone is close-ups and would pick the
+# epoch best at large symbols. train_run sets EvalDataset.dataset_dir to data/v1, hence the ../ paths.
+EvalDataset:
+  name: COCODataSet
+  dataset_dir: data/v1
+  image_dir: ../v1-valmix/images/val
+  anno_path: ../v1-valmix/labels/val/annotations.json
+  allow_empty: true

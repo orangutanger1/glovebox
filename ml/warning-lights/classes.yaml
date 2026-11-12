@@ -329,8 +329,10 @@ symbols:
   # ---- info ---------------------------------------------------------------
   # Parking brake applied: the (P) status light. Fault and brake-fluid meanings
   # belong to brake_system; a normal applied-brake photo never makes a To-do.
+  # Not aliased: the autocare "Parking" class (21 glowing (P) lamps, 3 of them ABS) taught v640c that a glowing
+  # red circle is parking_brake, so real brake (!) lamps read as info (2026-11-11). Those images are dropped.
   - id: parking_brake
-    names_seen: [Parking, Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
+    names_seen: [Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
     severity: info
     colours: [red]
     colour_decides: false

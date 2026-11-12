@@ -286,7 +286,7 @@ def step_mix(cfg: dict, run: str) -> int:
     return 0
 
 
-EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c", "v640d")
+EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c", "v640d", "v640e")
 
 
 def step_train(cfg: dict, run: str, epochs: int | None, smoke: int | None, init: str | None, pd: Path | None,
