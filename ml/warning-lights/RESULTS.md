@@ -206,3 +206,19 @@ both models: 3953 of 3955 boxes (score >= 0.1) at IoU > 0.95, scores equal.
 End to end from ONNX (`wl/policy.py`, parameters in `src/warnings/model.json`) on testset3: **27/27 red, 0 red ->
 non-red, mAP 0.751** (same as the Paddle run), wrong STOP 0.60/photo, colour question 0.47/photo (tiny shift: no
 JPEG re-encode of crops and zoom canvas). 2.9 s/photo on this laptop's CPU; the phone figure is still to measure.
+
+### App pipeline parity (2026-11-12)
+
+`src/warnings/detect.ts` (TypeScript, the same ONNX files) run in Node via `tools/warnings-parity.ts`
+(onnxruntime-node standing in for onnxruntime-react-native, jpeg-js decoding):
+
+| set | app red recall | Python policy | red -> non-red | wrong STOP / photo |
+|---|---|---|---|---|
+| testset3 | 26/27 | 27/27 | 0 | 0.47 |
+| check2 | 36/38 | 37/38 | 0 | 0.19 |
+
+Resize ports OpenCV INTER_CUBIC (within 1 grey level of Python). The remaining gap is the JPEG decoder: jpeg-js
+vs libjpeg differ by 0.4 levels on average (up to 41 at chroma edges), enough to move lamps that score at their
+threshold (a power-steering lamp: 0.356 Python, 0.329 app, threshold 0.344). The phone decodes with iOS's
+decoder, so its exact recall is measured there. Two bugs found by this check and fixed: crop boxes were offset
+twice (crops contributed nothing), and a bilinear resize cost 2 lamps.
