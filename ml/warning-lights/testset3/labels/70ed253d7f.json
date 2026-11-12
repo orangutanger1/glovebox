@@ -1,0 +1,106 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     1059.0,
+     586.0
+    ],
+    [
+     1075.0,
+     609.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     1085.0,
+     584.0
+    ],
+    [
+     1103.0,
+     603.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1129.0,
+     606.0
+    ],
+    [
+     1150.0,
+     623.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "70ed253d7f.jpg",
+ "imageData": null,
+ "imageHeight": 1065,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     1200.0,
+     733.0
+    ],
+    [
+     1234.0,
+     758.0
+    ]
+   ],
+   "note": "coolant symbol may be printed"
+  },
+  {
+   "points": [
+    [
+     468.0,
+     422.0
+    ],
+    [
+     532.0,
+     478.0
+    ]
+   ],
+   "note": "triangle unclear"
+  },
+  {
+   "points": [
+    [
+     950.0,
+     420.0
+    ],
+    [
+     1020.0,
+     480.0
+    ]
+   ],
+   "note": "triangle unclear"
+  }
+ ]
+}

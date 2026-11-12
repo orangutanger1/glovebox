@@ -1,0 +1,147 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     255.0,
+     55.0
+    ],
+    [
+     285.0,
+     82.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     297.0,
+     59.0
+    ],
+    [
+     328.0,
+     81.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     254.0,
+     201.0
+    ],
+    [
+     282.0,
+     219.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     250,
+     240
+    ],
+    [
+     286,
+     254
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "coolant_temp",
+   "colour": "red",
+   "points": [
+    [
+     225.0,
+     265.0
+    ],
+    [
+     249.0,
+     286.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     757.0,
+     65.0
+    ],
+    [
+     773.0,
+     86.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6108bcbcb8.jpg",
+ "imageData": null,
+ "imageHeight": 442,
+ "imageWidth": 1024,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     744.0,
+     236.0
+    ],
+    [
+     778.0,
+     264.0
+    ]
+   ],
+   "note": "STEERING text"
+  },
+  {
+   "points": [
+    [
+     780.0,
+     346.0
+    ],
+    [
+     818.0,
+     370.0
+    ]
+   ],
+   "note": "AIRBAG text"
+  }
+ ]
+}

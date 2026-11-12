@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     365.0,
+     510.0
+    ],
+    [
+     394.0,
+     537.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "3325f684a4.jpg",
+ "imageData": null,
+ "imageHeight": 1067,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

@@ -54,6 +54,16 @@ OV_SEARCHES = [
     "motorkontrollleuchte", "kontrollleuchte", "warnleuchte", "voyant moteur", "spia motore", "testigo motor",
     "cluster bulb check", "ignition dashboard lights", "dashboard startup", "car dashboard lights on",
 ]
+# Round 3 (2026-11-12): a third fresh set, after the second was used to design the crop pass. Deeper pages of
+# queries that were still all-new at page 3, plus languages not searched before.
+OV_DEEP = ["dash lights", "idiot lights", "oil light", "battery light", "abs light", "instrument panel",
+           "service engine soon", "dashboard error", "check engine light on", "engine light on", "warning light on",
+           "bulb check", "cluster lights", "instrument cluster"]
+OV_SEARCHES_3 = ["spie cruscotto", "cruscotto spie accese", "kontrolki deska rozdzielcza", "dashboard lampjes",
+                 "waarschuwingslampje", "varningslampa", "luzes painel carro", "luz de avería", "testigos encendidos",
+                 "警告灯", "メーター 警告灯", "계기판 경고등", "Armaturenbrett Warnleuchten", "voyants allumés",
+                 "car dashboard warning", "dashboard light came on", "my car dashboard", "car problem dashboard",
+                 "dashboard at night car", "speedometer lights", "odometer warning", "tachometer lights"]
 CATEGORY_ROOTS = ["Automobile dashboards by brand", "Automobile dashboards", "Dashboard icons", "Warning lights",
                   "Instrument clusters of automobiles", "Automobile instrument clusters", "Speedometers"]
 # Commons cluster photos used as synthetic backgrounds (art/index.yaml photos): never in test.
@@ -173,6 +183,20 @@ def collect(parts=("search", "categories", "openverse")) -> None:
             continue
         got = []
         for page in range(3):
+            try:
+                got += harvest(q, source="openverse", limit=20, offset=20 * page)
+            except Exception as e:  # noqa: BLE001
+                print(f"{key} page {page}: {e}")
+                time.sleep(5)
+        add(key, got, hint=False)
+        save_cands(cands)
+        (RUNS / "harvest_yields.json").write_text(json.dumps(yields, indent=1), encoding="utf-8")
+    for key, q, pages in ([(f"openverse deep: {q}", q, range(3, 9)) for q in OV_DEEP]
+                          + [(f"openverse: {q}", q, range(5)) for q in OV_SEARCHES_3]) if "round3" in parts else []:
+        if key in yields:
+            continue
+        got = []
+        for page in pages:
             try:
                 got += harvest(q, source="openverse", limit=20, offset=20 * page)
             except Exception as e:  # noqa: BLE001

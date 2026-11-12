@@ -1,0 +1,62 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     590.0,
+     429.0
+    ],
+    [
+     617.0,
+     450.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     473.0,
+     468.0
+    ],
+    [
+     498.0,
+     484.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "6aa800d5db.jpg",
+ "imageData": null,
+ "imageHeight": 772,
+ "imageWidth": 1024,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     448.0,
+     328.0
+    ],
+    [
+     545.0,
+     353.0
+    ]
+   ],
+   "note": "STOP text"
+  }
+ ]
+}

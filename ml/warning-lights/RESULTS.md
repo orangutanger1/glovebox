@@ -155,3 +155,38 @@ Red -> non-red: 0 everywhere except the colour gate. False alarms ~1 per photo a
 
 Caveat: the crop idea came from looking at check2's misses, so check2 is now dev data like test. The gate is
 decided by one run of this frozen policy on a third fresh set.
+
+### Round 3 follow-ups (2026-11-12)
+
+**False alarms by consequence** (`tools/round3/fpsplit.py`): a red-class box on a real red lamp is not a false
+STOP; a colour-decides class (brake, power steering, master warning) on an amber lamp becomes the app's "What
+colour is it?" card, not a verdict. Wrong STOP verdicts: 0.22/photo on check2, 0.29 on test (harvested).
+
+**Rejected: reading lamp colour from pixels** (`tools/round3/colour_reader_rejected.py`). Lit red lamps often
+clip to orange/yellow on phone sensors: 15 of 205 labelled red lamps read amber, at shares up to 1.0. An
+automatic reading would downgrade real stop lamps; the colour question in the app stays.
+
+**View pruning by val mAP is unreliable** (`tools/round3/prune.py`): val mAP stays 0.720-0.739 from 10 views down
+to 4, while check2 red recall swings 0.868-0.974. Val is mostly close-ups and icons, not phone photos of a whole
+cluster, so it cannot rank views for small-lamp recall. The 10-view policy (chosen before pruning) stays frozen.
+
+### Third fresh set (testset3): frozen 10-view policy, scored once
+
+15 real photos (Openverse round-3 queries: deep pages and new languages; 7 more picks dropped as phash copies of
+test/check2/background photos), labelled by eye on coordinate grids without the blob detector. 42 boxes, 27 red
+stop lamps, 19 ignore regions. Licences CC BY / CC BY-SA.
+
+| policy | red recall (27) | red -> non-red | wrong STOP / photo | colour question / photo |
+|---|---|---|---|---|
+| **mean fusion, 10 views incl. crops (frozen)** | **1.000 (27/27)** | 0 | 0.67 | 0.40 |
+| old round-2 max-merge, 8 passes (reference) | 0.963 (26/27) | 0 | | |
+
+**Gate (>= 0.90 red recall, no red -> non-red): met on unseen photos.** Caveats, stated plainly:
+- n = 27: the 95% lower bound on recall is ~0.87. This set's lamps are larger than check2's (the old policy also
+  scores 0.96 here), so it is a weaker test of small lamps than check2 was.
+- Sets 2 and 3 box only red-coloured lamps. Amber stop-class lamps (TPMS, water-in-fuel) are unlabelled there, so
+  a correct TPMS detection counts as a wrong STOP. About 2 of the 10 set-3 wrong STOPs are that; the rest are low
+  scores (0.20-0.31) of the tpms class on other amber lamps (glow plug, fog lamp, gear "!"), a red door lamp read
+  as battery, and a red needle read as oil.
+- Wrong STOPs at 0.67/photo sit at the top of the 0.5-0.7 guardrail. Next lever: the tpms threshold (tuned on few
+  val examples), checked on val only.

@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "door_open",
+   "colour": "red",
+   "points": [
+    [
+     421.0,
+     448.0
+    ],
+    [
+     450.0,
+     470.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "b34a05eb84.jpg",
+ "imageData": null,
+ "imageHeight": 976,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     634.0,
+     511.0
+    ],
+    [
+     666.0,
+     538.0
+    ]
+   ],
+   "note": "blurred red lamp symbol unreadable"
+  }
+ ]
+}
