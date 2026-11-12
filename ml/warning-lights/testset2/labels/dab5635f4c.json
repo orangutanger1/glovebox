@@ -1,0 +1,129 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     520.0,
+     702.0
+    ],
+    [
+     559.0,
+     745.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     571.0,
+     702.0
+    ],
+    [
+     620.0,
+     745.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     681.0,
+     702.0
+    ],
+    [
+     731.0,
+     745.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     739.0,
+     702.0
+    ],
+    [
+     787.0,
+     745.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     850.0,
+     702.0
+    ],
+    [
+     895.0,
+     745.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "dab5635f4c.jpg",
+ "imageData": null,
+ "imageHeight": 960,
+ "imageWidth": 1280,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     403.0,
+     702.0
+    ],
+    [
+     451.0,
+     745.0
+    ]
+   ],
+   "note": "car icon outside classes"
+  },
+  {
+   "points": [
+    [
+     460.0,
+     702.0
+    ],
+    [
+     502.0,
+     745.0
+    ]
+   ],
+   "note": "brake-pad wear lamp class unsure"
+  }
+ ]
+}

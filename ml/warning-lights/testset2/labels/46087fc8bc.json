@@ -1,0 +1,48 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     287.0,
+     398.0
+    ],
+    [
+     318.0,
+     420.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     1268.0,
+     386.0
+    ],
+    [
+     1291.0,
+     423.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "46087fc8bc.jpg",
+ "imageData": null,
+ "imageHeight": 819,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

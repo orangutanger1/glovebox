@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     399.0,
+     257.0
+    ],
+    [
+     437.0,
+     310.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "eb15d9c3af.jpg",
+ "imageData": null,
+ "imageHeight": 889,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

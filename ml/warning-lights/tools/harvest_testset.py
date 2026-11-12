@@ -46,6 +46,13 @@ OV_SEARCHES = [
     "brake light dashboard", "tire pressure light", "dashboard lights", "gauge cluster", "dashboard",
     "instrument panel", "warning light", "christmas tree dashboard", "cluster lights", "dash warning",
     "kombiinstrument", "service engine soon", "traction control light", "seatbelt light", "low fuel light",
+    # round 2 (2026-11-12): a fresh check set after the first test set was used to pick inference settings
+    "engine light on", "check engine light on", "warning light on", "dashboard warning light", "car warning light",
+    "oil pressure light", "battery warning", "coolant light", "temperature warning light", "overheating dashboard",
+    "airbag warning", "seat belt warning", "parking brake light", "brake warning", "power steering light",
+    "abs warning light", "tpms light", "low tire pressure light", "dashboard error", "car trouble light",
+    "motorkontrollleuchte", "kontrollleuchte", "warnleuchte", "voyant moteur", "spia motore", "testigo motor",
+    "cluster bulb check", "ignition dashboard lights", "dashboard startup", "car dashboard lights on",
 ]
 CATEGORY_ROOTS = ["Automobile dashboards by brand", "Automobile dashboards", "Dashboard icons", "Warning lights",
                   "Instrument clusters of automobiles", "Automobile instrument clusters", "Speedometers"]

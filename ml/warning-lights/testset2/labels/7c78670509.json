@@ -1,0 +1,98 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "power_steering",
+   "colour": "red",
+   "points": [
+    [
+     88.0,
+     405.0
+    ],
+    [
+     120.0,
+     426.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     307.0,
+     539.0
+    ],
+    [
+     342.0,
+     564.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     390.0,
+     537.0
+    ],
+    [
+     419.0,
+     564.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     1103.0,
+     390.0
+    ],
+    [
+     1132.0,
+     409.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "7c78670509.jpg",
+ "imageData": null,
+ "imageHeight": 810,
+ "imageWidth": 1206,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     1003.0,
+     285.0
+    ],
+    [
+     1044.0,
+     310.0
+    ]
+   ],
+   "note": "text-only BRAKE"
+  }
+ ]
+}

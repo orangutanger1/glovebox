@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     772.0,
+     606.0
+    ],
+    [
+     796.0,
+     638.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "bd3edc1b05.jpg",
+ "imageData": null,
+ "imageHeight": 1067,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     763.0,
+     281.0
+    ],
+    [
+     793.0,
+     324.0
+    ]
+   ],
+   "note": "door lamp orange - colour unclear"
+  }
+ ]
+}

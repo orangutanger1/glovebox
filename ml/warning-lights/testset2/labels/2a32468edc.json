@@ -1,0 +1,48 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1294.0,
+     581.0
+    ],
+    [
+     1326.0,
+     609.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     1263.0,
+     614.0
+    ],
+    [
+     1281.0,
+     639.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "2a32468edc.jpg",
+ "imageData": null,
+ "imageHeight": 788,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

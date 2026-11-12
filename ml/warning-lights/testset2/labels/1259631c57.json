@@ -1,0 +1,30 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     550.0,
+     240.0
+    ],
+    [
+     572.0,
+     262.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "1259631c57.jpg",
+ "imageData": null,
+ "imageHeight": 586,
+ "imageWidth": 800,
+ "make": "",
+ "ignore": []
+}

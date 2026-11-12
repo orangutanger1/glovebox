@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "parking_brake",
+   "colour": "red",
+   "points": [
+    [
+     430.0,
+     493.0
+    ],
+    [
+     461.0,
+     520.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "d0def0407c.jpg",
+ "imageData": null,
+ "imageHeight": 782,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     380.0,
+     270.0
+    ],
+    [
+     403.0,
+     300.0
+    ]
+   ],
+   "note": "seat belt yellow-cored colour unclear"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     1408.0,
+     583.0
+    ],
+    [
+     1434.0,
+     618.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     1381.0,
+     629.0
+    ],
+    [
+     1428.0,
+     664.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     1453.0,
+     633.0
+    ],
+    [
+     1492.0,
+     657.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "oil_pressure",
+   "colour": "red",
+   "points": [
+    [
+     1508,
+     630
+    ],
+    [
+     1572,
+     660
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "377e9d8a94.jpg",
+ "imageData": null,
+ "imageHeight": 861,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": []
+}

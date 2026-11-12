@@ -1,0 +1,44 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "airbag",
+   "colour": "red",
+   "points": [
+    [
+     307.0,
+     153.0
+    ],
+    [
+     407.0,
+     239.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "496b097096.jpg",
+ "imageData": null,
+ "imageHeight": 614,
+ "imageWidth": 1023,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     220.0,
+     10.0
+    ],
+    [
+     320.0,
+     100.0
+    ]
+   ],
+   "note": "out-of-focus red lamp"
+  }
+ ]
+}

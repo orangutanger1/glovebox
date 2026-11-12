@@ -106,3 +106,24 @@ a backlit tile, a 30 px charging lamp (0.43 vs 0.48), and a 15 px brake lamp.
 
 On-device cost: 8 forward passes of PP-PicoDet-S per photo (2 models x 4 sizes); the app wrapper (Task 10) must
 reproduce passes, merge, thresholds and red_priority exactly.
+
+### Fresh check set (2026-11-12): the gate does NOT hold on unseen photos
+
+`testset2/` (labels + manifest; images under raw/testset/, built into data/check2): 27 real dashboard photos harvested
+after round 2, from Openverse sheets never triaged before and a deeper Commons "Kombiinstrument" search (offsets
+100–400). Leak check: 6 picks were Commons mirrors of test photos and 1 was near a train image; all dropped.
+Licences CC0 / PD / CC BY / CC BY-SA. Only red-classed lamps were boxed (69 boxes, 38 red stop-class lamps);
+unclear-colour lamps are ignore regions. Labelled once, then the frozen policy was scored once:
+
+| policy (frozen before labelling) | red recall (38) | red → non-red | false red / photo |
+|---|---|---|---|
+| v640d + v640e, 4 passes each | **0.763 (29/38)** | 0 | 0.81 |
+| v640d, 4 passes | 0.789 (30/38) | 0 | |
+| v640e, 4 passes | 0.711 (27/38) | 0 | |
+
+**Gate: FAIL on fresh data** (needs ≥ 0.90). The 0.929 on the first test set was inflated by choosing settings on
+it, as feared. With 38 lamps the 95% interval is roughly 0.61–0.88, so the true recall is below the bar either way.
+No red lamp was called non-red. Misses: 5 tiny lamps (16–22 px) scoring just under their thresholds; 2 dark
+symbols cut out of lit tiles (Porsche 986, the same style missed in the first test set); a blown-out battery lamp;
+a thin oil-can lamp whose red label is debatable. testset2 is now spent for selection too: the next candidate
+needs another fresh set, or this one used once more for a single pre-registered final check.

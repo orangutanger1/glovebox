@@ -1,0 +1,80 @@
+{
+ "version": "5.2.1",
+ "flags": {},
+ "shapes": [
+  {
+   "label": "brake_system",
+   "colour": "red",
+   "points": [
+    [
+     400.0,
+     521.0
+    ],
+    [
+     439.0,
+     551.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "seat_belt",
+   "colour": "red",
+   "points": [
+    [
+     122.0,
+     815.0
+    ],
+    [
+     149.0,
+     849.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  },
+  {
+   "label": "charging",
+   "colour": "red",
+   "points": [
+    [
+     1164.0,
+     783.0
+    ],
+    [
+     1205.0,
+     816.0
+    ]
+   ],
+   "group_id": null,
+   "description": "",
+   "shape_type": "rectangle",
+   "flags": {}
+  }
+ ],
+ "imagePath": "5f1ff8b959.jpg",
+ "imageData": null,
+ "imageHeight": 1200,
+ "imageWidth": 1600,
+ "make": "",
+ "ignore": [
+  {
+   "points": [
+    [
+     1070.0,
+     675.0
+    ],
+    [
+     1112.0,
+     712.0
+    ]
+   ],
+   "note": "oil lamp colour unclear"
+  }
+ ]
+}
