@@ -188,5 +188,7 @@ stop lamps, 19 ignore regions. Licences CC BY / CC BY-SA.
   a correct TPMS detection counts as a wrong STOP. About 2 of the 10 set-3 wrong STOPs are that; the rest are low
   scores (0.20-0.31) of the tpms class on other amber lamps (glow plug, fog lamp, gear "!"), a red door lamp read
   as battery, and a red needle read as oil.
-- Wrong STOPs at 0.67/photo sit at the top of the 0.5-0.7 guardrail. Next lever: the tpms threshold (tuned on few
-  val examples), checked on val only.
+- Wrong STOPs at 0.67/photo sit at the top of the 0.5-0.7 guardrail. Checked afterwards: the tpms threshold is not
+  under-sampled (426 val boxes); every red-class threshold sits near 0.18-0.19 because fusion averages scores down.
+  The tpms-on-amber-lamp alarms come from val not looking like phone photos, which val alone cannot fix; raising
+  the threshold would trade away real TPMS recall. Left as is; the fix is real-photo validation data.
