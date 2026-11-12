@@ -86,7 +86,8 @@
           "cameraPermission": "Wrenchy uses the camera only when you photograph a glovebox document. The photo stays on this iPhone.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "onnxruntime-react-native"
     ],
     "runtimeVersion": {
       "policy": "appVersion"
