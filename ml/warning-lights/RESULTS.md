@@ -192,3 +192,17 @@ stop lamps, 19 ignore regions. Licences CC BY / CC BY-SA.
   under-sampled (426 val boxes); every red-class threshold sits near 0.18-0.19 because fusion averages scores down.
   The tpms-on-amber-lamp alarms come from val not looking like phone photos, which val alone cannot fix; raising
   the threshold would trade away real TPMS recall. Left as is; the fix is real-photo validation data.
+
+### Export (Task 7, desk part, 2026-11-12)
+
+Both models exported to ONNX (opset 13) **without post-processing**: Paddle bakes the anchor grid into a
+post-processed export at its eval size (that export fails at 320/832/1024), while the raw head runs at any size, so
+one 4.9 MB file per model serves every view (9.7 MB fp32 for both). Decoding (DFL softmax over 8 bins, anchors at
+cell centres, strides 8/16/32/64) and Paddle's MultiClassNMS (0.025 / top 1000 / IoU 0.6 / keep 100) moved into
+`wl/export.py`, which the app mirrors. Resize must copy ppdet exactly: each side to `int(s * side + 0.5)` and per-axis
+scales; with one shared scale 11% of boxes at 640 moved. After that, ONNX vs Paddle on testset3 at 640/832/1024,
+both models: 3953 of 3955 boxes (score >= 0.1) at IoU > 0.95, scores equal.
+
+End to end from ONNX (`wl/policy.py`, parameters in `src/warnings/model.json`) on testset3: **27/27 red, 0 red ->
+non-red, mAP 0.751** (same as the Paddle run), wrong STOP 0.60/photo, colour question 0.47/photo (tiny shift: no
+JPEG re-encode of crops and zoom canvas). 2.9 s/photo on this laptop's CPU; the phone figure is still to measure.
