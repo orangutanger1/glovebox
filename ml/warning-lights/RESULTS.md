@@ -127,3 +127,31 @@ No red lamp was called non-red. Misses: 5 tiny lamps (16–22 px) scoring just u
 symbols cut out of lit tiles (Porsche 986, the same style missed in the first test set); a blown-out battery lamp;
 a thin oil-can lamp whose red label is debatable. testset2 is now spent for selection too: the next candidate
 needs another fresh set, or this one used once more for a single pre-registered final check.
+
+## Round 3 (2026-11-12): fix the inference, not the data
+
+Diagnosis of the fresh-set misses: 5 of 9 are 16-22 px lamps scoring just under threshold (resolution, not
+knowledge); the rest were seen by some views but not others. Two changes, scripts in `tools/round3/`:
+
+1. **Colour proposals + crop pass** (`blobs.py`, `mkcrops.py`, `uncrop.py`): bright saturated red/orange blobs
+   brighter than their surroundings cover 38/38 red lamps on check2 and 87/93 on test. A window of 4x the blob
+   is run through the detector at 320 so a 20 px lamp fills the input. Small-lamp scores 0.29-0.43 -> 0.57-0.82.
+2. **Score fusion by averaging** (`fuse.py`): same-class boxes clustered across views (IoU >= 0.55); score =
+   sum of each view's best score / number of views. Max-merge (NMS over the union) let each view's false
+   positives through: adding crops under max-merge gave 0.97 recall but 2.0 false red alarms per photo.
+
+Thresholds tuned on val (red_min_precision 0.8) through the same pipeline. Variant chosen by **val mAP only**.
+
+| policy | val mAP | test red recall | test harvested | check2 red recall | false red / photo (check2 / test harv) |
+|---|---|---|---|---|---|
+| max-merge, 2 models x 4 passes (round 2 frozen) | 0.655 | 0.929 | 0.942 | 0.763 | 0.81 / 0.59 |
+| mean fusion, no crops | 0.713 | 0.929 | 0.957 | 0.895 | 0.93 / 0.52 |
+| **mean fusion + crops (w 1), chosen** | **0.720** | 0.929 | 0.957 | **0.974** | 1.00 / 0.76 |
+| mean fusion + crops (w 2) | 0.718 | 0.894 | 0.942 | 0.947 | 0.81 / 0.39 |
+| top-2 / top-3 fusion | <= 0.701 | | | 0.58-0.90 | |
+| + red-colour gate (rejected, val 0.59) | 0.593 | 0.894 | 0.942 | 0.974 | 0.89 / 0.55 |
+
+Red -> non-red: 0 everywhere except the colour gate. False alarms ~1 per photo are above the 0.5-0.7 guardrail.
+
+Caveat: the crop idea came from looking at check2's misses, so check2 is now dev data like test. The gate is
+decided by one run of this frozen policy on a third fresh set.
