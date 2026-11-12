@@ -163,7 +163,8 @@ def step_synth(cfg: dict, count: int | None, workers: int | None, fetch: bool) -
     n = int(count if count is not None else sc["count"])
     t0 = time.time()
     info = generate(out, n, seed=int(cfg["seed"]), catalog=catalog, photos=photos, class_weights=weights,
-                    workers=int(workers if workers is not None else sc["workers"]), photo_prob=float(sc["photo_prob"]))
+                    workers=int(workers if workers is not None else sc["workers"]), photo_prob=float(sc["photo_prob"]),
+                    tile_prob=float(sc.get("tile_prob", 0.0)), closeup_prob=float(sc.get("closeup_prob", 0.0)))
     dt = time.time() - t0
     samples = info.pop("samples")
     runs = HERE / cfg["paths"]["runs"] / "synth"
@@ -285,7 +286,7 @@ def step_mix(cfg: dict, run: str) -> int:
     return 0
 
 
-EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c")
+EVAL_RUNS = ("real_only", "real_synth", "real_synth_aug", "stage2", "v640", "v640c", "v640d")
 
 
 def step_train(cfg: dict, run: str, epochs: int | None, smoke: int | None, init: str | None, pd: Path | None,

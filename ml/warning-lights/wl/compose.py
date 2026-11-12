@@ -284,8 +284,73 @@ def _pick_classes(rng, catalog, n, weights):
     return [int(c) for c in rng.choice(len(catalog), size=n, replace=replace, p=p)]
 
 
+def _tile(rng, m: np.ndarray):
+    """Backlit-tile shape for symbol mask m: a rounded rectangle 1.25-1.9x the symbol with the symbol
+    darkened inside it. Returns (tile mask, x offset, y offset of the symbol in the tile)."""
+    import cv2
+
+    h, w = m.shape
+    th, tw = int(round(h * rng.uniform(1.25, 1.7))), int(round(w * rng.uniform(1.3, 1.9)))
+    oy, ox = (th - h) // 2 + int(rng.integers(-1, 2)), (tw - w) // 2 + int(rng.integers(-1, 2))
+    oy, ox = int(np.clip(oy, 0, th - h)), int(np.clip(ox, 0, tw - w))
+    t = np.zeros((th, tw), np.uint8)
+    r = int(min(th, tw) * rng.uniform(0.0, 0.3))
+    cv2.rectangle(t, (r, 0), (tw - 1 - r, th - 1), 255, -1)
+    cv2.rectangle(t, (0, r), (tw - 1, th - 1 - r), 255, -1)
+    for cx, cy in ((r, r), (tw - 1 - r, r), (r, th - 1 - r), (tw - 1 - r, th - 1 - r)):
+        cv2.circle(t, (cx, cy), r, 255, -1)
+    t = t.astype(np.float32) / 255.0
+    t[oy:oy + h, ox:ox + w] *= 1.0 - m * float(rng.uniform(0.55, 0.95))
+    return t, ox, oy
+
+
+def closeup(rng, catalog, class_weights=None) -> SynthSample:
+    """One symbol filling 35-90% of a plain frame: an icon photographed or rendered up close (flat paint on a
+    solid or gradient ground, or lit with glow on a dark one). Covers the full-frame icon images the
+    clustered composites never produce."""
+    W, H = SIZES[int(rng.integers(0, len(SIZES)))]
+    ci = _pick_classes(rng, catalog, 1, class_weights)[0]
+    sym = catalog[ci]
+    vs = variants(sym.id)
+    vi = int(rng.integers(0, len(vs)))
+    v = vs[vi]
+    mirrored = bool(sym.flip_safe and rng.random() < 0.5)
+    s = int(min(W, H) * rng.uniform(0.35, 0.9))
+    m = mask(v["file"], v["style"], max(8, s), float(rng.uniform(0.92, 1.08)), mirrored)
+    h, w = m.shape
+    if w > W - 2 or h > H - 2:
+        k = min((W - 2) / w, (H - 2) / h)
+        m = mask(v["file"], v["style"], max(8, int(s * k)), 1.0, mirrored)
+        h, w = m.shape
+    x = int(rng.integers(1, max(2, W - w - 1)))
+    y = int(rng.integers(1, max(2, H - h - 1)))
+    colour = sym.colours[int(rng.integers(0, len(sym.colours)))]
+    flat = rng.random() < 0.5
+    if flat:
+        g0 = rng.uniform(0.0, 0.55, 3).astype(np.float32) * (1.0 if rng.random() < 0.5 else rng.uniform(0.1, 0.4))
+        g1 = np.clip(g0 + rng.uniform(-0.12, 0.12, 3), 0, 1).astype(np.float32)
+        ramp = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+        img = (g0 * (1 - ramp) + g1 * ramp) * np.ones((H, W, 3), np.float32)
+        _paint(img, m, x, y, colour_rgb(colour, 4.0, rng))
+    else:
+        img = np.full((H, W, 3), rng.uniform(0.0, 0.12), np.float32)
+        lp = _lit_params(rng, max(h, w), True)
+        lim = light(to_rgba(m), colour, lp["glow_radius"] * 0.5, float(rng.uniform(0.6, 0.95)), rng=rng,
+                    glow_gain=lp["glow_gain"], fringe=float(rng.uniform(0.3, 1.2)), intensity=lp["intensity"])
+        p = margin_for(lp["glow_radius"] * 0.5)
+        add_light(img, lim, x - p, y - p)
+    img[:] = _blur(img, rng.uniform(0.3, 1.2) * W / 800)
+    img += rng.normal(0, rng.uniform(0.003, 0.015), (H, W, 1)).astype(np.float32)
+    out = Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB")
+    licence, attribution = _licence_of({v["file"]}, Scene(img, [], False, 0.0, "closeup", "", ""))
+    meta = dict(lit=[dict(cls=ci, colour=colour, variant=vi, mirrored=mirrored, box=(x / W, y / H, w / W, h / H))],
+                negatives=[], occluders=[], background="closeup", night=not flat, size=(W, H))
+    return SynthSample(image_path="", boxes=[(ci, x / W, y / H, w / W, h / H)], source="synthetic", licence=licence,
+                       attribution=attribution, group_key="", image=out, meta=meta)
+
+
 def compose(rng, catalog, n_symbols: int, *, size=None, force_negatives: bool = False, force_occlusion=None,
-            photos=(), photo_prob: float = 0.3, class_weights=None) -> SynthSample:
+            photos=(), photo_prob: float = 0.3, class_weights=None, tile_prob: float = 0.0) -> SynthSample:
     """One synthetic image with n_symbols lit (labelled) symbols. force_negatives: at least one
     ghost, gear strip, menu icon and reflection. force_occlusion=f: every lit symbol gets an
     opaque band over fraction f of its ink (boxes < 60% visible are dropped)."""
@@ -336,10 +401,19 @@ def compose(rng, catalog, n_symbols: int, *, size=None, force_negatives: bool = 
         y = int(round(np.clip(cy - h / 2 + rng.uniform(-0.05, 0.05) * cell, 1, H - h - 1)))
         colour = sym.colours[int(rng.integers(0, len(sym.colours)))]
         lp = _lit_params(rng, max(h, w), night)
-        lim = light(to_rgba(m), colour, lp["glow_radius"], float(rng.uniform(0.6, 0.95)), rng=rng,
-                    glow_gain=lp["glow_gain"], fringe=float(rng.uniform(0.3, 1.2)), intensity=lp["intensity"])
-        p = margin_for(lp["glow_radius"])
-        add_light(img, lim, x - p, y - p)
+        if tile_prob and rng.random() < tile_prob:
+            # backlit tile (1990s-2000s clusters): the whole rounded tile glows and the symbol is a darker
+            # cut-out in it. The box stays on the symbol, as the test labels draw it.
+            t, ox, oy = _tile(rng, m)
+            lim = light(to_rgba(t), colour, lp["glow_radius"], float(rng.uniform(0.6, 0.95)), rng=rng,
+                        glow_gain=lp["glow_gain"], fringe=float(rng.uniform(0.3, 1.2)), intensity=lp["intensity"])
+            p = margin_for(lp["glow_radius"])
+            add_light(img, lim, x - ox - p, y - oy - p)
+        else:
+            lim = light(to_rgba(m), colour, lp["glow_radius"], float(rng.uniform(0.6, 0.95)), rng=rng,
+                        glow_gain=lp["glow_gain"], fringe=float(rng.uniform(0.3, 1.2)), intensity=lp["intensity"])
+            p = margin_for(lp["glow_radius"])
+            add_light(img, lim, x - p, y - p)
         files.add(v["file"])
         lit.append(dict(cls=classes[k], colour=colour, variant=vi, mirrored=mirrored, m=m, x=x, y=y,
                         box=(x / W, y / H, w / W, h / H), visible=1.0, s=max(h, w), lp=lp))
@@ -512,17 +586,21 @@ N_WEIGHTS = np.array([0.08, 0.14, 0.16, 0.16, 0.14, 0.12, 0.10, 0.10])  # P(1..8
 
 
 def _one(args):
-    i, seed, catalog, photos, class_weights, photo_prob = args
+    i, seed, catalog, photos, class_weights, photo_prob, tile_prob, closeup_prob = args
     rng = np.random.default_rng([int(seed), int(i)])
     n = int(rng.choice(8, p=N_WEIGHTS / N_WEIGHTS.sum())) + 1
-    smp = compose(rng, catalog, n, photos=photos, class_weights=class_weights, photo_prob=photo_prob)
+    if closeup_prob and rng.random() < closeup_prob:
+        smp = closeup(rng, catalog, class_weights)
+    else:
+        smp = compose(rng, catalog, n, photos=photos, class_weights=class_weights, photo_prob=photo_prob,
+                      tile_prob=tile_prob)
     buf = io.BytesIO()
     smp.image.save(buf, "JPEG", quality=int(rng.integers(80, 96)), optimize=False)
     return i, buf.getvalue(), smp.image.size, smp.boxes, smp.licence, smp.attribution, smp.meta["background"]
 
 
 def generate(out, count: int, seed: int, catalog, photos=(), class_weights=None, workers: int = 0,
-             photo_prob: float = 0.3) -> dict:
+             photo_prob: float = 0.3, tile_prob: float = 0.0, closeup_prob: float = 0.0) -> dict:
     """Write `count` synthetic images to out/images/train, COCO labels to
     out/labels/train/annotations.json and out/manifest.csv. Image i uses rng seed (seed, i),
     so output does not depend on worker count or order."""
@@ -534,7 +612,7 @@ def generate(out, count: int, seed: int, catalog, photos=(), class_weights=None,
     img_dir.mkdir(parents=True, exist_ok=True)
     names = list(class_index(catalog))
     images, anns, samples, rel = [], [], [], {}
-    jobs = ((i, seed, catalog, tuple(photos), class_weights, photo_prob) for i in range(count))
+    jobs = ((i, seed, catalog, tuple(photos), class_weights, photo_prob, tile_prob, closeup_prob) for i in range(count))
     if workers and workers > 1:
         import multiprocessing as mp
 

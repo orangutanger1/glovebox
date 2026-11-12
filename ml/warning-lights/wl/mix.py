@@ -22,6 +22,9 @@ RUNS = {
     # 2026-11-11: intake v2 (red lamps the sources named differently now mapped, images with unmapped lamps
     # dropped) + a second synthetic set on 13 photo backgrounds (config_synth2.yaml).
     "v640c": ["v1", "v1-synth", "v1-synth2"],
+    # + backlit-tile lamps and full-frame close-ups (config_synth3.yaml); the first synthetic set is left out
+    # to keep an epoch near 29k images.
+    "v640d": ["v1", "v1-synth2", "v1-synth3"],
 }
 
 
