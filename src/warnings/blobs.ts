@@ -144,7 +144,12 @@ export function redBlobs(px: ArrayLike<number>, w: number, h: number, channels =
   const near = morph(m, w, h, 7, true);
   for (let i = 0; i < n; i++) m[i] = m[i] | (white[i] & near[i]);
   m = morph(morph(m, w, h, 5, true), w, h, 5, false); // close 5 x 5
+  return maskBlobs(m, w, h, minPx, maxFrac);
+}
+
+/** Blob boxes from the final mask (the app computes the mask natively with wl-blobs.onnx; this part stays in JS). */
+export function maskBlobs(m: Uint8Array, w: number, h: number, minPx = 6, maxFrac = 0.2): Rect[] {
   return components(m, w, h)
-    .filter(([, , bw, bh]) => Math.max(bw, bh) >= minPx && bw * bh <= maxFrac * n)
+    .filter(([, , bw, bh]) => Math.max(bw, bh) >= minPx && bw * bh <= maxFrac * w * h)
     .map(([x, y, bw, bh]) => [x, y, x + bw, y + bh] as Rect);
 }

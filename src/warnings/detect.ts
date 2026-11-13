@@ -7,8 +7,8 @@
 
 import { cropWindows, fuse, redPriority, uncrop, type Pred, type Rect } from "./postprocess";
 import { decodeHead } from "./decode";
-import { redBlobs } from "./blobs";
-import { base64Bytes, viewTensor, type Image, type View } from "./pixels";
+import { maskBlobs } from "./blobs";
+import { base64Bytes, viewFeeds, type Image, type View } from "./pixels";
 import { WARNING_CAMERA } from "./flag";
 import meta from "./model.json";
 
@@ -35,10 +35,15 @@ export function canDetect(force = false): boolean {
   return (WARNING_CAMERA || force) && ort() !== null;
 }
 
+// The detectors carry their own input preparation (crop, cubic resize, normalise) and wl-blobs computes the red-blob
+// mask, so every per-pixel step runs natively: built by ml/warning-lights/tools/make_app_models.py.
 const MODEL_ASSETS = [require("../../assets/models/wl-d.onnx"), require("../../assets/models/wl-e.onnx")];
+const BLOBS_ASSET = require("../../assets/models/wl-blobs.onnx");
+type Sessions = { dets: Session[]; blobs: Session };
+
 // Keyed by Core ML on/off so the dev switch takes effect without a restart; a failed load is dropped so the next try retries.
-const sessions = new Map<boolean, Promise<Session[]>>();
-function getSessions(coreml: boolean): Promise<Session[]> {
+const sessions = new Map<boolean, Promise<Sessions>>();
+function getSessions(coreml: boolean): Promise<Sessions> {
   let p = sessions.get(coreml);
   if (!p) {
     p = loadSessions(coreml);
@@ -48,17 +53,17 @@ function getSessions(coreml: boolean): Promise<Session[]> {
   return p;
 }
 
-async function loadSessions(coreml: boolean): Promise<Session[]> {
+async function loadSessions(coreml: boolean): Promise<Sessions> {
   const rt = ort();
   if (!rt) throw new Error("onnxruntime unavailable");
   const { Asset } = require("expo-asset") as typeof import("expo-asset");
-  const opts = coreml ? { executionProviders: [{ name: "coreml" as const }, "cpu" as const] } : undefined;
-  return Promise.all(
-    MODEL_ASSETS.map(async (m) => {
-      const a = await Asset.fromModule(m).downloadAsync();
-      return rt.InferenceSession.create(modelPath(a.localUri ?? a.uri), opts);
-    }),
-  );
+  const open = async (m: number, ml: boolean) => {
+    const a = await Asset.fromModule(m).downloadAsync();
+    return rt.InferenceSession.create(modelPath(a.localUri ?? a.uri), ml ? { executionProviders: [{ name: "coreml" }, "cpu"] } : undefined);
+  };
+  const dets = [];
+  for (const m of MODEL_ASSETS) dets.push(await open(m, coreml));
+  return { dets, blobs: await open(BLOBS_ASSET, false) };
 }
 
 /** expo-asset gives a percent-encoded file:// URI ("Application%20Support"); onnxruntime wants a plain path. */
@@ -80,10 +85,18 @@ export async function loadImage(uri: string, max = 1600): Promise<Image> {
 
 async function runView(s: Session, img: Image, view: View, size: number): Promise<Pred[]> {
   const rt = ort()!;
-  const { data, sx, sy } = viewTensor(img, view, size);
-  const feeds = { [s.inputNames[0]]: new rt.Tensor("float32", data, [1, 3, size, size]) };
-  const out = await s.run(feeds);
+  const f = viewFeeds(img, view, size);
+  const out = await s.run({
+    rgba: new rt.Tensor("uint8", img.rgba, [img.height, img.width, 4]),
+    fill: new rt.Tensor("uint8", Uint8Array.of(f.fill), [1]),
+    xi: new rt.Tensor("int32", f.xi, [f.xi.length]),
+    xw: new rt.Tensor("float32", f.xw, [f.rw, 4, 1]),
+    yi: new rt.Tensor("int32", f.yi, [f.yi.length]),
+    yw: new rt.Tensor("float32", f.yw, [f.rh, 4, 1, 1]),
+    size: new rt.Tensor("int32", Int32Array.of(size), [1]),
+  });
   const outs = s.outputNames.map((n) => out[n].data as Float32Array);
+  const { sx, sy } = f;
   return decodeHead(outs, size, meta.classes.length).map((d) => {
     const x = d.rect[0] / sx + view.rect[0];
     const y = d.rect[1] / sy + view.rect[1];
@@ -91,8 +104,26 @@ async function runView(s: Session, img: Image, view: View, size: number): Promis
   });
 }
 
+async function photoBlobs(s: Session, img: Image): Promise<Rect[]> {
+  const rt = ort()!;
+  const out = await s.run({ rgba: new rt.Tensor("uint8", img.rgba, [img.height, img.width, 4]) });
+  return maskBlobs(out[s.outputNames[0]].data as Uint8Array, img.width, img.height);
+}
+
+/** Lets the UI draw (and a cancel land) between native runs. */
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
+
+export type ReadOpts = {
+  coreml?: boolean;
+  timing?: Timing;
+  /** Called after each view: done so far, total. */
+  onProgress?: (done: number, total: number) => void;
+  /** Set `.cancelled = true` to stop after the current view. */
+  signal?: { cancelled: boolean };
+};
+
 /** Every view's predictions in photo pixels, in the Python policy's order (per model: sizes, zoom-out; then crops per model). */
-export async function photoViews(img: Image, opts: { coreml?: boolean; timing?: Timing } = {}): Promise<Pred[][]> {
+export async function photoViews(img: Image, opts: ReadOpts = {}): Promise<Pred[][]> {
   const t = opts.timing ?? {};
   let t0 = Date.now();
   const lap = (k: string) => {
@@ -100,7 +131,7 @@ export async function photoViews(img: Image, opts: { coreml?: boolean; timing?: 
     t[k] = (t[k] ?? 0) + n - t0;
     t0 = n;
   };
-  const ss = await getSessions(opts.coreml ?? true);
+  const ss = await getSessions(opts.coreml ?? false);
   lap("load");
   const { width: w, height: h } = img;
   const z = meta.zoom_out;
@@ -109,20 +140,34 @@ export async function photoViews(img: Image, opts: { coreml?: boolean; timing?: 
   const ox = Math.trunc((W2 - w) / 2);
   const oy = Math.trunc((H2 - h) / 2);
   const zoom: View = { rect: [-ox, -oy, W2 - ox, H2 - oy], fill: z.fill };
-  const blobs = redBlobs(img.rgba, w, h, 4);
+  const blobs = await photoBlobs(ss.blobs, img);
   const c = meta.crops;
   const wins = cropWindows(blobs, w, h, c.k, c.min_side, c.max_crops);
   lap("blobs");
+  const total = ss.dets.length * (meta.sizes.length + 1 + wins.length);
+  let done = 0;
+  const step = async () => {
+    opts.onProgress?.(++done, total);
+    await breathe();
+    if (opts.signal?.cancelled) throw new Error("cancelled");
+  };
   const views: Pred[][] = [];
-  for (const s of ss) {
-    for (const size of meta.sizes) views.push(await runView(s, img, { rect: [0, 0, w, h] }, size));
+  for (const s of ss.dets) {
+    for (const size of meta.sizes) {
+      views.push(await runView(s, img, { rect: [0, 0, w, h] }, size));
+      await step();
+    }
     views.push(await runView(s, img, zoom, z.size));
+    await step();
   }
   lap("full views");
-  for (const s of ss) {
+  for (const s of ss.dets) {
     const cr: Pred[] = [];
     // runView already returns photo pixels, so uncrop gets a zero offset and only keeps boxes centred on a blob
-    for (const win of wins) cr.push(...uncrop(await runView(s, img, { rect: win as Rect }, c.size), [0, 0, 0, 0], blobs));
+    for (const win of wins) {
+      cr.push(...uncrop(await runView(s, img, { rect: win as Rect }, c.size), [0, 0, 0, 0], blobs));
+      await step();
+    }
     views.push(cr);
   }
   lap("crops");
@@ -131,7 +176,7 @@ export async function photoViews(img: Image, opts: { coreml?: boolean; timing?: 
 }
 
 /** All fused predictions before thresholds (for the dev screen and the parity check). */
-export async function readPhoto(img: Image, opts: { coreml?: boolean; timing?: Timing } = {}): Promise<Pred[]> {
+export async function readPhoto(img: Image, opts: ReadOpts = {}): Promise<Pred[]> {
   const t = opts.timing ?? {};
   const views = await photoViews(img, { ...opts, timing: t });
   const t0 = Date.now();
