@@ -46,5 +46,17 @@
 		"dirty": false,
 		"message": "Warning-light timing screen: decode photo without Buffer (b4c3da0)",
 		"at": "2026-11-13T23:04:39.106Z"
+	},
+	{
+		"updateId": "01a1d733-4d6e-7688-800f-92b933607aeb",
+		"group": "b8193f50-960b-4c90-bc6d-ca541b45c7ba",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "7335aa84112b6d9a87de01c8bc96103fe37548dd",
+		"dirty": false,
+		"message": "Warning-light timing screen: model path, load retry (7335aa8)",
+		"at": "2026-11-13T23:17:07.206Z"
 	}
 ]
