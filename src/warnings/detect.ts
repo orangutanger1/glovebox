@@ -8,7 +8,7 @@
 import { cropWindows, fuse, redPriority, uncrop, type Pred, type Rect } from "./postprocess";
 import { decodeHead } from "./decode";
 import { redBlobs } from "./blobs";
-import { viewTensor, type Image, type View } from "./pixels";
+import { base64Bytes, viewTensor, type Image, type View } from "./pixels";
 import { WARNING_CAMERA } from "./flag";
 import meta from "./model.json";
 
@@ -59,7 +59,7 @@ export async function loadImage(uri: string, max = 1600): Promise<Image> {
   const scale = Math.min(1, max / Math.max(probe.width, probe.height));
   const actions = scale < 1 ? [{ resize: { width: Math.round(probe.width * scale) } }] : [];
   const r = await IM.manipulateAsync(uri, actions, { format: IM.SaveFormat.JPEG, compress: 0.95, base64: true });
-  const raw = jpeg.decode(Buffer.from(r.base64 ?? "", "base64"), { useTArray: true, formatAsRGBA: true });
+  const raw = jpeg.decode(base64Bytes(r.base64 ?? ""), { useTArray: true, formatAsRGBA: true });
   return { rgba: raw.data as Uint8Array, width: raw.width, height: raw.height };
 }
 
