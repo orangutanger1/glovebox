@@ -48,7 +48,7 @@ export default function DevWarnings() {
       <Text style={{ fontSize: 20, fontWeight: "600" }}>Warning-light detector timing</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <Switch value={coreml} onValueChange={setCoreml} disabled={busy} />
-        <Text>Core ML execution provider (restart app to switch)</Text>
+        <Text style={{ flex: 1 }}>Core ML execution provider</Text>
       </View>
       {[1, 5].map((n) => (
         <Pressable key={n} disabled={busy} onPress={() => void run(n)} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>

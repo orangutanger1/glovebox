@@ -36,7 +36,17 @@ export function canDetect(force = false): boolean {
 }
 
 const MODEL_ASSETS = [require("../../assets/models/wl-d.onnx"), require("../../assets/models/wl-e.onnx")];
-let sessions: Promise<Session[]> | null = null;
+// Keyed by Core ML on/off so the dev switch takes effect without a restart; a failed load is dropped so the next try retries.
+const sessions = new Map<boolean, Promise<Session[]>>();
+function getSessions(coreml: boolean): Promise<Session[]> {
+  let p = sessions.get(coreml);
+  if (!p) {
+    p = loadSessions(coreml);
+    sessions.set(coreml, p);
+    p.catch(() => sessions.delete(coreml));
+  }
+  return p;
+}
 
 async function loadSessions(coreml: boolean): Promise<Session[]> {
   const rt = ort();
@@ -90,8 +100,7 @@ export async function photoViews(img: Image, opts: { coreml?: boolean; timing?: 
     t[k] = (t[k] ?? 0) + n - t0;
     t0 = n;
   };
-  sessions ??= loadSessions(opts.coreml ?? true);
-  const ss = await sessions;
+  const ss = await getSessions(opts.coreml ?? true);
   lap("load");
   const { width: w, height: h } = img;
   const z = meta.zoom_out;
