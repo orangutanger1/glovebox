@@ -103,21 +103,122 @@ def pre_graph(out_name: str) -> onnx.GraphProto:
     return h.make_graph(n, "pre", inputs, [h.make_tensor_value_info(out_name, T.FLOAT, [1, 3, "S", "S"])])
 
 
-def app_detector(src: Path, dst: Path) -> None:
-    det = onnx.load(str(src))
-    det_in = det.graph.input[0].name
+STRIDES = (8, 16, 32, 64)
+REG_MAX = 7
+NMS = {"score_threshold": 0.025, "nms_top_k": 1000, "keep_top_k": 100, "nms_threshold": 0.6}  # wl/export.py NMS
+
+
+def post_nodes(p: str, outs: list[str], n_cls: int) -> list[onnx.NodeProto]:
+    """wl/export.py decode + multiclass_nms in the graph: raw head -> `{p}dets` [k, 6] = x0, y0, x1, y1 (input px),
+    score, class; k <= keep_top_k, best first. Uses the int32 `size` input for the anchor grids."""
+    q = lambda n: p + n  # noqa: E731
+    n = [
+        h.make_node("Cast", ["size"], [q("S")], to=T.INT64),
+        const(q("bins"), np.arange(REG_MAX + 1, dtype=np.float32).reshape(REG_MAX + 1, 1)),
+        const(q("sign"), np.array([-1, -1, 1, 1], np.float32)),
+        const(q("r_shape"), np.array([-1, 4, REG_MAX + 1], np.int64)),
+        const(q("d_shape"), np.array([-1, 4], np.int64)),
+        const(q("s_shape"), np.array([-1, n_cls], np.int64)),
+        const(q("flat"), np.array([-1], np.int64)),
+        const(q("zero"), np.array(0, np.int64)),
+        const(q("one"), np.array(1, np.int64)),
+        const(q("ax0"), np.array([0], np.int64)),
+        const(q("ax1"), np.array([1], np.int64)),
+        const(q("half"), np.array(0.5, np.float32)),
+    ]
+    boxes, scores = [], []
+    for i, st in enumerate(STRIDES):
+        k = f"{p}s{st}_"
+        cls, reg = outs[i], outs[len(STRIDES) + i]
+        n += [
+            h.make_node("Reshape", [reg, q("r_shape")], [k + "r"]),
+            h.make_node("Softmax", [k + "r"], [k + "sm"], axis=-1),
+            h.make_node("MatMul", [k + "sm", q("bins")], [k + "d3"]),
+            h.make_node("Reshape", [k + "d3", q("d_shape")], [k + "d"]),  # [HW, 4]
+            # anchors at cell centres of a ceil(S / st) square grid
+            const(k + "stm1", np.array([st - 1], np.int64)),
+            const(k + "st", np.array([st], np.int64)),
+            h.make_node("Add", [q("S"), k + "stm1"], [k + "sp"]),
+            h.make_node("Div", [k + "sp", k + "st"], [k + "g1"]),
+            h.make_node("Squeeze", [k + "g1", q("ax0")], [k + "g"]),
+            h.make_node("Range", [q("zero"), k + "g", q("one")], [k + "rng"]),
+            h.make_node("Cast", [k + "rng"], [k + "rf"], to=T.FLOAT),
+            h.make_node("Add", [k + "rf", q("half")], [k + "c"]),
+            h.make_node("Concat", [k + "g1", k + "g1"], [k + "gg"], axis=0),
+            h.make_node("Unsqueeze", [k + "c", q("ax0")], [k + "row"]),
+            h.make_node("Unsqueeze", [k + "c", q("ax1")], [k + "col"]),
+            h.make_node("Expand", [k + "row", k + "gg"], [k + "axg"]),
+            h.make_node("Expand", [k + "col", k + "gg"], [k + "ayg"]),
+            h.make_node("Reshape", [k + "axg", q("flat")], [k + "ax"]),
+            h.make_node("Reshape", [k + "ayg", q("flat")], [k + "ay"]),
+            h.make_node("Unsqueeze", [k + "ax", q("ax1")], [k + "ax2"]),
+            h.make_node("Unsqueeze", [k + "ay", q("ax1")], [k + "ay2"]),
+            h.make_node("Concat", [k + "ax2", k + "ay2", k + "ax2", k + "ay2"], [k + "anc"], axis=1),
+            h.make_node("Mul", [k + "d", q("sign")], [k + "ds"]),
+            h.make_node("Add", [k + "anc", k + "ds"], [k + "bc"]),
+            const(k + "stf", np.array(st, np.float32)),
+            h.make_node("Mul", [k + "bc", k + "stf"], [k + "box"]),
+            h.make_node("Reshape", [cls, q("s_shape")], [k + "sc"]),
+        ]
+        boxes.append(k + "box")
+        scores.append(k + "sc")
+    n += [
+        h.make_node("Concat", boxes, [q("boxes")], axis=0),  # [N, 4]
+        h.make_node("Concat", scores, [q("scores")], axis=0),  # [N, C]
+        h.make_node("Unsqueeze", [q("boxes"), q("ax0")], [q("boxes_b")]),
+        h.make_node("Transpose", [q("scores")], [q("scores_t")], perm=[1, 0]),
+        h.make_node("Unsqueeze", [q("scores_t"), q("ax0")], [q("scores_b")]),  # [1, C, N]
+        const(q("max_out"), np.array([NMS["nms_top_k"]], np.int64)),
+        const(q("iou"), np.array([NMS["nms_threshold"]], np.float32)),
+        const(q("thr"), np.array([NMS["score_threshold"]], np.float32)),
+        h.make_node("NonMaxSuppression", [q("boxes_b"), q("scores_b"), q("max_out"), q("iou"), q("thr")], [q("sel")]),
+        h.make_node("GatherND", [q("scores_b"), q("sel")], [q("sel_sc")]),  # [K]
+        h.make_node("Shape", [q("sel_sc")], [q("K")]),
+        const(q("keep"), np.array([NMS["keep_top_k"]], np.int64)),
+        h.make_node("Min", [q("K"), q("keep")], [q("k")]),
+        h.make_node("TopK", [q("sel_sc"), q("k")], [q("top_sc"), q("top_i")], axis=0, largest=1, sorted=1),
+        h.make_node("Gather", [q("sel"), q("top_i")], [q("top_sel")], axis=0),  # [k, 3]
+        const(q("c1"), np.array([1], np.int64)),
+        const(q("c2"), np.array([2], np.int64)),
+        const(q("c3"), np.array([3], np.int64)),
+        h.make_node("Slice", [q("top_sel"), q("c1"), q("c2"), q("ax1")], [q("top_cls")]),  # [k, 1]
+        h.make_node("Slice", [q("top_sel"), q("c2"), q("c3"), q("ax1")], [q("top_box_i2")]),
+        h.make_node("Reshape", [q("top_box_i2"), q("flat")], [q("top_box_i")]),
+        h.make_node("Gather", [q("boxes"), q("top_box_i")], [q("top_box")], axis=0),  # [k, 4]
+        h.make_node("Unsqueeze", [q("top_sc"), q("ax1")], [q("top_sc2")]),
+        h.make_node("Cast", [q("top_cls")], [q("top_clsf")], to=T.FLOAT),
+        h.make_node("Concat", [q("top_box"), q("top_sc2"), q("top_clsf")], [q("dets")], axis=1),
+    ]
+    return n
+
+
+def app_detector(srcs: list[Path], dst: Path) -> None:
+    """One graph: input preparation once, then every detector in `srcs`, each with decode + NMS; outputs dets_<k>."""
     pre = h.make_model(pre_graph("pre_out"), opset_imports=[h.make_opsetid("", OPSET)])
-    pre.ir_version = det.ir_version
     pre = compose.add_prefix(pre, "pre_")
-    merged = compose.merge_models(pre, det, io_map=[("pre_pre_out", det_in)])
-    # keep the plain input names the app feeds
     rename = {f"pre_{k}": k for k in ["rgba", "fill", "xi", "xw", "yi", "yw", "size"]}
-    for node in merged.graph.node:
+    g = pre.graph
+    for node in g.node:
         node.input[:] = [rename.get(i, i) for i in node.input]
-    for i in merged.graph.input:
+    for i in g.input:
         i.name = rename.get(i.name, i.name)
-    onnx.checker.check_model(merged)
-    onnx.save(merged, str(dst))
+    nodes, inits, outputs = list(g.node), list(g.initializer), []
+    for src in srcs:
+        k = src.stem.split("-")[-1]  # d / e
+        det = compose.add_prefix(onnx.load(str(src)), f"{k}_")
+        det_in = det.graph.input[0].name
+        for node in det.graph.node:
+            node.input[:] = ["pre_pre_out" if i == det_in else i for i in node.input]
+        nodes += list(det.graph.node)
+        inits += list(det.graph.initializer)
+        n_cls = det.graph.output[0].type.tensor_type.shape.dim[2].dim_value
+        nodes += post_nodes(f"{k}_", [o.name for o in det.graph.output], n_cls)
+        outputs.append(h.make_tensor_value_info(f"{k}_dets", T.FLOAT, ["K", 6]))
+    graph = h.make_graph(nodes, "wl", list(g.input), outputs, initializer=inits)
+    m = h.make_model(graph, opset_imports=[h.make_opsetid("", OPSET)])
+    m.ir_version = 7
+    onnx.checker.check_model(m)
+    onnx.save(m, str(dst))
 
 
 # OpenCV 8-bit RGB->HSV tables (fixed point, 12 bits), as in src/warnings/blobs.ts
@@ -237,8 +338,7 @@ def blobs_graph() -> onnx.GraphProto:
 def main() -> None:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else APP_MODELS
     out.mkdir(parents=True, exist_ok=True)
-    for k in "de":
-        app_detector(ROOT / "export" / f"wl-{k}.onnx", out / f"wl-{k}.onnx")
+    app_detector([ROOT / "export" / f"wl-{k}.onnx" for k in "de"], out / "wl.onnx")
     m = h.make_model(blobs_graph(), opset_imports=[h.make_opsetid("", OPSET)])
     m.ir_version = 7
     onnx.checker.check_model(m)

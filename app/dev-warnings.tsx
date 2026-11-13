@@ -18,7 +18,7 @@ const say = (s: string) => {
   changed();
 };
 
-async function run(times: number, coreml: boolean) {
+async function run(times: number, coreml: boolean, threads: number) {
   const picker = require("expo-image-picker") as typeof import("expo-image-picker");
   const r = await picker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1 });
   if (r.canceled || !r.assets[0]) return;
@@ -38,6 +38,7 @@ async function run(times: number, coreml: boolean) {
       const s = Date.now();
       const preds = await readPhoto(img, {
         coreml,
+        threads,
         timing,
         signal: job.signal,
         onProgress: (d, n) => {
@@ -51,7 +52,7 @@ async function run(times: number, coreml: boolean) {
       if (i === 0) say(`found: ${found.map((p) => `${meta.classes[p.cls]} ${p.score.toFixed(2)}`).join(", ") || "nothing"}`);
     }
     const sorted = [...totals].sort((a, b) => a - b);
-    say(`median ${sorted[Math.floor(sorted.length / 2)]} ms over ${times} (coreml ${coreml})`);
+    say(`median ${sorted[Math.floor(sorted.length / 2)]} ms over ${times} (coreml ${coreml}, threads ${threads})`);
   } catch (e) {
     say(`error: ${String(e)}`);
   } finally {
@@ -65,6 +66,7 @@ async function run(times: number, coreml: boolean) {
 export default function DevWarnings() {
   const [, tick] = useState(0);
   const [coreml, setCoreml] = useState(false);
+  const [threads, setThreads] = useState(2);
   useEffect(() => {
     const f = () => tick((n) => n + 1);
     listeners.add(f);
@@ -79,8 +81,21 @@ export default function DevWarnings() {
         <Switch value={coreml} onValueChange={setCoreml} disabled={busy} />
         <Text style={{ flex: 1 }}>Core ML execution provider</Text>
       </View>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Text>CPU threads</Text>
+        {[1, 2, 4, 6].map((n) => (
+          <Pressable
+            key={n}
+            disabled={busy}
+            onPress={() => setThreads(n)}
+            style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: 6, backgroundColor: threads === n ? "#2a6" : "#ddd" }}
+          >
+            <Text style={{ color: threads === n ? "white" : "black" }}>{n}</Text>
+          </Pressable>
+        ))}
+      </View>
       {[1, 5].map((n) => (
-        <Pressable key={n} disabled={busy} onPress={() => void run(n, coreml)} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
+        <Pressable key={n} disabled={busy} onPress={() => void run(n, coreml, threads)} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
           <Text style={{ color: "white", textAlign: "center" }}>{`Pick photo, run ${n}x`}</Text>
         </Pressable>
       ))}

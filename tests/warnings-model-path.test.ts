@@ -1,6 +1,5 @@
-jest.mock("../assets/models/wl-d.onnx", () => 1, { virtual: true });
-jest.mock("../assets/models/wl-e.onnx", () => 2, { virtual: true });
-jest.mock("../assets/models/wl-blobs.onnx", () => 3, { virtual: true });
+jest.mock("../assets/models/wl.onnx", () => 1, { virtual: true });
+jest.mock("../assets/models/wl-blobs.onnx", () => 2, { virtual: true });
 import { modelPath } from "../src/warnings/detect";
 
 describe("modelPath", () => {

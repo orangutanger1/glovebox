@@ -14,7 +14,7 @@ import numpy as np
 import onnxruntime as ort
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from wl.export import preprocess, resize_scales  # noqa: E402
+from wl.export import decode, multiclass_nms, preprocess, resize_scales  # noqa: E402
 from wl.proposals import red_blobs  # noqa: E402
 
 A = -0.75
@@ -64,12 +64,35 @@ def ref_view(bgr: np.ndarray, rect, size: int, fill: int = 114) -> np.ndarray:
     return preprocess(canvas, size)[0]
 
 
+def match(ref: list, got: np.ndarray) -> tuple[int, int, float]:
+    """(ref dets matched by got, len(ref), worst score diff): same class, IoU >= 0.9."""
+    used, worst, hit = set(), 0.0, 0
+    for c, sc, b in ref:
+        best = None
+        for j, g in enumerate(got):
+            if j in used or int(g[5]) != c:
+                continue
+            iw = max(0, min(b[2], g[2]) - max(b[0], g[0]))
+            ih = max(0, min(b[3], g[3]) - max(b[1], g[1]))
+            u = (b[2] - b[0]) * (b[3] - b[1]) + (g[2] - g[0]) * (g[3] - g[1]) - iw * ih
+            if u > 0 and iw * ih / u >= 0.9 and (best is None or abs(g[4] - sc) < abs(got[best][4] - sc)):
+                best = j
+        if best is not None:
+            used.add(best)
+            hit += 1
+            worst = max(worst, abs(float(got[best][4]) - sc))
+    return hit, len(ref), worst
+
+
 def main() -> None:
     app = Path(sys.argv[1])
+    root = Path(__file__).resolve().parents[1]
     so = ort.SessionOptions()
-    plain = ort.InferenceSession(str(Path(__file__).resolve().parents[1] / "export/wl-d.onnx"), providers=["CPUExecutionProvider"])
-    merged = ort.InferenceSession(str(app / "wl-d.onnx"), so, providers=["CPUExecutionProvider"])
+    so.intra_op_num_threads = 2
+    plains = {k: ort.InferenceSession(str(root / f"export/wl-{k}.onnx"), providers=["CPUExecutionProvider"]) for k in "de"}
+    wl = ort.InferenceSession(str(app / "wl.onnx"), so, providers=["CPUExecutionProvider"])
     blobs = ort.InferenceSession(str(app / "wl-blobs.onnx"), so, providers=["CPUExecutionProvider"])
+    tot_hit = tot_ref = 0
     worst = 0.0
     for p in sys.argv[2:]:
         bgr = cv2.imread(p)
@@ -85,13 +108,16 @@ def main() -> None:
         for rect, size, fill in views:
             f, _ = feeds(rgba, rect, size, fill)
             t = time.time()
-            out_m = merged.run(None, f)
+            got = dict(zip([o.name for o in wl.get_outputs()], wl.run(None, f)))
             dt = time.time() - t
             x = ref_view(bgr, rect, size, fill)
-            out_p = plain.run(None, {plain.get_inputs()[0].name: x})
-            d = max(float(np.abs(a - b).max()) for a, b in zip(out_m, out_p))
-            worst = max(worst, d)
-            print(f"{Path(p).name} view {rect} @{size}: max |head diff| {d:.4f}  ({dt * 1000:.0f} ms)")
+            line = []
+            for k, sess in plains.items():
+                ref = multiclass_nms(*decode(sess.run(None, {sess.get_inputs()[0].name: x}), size))
+                hit, n, w = match(ref, got[f"{k}_dets"])
+                tot_hit, tot_ref, worst = tot_hit + hit, tot_ref + n, max(worst, w)
+                line.append(f"{k}: {hit}/{n} (got {len(got[f'{k}_dets'])}) dscore {w:.4f}")
+            print(f"{Path(p).name} {rect} @{size}: {'  '.join(line)}  {dt * 1000:.0f} ms both")
         t = time.time()
         mask = blobs.run(None, {"rgba": rgba})[0]
         dt = time.time() - t
@@ -100,7 +126,7 @@ def main() -> None:
                      if max(bw, bh) >= 6 and bw * bh <= 0.2 * H * W)
         ref = sorted(tuple(int(round(v)) for v in b) for b in red_blobs(bgr))
         print(f"{Path(p).name} blobs: onnx {len(got)} ref {len(ref)} same={got == ref} ({dt * 1000:.0f} ms)")
-    print("worst head diff", worst)
+    print(f"dets matched {tot_hit}/{tot_ref}, worst score diff {worst:.4f}")
 
 
 if __name__ == "__main__":
