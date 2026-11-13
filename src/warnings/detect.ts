@@ -46,9 +46,14 @@ async function loadSessions(coreml: boolean): Promise<Session[]> {
   return Promise.all(
     MODEL_ASSETS.map(async (m) => {
       const a = await Asset.fromModule(m).downloadAsync();
-      return rt.InferenceSession.create(a.localUri ?? a.uri, opts);
+      return rt.InferenceSession.create(modelPath(a.localUri ?? a.uri), opts);
     }),
   );
+}
+
+/** expo-asset gives a percent-encoded file:// URI ("Application%20Support"); onnxruntime wants a plain path. */
+export function modelPath(uri: string): string {
+  return uri.startsWith("file://") ? decodeURIComponent(uri.slice("file://".length)) : uri;
 }
 
 /** Photo -> RGBA at most `max` px per side (the Python policy reads photos of at most ~1600 px). */
