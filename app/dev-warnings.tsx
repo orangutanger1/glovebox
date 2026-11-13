@@ -1,17 +1,15 @@
 import { useState } from "react";
 import { ScrollView, Text, Pressable, View, Switch } from "react-native";
-import { Redirect } from "expo-router";
 
 /**
- * Development-only timing check for the warning-light detector (plan Task 7): pick a dashboard photo, run the
+ * Tester-only timing check for the warning-light detector (plan Task 7): pick a dashboard photo, run the
  * full frozen policy on the phone, see per-stage milliseconds and what it found. Not user-facing, not
- * translated; release builds redirect home. Open with the dev scheme, path `/dev-warnings`.
+ * translated. Reached by long-pressing the Preferences legend in Settings, or `carmaintenancelog://dev-warnings`.
  */
 export default function DevWarnings() {
   const [log, setLog] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [coreml, setCoreml] = useState(true);
-  if (!__DEV__) return <Redirect href="/" />;
 
   const say = (s: string) => setLog((l) => [...l, s]);
 

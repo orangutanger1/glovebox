@@ -316,7 +316,7 @@ export default function Settings() {
         </Section>
       )}
 
-      <Section legend={t("settings.section.preferences")}>
+      <Section legend={t("settings.section.preferences")} onLongPress={() => router.push("/dev-warnings")}>
         <ListRow
           title={t("settings.units", { unit: distanceUnitLabel() })}
           onPress={onUnits}
@@ -338,10 +338,10 @@ export default function Settings() {
 }
 
 /** A legend and the panel of rows it names. */
-function Section({ legend, children }: { legend: string; children: React.ReactNode }) {
+function Section({ legend, children, onLongPress }: { legend: string; children: React.ReactNode; onLongPress?: () => void }) {
   return (
     <View style={{ gap: tokens.space.sm }}>
-      <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>{legend}</Text>
+      <Text onLongPress={onLongPress} style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>{legend}</Text>
       <Panel>
         <View style={{ padding: tokens.space.md, gap: tokens.space.xs }}>{children}</View>
       </Panel>
