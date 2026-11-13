@@ -58,5 +58,17 @@
 		"dirty": false,
 		"message": "Warning-light timing screen: model path, load retry (7335aa8)",
 		"at": "2026-11-13T23:17:07.206Z"
+	},
+	{
+		"updateId": "01a1d758-a981-7d07-8dee-b0904ec49850",
+		"group": "db35e1f0-59bc-48ad-8a6e-e06e3a40cce3",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "6d33e4a63c8afdff3e035556fe65b25ede3e44cb",
+		"dirty": false,
+		"message": "Warning-light detector: native preparation, combined graph, progress/cancel (6d33e4a)",
+		"at": "2026-11-13T23:57:55.555Z"
 	}
 ]
