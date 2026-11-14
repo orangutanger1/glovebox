@@ -169,45 +169,57 @@ final class WlEngine {
 
   private func decode(_ f: MLFeatureProvider) throws -> [Det] {
     var levels: [HeadLevel] = []
-    var keepAlive: [[Float]] = []
     for (i, st) in WlEngine.strides.enumerated() {
       guard let cls = f.featureValue(for: "cls\(i)")?.multiArrayValue,
             let reg = f.featureValue(for: "reg\(i)")?.multiArrayValue else { throw WlError("missing head output \(i)") }
-      let g = cls.shape[3].intValue
-      let c = toFloats(cls), r = toFloats(reg)
-      keepAlive.append(c.values); keepAlive.append(r.values)
-      let cv = c.values, cs = c.strides, rv = r.values, rs = r.strides
+      let c = try dense(cls), r = try dense(reg)
+      guard c.grid == r.grid, c.channels == WlEngine.numClasses, r.channels == 4 * 8 else {
+        throw WlError("unexpected head shapes \(cls.shape) \(reg.shape)")
+      }
+      let g = c.grid, hw = g * g, cv = c.values, rv = r.values
       levels.append(HeadLevel(
         stride: st, grid: g,
-        score: { ch, cell in cv[ch * cs[1] + (cell / g) * cs[2] + (cell % g) * cs[3]] },
-        reg: { ch, cell in rv[ch * rs[1] + (cell / g) * rs[2] + (cell % g) * rs[3]] }))
+        score: { ch, cell in cv[ch * hw + cell] },
+        reg: { ch, cell in rv[ch * hw + cell] }))
     }
-    _ = keepAlive
     return Head.detect(levels, numClasses: WlEngine.numClasses)
   }
 
-  /// An MLMultiArray's storage as Float, with its element strides (Core ML may pad rows).
-  private func toFloats(_ a: MLMultiArray) -> (values: [Float], strides: [Int]) {
-    let strides = a.strides.map { $0.intValue }
-    var span = 1
-    for (d, s) in zip(a.shape.map { $0.intValue }, strides) { span = max(span, (d - 1) * s + 1) }
-    var out = [Float](repeating: 0, count: span)
+  /// A [1, C, g, g] MLMultiArray as dense Float [C * g * g] (channel-major), honouring Core ML's strides (rows
+  /// may be padded) and element type (the Neural Engine returns float16).
+  private func dense(_ a: MLMultiArray) throws -> (values: [Float], channels: Int, grid: Int) {
+    let shape = a.shape.map { $0.intValue }
+    let st = a.strides.map { $0.intValue }
+    guard shape.count == 4, shape[0] == 1, shape[2] == shape[3] else { throw WlError("unexpected output shape \(shape)") }
+    let C = shape[1], g = shape[2]
+    var out = [Float](repeating: 0, count: C * g * g)
+    func fill<T>(_ type: T.Type, _ conv: (T) -> Float) {
+      // highest offset touched + 1 = 1 + sum over dims of (d - 1) * stride
+      let span = 1 + zip(shape, st).reduce(0) { $0 + ($1.0 - 1) * $1.1 }
+      let p = a.dataPointer.bindMemory(to: T.self, capacity: span)
+      var k = 0
+      for c in 0..<C {
+        for y in 0..<g {
+          let row = c * st[1] + y * st[2]
+          for x in 0..<g {
+            out[k] = conv(p[row + x * st[3]])
+            k += 1
+          }
+        }
+      }
+    }
     switch a.dataType {
-    case .float32:
-      let p = a.dataPointer.bindMemory(to: Float.self, capacity: span)
-      for i in 0..<span { out[i] = p[i] }
-    case .double:
-      let p = a.dataPointer.bindMemory(to: Double.self, capacity: span)
-      for i in 0..<span { out[i] = Float(p[i]) }
+    case .float32: fill(Float.self) { $0 }
+    case .double: fill(Double.self) { Float($0) }
     case .float16:
       #if arch(arm64)
-      let p = a.dataPointer.bindMemory(to: Float16.self, capacity: span)
-      for i in 0..<span { out[i] = Float(p[i]) }
+      fill(Float16.self) { Float($0) }
+      #else
+      throw WlError("float16 output on a non-arm64 device")
       #endif
-    default:
-      for i in 0..<min(span, a.count) { out[i] = a[i].floatValue }
+    default: throw WlError("unexpected output type \(a.dataType.rawValue)")
     }
-    return (out, strides)
+    return (out, C, g)
   }
 }
 
