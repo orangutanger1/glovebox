@@ -746,3 +746,12 @@ document, build the widget before document photos.
 - `buy()` reads `isSandbox` from the `pro` entitlement on the receipt StoreKit returns and adds `sandbox` (`true` / `false`, `null` when the receipt carries no entitlement) to `subscription_success`. Why: by 10-28 three PostHog "sales" had no RevenueCat record (App Review or TestFlight purchases; see `research/retention/`).
 - **Funnel effect:** none on what users see. Counting changes once the update is out: filter `properties.sandbox != true`. Sales before the update carry no `sandbox`; for those, RevenueCat stays the source of truth for paid.
 - Live from OTA `01a18665` on (published 10-28). Installs pick it up on their next launch, so sales from installs still on `01a1751b` carry no `sandbox`.
+
+### 2026-11-13 — native build 1.3.2 (TestFlight only so far): dashboard warning-light reader (branch `feat/warning-lights`)
+
+- New feature in **both `app_design` arms**, same entry and events: "Dashboard light?" row on the vehicle screen; photo (camera or library, read on the iPhone) or tap-a-symbol picker; warning items at the top of the car's To-do; reminders for them (capped at 8 notification slots); "resolved by this service?" after a matching service is logged; Settings -> About -> credits.
+- **No funnel step changed:** nothing on onboarding, the paywall, Today, the widget or the garage card. Camera and photo-library permission text widened (prompts appear only when the user picks a photo).
+- **New events:** `warning_scan_started {source, input}`, `warning_scan_result {count, classes, max_severity, ms, fell_back}`, `warning_flashing_answered {answer}`, `warning_added_to_todo {symbol, severity, remind}`, `warning_remind_changed {symbol, remind}`, `warning_resolved {symbol, how}`. Notification opens report `kind: "warning"` with `symbol`.
+- **Funnel effect:** none expected on the read's screens. Warning reminders take notification slots before services, so a car with lit warnings may get fewer service reminders scheduled at once (at most 8 of 64).
+- Not on the App Store yet; this entry gets the build number and release date when 1.3.2 ships.
+
