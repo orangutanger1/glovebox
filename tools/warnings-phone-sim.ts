@@ -77,6 +77,7 @@ const stubs: Record<string, unknown> = {
   "onnxruntime-react-native": ortStub,
   "expo-asset": assetStub,
   "expo-image-manipulator": imStub,
+  "expo-modules-core": { requireOptionalNativeModule: () => null },
 };
 const origResolve = Module._resolveFilename;
 Module._resolveFilename = function (req: string, ...rest: unknown[]) {

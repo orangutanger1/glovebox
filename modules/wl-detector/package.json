@@ -1,0 +1,10 @@
+{
+  "name": "wl-detector",
+  "version": "1.0.0",
+  "description": "Native (Core ML) warning-light detector for Wrenchy",
+  "private": true,
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "author": "Nakodan Capital LLC",
+  "homepage": "https://github.com/orangutanger1/glovebox"
+}

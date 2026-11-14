@@ -13,6 +13,7 @@ const root = path.resolve(__dirname, "..");
 const origResolve = Module._resolveFilename;
 const stubs: Record<string, unknown> = {
   "onnxruntime-react-native": require("onnxruntime-node"),
+  "expo-modules-core": { requireOptionalNativeModule: () => null },
   "expo-asset": { Asset: { fromModule: (m: string) => ({ downloadAsync: async () => ({ localUri: m, uri: m }) }) } },
 };
 Module._resolveFilename = function (req: string, ...rest: unknown[]) {

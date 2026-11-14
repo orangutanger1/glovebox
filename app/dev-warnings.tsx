@@ -18,27 +18,26 @@ const say = (s: string) => {
   changed();
 };
 
-async function run(times: number, coreml: boolean, threads: number) {
+type Settings = { engine: "native" | "ort"; units: string; coreml: boolean; threads: number };
+
+async function run(times: number, cfg: Settings) {
   const picker = require("expo-image-picker") as typeof import("expo-image-picker");
   const r = await picker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1 });
   if (r.canceled || !r.assets[0]) return;
   job.busy = true;
   job.signal = { cancelled: false };
-  job.progress = "loading photo…";
+  job.progress = "loading…";
   changed();
+  const label = cfg.engine === "native" ? `Core ML ${cfg.units}` : `onnxruntime coreml=${cfg.coreml} threads=${cfg.threads}`;
   try {
-    const { loadImage, readPhoto } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
+    const { readPhotoUri } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
     const meta = require("../src/warnings/model.json");
-    const t0 = Date.now();
-    const img = await loadImage(r.assets[0].uri);
-    say(`photo ${img.width}x${img.height}, load+decode ${Date.now() - t0} ms`);
     const totals: number[] = [];
     for (let i = 0; i < times; i++) {
       const timing: Record<string, number> = {};
       const s = Date.now();
-      const preds = await readPhoto(img, {
-        coreml,
-        threads,
+      const { width, height, preds } = await readPhotoUri(r.assets[0].uri, {
+        ...cfg,
         timing,
         signal: job.signal,
         onProgress: (d, n) => {
@@ -49,12 +48,15 @@ async function run(times: number, coreml: boolean, threads: number) {
       totals.push(Date.now() - s);
       const found = preds.filter((p) => p.score >= meta.thresholds[meta.classes[p.cls]]);
       say(`run ${i + 1}: ${totals[i]} ms ${JSON.stringify(timing)}`);
-      if (i === 0) say(`found: ${found.map((p) => `${meta.classes[p.cls]} ${p.score.toFixed(2)}`).join(", ") || "nothing"}`);
+      if (i === 0) {
+        say(`photo ${width}x${height}`);
+        say(`found: ${found.map((p) => `${meta.classes[p.cls]} ${p.score.toFixed(2)}`).join(", ") || "nothing"}`);
+      }
     }
     const sorted = [...totals].sort((a, b) => a - b);
-    say(`median ${sorted[Math.floor(sorted.length / 2)]} ms over ${times} (coreml ${coreml}, threads ${threads})`);
+    say(`median ${sorted[Math.floor(sorted.length / 2)]} ms over ${times} (${label})`);
   } catch (e) {
-    say(`error: ${String(e)}`);
+    say(`error (${label}): ${String(e)}`);
   } finally {
     job.busy = false;
     job.signal = null;
@@ -63,8 +65,30 @@ async function run(times: number, coreml: boolean, threads: number) {
   }
 }
 
+function Choice<T extends string | number>(p: { label: string; value: T; options: T[]; onChange: (v: T) => void; disabled: boolean }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+      <Text>{p.label}</Text>
+      {p.options.map((o) => (
+        <Pressable
+          key={String(o)}
+          disabled={p.disabled}
+          onPress={() => p.onChange(o)}
+          style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: 6, backgroundColor: p.value === o ? "#2a6" : "#ddd" }}
+        >
+          <Text style={{ color: p.value === o ? "white" : "black" }}>{String(o)}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 export default function DevWarnings() {
   const [, tick] = useState(0);
+  const { nativeAvailable } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
+  const hasNative = nativeAvailable();
+  const [engine, setEngine] = useState<"native" | "ort">(hasNative ? "native" : "ort");
+  const [units, setUnits] = useState("all");
   const [coreml, setCoreml] = useState(false);
   const [threads, setThreads] = useState(2);
   useEffect(() => {
@@ -77,25 +101,20 @@ export default function DevWarnings() {
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 64, gap: 12 }}>
       <Text style={{ fontSize: 20, fontWeight: "600" }}>Warning-light detector timing</Text>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Switch value={coreml} onValueChange={setCoreml} disabled={busy} />
-        <Text style={{ flex: 1 }}>Core ML execution provider</Text>
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Text>CPU threads</Text>
-        {[1, 2, 4, 6].map((n) => (
-          <Pressable
-            key={n}
-            disabled={busy}
-            onPress={() => setThreads(n)}
-            style={{ paddingVertical: 6, paddingHorizontal: 12, borderRadius: 6, backgroundColor: threads === n ? "#2a6" : "#ddd" }}
-          >
-            <Text style={{ color: threads === n ? "white" : "black" }}>{n}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <Choice label="Engine" value={engine} options={hasNative ? ["native", "ort"] : ["ort"]} onChange={setEngine} disabled={busy} />
+      {engine === "native" ? (
+        <Choice label="Core ML units" value={units} options={["all", "ane", "gpu", "cpu"]} onChange={setUnits} disabled={busy} />
+      ) : (
+        <>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Switch value={coreml} onValueChange={setCoreml} disabled={busy} />
+            <Text style={{ flex: 1 }}>onnxruntime Core ML provider</Text>
+          </View>
+          <Choice label="CPU threads" value={threads} options={[1, 2, 4, 6]} onChange={setThreads} disabled={busy} />
+        </>
+      )}
       {[1, 5].map((n) => (
-        <Pressable key={n} disabled={busy} onPress={() => void run(n, coreml, threads)} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
+        <Pressable key={n} disabled={busy} onPress={() => void run(n, { engine, units, coreml, threads })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
           <Text style={{ color: "white", textAlign: "center" }}>{`Pick photo, run ${n}x`}</Text>
         </Pressable>
       ))}

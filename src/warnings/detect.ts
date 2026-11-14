@@ -9,6 +9,7 @@ import { cropWindows, fuse, redPriority, uncrop, type Pred, type Rect } from "./
 import { maskBlobs } from "./blobs";
 import { base64Bytes, viewFeeds, type Image, type View } from "./pixels";
 import { WARNING_CAMERA } from "./flag";
+import { WlDetector, type NativeView, type NativeViewResult } from "../../modules/wl-detector";
 import meta from "./model.json";
 
 export type Detection = { symbol: string; score: number; box: [number, number, number, number] };
@@ -31,7 +32,7 @@ function ort(): Ort | null {
 }
 
 export function canDetect(force = false): boolean {
-  return (WARNING_CAMERA || force) && ort() !== null;
+  return (WARNING_CAMERA || force) && (WlDetector !== null || ort() !== null);
 }
 
 // wl.onnx is both detectors behind one input preparation (crop, cubic resize, normalise) with decode + NMS after
@@ -199,27 +200,134 @@ export async function photoViews(img: Image, opts: ReadOpts = {}): Promise<Pred[
   return [...full.flat(), ...crops];
 }
 
+const fuseViews = (views: Pred[][]) =>
+  redPriority(fuse(views, undefined, meta.fusion.iou, meta.fusion.min_score), meta.red_priority.iou, meta.red_priority.ratio);
+
 /** All fused predictions before thresholds (for the dev screen and the parity check). */
 export async function readPhoto(img: Image, opts: ReadOpts = {}): Promise<Pred[]> {
   const t = opts.timing ?? {};
   const views = await photoViews(img, { ...opts, timing: t });
   const t0 = Date.now();
-  const fused = redPriority(fuse(views, undefined, meta.fusion.iou, meta.fusion.min_score), meta.red_priority.iou, meta.red_priority.ratio);
+  const fused = fuseViews(views);
   t.fuse = Date.now() - t0;
   return fused;
+}
+
+export type Engine = "native" | "ort";
+export type UriOpts = ReadOpts & {
+  /** "native" (Swift + Core ML, iOS builds with modules/wl-detector) or "ort" (onnxruntime); default native when present. */
+  engine?: Engine;
+  /** Core ML compute units for the native engine: all | ane | gpu | cpu. */
+  units?: string;
+};
+
+export function nativeAvailable(): boolean {
+  return WlDetector !== null;
+}
+
+/** Native engine: the same views and order as photoViews, run by modules/wl-detector (Core ML). */
+async function photoViewsNative(uri: string, opts: UriOpts): Promise<{ width: number; height: number; views: Pred[][] }> {
+  const N = WlDetector!;
+  const t = opts.timing ?? {};
+  let t0 = Date.now();
+  const lap = (k: string) => {
+    const n = Date.now();
+    t[k] = (t[k] ?? 0) + n - t0;
+    t0 = n;
+  };
+  await N.load(opts.units ?? "all");
+  lap("load");
+  const ph = await N.open(uri, meta.crops.blob_max_side);
+  lap("decode");
+  try {
+    const { width: w, height: h } = ph;
+    const flat = await N.blobs(ph.handle);
+    const blobs: Rect[] = [];
+    for (let i = 0; i + 3 < flat.length; i += 4) blobs.push([flat[i], flat[i + 1], flat[i + 2], flat[i + 3]]);
+    const c = meta.crops;
+    const wins = cropWindows(blobs, w, h, c.k, c.min_side, c.max_crops);
+    lap("blobs");
+    const z = meta.zoom_out;
+    const W2 = Math.trunc(w * z.factor);
+    const H2 = Math.trunc(h * z.factor);
+    const ox = Math.trunc((W2 - w) / 2);
+    const oy = Math.trunc((H2 - h) / 2);
+    const fullViews: NativeView[] = [
+      ...meta.sizes.map((size) => ({ rect: [0, 0, w, h] as NativeView["rect"], size, fill: meta.preprocess.pad })),
+      { rect: [-ox, -oy, W2 - ox, H2 - oy], size: z.size, fill: z.fill },
+    ];
+    const cropViews: NativeView[] = wins.map((r) => ({ rect: r as NativeView["rect"], size: c.size, fill: meta.preprocess.pad }));
+    const all = [...fullViews, ...cropViews];
+    const toPreds = (v: NativeView, res: NativeViewResult) =>
+      res.dets.map((d) => {
+        const preds: Pred[] = [];
+        for (let i = 0; i + 5 < d.length; i += 6) {
+          preds.push({
+            cls: d[i + 5],
+            score: d[i + 4],
+            box: [d[i] / res.sx + v.rect[0], d[i + 1] / res.sy + v.rect[1], (d[i + 2] - d[i]) / res.sx, (d[i + 3] - d[i + 1]) / res.sy],
+          });
+        }
+        return preds;
+      });
+    const results: NativeViewResult[] = [];
+    // full views in one call, crops in chunks: progress, cancel, and the UI gets to draw between native calls
+    const CHUNK = 16;
+    const chunks = [fullViews, ...Array.from({ length: Math.ceil(cropViews.length / CHUNK) }, (_, i) => cropViews.slice(i * CHUNK, (i + 1) * CHUNK))];
+    for (const [i, chunk] of chunks.entries()) {
+      results.push(...(await N.run(ph.handle, chunk)));
+      opts.onProgress?.(results.length, all.length);
+      await breathe();
+      if (opts.signal?.cancelled) throw new Error("cancelled");
+      lap(i === 0 ? "full views" : "crops");
+    }
+    t.crops_n = wins.length;
+    const full: Pred[][][] = MODELS.map(() => []);
+    fullViews.forEach((v, i) => toPreds(v, results[i]).forEach((p, m) => full[m].push(p)));
+    const crops: Pred[][] = MODELS.map(() => []);
+    cropViews.forEach((v, i) =>
+      toPreds(v, results[fullViews.length + i]).forEach((p, m) => crops[m].push(...uncrop(p, [0, 0, 0, 0], blobs))),
+    );
+    return { width: w, height: h, views: [...full.flat(), ...crops] };
+  } finally {
+    N.close(ph.handle);
+  }
+}
+
+/** Photo file -> fused predictions (before thresholds) and the photo size they are in. */
+export async function readPhotoUri(uri: string, opts: UriOpts = {}): Promise<{ width: number; height: number; preds: Pred[] }> {
+  const t = opts.timing ?? {};
+  const native = (opts.engine ?? (nativeAvailable() ? "native" : "ort")) === "native";
+  let width: number;
+  let height: number;
+  let views: Pred[][];
+  if (native) {
+    if (!nativeAvailable()) throw new Error("native detector not in this build");
+    ({ width, height, views } = await photoViewsNative(uri, { ...opts, timing: t }));
+  } else {
+    const t0 = Date.now();
+    const img = await loadImage(uri);
+    t.decode = Date.now() - t0;
+    ({ width, height } = img);
+    views = await photoViews(img, { ...opts, timing: t });
+  }
+  const t0 = Date.now();
+  const preds = fuseViews(views);
+  t.fuse = Date.now() - t0;
+  return { width, height, preds };
 }
 
 export async function detect(photoUri: string, opts: { force?: boolean; timing?: Timing } = {}): Promise<DetectResult> {
   if (!canDetect(opts.force)) return { status: "unavailable" };
   try {
-    const img = await loadImage(photoUri);
+    const { width, height, preds } = await readPhotoUri(photoUri, { timing: opts.timing });
     const th = meta.thresholds as Record<string, number>;
-    const dets = (await readPhoto(img, { timing: opts.timing }))
+    const dets = preds
       .filter((p) => p.score >= th[meta.classes[p.cls]])
       .map((p) => ({
         symbol: meta.classes[p.cls],
         score: p.score,
-        box: [p.box[0] / img.width, p.box[1] / img.height, p.box[2] / img.width, p.box[3] / img.height] as Detection["box"],
+        box: [p.box[0] / width, p.box[1] / height, p.box[2] / width, p.box[3] / height] as Detection["box"],
       }));
     return dets.length ? { status: "found", detections: dets } : { status: "unsure" };
   } catch {
