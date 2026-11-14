@@ -28,6 +28,15 @@ export const documentHref = (vehicleId: string, documentId?: string) =>
     ? (`/vehicle/${vehicleId}/document?doc=${documentId}` as const)
     : (`/vehicle/${vehicleId}/document` as const);
 
+/** The warning-light reader; with `symbol`, straight to that symbol's card (picked from the list). */
+export const warningHref = (vehicleId: string, symbol?: string) =>
+  symbol
+    ? (`/vehicle/${vehicleId}/warning?symbol=${encodeURIComponent(symbol)}` as const)
+    : (`/vehicle/${vehicleId}/warning` as const);
+
+/** The symbol grid, for anyone who'd rather not use the camera. */
+export const warningPickHref = (vehicleId: string) => `/vehicle/${vehicleId}/warning-pick` as const;
+
 /** Where a card was opened from, as `explainer_opened.source` reports it. */
 export type ExplainSource = "service_row" | "due_row" | "notification" | "log_form";
 

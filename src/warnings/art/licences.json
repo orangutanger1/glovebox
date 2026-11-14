@@ -1,0 +1,242 @@
+[
+ {
+  "symbol": "oil_pressure",
+  "file": "commons/ISO_7000_Ref_No_0248.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0248.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "coolant_temp",
+  "file": "commons/ISO_7000_Ref_No_0246.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0246.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "brake_system",
+  "file": "commons/ISO_7000_Ref_No_0239.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0239.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "charging",
+  "file": "commons/ISO_7000_Ref_No_0247.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0247.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "power_steering",
+  "file": "own/power_steering_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "master_warning",
+  "file": "commons/ISO_7000_Ref_No_0434B.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0434B.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "fuel_water",
+  "file": "commons/ISO_7000_Ref_No_3452.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 3452.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "tpms",
+  "file": "commons/ISO_7000_Ref_No_1434A.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 1434A.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "check_engine",
+  "file": "commons/ISO_7000_Ref_No_0640.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0640.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "abs",
+  "file": "commons/Antilock_Braking_System.svg",
+  "licence": "Public domain",
+  "attribution": "\"Antilock Braking System.svg\" by Chris828, Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "airbag",
+  "file": "commons/ISO_7000_Ref_No_2108.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2108.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "traction_fault",
+  "file": "own/traction_fault_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "low_fuel",
+  "file": "commons/ISO_7000_Ref_No_0245.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0245.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "service_wrench",
+  "file": "own/service_wrench_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "glow_plug",
+  "file": "commons/Kontrollleuchte_Vorgluehen.svg",
+  "licence": "Public domain",
+  "attribution": "\"Kontrollleuchte Vorgluehen.svg\" by Chris828 at German Wikipedia, Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "dpf",
+  "file": "commons/Kontrollleuchte_DPF.svg",
+  "licence": "CC0",
+  "attribution": "\"Kontrollleuchte DPF.svg\" by Chris828, CC0, via Wikimedia Commons"
+ },
+ {
+  "symbol": "adblue_def",
+  "file": "own/adblue_def_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "oil_level",
+  "file": "own/oil_level_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "immobiliser",
+  "file": "commons/Kontrollleuchte_Wegfahrsperre.svg",
+  "licence": "Public domain",
+  "attribution": "\"Kontrollleuchte Wegfahrsperre.svg\" by Chris828 at German Wikipedia, Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "forward_collision_off",
+  "file": "commons/ISO_7000_Ref_No_2681.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2681.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "parking_brake",
+  "file": "commons/ISO_7000_Ref_No_0238.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0238.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "seat_belt",
+  "file": "commons/ISO_7000_Ref_No_0249.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0249.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "traction_off",
+  "file": "commons/ISO_7000_Ref_No_2649.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2649.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "high_beam",
+  "file": "commons/ISO_7000_Ref_No_0082.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0082.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "low_beam",
+  "file": "commons/ISO_7000_Ref_No_0083.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0083.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "auto_high_beam",
+  "file": "commons/ISO_7000_Ref_No_2956.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2956.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "fog_front",
+  "file": "commons/ISO_7000_Ref_No_0633.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0633.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "fog_rear",
+  "file": "commons/ISO_7000_Ref_No_0634.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0634.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "turn_signal",
+  "file": "commons/ISO_7000_Ref_No_0084.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0084.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "cruise",
+  "file": "commons/ISO_7000_Ref_No_2047.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2047.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "lane_assist",
+  "file": "commons/ISO_7000_Ref_No_2682.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2682.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "eco_mode",
+  "file": "own/eco_mode_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "hill_descent",
+  "file": "commons/ISO_7000_Ref_No_2648.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 2648.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "auto_start_stop",
+  "file": "commons/ISO_7000_Ref_No_3127.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 3127.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "frost_warning",
+  "file": "own/frost_warning_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "door_open",
+  "file": "own/door_open_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ },
+ {
+  "symbol": "hood_open",
+  "file": "commons/ISO_7000_Ref_No_0241.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0241.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "trunk_open",
+  "file": "commons/ISO_7000_Ref_No_0242.svg",
+  "licence": "Public domain",
+  "attribution": "\"ISO 7000 - Ref-No 0242.svg\" by Mrmw (vectorization), Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "washer_fluid",
+  "file": "commons/Kontrollleuchte_Waschwasserstand.svg",
+  "licence": "Public domain",
+  "attribution": "\"Kontrollleuchte Waschwasserstand.svg\" by Chris828 at German Wikipedia, Public domain, via Wikimedia Commons"
+ },
+ {
+  "symbol": "passenger_airbag_off",
+  "file": "own/passenger_airbag_off_a.svg",
+  "licence": "own work (CC0)",
+  "attribution": "Own drawing, ISO 2575 style; CC0"
+ }
+]

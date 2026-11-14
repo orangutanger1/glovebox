@@ -26,6 +26,7 @@ import { system } from "./system";
 import { unit } from "./unit";
 import { vehicle } from "./vehicle";
 import { vehicleForms } from "./vehicleForms";
+import { warnings } from "./warnings";
 import { whatsnew } from "./whatsnew";
 
 /**
@@ -70,6 +71,7 @@ export const FRAGMENTS: Record<string, Fragment> = {
   unit,
   vehicle,
   vehicleForms,
+  warnings,
   whatsnew,
 };
 

@@ -13,7 +13,11 @@ import { WlDetector, type NativeView, type NativeViewResult } from "../../module
 import meta from "./model.json";
 
 export type Detection = { symbol: string; score: number; box: [number, number, number, number] };
-export type DetectResult = { status: "found"; detections: Detection[] } | { status: "unsure" } | { status: "unavailable" };
+/** `width`/`height`: the photo as read (pixels), so a screen can crop a detection square from it. */
+export type DetectResult =
+  | { status: "found"; detections: Detection[]; width: number; height: number }
+  | { status: "unsure" }
+  | { status: "unavailable" };
 export type Timing = Record<string, number>;
 
 type Ort = typeof import("onnxruntime-react-native");
@@ -370,7 +374,7 @@ export async function detect(photoUri: string, opts: { force?: boolean; timing?:
         score: p.score,
         box: [p.box[0] / width, p.box[1] / height, p.box[2] / width, p.box[3] / height] as Detection["box"],
       }));
-    return dets.length ? { status: "found", detections: dets } : { status: "unsure" };
+    return dets.length ? { status: "found", detections: dets, width, height } : { status: "unsure" };
   } catch {
     return { status: "unavailable" };
   }
