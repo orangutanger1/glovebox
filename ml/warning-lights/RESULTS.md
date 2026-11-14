@@ -222,3 +222,25 @@ vs libjpeg differ by 0.4 levels on average (up to 41 at chroma edges), enough to
 threshold (a power-steering lamp: 0.356 Python, 0.329 app, threshold 0.344). The phone decodes with iOS's
 decoder, so its exact recall is measured there. Two bugs found by this check and fixed: crop boxes were offset
 twice (crops contributed nothing), and a bilinear resize cost 2 lamps.
+
+## On the phone (2026-11-13, iPhone 13 / iPhone14,5, iOS 27.2, TestFlight 1.3.2 (51))
+
+The JS + onnxruntime path was unusable on the phone: Hermes interprets JS, so the JS pixel code took 30 s+ and
+blocked the app (and crashed it); with every per-pixel step moved into onnxruntime it still needed ~3 s of CPU for
+the policy's ~100 detector runs. The native engine (`modules/wl-detector`: ImageIO decode, Swift view preparation
+and red blobs, Core ML float16 on the Neural Engine, Swift decode + NMS; JS view choice + fusion) on one 900x1600
+dashboard photo (oil pressure, charging, TPMS lit), Core ML units = all, 5 runs:
+
+| stage | ms |
+|---|---|
+| decode (ImageIO) | 82 |
+| red blobs (Swift) | 130 |
+| full views (2 models x 4) | 150 |
+| crops (39 x 2 models, batched) | 310 |
+| fuse + red priority (JS) | 103 |
+| **total, median of 5** | **830** (811-849) |
+
+Found charging 0.88, oil_pressure 0.82, tpms 0.73: the three lit lamps, nothing else. First use after install
+compiles the Core ML models (~10 s, then cached; load 2-3 ms after); that must move off the first scan (warm up in
+the background, or ship compiled models). Float16 emulation of the full policy kept the gate numbers (check3
+27/27, check2 37/38, r2n 0); the gate still has to be re-run on the device path itself.
