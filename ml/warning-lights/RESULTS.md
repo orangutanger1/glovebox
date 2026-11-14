@@ -244,3 +244,22 @@ Found charging 0.88, oil_pressure 0.82, tpms 0.73: the three lit lamps, nothing 
 compiles the Core ML models (~10 s, then cached; load 2-3 ms after); that must move off the first scan (warm up in
 the background, or ship compiled models). Float16 emulation of the full policy kept the gate numbers (check3
 27/27, check2 37/38, r2n 0); the gate still has to be re-run on the device path itself.
+
+### Build 52 on the same iPhone 13 (2026-11-13)
+
+Gate on the device path (Run test set: check2 + check3, 42 photos, Core ML units = all, scored by
+src/warnings/gate.ts = wl/evaluate.py rules):
+
+| set | red found | red read as milder | desktop fp16 emulation |
+|---|---|---|---|
+| check2 | 37/38 | 0 | 37/38, 0 |
+| check3 | 26/27 | 0 | 27/27, 0 |
+| **all** | **63/65 (96.9%)** | **0** | 64/65, 0 |
+
+**Gate PASS** (>= 90% red found, no red read as milder). Misses: check2-76ad883185 (red 2/3, the same miss as
+desktop), check3-2ee4433497 (red 3/4; one lamp desktop finds, the Neural Engine's float16 scores it under its
+threshold). Per photo over the 42: median 243 ms, max 678 ms.
+
+Timing, the 900x1600 dashboard photo, 5 runs: median **418 ms** (398-482; build 51: 830). Launch warm-up
+worked: first run load 5 ms (build 51: 9981). Stages: decode 39, blobs 45 (was 130), full views 125-150
+(blobs run alongside), crops 170-197 (was 310), fuse 51 (was 103).
