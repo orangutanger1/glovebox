@@ -206,6 +206,28 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     version: 12,
     sql: `ALTER TABLE service_records ADD COLUMN tread_mm REAL;`,
   },
+  // Dashboard warning lights read from a photo (or picked from the list), one
+  // open row per car and symbol until it is marked fixed. `photo` is a file
+  // name under the documents directory, like documents.photos.
+  {
+    version: 13,
+    sql: `CREATE TABLE IF NOT EXISTS warning_lights (
+        id TEXT PRIMARY KEY NOT NULL,
+        vehicle_id TEXT NOT NULL,
+        symbol TEXT NOT NULL,
+        severity TEXT NOT NULL,
+        flashing TEXT,
+        colour TEXT,
+        photo TEXT,
+        found_at TEXT NOT NULL,
+        due_at TEXT,
+        remind INTEGER NOT NULL DEFAULT 1,
+        resolved_at TEXT,
+        resolved_how TEXT,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_warning_lights_vehicle ON warning_lights (vehicle_id, resolved_at);`,
+  },
 ];
 
 /**
