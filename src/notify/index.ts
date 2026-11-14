@@ -4,7 +4,7 @@ import { serviceName } from "../schedule/names";
 import { formatDate, formatShortDate, t } from "../i18n";
 import { vehicleSentenceName } from "../format";
 import { isOnboarded, tNamed } from "../onboarding";
-import { collectCheckins, collectDocumentAlerts, collectServiceAlerts, nextDueFor } from "./collect";
+import { collectCheckins, collectDocumentAlerts, collectServiceAlerts, collectWarningAlerts, nextDueFor } from "./collect";
 import { documentName } from "../documents/names";
 import { MAX_SCHEDULED, scheduledAt, type NotificationData } from "./select";
 import { groupAlerts, type AlertGroup } from "./plan";
@@ -94,6 +94,20 @@ async function rebuild(): Promise<void> {
 
   const now = Date.now();
 
+  // Warning lights before everything else: a lit oil-pressure lamp is today's problem. Capped at
+  // MAX_WARNING_SLOTS inside the collector so they can never crowd out the documents and services.
+  const warnings = collectWarningAlerts(now);
+  for (const w of warnings) {
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: t("warnings.notify.title", { vehicle: w.vehicleName, symbol: t(`warnings.symbol.${w.symbol}.name`) }),
+        body: t(w.severity === "stop" ? "warnings.notify.stop" : "warnings.notify.soon"),
+        data: { dueAt: w.at, kind: "warning", symbol: w.symbol, url: vehicleHref(w.vehicleId) } satisfies NotificationData,
+      },
+      trigger: { type: SchedulableTriggerInputTypes.DATE, date: new Date(w.at) },
+    });
+  }
+
   // Document expiries first: a lapsed insurance policy is a legal problem and
   // a late oil change is not, so when the 64-slot queue is short these are the
   // last to be dropped. Capped at half the queue so a glovebox full of papers
@@ -136,7 +150,7 @@ async function rebuild(): Promise<void> {
     });
   }
 
-  const room = Math.max(0, MAX_SCHEDULED - nudges - documents.length - checkins.length);
+  const room = Math.max(0, MAX_SCHEDULED - nudges - warnings.length - documents.length - checkins.length);
   // While a setup is unfinished the resume nudges own the first week; a
   // service banner landing among them is the fourth notification in a day.
   // Not derived from the nudge schedule, which runs to a month: the window

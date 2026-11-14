@@ -1,4 +1,7 @@
 import { getVehicle, listVehicles, type Vehicle } from "../db/vehicles";
+import { allOpenWarningsWithReminders } from "../db/warnings";
+import { MAX_WARNING_SLOTS, warningAlertTimes } from "./warnings";
+import type { Severity } from "../warnings/catalog";
 import { listRecords } from "../db/records";
 import { getIntervals } from "../db/intervals";
 import { dueDates } from "../schedule/due";
@@ -114,6 +117,26 @@ export function collectDocumentAlerts(now: number = Date.now()): DocumentReminde
     }
   }
   return out.sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime());
+}
+
+export type WarningAlert = {
+  warningId: string;
+  vehicleId: string;
+  vehicleName: string;
+  symbol: string;
+  severity: Severity;
+  at: string;
+};
+
+/** Reminders for open warning lights (remind on, live cars), soonest first, capped at MAX_WARNING_SLOTS. */
+export function collectWarningAlerts(now: number = Date.now()): WarningAlert[] {
+  const out: WarningAlert[] = [];
+  for (const w of allOpenWarningsWithReminders()) {
+    for (const at of warningAlertTimes(w, now)) {
+      out.push({ warningId: w.id, vehicleId: w.vehicle_id, vehicleName: w.vehicle_name, symbol: w.symbol, severity: w.severity, at });
+    }
+  }
+  return out.sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()).slice(0, MAX_WARNING_SLOTS);
 }
 
 /**

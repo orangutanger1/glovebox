@@ -20,7 +20,8 @@ export const MAX_SCHEDULED = 60;
  */
 type Fields = {
   dueAt: string;
-  kind: "document" | "checkin";
+  kind: "document" | "checkin" | "warning";
+  symbol: string;
   documentKind: string;
   daysLeft: number;
   url: string;
@@ -33,6 +34,7 @@ export type NotificationData =
   | Pick<Fields, "dueAt">
   | (Pick<Fields, "dueAt" | "documentKind" | "daysLeft" | "url"> & { kind: "document" })
   | (Pick<Fields, "dueAt" | "url"> & { kind: "checkin" })
+  | (Pick<Fields, "dueAt" | "url" | "symbol"> & { kind: "warning" })
   | (Pick<Fields, "dueAt" | "alert" | "serviceTypes"> & Partial<Pick<Fields, "serviceType" | "url">>);
 
 /** What a reader gets back from iOS: any field may be missing, or in the shape

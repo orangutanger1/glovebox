@@ -69,6 +69,7 @@ function describe(request: Notifications.NotificationRequest): Record<string, st
   if (nudge >= 0) return { kind: "onboarding_nudge", nudge: nudge + 1 };
   const data: StoredNotificationData = request.content.data ?? {};
   if (data.kind === "checkin") return { kind: "checkin" };
+  if (data.kind === "warning") return { kind: "warning", symbol: typeof data.symbol === "string" ? data.symbol : null };
   if (data.kind === "document") {
     return {
       kind: "document",
