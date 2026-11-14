@@ -8,7 +8,7 @@
 import { cropWindows, fuse, redPriority, uncrop, type Pred, type Rect } from "./postprocess";
 import { maskBlobs } from "./blobs";
 import { base64Bytes, viewFeeds, type Image, type View } from "./pixels";
-import { WARNING_CAMERA } from "./flag";
+import { WARNING_CAMERA, WARNING_WARMUP_TESTING } from "./flag";
 import { WlDetector, type NativeView, type NativeViewResult } from "../../modules/wl-detector";
 import meta from "./model.json";
 
@@ -241,27 +241,41 @@ async function photoViewsNative(uri: string, opts: UriOpts): Promise<{ width: nu
   lap("decode");
   try {
     const { width: w, height: h } = ph;
-    const flat = await N.blobs(ph.handle);
-    const blobs: Rect[] = [];
-    for (let i = 0; i + 3 < flat.length; i += 4) blobs.push([flat[i], flat[i + 1], flat[i + 2], flat[i + 3]]);
-    const c = meta.crops;
-    const wins = cropWindows(blobs, w, h, c.k, c.min_side, c.max_crops);
-    lap("blobs");
+    const minScore = meta.fusion.min_score;
+    const pad = meta.preprocess.pad;
     const z = meta.zoom_out;
     const W2 = Math.trunc(w * z.factor);
     const H2 = Math.trunc(h * z.factor);
     const ox = Math.trunc((W2 - w) / 2);
     const oy = Math.trunc((H2 - h) / 2);
     const fullViews: NativeView[] = [
-      ...meta.sizes.map((size) => ({ rect: [0, 0, w, h] as NativeView["rect"], size, fill: meta.preprocess.pad })),
-      { rect: [-ox, -oy, W2 - ox, H2 - oy], size: z.size, fill: z.fill },
+      ...meta.sizes.map((size) => ({ rect: [0, 0, w, h] as NativeView["rect"], size, fill: pad, minScore })),
+      { rect: [-ox, -oy, W2 - ox, H2 - oy], size: z.size, fill: z.fill, minScore },
     ];
-    const cropViews: NativeView[] = wins.map((r) => ({ rect: r as NativeView["rect"], size: c.size, fill: meta.preprocess.pad }));
+    // The full views do not need the blobs: start them together, so the CPU finds blobs while Core ML runs.
+    const t1 = Date.now();
+    const blobsDone = N.blobs(ph.handle).then((flat) => {
+      t.blobs = Date.now() - t1;
+      return flat;
+    });
+    const fullDone = N.run(ph.handle, fullViews).then((r) => {
+      t["full views"] = Date.now() - t1;
+      return r;
+    });
+    const [flat, fullRes] = await Promise.all([blobsDone, fullDone]);
+    t0 = Date.now();
+    const blobs: Rect[] = [];
+    for (let i = 0; i + 3 < flat.length; i += 4) blobs.push([flat[i], flat[i + 1], flat[i + 2], flat[i + 3]]);
+    const c = meta.crops;
+    const wins = cropWindows(blobs, w, h, c.k, c.min_side, c.max_crops);
+    const cropViews: NativeView[] = wins.map((r) => ({ rect: r as NativeView["rect"], size: c.size, fill: pad, minScore }));
     const all = [...fullViews, ...cropViews];
     const toPreds = (v: NativeView, res: NativeViewResult) =>
       res.dets.map((d) => {
         const preds: Pred[] = [];
         for (let i = 0; i + 5 < d.length; i += 6) {
+          // binaries before build 52 ignore minScore and send everything >= 0.025
+          if (d[i + 4] < minScore) continue;
           preds.push({
             cls: d[i + 5],
             score: d[i + 4],
@@ -270,17 +284,19 @@ async function photoViewsNative(uri: string, opts: UriOpts): Promise<{ width: nu
         }
         return preds;
       });
-    const results: NativeViewResult[] = [];
-    // full views in one call, crops in chunks: progress, cancel, and the UI gets to draw between native calls
+    const results: NativeViewResult[] = [...fullRes];
+    opts.onProgress?.(results.length, all.length);
+    await breathe();
+    if (opts.signal?.cancelled) throw new Error("cancelled");
+    // crops in chunks: progress, cancel, and the UI gets to draw between native calls
     const CHUNK = 16;
-    const chunks = [fullViews, ...Array.from({ length: Math.ceil(cropViews.length / CHUNK) }, (_, i) => cropViews.slice(i * CHUNK, (i + 1) * CHUNK))];
-    for (const [i, chunk] of chunks.entries()) {
-      results.push(...(await N.run(ph.handle, chunk)));
+    for (let i = 0; i < cropViews.length; i += CHUNK) {
+      results.push(...(await N.run(ph.handle, cropViews.slice(i, i + CHUNK))));
       opts.onProgress?.(results.length, all.length);
       await breathe();
       if (opts.signal?.cancelled) throw new Error("cancelled");
-      lap(i === 0 ? "full views" : "crops");
     }
+    lap("crops");
     t.crops_n = wins.length;
     const full: Pred[][][] = MODELS.map(() => []);
     fullViews.forEach((v, i) => toPreds(v, results[i]).forEach((p, m) => full[m].push(p)));
@@ -292,6 +308,31 @@ async function photoViewsNative(uri: string, opts: UriOpts): Promise<{ width: nu
   } finally {
     N.close(ph.handle);
   }
+}
+
+let warming: Promise<void> | null = null;
+/**
+ * Compile and load the native detectors ahead of the first scan. The first load after an install or update
+ * builds the Neural Engine plan (~10 s on an iPhone 13); after that a load takes milliseconds. Safe to call
+ * repeatedly and on builds without the module.
+ */
+export function warmUpDetector(units = "all"): Promise<void> {
+  if (!WlDetector) return Promise.resolve();
+  if (!warming) {
+    warming = WlDetector.load(units).then(
+      () => undefined,
+      () => {
+        warming = null;
+      },
+    );
+  }
+  return warming;
+}
+
+/** Launch hook: warm up a few seconds in, when the camera path is on (or being tested). */
+export function warmUpAtLaunch(delayMs = 4000): void {
+  if (!(WARNING_CAMERA || WARNING_WARMUP_TESTING) || !WlDetector) return;
+  setTimeout(() => void warmUpDetector(), delayMs);
 }
 
 /** Photo file -> fused predictions (before thresholds) and the photo size they are in. */

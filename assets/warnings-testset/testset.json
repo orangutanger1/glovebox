@@ -1,0 +1,1579 @@
+{
+"sets": [
+"check2",
+"check3"
+],
+"photos": [
+{
+"set": "check2",
+"id": 1,
+"file": "check2-0f8233615c.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+441.0,
+531.0,
+24.0,
+31.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+395.0,
+567.0,
+34.0,
+30.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+382,
+921,
+46,
+24
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+446.0,
+917.0,
+36.0,
+23.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "30,000km (1426405343).jpg by contri from Yonezawa-Shi, Yamagata, Japan (https://commons.wikimedia.org/wiki/File:30,000km_(1426405343).jpg)"
+},
+{
+"set": "check2",
+"id": 2,
+"file": "check2-1259631c57.jpg",
+"width": 800,
+"height": 586,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+550.0,
+240.0,
+22.0,
+22.0
+],
+"red": true
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "SEAT Alhambra Mk1 odometer.jpg by Andy / Andrew Fogg from near Cambridge, UK (https://commons.wikimedia.org/wiki/File:SEAT_Alhambra_Mk1_odometer.jpg)"
+},
+{
+"set": "check2",
+"id": 3,
+"file": "check2-2a32468edc.jpg",
+"width": 1600,
+"height": 788,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+1294.0,
+581.0,
+32.0,
+28.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+1263.0,
+614.0,
+18.0,
+25.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "Mazda3 BM Limousine Sedan Center-Line 2.0 SKYACTIV-G 120 Kombiinstrument by Kickaffe (Mario von Berg) (https://commons.wikimedia.org/w/index.php?curid=31129912)"
+},
+{
+"set": "check2",
+"id": 4,
+"file": "check2-2f84de24a3.jpg",
+"width": 1600,
+"height": 785,
+"gts": [
+{
+"cls": 0,
+"bbox": [
+357.0,
+499.0,
+44.0,
+20.0
+],
+"red": true
+},
+{
+"cls": 2,
+"bbox": [
+350.0,
+532.0,
+41.0,
+29.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+403.0,
+536.0,
+31.0,
+18.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+1404.0,
+296.0,
+28.0,
+30.0
+],
+"red": false
+}
+],
+"licence": "Public Domain",
+"attribution": "2008 Nissan Teana 03.JPG by Hatsukari715 (https://commons.wikimedia.org/wiki/File:2008_Nissan_Teana_03.JPG)"
+},
+{
+"set": "check2",
+"id": 5,
+"file": "check2-3144976cff.jpg",
+"width": 768,
+"height": 1024,
+"gts": [
+{
+"cls": 20,
+"bbox": [
+161.0,
+272.0,
+27.0,
+20.0
+],
+"red": false
+},
+{
+"cls": 21,
+"bbox": [
+309.0,
+418.0,
+21.0,
+27.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Seatbelts! by jeffdjevdet (https://www.flickr.com/photos/126917537@N03/17940813010)"
+},
+{
+"set": "check2",
+"id": 6,
+"file": "check2-377e9d8a94.jpg",
+"width": 1600,
+"height": 861,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+1408.0,
+583.0,
+26.0,
+35.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1381.0,
+629.0,
+47.0,
+35.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+1453.0,
+633.0,
+39.0,
+24.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+1508,
+630,
+64,
+30
+],
+"red": true
+}
+],
+"licence": "Public Domain",
+"attribution": "Nissan GT-R Meter.JPG by Hatsukari715 (https://commons.wikimedia.org/wiki/File:Nissan_GT-R_Meter.JPG)"
+},
+{
+"set": "check2",
+"id": 7,
+"file": "check2-46087fc8bc.jpg",
+"width": 1600,
+"height": 819,
+"gts": [
+{
+"cls": 3,
+"bbox": [
+287.0,
+398.0,
+31.0,
+22.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+1268.0,
+386.0,
+23.0,
+37.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "2015 Facelift Audi A1 Typ 8X 1.8 TFSI S tronic 141 kW Cockpit Kombiinstrument Tacho by Kickaffe (Mario von Berg) (https://commons.wikimedia.org/w/index.php?curid=37876789)"
+},
+{
+"set": "check2",
+"id": 8,
+"file": "check2-47a9baaac4.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 0,
+"bbox": [
+687.0,
+785.0,
+54.0,
+37.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+976.0,
+785.0,
+47.0,
+34.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+1338.0,
+718.0,
+32.0,
+39.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1306.0,
+809.0,
+40.0,
+35.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "Honda Brio instrument cluster.jpg by Sherwin (https://commons.wikimedia.org/wiki/File:Honda_Brio_instrument_cluster.jpg)"
+},
+{
+"set": "check2",
+"id": 9,
+"file": "check2-496b097096.jpg",
+"width": 1023,
+"height": 614,
+"gts": [
+{
+"cls": 10,
+"bbox": [
+307.0,
+153.0,
+100.0,
+86.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Warning lamp error. by MIKI Yoshihito. (#mikiyoshihito) (https://www.flickr.com/photos/7940758@N07/3034682650)"
+},
+{
+"set": "check2",
+"id": 10,
+"file": "check2-5aeeb9b9a1.jpg",
+"width": 1024,
+"height": 1024,
+"gts": [
+{
+"cls": 34,
+"bbox": [
+260.0,
+322.0,
+46.0,
+39.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Mein Mondeo hat mich ja doch etwas erschreckt, dass die gelbe zur roten Schneeflocke gewechselt ist. Die kannte ich noch nicht und rote Warnleuchte meint ja meist Auto hat ein Problem, sofort rechts ranfahren. by bitpage (https://www.flickr.com/photos/96465986@N02/38693813532)"
+},
+{
+"set": "check2",
+"id": 11,
+"file": "check2-5f1ff8b959.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+400.0,
+521.0,
+39.0,
+30.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+122.0,
+815.0,
+27.0,
+34.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+1164.0,
+783.0,
+41.0,
+33.0
+],
+"red": true
+}
+],
+"licence": "CC0",
+"attribution": "Toyota FJ Cruiser interior.JPG by Tokumeigakarinoaoshima (https://commons.wikimedia.org/wiki/File:Toyota_FJ_Cruiser_interior.JPG)"
+},
+{
+"set": "check2",
+"id": 12,
+"file": "check2-64815cda00.jpg",
+"width": 1600,
+"height": 822,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+735.0,
+379.0,
+20.0,
+24.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1315.0,
+645.0,
+32.0,
+28.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+587.0,
+671.0,
+28.0,
+18.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "Mazda2 Typ DJ 1.5 SKYACTIV-G 115 i-ELOOP Sports-Line Cockpit Kombiinstrument Tacho Drehzahlmesser by Kickaffe (Mario von Berg) (https://commons.wikimedia.org/w/index.php?curid=38543813)"
+},
+{
+"set": "check2",
+"id": 13,
+"file": "check2-71dcd9b182.jpg",
+"width": 1200,
+"height": 710,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+951.0,
+356.0,
+17.0,
+21.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Driver's Gauges - 2015 GMC Yukon Denali (14304101430).jpg by Michael Sheehan (https://commons.wikimedia.org/wiki/File:Driver%27s_Gauges_-_2015_GMC_Yukon_Denali_(14304101430).jpg)"
+},
+{
+"set": "check2",
+"id": 14,
+"file": "check2-76ad883185.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+374.0,
+605.0,
+26.0,
+37.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+395.0,
+658.0,
+35.0,
+24.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+188,
+709,
+48,
+19
+],
+"red": true
+},
+{
+"cls": 35,
+"bbox": [
+455.0,
+670.0,
+22.0,
+35.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+501.0,
+761.0,
+39.0,
+30.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "Nissan Terra Diesel VL gauge - Philippine Market.jpg by Tag.ThreeSixteen (https://commons.wikimedia.org/wiki/File:Nissan_Terra_Diesel_VL_gauge_-_Philippine_Market.jpg)"
+},
+{
+"set": "check2",
+"id": 15,
+"file": "check2-7c78670509.jpg",
+"width": 1206,
+"height": 810,
+"gts": [
+{
+"cls": 4,
+"bbox": [
+88.0,
+405.0,
+32.0,
+21.0
+],
+"red": true
+},
+{
+"cls": 10,
+"bbox": [
+307.0,
+539.0,
+35.0,
+25.0
+],
+"red": false
+},
+{
+"cls": 21,
+"bbox": [
+390.0,
+537.0,
+29.0,
+27.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+1103.0,
+390.0,
+29.0,
+19.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "2010 Lexus LS 460 Main Instrument Cluster.jpg by 2010_Lexus_LS_460_Main_Gauges.jpg : Maryland Pride derivative work: Altair78 ( talk ) (https://commons.wikimedia.org/wiki/File:2010_Lexus_LS_460_Main_Instrument_Cluster.jpg)"
+},
+{
+"set": "check2",
+"id": 16,
+"file": "check2-7e2fa987e3.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+619.0,
+740.0,
+26.0,
+20.0
+],
+"red": true
+},
+{
+"cls": 20,
+"bbox": [
+628.0,
+770.0,
+25.0,
+18.0
+],
+"red": false
+},
+{
+"cls": 21,
+"bbox": [
+1111.0,
+784.0,
+17.0,
+20.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "The meter of Lexus NX300\"F SPORT\" (DBA-AGZ10-AWTLT).jpg by Tokumeigakarinoaoshima (https://commons.wikimedia.org/wiki/File:The_meter_of_Lexus_NX300%22F_SPORT%22_(DBA-AGZ10-AWTLT).jpg)"
+},
+{
+"set": "check2",
+"id": 17,
+"file": "check2-84d3d4be2b.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+340.0,
+513.0,
+43.0,
+34.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+395.0,
+473.0,
+31.0,
+38.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "50,000km (3535079521).jpg by contri from Yonezawa-Shi, Yamagata, Japan (https://commons.wikimedia.org/wiki/File:50,000km_(3535079521).jpg)"
+},
+{
+"set": "check2",
+"id": 18,
+"file": "check2-8f6b81da2e.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+110.0,
+412.0,
+59.0,
+43.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+185.0,
+361.0,
+42.0,
+59.0
+],
+"red": false
+},
+{
+"cls": 0,
+"bbox": [
+61,
+994,
+91,
+48
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+164.0,
+984.0,
+70.0,
+56.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "49,000km (3463122278).jpg by contri from Yonezawa-Shi, Yamagata, Japan (https://commons.wikimedia.org/wiki/File:49,000km_(3463122278).jpg)"
+},
+{
+"set": "check2",
+"id": 19,
+"file": "check2-95cb2ba05c.jpg",
+"width": 640,
+"height": 478,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+487.0,
+297.0,
+32.0,
+23.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "Hoy he entrado en emergencia ^ ^ (6135278963).jpg by Carlos Menendez San Juan (https://commons.wikimedia.org/wiki/File:Hoy_he_entrado_en_emergencia_%5E_%5E_(6135278963).jpg)"
+},
+{
+"set": "check2",
+"id": 20,
+"file": "check2-a15ac868d8.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+1073.0,
+660.0,
+12.0,
+12.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1062.0,
+678.0,
+19.0,
+17.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+1092.0,
+680.0,
+16.0,
+13.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+1115.0,
+680.0,
+22.0,
+13.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "The meters of Nissan GT-R Premium Edition 2017 year model at Nissan Global Headquarters Gallery.jpg by Tokumeigakarinoaoshima (https://commons.wikimedia.org/wiki/File:The_meters_of_Nissan_GT-R_Premium_Edition_2017_year_model_at_Nissan_Global_Headquarters_Gallery.jpg)"
+},
+{
+"set": "check2",
+"id": 21,
+"file": "check2-a5afaff31c.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+207.0,
+453.0,
+40.0,
+47.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "90,000km Over (8397763732).jpg by contri from Yonezawa, Yamagata, Japan (https://commons.wikimedia.org/wiki/File:90,000km_Over_(8397763732).jpg)"
+},
+{
+"set": "check2",
+"id": 22,
+"file": "check2-bcadda9d9e.jpg",
+"width": 1280,
+"height": 742,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+1012.0,
+459.0,
+11.0,
+19.0
+],
+"red": false
+},
+{
+"cls": 10,
+"bbox": [
+993.0,
+491.0,
+13.0,
+15.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1001.0,
+513.0,
+15.0,
+18.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "Honda Insight - Flickr - David Villarreal Fern\u00e1ndez (17).jpg by David Villarreal Fern\u00e1ndez (https://commons.wikimedia.org/wiki/File:Honda_Insight_-_Flickr_-_David_Villarreal_Fern%C3%A1ndez_(17).jpg)"
+},
+{
+"set": "check2",
+"id": 23,
+"file": "check2-bd3edc1b05.jpg",
+"width": 1600,
+"height": 1067,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+772.0,
+606.0,
+24.0,
+32.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "Fisker Karma Gauge Cluster by Tuner tom (https://commons.wikimedia.org/w/index.php?curid=25775228)"
+},
+{
+"set": "check2",
+"id": 24,
+"file": "check2-d0def0407c.jpg",
+"width": 1600,
+"height": 782,
+"gts": [
+{
+"cls": 20,
+"bbox": [
+430.0,
+493.0,
+31.0,
+27.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "Nissan Qashqai 1.6 dCi ALL-MODE 4x4i Tekna Cockpit Kombiinstrument Tacho by Kickaffe (Mario von Berg) (https://commons.wikimedia.org/w/index.php?curid=32633117)"
+},
+{
+"set": "check2",
+"id": 25,
+"file": "check2-d52e807c5a.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+178.0,
+508.0,
+50.0,
+37.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+241.0,
+461.0,
+34.0,
+33.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "80,000km (6173818413).jpg by contri from Yonezawa-Shi, Yamagata, Japan (https://commons.wikimedia.org/wiki/File:80,000km_(6173818413).jpg)"
+},
+{
+"set": "check2",
+"id": 26,
+"file": "check2-dab5635f4c.jpg",
+"width": 1280,
+"height": 960,
+"gts": [
+{
+"cls": 20,
+"bbox": [
+520.0,
+702.0,
+39.0,
+43.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+571.0,
+702.0,
+49.0,
+43.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+681.0,
+702.0,
+50.0,
+43.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+739.0,
+702.0,
+48.0,
+43.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+850.0,
+702.0,
+45.0,
+43.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "Porsche 986 Boxster gauges.jpg by Install (https://commons.wikimedia.org/wiki/File:Porsche_986_Boxster_gauges.jpg)"
+},
+{
+"set": "check2",
+"id": 27,
+"file": "check2-eb15d9c3af.jpg",
+"width": 1600,
+"height": 889,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+399.0,
+257.0,
+38.0,
+53.0
+],
+"red": false
+}
+],
+"licence": "Public Domain",
+"attribution": "S600 strumentazione.jpg by Rupikaber (https://commons.wikimedia.org/wiki/File:S600_strumentazione.jpg)"
+},
+{
+"set": "check3",
+"id": 1,
+"file": "check3-0576823166.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+580.0,
+717.0,
+31.0,
+23.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "A 2013 Renault Clio IV Dynamique instrument cluster 3 by Sherwin (https://commons.wikimedia.org/w/index.php?curid=74234414)"
+},
+{
+"set": "check3",
+"id": 2,
+"file": "check3-1bf658f9c7.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 5,
+"bbox": [
+499.0,
+154.0,
+78.0,
+68.0
+],
+"red": true
+},
+{
+"cls": 2,
+"bbox": [
+978.0,
+341.0,
+25.0,
+21.0
+],
+"red": true
+},
+{
+"cls": 2,
+"bbox": [
+980.0,
+486.0,
+26.0,
+22.0
+],
+"red": true
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "- PAINEL by M\u00edlton Jung (https://www.flickr.com/photos/22155587@N02/5096958529)"
+},
+{
+"set": "check3",
+"id": 3,
+"file": "check3-2ee4433497.jpg",
+"width": 1024,
+"height": 485,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+506.0,
+130.0,
+15.0,
+18.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+559.0,
+129.0,
+26.0,
+20.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+500.0,
+356.0,
+21.0,
+18.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+553,
+364,
+28,
+13
+],
+"red": true
+},
+{
+"cls": 4,
+"bbox": [
+810.0,
+372.0,
+24.0,
+24.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "subaru XV dashboard showing warnings by onlyruff (https://www.flickr.com/photos/54516384@N02/50243635716)"
+},
+{
+"set": "check3",
+"id": 4,
+"file": "check3-3325f684a4.jpg",
+"width": 1600,
+"height": 1067,
+"gts": [
+{
+"cls": 35,
+"bbox": [
+365.0,
+510.0,
+29.0,
+27.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 4.0",
+"attribution": "2016 Toyota Sienta 1.5 V NSP170R instrument cluster (20160409) by \u30aa\u30fc\u30d0\u30fc\u30c9\u30e9\u30a4\u30d683 (https://commons.wikimedia.org/w/index.php?curid=80707432)"
+},
+{
+"set": "check3",
+"id": 5,
+"file": "check3-38b84f1268.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+430.0,
+359.0,
+27.0,
+24.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+260.0,
+421.0,
+29.0,
+21.0
+],
+"red": true
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Speedometer by Jonathan Rolande (https://www.flickr.com/photos/110671496@N06/14377433173)"
+},
+{
+"set": "check3",
+"id": 6,
+"file": "check3-6108bcbcb8.jpg",
+"width": 1024,
+"height": 442,
+"gts": [
+{
+"cls": 35,
+"bbox": [
+255.0,
+55.0,
+30.0,
+27.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+297.0,
+59.0,
+31.0,
+22.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+254.0,
+201.0,
+28.0,
+18.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+250,
+240,
+36,
+14
+],
+"red": true
+},
+{
+"cls": 1,
+"bbox": [
+225.0,
+265.0,
+24.0,
+21.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+757.0,
+65.0,
+16.0,
+21.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Subaru Dashboard by Alekcander (https://www.flickr.com/photos/10774692@N07/7090978347)"
+},
+{
+"set": "check3",
+"id": 7,
+"file": "check3-6aa800d5db.jpg",
+"width": 1024,
+"height": 772,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+590.0,
+429.0,
+27.0,
+21.0
+],
+"red": true
+},
+{
+"cls": 3,
+"bbox": [
+473.0,
+468.0,
+25.0,
+16.0
+],
+"red": true
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "2003 Peugeot 406 Gauge Illumination by Spanish Coches (https://www.flickr.com/photos/39302751@N06/4256774273)"
+},
+{
+"set": "check3",
+"id": 8,
+"file": "check3-70ed253d7f.jpg",
+"width": 1600,
+"height": 1065,
+"gts": [
+{
+"cls": 21,
+"bbox": [
+1059.0,
+586.0,
+16.0,
+23.0
+],
+"red": false
+},
+{
+"cls": 10,
+"bbox": [
+1085.0,
+584.0,
+18.0,
+19.0
+],
+"red": false
+},
+{
+"cls": 2,
+"bbox": [
+1129.0,
+606.0,
+21.0,
+17.0
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 3.0",
+"attribution": "Mercedes-Benz E250 CGI 2010 cabriolet instrument cluster by Richardcavell (https://commons.wikimedia.org/w/index.php?curid=11304113)"
+},
+{
+"set": "check3",
+"id": 9,
+"file": "check3-7537080c0d.jpg",
+"width": 1600,
+"height": 688,
+"gts": [],
+"licence": "CC BY-SA 4.0",
+"attribution": "CBR1100XX\u30ad\u30e3\u30d6\u30e2\u30c7\u30eb\u30e1\u30fc\u30bf\u30fc\u5468\u308a by Asupara (https://commons.wikimedia.org/w/index.php?curid=160103955)"
+},
+{
+"set": "check3",
+"id": 10,
+"file": "check3-7e2356a8e2.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 10,
+"bbox": [
+455.0,
+404.0,
+20.0,
+27.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+452.0,
+444.0,
+24.0,
+21.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+557,
+411,
+33,
+21
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+604.0,
+442.0,
+21.0,
+28.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "2008 Ford Escape Dash by Brett Levin Photography (https://www.flickr.com/photos/51117559@N03/5434015698)"
+},
+{
+"set": "check3",
+"id": 11,
+"file": "check3-b34a05eb84.jpg",
+"width": 1600,
+"height": 976,
+"gts": [
+{
+"cls": 35,
+"bbox": [
+421.0,
+448.0,
+29.0,
+22.0
+],
+"red": false
+}
+],
+"licence": "CC BY 3.0",
+"attribution": "Toyota Belta X instrument cluster by Royal Trading (https://commons.wikimedia.org/w/index.php?curid=165093367)"
+},
+{
+"set": "check3",
+"id": 12,
+"file": "check3-bcdebe452a.jpg",
+"width": 1600,
+"height": 1200,
+"gts": [
+{
+"cls": 5,
+"bbox": [
+810.0,
+564.0,
+57.0,
+50.0
+],
+"red": true
+},
+{
+"cls": 20,
+"bbox": [
+1086.0,
+587.0,
+46.0,
+32.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+1234.0,
+578.0,
+43.0,
+30.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+1230,
+631,
+46,
+24
+],
+"red": true
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "Saab 9-5 instrument cluster by Ryan McLean from Magna (https://commons.wikimedia.org/w/index.php?curid=6075013)"
+},
+{
+"set": "check3",
+"id": 13,
+"file": "check3-c01d2e715e.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+612.0,
+333.0,
+31.0,
+22.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+682.0,
+514.0,
+25.0,
+32.0
+],
+"red": false
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "Night Lights by IainCameron (https://www.flickr.com/photos/67872859@N00/16833172410)"
+},
+{
+"set": "check3",
+"id": 14,
+"file": "check3-c88dac22ae.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 2,
+"bbox": [
+139.0,
+534.0,
+36.0,
+26.0
+],
+"red": true
+},
+{
+"cls": 1,
+"bbox": [
+160.0,
+617.0,
+25.0,
+27.0
+],
+"red": true
+},
+{
+"cls": 21,
+"bbox": [
+440.0,
+396.0,
+26.0,
+38.0
+],
+"red": false
+},
+{
+"cls": 10,
+"bbox": [
+472.0,
+369.0,
+30.0,
+27.0
+],
+"red": false
+},
+{
+"cls": 3,
+"bbox": [
+510.0,
+572.0,
+40.0,
+30.0
+],
+"red": true
+},
+{
+"cls": 0,
+"bbox": [
+496,
+661,
+46,
+22
+],
+"red": true
+}
+],
+"licence": "CC BY 2.0",
+"attribution": "\u8b66\u544a\u706f by shapro.net (https://www.flickr.com/photos/188139846@N05/50599697612)"
+},
+{
+"set": "check3",
+"id": 15,
+"file": "check3-d048bae909.jpg",
+"width": 1024,
+"height": 768,
+"gts": [
+{
+"cls": 10,
+"bbox": [
+604.0,
+207.0,
+23.0,
+27.0
+],
+"red": false
+},
+{
+"cls": 21,
+"bbox": [
+561.0,
+243.0,
+17.0,
+29.0
+],
+"red": false
+}
+],
+"licence": "CC BY-SA 2.0",
+"attribution": "Kombi Instrument Test by mroach (https://www.flickr.com/photos/73569497@N00/3001069918)"
+}
+]
+}

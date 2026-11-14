@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule } from "expo-modules-core";
 
-export type NativeView = { rect: [number, number, number, number]; size: number; fill: number };
+export type NativeView = { rect: [number, number, number, number]; size: number; fill: number; minScore?: number };
 export type NativeViewResult = { sx: number; sy: number; dets: number[][] };
 
 type WlDetectorModule = {

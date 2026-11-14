@@ -161,27 +161,50 @@ public enum Blobs {
     var S = [UInt8](repeating: 0, count: n)
     var V = [UInt8](repeating: 0, count: n)
     let half = 1 << (shift - 1)
-    img.pixels.withUnsafeBufferPointer { px in
-      for i in 0..<n {
-        let r = Int(px[i * 4]), g = Int(px[i * 4 + 1]), b = Int(px[i * 4 + 2])
-        let v = max(r, g, b)
-        let mn = min(r, g, b)
-        let diff = v - mn
-        var hh = v == r ? g - b : (v == g ? b - r + 2 * diff : r - g + 4 * diff)
-        hh = (hh * hdiv[diff] + half) >> shift
-        if hh < 0 { hh += 180 }
-        H[i] = UInt8(hh)
-        S[i] = UInt8((diff * sdiv[v] + half) >> shift)
-        V[i] = UInt8(v)
+    sdiv.withUnsafeBufferPointer { sd in
+      hdiv.withUnsafeBufferPointer { hd in
+        img.pixels.withUnsafeBufferPointer { px in
+          H.withUnsafeMutableBufferPointer { Hp in
+            S.withUnsafeMutableBufferPointer { Sp in
+              V.withUnsafeMutableBufferPointer { Vp in
+                for i in 0..<n {
+                  let r = Int(px[i &* 4]), g = Int(px[i &* 4 &+ 1]), b = Int(px[i &* 4 &+ 2])
+                  let v = max(r, g, b)
+                  let mn = min(r, g, b)
+                  let diff = v - mn
+                  var hh = v == r ? g - b : (v == g ? b - r + 2 * diff : r - g + 4 * diff)
+                  hh = (hh * hd[diff] + half) >> shift
+                  if hh < 0 { hh += 180 }
+                  Hp[i] = UInt8(truncatingIfNeeded: hh)
+                  Sp[i] = UInt8(truncatingIfNeeded: (diff * sd[v] + half) >> shift)
+                  Vp[i] = UInt8(truncatingIfNeeded: v)
+                }
+              }
+            }
+          }
+        }
       }
     }
     let blur = boxBlur(V, w, h, 31)
     var m = [UInt8](repeating: 0, count: n)
     var white = [UInt8](repeating: 0, count: n)
-    for i in 0..<n {
-      let red = (H[i] <= 22 || H[i] >= 160) && S[i] >= 90 && V[i] >= 110
-      m[i] = red && Int(V[i]) - Int(blur[i]) > 25 ? 1 : 0
-      white[i] = S[i] < 90 && V[i] > 200 ? 1 : 0
+    H.withUnsafeBufferPointer { Hp in
+      S.withUnsafeBufferPointer { Sp in
+        V.withUnsafeBufferPointer { Vp in
+          blur.withUnsafeBufferPointer { Bp in
+            m.withUnsafeMutableBufferPointer { Mp in
+              white.withUnsafeMutableBufferPointer { Wp in
+                for i in 0..<n {
+                  let hv = Hp[i], sv = Sp[i], vv = Vp[i]
+                  let red = (hv <= 22 || hv >= 160) && sv >= 90 && vv >= 110
+                  Mp[i] = red && Int(vv) - Int(Bp[i]) > 25 ? 1 : 0
+                  Wp[i] = sv < 90 && vv > 200 ? 1 : 0
+                }
+              }
+            }
+          }
+        }
+      }
     }
     m = morph(m, w, h, 5, true)  // 3 x 3 dilate, twice
     let near = morph(m, w, h, 7, true)
@@ -203,33 +226,43 @@ public enum Blobs {
   static func boxBlur(_ src: [UInt8], _ w: Int, _ h: Int, _ k: Int) -> [UInt8] {
     let r = k >> 1
     var rows = [Int32](repeating: 0, count: w * h)
-    for y in 0..<h {
-      let o = y * w
-      var s = 0
-      for d in -r...r { s += Int(src[o + reflect101(d, w)]) }
-      rows[o] = Int32(s)
-      if w > 1 {
-        for x in 1..<w {
-          s += Int(src[o + reflect101(x + r, w)]) - Int(src[o + reflect101(x - r - 1, w)])
-          rows[o + x] = Int32(s)
+    var out = [UInt8](repeating: 0, count: w * h)
+    let area2 = 2 * k * k
+    src.withUnsafeBufferPointer { sp in
+      rows.withUnsafeMutableBufferPointer { rp in
+        for y in 0..<h {
+          let o = y * w
+          var s = 0
+          for d in -r...r { s += Int(sp[o + reflect101(d, w)]) }
+          rp[o] = Int32(s)
+          if w > 1 {
+            for x in 1..<w {
+              s += Int(sp[o + reflect101(x + r, w)]) - Int(sp[o + reflect101(x - r - 1, w)])
+              rp[o + x] = Int32(s)
+            }
+          }
         }
       }
     }
-    var out = [UInt8](repeating: 0, count: w * h)
-    let area = Double(k * k)
     var col = [Int](repeating: 0, count: w)
-    for d in -r...r {
-      let o = reflect101(d, h) * w
-      for x in 0..<w { col[x] += Int(rows[o + x]) }
-    }
-    for y in 0..<h {
-      if y > 0 {
-        let add = reflect101(y + r, h) * w
-        let sub = reflect101(y - r - 1, h) * w
-        for x in 0..<w { col[x] += Int(rows[add + x]) - Int(rows[sub + x]) }
+    rows.withUnsafeBufferPointer { rp in
+      col.withUnsafeMutableBufferPointer { cp in
+        out.withUnsafeMutableBufferPointer { op in
+          for d in -r...r {
+            let o = reflect101(d, h) * w
+            for x in 0..<w { cp[x] += Int(rp[o + x]) }
+          }
+          for y in 0..<h {
+            if y > 0 {
+              let add = reflect101(y + r, h) * w
+              let sub = reflect101(y - r - 1, h) * w
+              for x in 0..<w { cp[x] += Int(rp[add + x]) - Int(rp[sub + x]) }
+            }
+            let o = y * w
+            for x in 0..<w { op[o + x] = UInt8(truncatingIfNeeded: (2 * cp[x] + area2 / 2) / area2) }
+          }
+        }
       }
-      let o = y * w
-      for x in 0..<w { out[o + x] = UInt8((Double(col[x]) / area + 0.5).rounded(.down)) }
     }
     return out
   }
@@ -239,15 +272,19 @@ public enum Blobs {
     let r = k >> 1
     func pass(_ inp: [UInt8], _ len: Int, _ lines: Int, _ stride: Int, _ step: Int) -> [UInt8] {
       var out = [UInt8](repeating: 0, count: w * h)
-      for l in 0..<lines {
-        let base = l * stride
-        var ones = 0, cells = 0
-        for d in 0...min(r, len - 1) { ones += Int(inp[base + d * step]); cells += 1 }
-        for i in 0..<len {
-          out[base + i * step] = isMax ? (ones > 0 ? 1 : 0) : (ones == cells ? 1 : 0)
-          let add = i + r + 1, sub = i - r
-          if add < len { ones += Int(inp[base + add * step]); cells += 1 }
-          if sub >= 0 { ones -= Int(inp[base + sub * step]); cells -= 1 }
+      inp.withUnsafeBufferPointer { ip in
+        out.withUnsafeMutableBufferPointer { op in
+          for l in 0..<lines {
+            let base = l * stride
+            var ones = 0, cells = 0
+            for d in 0...min(r, len - 1) { ones += Int(ip[base + d * step]); cells += 1 }
+            for i in 0..<len {
+              op[base + i * step] = isMax ? (ones > 0 ? 1 : 0) : (ones == cells ? 1 : 0)
+              let add = i + r + 1, sub = i - r
+              if add < len { ones += Int(ip[base + add * step]); cells += 1 }
+              if sub >= 0 { ones -= Int(ip[base + sub * step]); cells -= 1 }
+            }
+          }
         }
       }
       return out

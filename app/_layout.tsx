@@ -213,6 +213,15 @@ export default function RootLayout() {
   if (fontsLoaded) markFontsLoaded();
 
   useEffect(() => subscribeLocaleChanged(() => setLocaleEpoch((n) => n + 1)), []);
+  // Warning-light detector: build the Neural Engine plan off the first scan. Lazy require, so a binary or test
+  // without the detector never loads it; no-op unless the camera path is on or being tested.
+  useEffect(() => {
+    try {
+      (require("../src/warnings/detect") as typeof import("../src/warnings/detect")).warmUpAtLaunch();
+    } catch {
+      // never let this touch launch
+    }
+  }, []);
 
 
   // Runs once on mount, not gated on route state — depending on the route

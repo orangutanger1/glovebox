@@ -23,6 +23,9 @@ struct ViewSpec: Record {
   @Field var rect: [Int] = []
   @Field var size: Int = 640
   @Field var fill: Int = 114
+  /// Detections below this score are dropped before they cross into JS (fusion ignores them anyway: it drops
+  /// scores under model.json fusion.min_score, and NMS has already run on everything >= 0.025).
+  @Field var minScore: Double = 0
 }
 
 final class WlEngine {
@@ -155,7 +158,8 @@ final class WlEngine {
             let dets = try decode(out.features(at: j))
             var flat: [Double] = []
             flat.reserveCapacity(dets.count * 6)
-            for d in dets { flat += [Double(d.x0), Double(d.y0), Double(d.x1), Double(d.y1), Double(d.score), Double(d.cls)] }
+            let minS = Float(views[chunk[j]].minScore)
+            for d in dets where d.score >= minS { flat += [Double(d.x0), Double(d.y0), Double(d.x1), Double(d.y1), Double(d.score), Double(d.cls)] }
             perModel[j].append(flat)
           }
         }
