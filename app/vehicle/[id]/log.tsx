@@ -1,6 +1,6 @@
 import { FormError } from "../../../src/design/FormError";
 import { useState } from "react";
-import { Pressable, View, Text } from "react-native";
+import { Alert, Pressable, View, Text } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../../../src/design/Screen";
@@ -12,6 +12,8 @@ import { WhenPicker, useWhen } from "../../../src/design/WhenPicker";
 import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
 import { addRecord } from "../../../src/db/records";
+import { openWarnings, resolveWarning } from "../../../src/db/warnings";
+import { warningsResolvedBy } from "../../../src/warnings/resolve";
 import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
@@ -127,6 +129,7 @@ export default function LogService() {
     // The screen underneath shows the celebration (redesign only; classic
     // screens never read it).
     markLogged(id, type);
+    offerToResolveWarnings(id, type);
     router.back();
     requestReviewAfterLog();
   }
@@ -205,4 +208,22 @@ export default function LogService() {
       </Card>
     </Screen>
   );
+}
+
+/** A logged service that can fix an open dashboard light asks whether it did: a confirm, never silent. */
+function offerToResolveWarnings(vehicleId: string, serviceType: string) {
+  const matches = warningsResolvedBy(serviceType, openWarnings(vehicleId));
+  if (matches.length === 0) return;
+  Alert.alert(t("warnings.item.resolveAsk", { symbol: t(`warnings.symbol.${matches[0].symbol}.name`) }), undefined, [
+    { text: t("warnings.item.resolveNo"), style: "cancel" },
+    {
+      text: t("warnings.item.resolveYes"),
+      onPress: () => {
+        for (const w of matches) {
+          resolveWarning(w.id, "service_logged");
+          track("warning_resolved", { symbol: w.symbol, how: "service_logged" });
+        }
+      },
+    },
+  ]);
 }

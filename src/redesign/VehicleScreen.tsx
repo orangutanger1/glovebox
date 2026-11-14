@@ -40,6 +40,7 @@ import { getDistanceUnit } from "../units";
 import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
 import { RecallsSection } from "../recalls/RecallsSection";
+import { WarningEntry, WarningItems } from "../warnings/WarningSection";
 import { GloveboxSection } from "../documents/GloveboxSection";
 import { FuelSummary, fillSubtitle, recordSubtitle } from "../vehicles/rows";
 import {
@@ -250,6 +251,8 @@ export function RedesignVehicle() {
 
   const todo = (
     <View style={{ gap: tokens.space.md }}>
+      {/* Open dashboard lights, above what is due. */}
+      <WarningItems vehicleId={id} />
       <GlassCard>
         {tasks.length > 0 ? (
           tasks.map((task) => (
@@ -307,6 +310,7 @@ export function RedesignVehicle() {
           ))}
         </GlassCard>
       ) : null}
+      <WarningEntry vehicleId={id} />
       {vehicle ? <RecallsSection vehicle={vehicle} /> : null}
       {vehicle ? (
         <GloveboxSection

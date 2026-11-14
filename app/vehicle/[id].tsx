@@ -37,6 +37,7 @@ import { getDistanceUnit } from "../../src/units";
 import { formatDistance, distanceUnitLabel } from "../../src/units/format";
 import { serviceName } from "../../src/schedule/names";
 import { RecallsSection } from "../../src/recalls/RecallsSection";
+import { WarningEntry, WarningItems } from "../../src/warnings/WarningSection";
 import { GloveboxSection } from "../../src/documents/GloveboxSection";
 import { listDocuments, type GloveboxDocument } from "../../src/db/documents";
 import { formatTread, latestTread, treadStatus } from "../../src/tires/tread";
@@ -269,9 +270,14 @@ function VehicleDetail() {
               </View>
             </Panel>
 
+            {/* Open dashboard lights head the Due list, and draw it on their own when nothing else is due. */}
+            {due.length === 0 ? (
+              <WarningItems vehicleId={id} legend={<SectionLegend>{t("vehicle.due")}</SectionLegend>} />
+            ) : null}
             {due.length > 0 ? (
               <View style={{ gap: tokens.space.xs }}>
                 <SectionLegend>{t("vehicle.due")}</SectionLegend>
+                <WarningItems vehicleId={id} />
                 {due.map((d) => (
                   <ListRow
                     key={d.type}
@@ -294,6 +300,7 @@ function VehicleDetail() {
 
             {/* NHTSA's recalls for this model year, US only; draws nothing
                 when there is nothing it can honestly say. */}
+            <WarningEntry vehicleId={id} />
             {vehicle ? <RecallsSection vehicle={vehicle} /> : null}
 
             {/* The papers: above fuel, because a lapsing policy is a date the
