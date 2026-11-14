@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsEnGB } from "./warnings/enGB";
 
 /**
  * British English (en-GB), an overlay over `en` — only the keys a UK owner would
@@ -79,4 +80,5 @@ export const enGB: Fragment = {
   "explain.Inspection.what": "The MOT: the yearly test of safety and emissions every car needs from its third year.",
   "explain.Inspection.why": "Driving without a valid MOT can mean a fine of up to £1,000, and it can void your insurance.",
   "explain.Inspection.diy": "Done at an MOT test centre. Fix any warning lights first, since many of them are an automatic fail.",
+  ...warningsEnGB,
 };

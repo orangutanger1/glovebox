@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsIt } from "./warnings/it";
 
 /**
  * Italian (it-IT). Register: tu throughout.
@@ -910,4 +911,5 @@ export const it: Fragment = {
   "whatsnew.rate.feedback": "Invia un feedback",
   "whatsnew.rate.close": "Non ora",
   "whatsnew.rate.done": "Fine",
+  ...warningsIt,
 };

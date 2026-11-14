@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsPl } from "./warnings/pl";
 
 /**
  * Polish (pl-PL). Register: **ty** — 2nd person singular, present tense or
@@ -986,4 +987,5 @@ export const pl: Fragment = {
   "whatsnew.rate.feedback": "Wyślij opinię",
   "whatsnew.rate.close": "Nie teraz",
   "whatsnew.rate.done": "Gotowe",
+  ...warningsPl,
 };

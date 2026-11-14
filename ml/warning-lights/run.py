@@ -47,6 +47,16 @@ def step_catalog(cfg: dict) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_ts(catalog), encoding="utf-8")
     print(f"catalog: {len(catalog)} symbols -> {out}")
+
+    att = cfg["catalog"].get("attributions")
+    if att:
+        from wl.attributions import collect, load_sources, render_ts as render_att
+
+        manifests = [HERE / m for m in att["manifests"] if (HERE / m).exists()]
+        items = collect(manifests, HERE / att["art"], load_sources(HERE / att["sources"]))
+        dest = (HERE / att["ts_out"]).resolve()
+        dest.write_text(render_att(items), encoding="utf-8")
+        print(f"attributions: {len(items)} credits from {len(manifests)} manifests -> {dest}")
     return 0
 
 

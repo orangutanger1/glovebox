@@ -36,6 +36,7 @@ const SAMPLES: Record<string, string | number> = {
   vehicle: "2019 Civic",
   car: "Civic",
   service: "Oil Change",
+  symbol: "Oil pressure",
   date: "14 Sep 2026",
   due: "1 Nov",
   services: "Oil Change, Tire Rotation",
@@ -156,7 +157,7 @@ describe.each(LANGUAGES)("%s renders every string", (language) => {
     //   redesign.tab.garage        the same loanword as garage.title
     //   system.notify.group.body   a pure template: "{vehicle} · {services}."
     const BORROWED =
-      /^(unit|service|intervals)\.|\.status\.ok$|^offer\.badge\.pro$|^language\.system$|^(garage\.title|layout\.garage)$|Placeholder(\.|$)|^onboardingA\.odometer\.placeholder\.|^onboardingA\.vehicle\.model$|^vehicleForms\.new\.name$|^onboardingC\.(question|results\.onFileValue)$|^vehicle\.row\.date|^system\.csv\.|^onboardingB\.service\.legend$|[Pp]ercent$|^vehicle\.body\.(sedan|hatchback|suv|pickup|van)$|^paywall\.title$|^paywall\.review\.(quote|name)$|^paywall\.privacy$|^paywall\.per\.week$|^survey\.source\.(tiktok|instagram|youtube)$|^documents\.row\.detail$|^redesign\.(task\.on|car\.next|tab\.garage)$|^documents\.form\.photos$|^system\.notify\.group\.body$/;
+      /^(unit|service|intervals)\.|\.status\.ok$|^offer\.badge\.pro$|^language\.system$|^(garage\.title|layout\.garage)$|Placeholder(\.|$)|^onboardingA\.odometer\.placeholder\.|^onboardingA\.vehicle\.model$|^vehicleForms\.new\.name$|^onboardingC\.(question|results\.onFileValue)$|^vehicle\.row\.date|^system\.csv\.|^onboardingB\.service\.legend$|[Pp]ercent$|^vehicle\.body\.(sedan|hatchback|suv|pickup|van)$|^paywall\.title$|^paywall\.review\.(quote|name)$|^paywall\.privacy$|^paywall\.per\.week$|^survey\.source\.(tiktok|instagram|youtube)$|^documents\.row\.detail$|^redesign\.(task\.on|car\.next|tab\.garage)$|^documents\.form\.photos$|^system\.notify\.group\.body$|^warnings\.notify\.title$|^warnings\.symbol\.(abs|adblue_def|dpf|airbag|cruise|eco_mode|auto_start_stop)\.name$/;
     for (const key of identical) expect({ language, key }).toEqual({ language, key: expect.stringMatching(BORROWED) });
   });
 });

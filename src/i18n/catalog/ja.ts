@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsJa } from "./warnings/ja";
 
 /**
  * Japanese (ja-JP). Register: plain polite です/ます throughout — no 敬語 stacking
@@ -894,4 +895,5 @@ export const ja: Fragment = {
   "whatsnew.rate.feedback": "フィードバックを送る",
   "whatsnew.rate.close": "今はしない",
   "whatsnew.rate.done": "完了",
+  ...warningsJa,
 };

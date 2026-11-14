@@ -330,6 +330,10 @@ export default function Settings() {
         <ListRow title={t("settings.replay")} onPress={onReplayOnboarding} right={<Chevron />} />
       </Section>
 
+      <Section legend={t("warnings.credits.legend")}>
+        <ListRow title={t("warnings.credits.row")} onPress={() => router.push("/credits")} right={<Chevron />} />
+      </Section>
+
       {msg ? (
         <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{msg}</Text>
       ) : null}

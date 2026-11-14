@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsPtBR } from "./warnings/ptBR";
 
 /**
  * Brazilian Portuguese (pt-BR). Register: você, throughout.
@@ -906,4 +907,5 @@ export const ptBR: Fragment = {
   "whatsnew.rate.feedback": "Enviar feedback",
   "whatsnew.rate.close": "Agora não",
   "whatsnew.rate.done": "OK",
+  ...warningsPtBR,
 };

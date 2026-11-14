@@ -609,6 +609,7 @@ function Chrome({
           name="vehicle/[id]/warning-pick"
           options={{ title: t("warnings.pick.title"), headerTitle: "" }}
         />
+        <Stack.Screen name="credits" options={{ title: t("warnings.credits.title"), headerTitle: "" }} />
         <Stack.Screen name="checkin" options={{ title: t("checkin.title"), headerTitle: "" }} />
         {/* A service explainer: a sheet over whatever opened it, so closing it
             puts the owner back on the row they tapped. */}

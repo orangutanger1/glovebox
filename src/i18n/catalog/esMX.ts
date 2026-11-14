@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsEsMX } from "./warnings/esMX";
 
 /**
  * Mexican Spanish (es-MX): an overlay on top of `es`, carrying only the keys a
@@ -122,4 +123,5 @@ export const esMX: Fragment = {
   "explain.Inspection.what": "La verificación vehicular: la revisión de emisiones obligatoria en varios estados.",
   "explain.Inspection.why": "Circular sin verificación vigente es motivo de multa, y en algunas ciudades limita los días en que puedes circular.",
   "explain.Inspection.diy": "Solo en un verificentro autorizado. Arregla antes cualquier testigo encendido, puede hacer que no la pases.",
+  ...warningsEsMX,
 };

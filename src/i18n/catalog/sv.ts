@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsSv } from "./warnings/sv";
 
 /**
  * Swedish (sv-SE). Register: du.
@@ -912,4 +913,5 @@ export const sv: Fragment = {
   "whatsnew.rate.feedback": "Skicka feedback",
   "whatsnew.rate.close": "Inte nu",
   "whatsnew.rate.done": "Klar",
+  ...warningsSv,
 };

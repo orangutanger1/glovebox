@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsFr } from "./warnings/fr";
 
 /**
  * French (fr-FR). Register: vous, throughout — French utility apps address the
@@ -941,4 +942,5 @@ export const fr: Fragment = {
   "whatsnew.rate.feedback": "Envoyer un commentaire",
   "whatsnew.rate.close": "Plus tard",
   "whatsnew.rate.done": "Terminé",
+  ...warningsFr,
 };

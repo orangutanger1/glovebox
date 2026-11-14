@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsEs } from "./warnings/es";
 
 /** Spanish (Spain, es-ES). Register: tú throughout, with Peninsular present
  *  perfect for recent past ("¿Qué te han hecho...?", "No se ha podido..."). The
@@ -928,4 +929,5 @@ export const es: Fragment = {
   "whatsnew.rate.feedback": "Enviar comentarios",
   "whatsnew.rate.close": "Ahora no",
   "whatsnew.rate.done": "Listo",
+  ...warningsEs,
 };

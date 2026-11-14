@@ -66,6 +66,10 @@ export const warnings: Fragment = {
   "warnings.notify.title": "{vehicle}: {symbol}",
   "warnings.notify.stop": "Still lit? This one needs a mechanic today.",
   "warnings.notify.soon": "Time to get this light checked.",
+  "warnings.credits.legend": "About",
+  "warnings.credits.row": "Image and data credits",
+  "warnings.credits.title": "Credits",
+  "warnings.credits.body": "The dashboard-light reader learned from, and draws, these freely licensed works. Thank you to their authors.",
 
   // symbols ------------------------------------------------------------------
   "warnings.symbol.oil_pressure.name": "Oil pressure",

@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsKo } from "./warnings/ko";
 
 /**
  * Korean (ko-KR). Register: 해요체 throughout — the friendly-polite form Korean
@@ -914,4 +915,5 @@ export const ko: Fragment = {
   "whatsnew.rate.feedback": "피드백 보내기",
   "whatsnew.rate.close": "나중에",
   "whatsnew.rate.done": "완료",
+  ...warningsKo,
 };

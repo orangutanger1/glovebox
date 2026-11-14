@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsDe } from "./warnings/de";
 
 /**
  * German (de-DE). Register: du throughout, which is what consumer utility apps
@@ -928,4 +929,5 @@ export const de: Fragment = {
   "whatsnew.rate.feedback": "Feedback senden",
   "whatsnew.rate.close": "Nicht jetzt",
   "whatsnew.rate.done": "Fertig",
+  ...warningsDe,
 };

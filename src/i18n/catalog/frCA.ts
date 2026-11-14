@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsFrCA } from "./warnings/frCA";
 
 /**
  * Quebec French (fr-CA), an overlay on `fr`: only the keys a Québécois owner
@@ -95,4 +96,5 @@ export const frCA: Fragment = {
   "explain.Inspection.what": "L’inspection mécanique de la SAAQ, exigée pour certains véhicules, par exemple d’occasion venant de l’extérieur du Québec.",
   "explain.Inspection.why": "Sans inspection quand elle est exigée, vous ne pouvez pas immatriculer ni transférer le véhicule.",
   "explain.Inspection.diy": "Dans un centre mandataire de la SAAQ. Faites réparer les voyants allumés avant.",
+  ...warningsFrCA,
 };

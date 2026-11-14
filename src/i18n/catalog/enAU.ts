@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsEnAU } from "./warnings/enAU";
 
 /**
  * Australian English (en-AU), an overlay on `en`: only the keys an Australian
@@ -69,4 +70,5 @@ export const enAU: Fragment = {
   "explain.Inspection.what": "A roadworthy or safety check (pink slip in NSW), needed in some states for rego or when you sell.",
   "explain.Inspection.why": "Without one when it's required, you can't renew rego or transfer the car.",
   "explain.Inspection.diy": "Done at a licensed inspection station or mechanic. Fix any warning lights first.",
+  ...warningsEnAU,
 };

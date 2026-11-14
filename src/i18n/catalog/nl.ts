@@ -1,4 +1,5 @@
 import type { Fragment } from "./types";
+import { warningsNl } from "./warnings/nl";
 
 /**
  * Dutch (nl-NL). Register: je/jij throughout, which is what Dutch consumer
@@ -939,4 +940,5 @@ export const nl: Fragment = {
   "whatsnew.rate.feedback": "Feedback sturen",
   "whatsnew.rate.close": "Niet nu",
   "whatsnew.rate.done": "Klaar",
+  ...warningsNl,
 };

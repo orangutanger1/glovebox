@@ -5,6 +5,12 @@ catalog:
   classes: classes.yaml
   # The app's generated catalog, relative to this directory.
   ts_out: ../../src/warnings/catalog.ts
+  # Credits for Settings -> About: the training manifests the shipped detectors learned from, plus the app's art.
+  attributions:
+    manifests: [data/v1/manifest.csv, data/v1-synth/manifest.csv, data/v1-synth2/manifest.csv, data/v1-synth3/manifest.csv]
+    art: art/ART_LICENCES.csv
+    sources: sources.yaml
+    ts_out: ../../src/warnings/attributions.ts
 
 paths:
   raw: raw        # untracked: downloaded real photos and manuals
