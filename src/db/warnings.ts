@@ -39,6 +39,22 @@ function openFor(vehicleId: string, symbol: string): WarningLight | null {
   );
 }
 
+/** Deletes a scan photo once no open item shows it (one photo can back several lights from the same scan). */
+function releasePhoto(name: string | undefined): void {
+  if (!name) return;
+  const used = getDb().getFirstSync<{ n: number }>(
+    "SELECT COUNT(*) AS n FROM warning_lights WHERE photo = ? AND resolved_at IS NULL",
+    [name],
+  );
+  if (used && used.n > 0) return;
+  try {
+    // lazily: the file system is a native module, and the data layer must load without it
+    (require("../warnings/photos") as typeof import("../warnings/photos")).deleteWarningPhoto(name);
+  } catch {
+    // no file system here: nothing to delete
+  }
+}
+
 function earlier(a: string | undefined, b: string | undefined): string | undefined {
   if (!a) return b;
   if (!b) return a;
@@ -72,6 +88,7 @@ export function recordWarning(vehicleId: string, input: WarningInput, now: Date 
       "UPDATE warning_lights SET severity = ?, flashing = ?, colour = ?, photo = ?, found_at = ?, due_at = ?, remind = ? WHERE id = ?",
       [next.severity, next.flashing ?? null, next.colour ?? null, next.photo ?? null, next.found_at, next.due_at ?? null, next.remind, prev.id],
     );
+    if (prev.photo !== next.photo) releasePhoto(prev.photo);
     dataChanged();
     return next;
   }
@@ -132,10 +149,12 @@ export function setRemind(id: string, remind: boolean): void {
 }
 
 export function resolveWarning(id: string, how: "fixed" | "service_logged", now: Date = new Date()): void {
+  const photo = getWarning(id)?.photo;
   getDb().runSync("UPDATE warning_lights SET resolved_at = ?, resolved_how = ? WHERE id = ? AND resolved_at IS NULL", [
     now.toISOString(),
     how,
     id,
   ]);
+  releasePhoto(photo);
   dataChanged();
 }

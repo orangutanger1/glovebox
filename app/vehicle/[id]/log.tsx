@@ -13,7 +13,7 @@ import { tokens } from "../../../src/design/tokens";
 import { getVehicle } from "../../../src/db/vehicles";
 import { addRecord } from "../../../src/db/records";
 import { openWarnings, resolveWarning } from "../../../src/db/warnings";
-import { warningsResolvedBy } from "../../../src/warnings/resolve";
+import { resolvePrompt, warningsResolvedBy } from "../../../src/warnings/resolve";
 import { TREAD_SERVICE, parseTread } from "../../../src/tires/tread";
 import { requestReviewAfterLog } from "../../../src/review";
 import { markLogged } from "../../../src/mascot/celebrate";
@@ -214,7 +214,7 @@ export default function LogService() {
 function offerToResolveWarnings(vehicleId: string, serviceType: string) {
   const matches = warningsResolvedBy(serviceType, openWarnings(vehicleId));
   if (matches.length === 0) return;
-  Alert.alert(t("warnings.item.resolveAsk", { symbol: t(`warnings.symbol.${matches[0].symbol}.name`) }), undefined, [
+  Alert.alert(resolvePrompt(matches), undefined, [
     { text: t("warnings.item.resolveNo"), style: "cancel" },
     {
       text: t("warnings.item.resolveYes"),

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../../../src/design/Screen";
@@ -7,7 +7,7 @@ import { tokens } from "../../../src/design/tokens";
 import { t } from "../../../src/i18n";
 import { track } from "../../../src/analytics";
 import { canDetect, detect } from "../../../src/warnings/detect";
-import { takeWarningPhoto, warningPhotoUri } from "../../../src/warnings/photos";
+import { deleteWarningPhoto, takeWarningPhoto, warningPhotoUri } from "../../../src/warnings/photos";
 import { needsTodo, severityFor, sortByUrgency, symbolDef, type Answers, type Severity } from "../../../src/warnings";
 import { recordWarning } from "../../../src/db/warnings";
 import { ResultCard, type Crop } from "../../../src/warnings/ResultCard";
@@ -40,6 +40,12 @@ export default function WarningReader() {
   const [items, setItems] = useState<Item[]>(() => (picked ? [newItem(picked)] : []));
   const [photo, setPhoto] = useState<string | undefined>();
   const input = useRef<"camera" | "library" | "picker">(picked ? "picker" : "camera");
+  // The scan's photo, until an item saved on Done takes it. Leaving without saving deletes it: a full-quality
+  // dashboard photo per scan would otherwise pile up in the documents directory (and the iCloud backup).
+  const unsaved = useRef<string | undefined>(undefined);
+  useEffect(() => () => {
+    if (unsaved.current) deleteWarningPhoto(unsaved.current);
+  }, []);
 
   const severityOf = (it: Item) => severityFor(it.symbol, it.answers);
   const update = (key: string, patch: Partial<Item>) => setItems((list) => list.map((i) => (i.key === key ? { ...i, ...patch } : i)));
@@ -51,6 +57,7 @@ export default function WarningReader() {
     // cancelled or permission refused: stay here, the other ways in still work
     if (!name) return;
     track("warning_scan_started", { source: "vehicle", input: source });
+    unsaved.current = name;
     setPhoto(name);
     setPhase("reading");
     const started = Date.now();
@@ -86,12 +93,16 @@ export default function WarningReader() {
 
   function done() {
     if (!id) return;
+    let saved = false;
     for (const it of items) {
       const severity = severityOf(it);
       if (!it.todo || !needsTodo(it.symbol, severity)) continue;
       recordWarning(id, { symbol: it.symbol, severity, flashing: it.answers.flashing, colour: it.answers.colour, photo, remind: it.remind });
       track("warning_added_to_todo", { symbol: it.symbol, severity, remind: it.remind });
+      saved = true;
     }
+    if (photo && !saved) deleteWarningPhoto(photo);
+    unsaved.current = undefined;
     router.back();
   }
 

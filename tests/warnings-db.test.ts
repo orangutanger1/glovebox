@@ -13,6 +13,9 @@ jest.mock("../src/db/client", () => {
   };
 });
 
+const mockDeleted: string[] = [];
+jest.mock("../src/warnings/photos", () => ({ deleteWarningPhoto: (n: string) => mockDeleted.push(n) }));
+
 import { getDb } from "../src/db/client";
 import {
   allOpenWarningsWithReminders,
@@ -27,6 +30,7 @@ const T0 = new Date(2026, 10, 10, 15, 0);
 const T1 = new Date(2026, 10, 12, 8, 0);
 
 beforeEach(() => {
+  mockDeleted.length = 0;
   getDb().runSync("DELETE FROM warning_lights", []);
   getDb().runSync("DELETE FROM vehicles", []);
   for (const [id, name] of [["v1", "Civic"], ["v2", "Golf"]]) {
@@ -90,4 +94,19 @@ test("info severity can be stored but never has due_at", () => {
   recordWarning("v1", { symbol: "seat_belt", severity: "info", remind: true }, T0);
   expect(openWarnings("v1")[0].due_at).toBeUndefined();
   expect(allOpenWarningsWithReminders()).toEqual([]);
+});
+
+test("a photo no open item uses any more is deleted; one still shared is kept", () => {
+  // one scan, two lights: both items share the photo
+  const a = recordWarning("v1", { symbol: "oil_pressure", severity: "stop", photo: "p1.jpg", remind: true }, T0);
+  recordWarning("v1", { symbol: "tpms", severity: "stop", photo: "p1.jpg", remind: true }, T0);
+  // a rescan of the oil lamp replaces its photo: p1 is still the tyre item's
+  recordWarning("v1", { symbol: "oil_pressure", severity: "stop", photo: "p2.jpg", remind: true }, T1);
+  expect(mockDeleted).toEqual([]);
+  // fixing the tyre item releases p1
+  const tyre = openWarnings("v1").find((w) => w.symbol === "tpms")!;
+  resolveWarning(tyre.id, "fixed", T1);
+  expect(mockDeleted).toEqual(["p1.jpg"]);
+  resolveWarning(a.id, "fixed", T1);
+  expect(mockDeleted).toEqual(["p1.jpg", "p2.jpg"]);
 });

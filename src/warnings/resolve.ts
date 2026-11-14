@@ -1,4 +1,5 @@
 import type { WarningLight } from "../db/warnings";
+import { t } from "../i18n";
 
 /** Which logged services can fix which lights (service type ids from src/schedule). "*" = any service. */
 export const RESOLVED_BY: Record<string, string[]> = {
@@ -18,4 +19,10 @@ export function warningsResolvedBy(serviceType: string, open: WarningLight[]): W
     const by = RESOLVED_BY[w.symbol];
     return !!by && (by.includes("*") || by.includes(serviceType));
   });
+}
+
+/** The confirm after a logged service. It names every light Yes resolves, so none is closed without being asked. */
+export function resolvePrompt(matches: WarningLight[]): string {
+  const names = matches.map((w) => t(`warnings.symbol.${w.symbol}.name`)).join(", ");
+  return t("warnings.item.resolveAsk", { symbol: names });
 }

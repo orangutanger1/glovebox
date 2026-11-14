@@ -50,9 +50,11 @@ jest.mock("../src/warnings/detect", () => ({
   detect: () => mockDetect(),
 }));
 let mockPhoto: string | null = "p1.jpg";
+const mockDeleted: string[] = [];
 jest.mock("../src/warnings/photos", () => ({
   takeWarningPhoto: async () => mockPhoto,
   warningPhotoUri: (n: string) => `file:///docs/warnings/${n}`,
+  deleteWarningPhoto: (n: string) => mockDeleted.push(n),
 }));
 jest.mock("../src/warnings/art", () => ({ SYMBOL_ART: new Proxy({}, { get: () => 1 }) }));
 
@@ -67,6 +69,7 @@ beforeAll(() => setLanguage("en"));
 beforeEach(() => {
   navigated.length = 0;
   tracked.length = 0;
+  mockDeleted.length = 0;
   mockParams = { id: "v1" };
   mockCanDetect = true;
   mockPhoto = "p1.jpg";
@@ -190,4 +193,29 @@ test("a colour-decides symbol asks the colour", async () => {
   expect(texts(tree)).toContain("What colour is it?");
   await press(tree, "Yellow or amber");
   expect(texts(tree)).toContain("Within about a week");
+});
+
+test("a scan that saves nothing deletes its photo; a saved one keeps it", async () => {
+  mockDetect = found("charging");
+  let tree = render(WarningReader);
+  await press(tree, "Take a photo");
+  await press(tree, "Add to To-do");
+  await press(tree, "Done");
+  expect(mockDeleted).toEqual(["p1.jpg"]);
+
+  mockDeleted.length = 0;
+  mockPhoto = "p2.jpg";
+  tree = render(WarningReader);
+  await press(tree, "Take a photo");
+  await press(tree, "Done");
+  act(() => tree.unmount());
+  expect(mockDeleted).toEqual([]);
+});
+
+test("leaving the reader without Done deletes the photo", async () => {
+  mockPhoto = "p3.jpg";
+  const tree = render(WarningReader);
+  await press(tree, "Take a photo");
+  act(() => tree.unmount());
+  expect(mockDeleted).toEqual(["p3.jpg"]);
 });
