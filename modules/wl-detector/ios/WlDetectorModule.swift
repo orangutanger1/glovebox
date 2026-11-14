@@ -150,7 +150,7 @@ final class WlEngine {
         let batch = MLArrayBatchProvider(array: inputs)
         var perModel: [[[Double]]] = Array(repeating: [], count: chunk.count)
         for model in ms {
-          let out = try model.predictions(fromBatch: batch, options: MLPredictionOptions())
+          let out = try model.predictions(from: batch, options: MLPredictionOptions())
           for j in 0..<chunk.count {
             let dets = try decode(out.features(at: j))
             var flat: [Double] = []
