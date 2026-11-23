@@ -73,8 +73,8 @@
 	},
 	"legal": {
 		"privacyUrl": "https://wrenchyapp.com/privacy/",
-		"supportUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdexUO3CC7gRVfWoTn4ENPryIUFjvagXetQ0hlAK4lc61qOEA/viewform?usp=publish-editor",
-		"marketingUrl": null,
+		"supportUrl": "https://wrenchyapp.com/support/",
+		"marketingUrl": "https://wrenchyapp.com/",
 		"euTrader": true
 	}
 }
