@@ -302,6 +302,22 @@ export const nl: Fragment = {
   "settings.pro.on": "Pro staat aan. Bedankt.",
   "settings.offer.applied": "Die aanbieding is toegepast. Verder hoef je niets te doen.",
 
+  "settings.theme": "Uiterlijk: {theme}",
+
+  "settings.theme.classic": "Klassiek",
+
+  "settings.theme.mascot": "Mascotte",
+
+  "settings.theme.title": "Kies een uiterlijk",
+
+  "settings.theme.body": "Wrenchy start opnieuw om het toe te passen. Je auto's en registraties blijven zoals ze zijn.",
+
+  "settings.theme.cancel": "Annuleren",
+
+  "settings.theme.restart": "Sluit Wrenchy en open het opnieuw om het nieuwe uiterlijk te zien.",
+
+  "settings.whatsnew": "Wat is er nieuw",
+
   "settings.replay": "Introductie opnieuw doorlopen",
   "settings.replay.title": "Introductie opnieuw doorlopen?",
   "settings.replay.body":

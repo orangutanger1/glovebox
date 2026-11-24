@@ -755,3 +755,9 @@ document, build the widget before document photos.
 - **Funnel effect:** none expected on the read's screens. Warning reminders take notification slots before services, so a car with lit warnings may get fewer service reminders scheduled at once (at most 8 of 64).
 - Not on the App Store yet; this entry gets the build number and release date when 1.3.2 ships.
 
+### 2026-11-23 — OTA (runtime 1.3.2, production): look switch and "What's new" in Settings
+
+- Settings > Preferences: "Look: Classic / Mascot". Picking one stores `design.theme` and reloads the app. The assigned `app_design` row is untouched.
+- Settings > About: "What's new" opens the newest release (`2026.11`), then back to Settings; no rate screen from there.
+- **New event properties:** every event gains `theme` (`classic`/`redesign`, the look on screen) and `theme_override` (bool). New event `theme_changed {from, to}`. `whats_new_shown`/`whats_new_closed` gain `source` (`launch`/`settings`).
+- **Funnel effect:** none on onboarding or the paywalls (Settings is reached after onboarding). `app_design` read: exclude installs with `theme_override = true`, and drop secondary metrics from an install's first `theme_changed` on. Reaches 1.3.2 installs only.

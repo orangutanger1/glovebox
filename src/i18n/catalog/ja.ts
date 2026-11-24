@@ -389,6 +389,22 @@ export const ja: Fragment = {
   "settings.pro.on": "Proが有効です。ありがとうございます。",
   "settings.offer.applied": "そのオファーは適用済みです。ほかに操作は要りません。",
 
+  "settings.theme": "デザイン：{theme}",
+
+  "settings.theme.classic": "クラシック",
+
+  "settings.theme.mascot": "マスコット",
+
+  "settings.theme.title": "デザインを選ぶ",
+
+  "settings.theme.body": "適用するとWrenchyが再起動します。車と記録はそのまま残ります。",
+
+  "settings.theme.cancel": "キャンセル",
+
+  "settings.theme.restart": "新しいデザインを表示するには、Wrenchyを閉じてもう一度開いてください。",
+
+  "settings.whatsnew": "新機能",
+
   "settings.replay": "初期設定をやり直す",
   "settings.replay.title": "初期設定をやり直しますか？",
   "settings.replay.body":

@@ -99,8 +99,10 @@ export function parseWalled(params: { walled?: string }): boolean {
   return params.walled === "1";
 }
 
-export const whatsNewHref = (releaseId: string) =>
-  `/whatsnew?release=${encodeURIComponent(releaseId)}` as const;
+export const whatsNewHref = (releaseId: string, from?: "settings") =>
+  from
+    ? (`/whatsnew?release=${encodeURIComponent(releaseId)}&from=${from}` as const)
+    : (`/whatsnew?release=${encodeURIComponent(releaseId)}` as const);
 
 export const rateHref = (releaseId: string) =>
   `/rate?release=${encodeURIComponent(releaseId)}` as const;

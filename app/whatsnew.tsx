@@ -18,27 +18,38 @@ import { track } from "../src/analytics";
  * release this install has not seen (see `dueRelease`). It never interrupts
  * someone mid-task: it is the first thing on the launch, after news, and only
  * people who still open the app after an update ever get here.
+ *
+ * Settings also opens it (`from=settings`) for anyone who wants to look again.
+ * That visit goes back to Settings and never leads to the rate screen: the user
+ * came to read, not to be asked.
  */
 export default function WhatsNew() {
   const router = useRouter();
-  const { release: id } = useLocalSearchParams<{ release?: string }>();
+  const { release: id, from } = useLocalSearchParams<{ release?: string; from?: string }>();
   const release = getRelease(id);
+  const fromSettings = from === "settings";
 
   useEffect(() => {
     if (!release) {
-      router.replace("/");
+      if (fromSettings) router.back();
+      else router.replace("/");
       return;
     }
     markReleaseSeen(release.id);
-    track("whats_new_shown", { release: release.id });
+    track("whats_new_shown", { release: release.id, source: fromSettings ? "settings" : "launch" });
   }, []);
 
   if (!release) return null;
 
   function onContinue() {
     if (!release) return;
+    if (fromSettings) {
+      track("whats_new_closed", { release: release.id, rate_screen: false, source: "settings" });
+      router.back();
+      return;
+    }
     const rate = rateScreenDue();
-    track("whats_new_closed", { release: release.id, rate_screen: rate });
+    track("whats_new_closed", { release: release.id, rate_screen: rate, source: "launch" });
     if (rate) router.replace(rateHref(release.id));
     else router.replace("/");
   }

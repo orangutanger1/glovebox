@@ -3,6 +3,7 @@ import type * as UpdatesModule from "expo-updates";
 import { identifyCrashUser } from "../crash";
 import { bundleIdentity as readBundleIdentity } from "./bundleIdentity";
 import { experimentProperties } from "../experiments";
+import { themeProperties } from "../design/theme";
 import { sourceProperties } from "../survey/answers";
 import type { OnboardingRoute } from "../onboarding/routes";
 
@@ -192,6 +193,10 @@ export function track(event: string, properties?: Props): void {
     const props = {
       ...properties,
       ...experimentProperties(),
+      // The look on screen and whether the user picked it in Settings. A
+      // switcher keeps its assigned `exp_app_design`; drop `theme_override`
+      // installs from that read.
+      ...themeProperties(),
       // Where the install came from, once the onboarding question is answered.
       ...sourceProperties(),
     };

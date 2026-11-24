@@ -1,6 +1,7 @@
 import { Chevron } from "../src/design/Chevron";
 import { useCallback, useRef, useState } from "react";
-import { Alert, AppState, Linking, Text, View } from "react-native";
+import { Alert, AppState, DevSettings, Linking, Text, View } from "react-native";
+import * as Updates from "expo-updates";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Screen } from "../src/design/Screen";
 import { Card } from "../src/design/Card";
@@ -22,6 +23,9 @@ import { useIsPro } from "../src/purchases/useIsPro";
 import { requestPermission, rescheduleAll, reminderStatus, type ReminderStatus } from "../src/notify";
 import { resetOnboarding } from "../src/onboarding";
 import { track } from "../src/analytics";
+import { isRedesign, setThemeOverride, type Theme } from "../src/design/theme";
+import { latestRelease } from "../src/whatsnew";
+import { whatsNewHref } from "../src/routes";
 
 export default function Settings() {
   const router = useRouter();
@@ -270,6 +274,37 @@ export default function Settings() {
     );
   }
 
+  /**
+   * Classic or the mascot look. The assigned `app_design` arm is left as it
+   * is; the choice is a separate row, and every event says whether the user
+   * made one (`theme_override`), so the A/B read can leave switchers out.
+   *
+   * A reload applies it: the look is read in styles all over the tree, and a
+   * restart is the one way every screen, the header and the tab bar agree.
+   */
+  function onTheme() {
+    const current: Theme = isRedesign() ? "redesign" : "classic";
+    const pick = (to: Theme) => {
+      if (to === current) return;
+      track("theme_changed", { from: current, to });
+      setThemeOverride(to);
+      Updates.reloadAsync().catch(() => {
+        try {
+          DevSettings.reload();
+        } catch {
+          setMsg(t("settings.theme.restart"));
+        }
+      });
+    };
+    Alert.alert(t("settings.theme.title"), t("settings.theme.body"), [
+      { text: t("settings.theme.classic"), onPress: () => pick("classic") },
+      { text: t("settings.theme.mascot"), onPress: () => pick("redesign") },
+      { text: t("settings.theme.cancel"), style: "cancel" },
+    ]);
+  }
+
+  const release = latestRelease();
+
   return (
     <Screen title={t("settings.title")}>
       <Card>
@@ -327,10 +362,27 @@ export default function Settings() {
           onPress={() => router.push("/language")}
           right={<Chevron />}
         />
+        <ListRow
+          title={t("settings.theme", {
+            theme: t(isRedesign() ? "settings.theme.mascot" : "settings.theme.classic"),
+          })}
+          onPress={onTheme}
+          right={<Chevron />}
+        />
         <ListRow title={t("settings.replay")} onPress={onReplayOnboarding} right={<Chevron />} />
       </Section>
 
       <Section legend={t("warnings.credits.legend")}>
+        {release ? (
+          <ListRow
+            title={t("settings.whatsnew")}
+            onPress={() => {
+              track("settings_action", { action: "whats_new" });
+              router.push(whatsNewHref(release.id, "settings"));
+            }}
+            right={<Chevron />}
+          />
+        ) : null}
         <ListRow title={t("warnings.credits.row")} onPress={() => router.push("/credits")} right={<Chevron />} />
       </Section>
 

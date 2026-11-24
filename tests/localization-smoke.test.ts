@@ -55,6 +55,7 @@ const SAMPLES: Record<string, string | number> = {
   // A service explainer's schedule line: the interval, already formatted.
   interval: "6 months · 5,000 mi",
   language: "English (US)",
+  theme: "Classic",
   // The paywall: prices and the trial's own price are StoreKit's already-
   // localised strings, and the discount is arithmetic on them, not typed here.
   price: "$4.99",

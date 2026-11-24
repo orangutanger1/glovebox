@@ -123,5 +123,6 @@ export const esMX: Fragment = {
   "explain.Inspection.what": "La verificación vehicular: la revisión de emisiones obligatoria en varios estados.",
   "explain.Inspection.why": "Circular sin verificación vigente es motivo de multa, y en algunas ciudades limita los días en que puedes circular.",
   "explain.Inspection.diy": "Solo en un verificentro autorizado. Arregla antes cualquier testigo encendido, puede hacer que no la pases.",
+  "settings.theme.body": "Wrenchy se reinicia para aplicarlo. Tus carros y registros se quedan como están.",
   ...warningsEsMX,
 };

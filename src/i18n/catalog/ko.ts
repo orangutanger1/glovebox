@@ -409,6 +409,22 @@ export const ko: Fragment = {
   "settings.pro.on": "Pro가 켜져 있어요. 감사해요.",
   "settings.offer.applied": "그 혜택은 적용됐어요. 더 할 건 없어요.",
 
+  "settings.theme": "디자인: {theme}",
+
+  "settings.theme.classic": "클래식",
+
+  "settings.theme.mascot": "마스코트",
+
+  "settings.theme.title": "디자인 선택",
+
+  "settings.theme.body": "적용하려면 Wrenchy가 다시 시작됩니다. 차량과 기록은 그대로 유지됩니다.",
+
+  "settings.theme.cancel": "취소",
+
+  "settings.theme.restart": "새 디자인을 보려면 Wrenchy를 닫았다가 다시 여세요.",
+
+  "settings.whatsnew": "새로운 기능",
+
   "settings.replay": "온보딩 다시 보기",
   "settings.replay.title": "온보딩을 다시 볼까요?",
   "settings.replay.body":

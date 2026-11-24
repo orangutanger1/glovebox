@@ -406,6 +406,22 @@ export const it: Fragment = {
   "settings.pro.on": "Pro è attivo. Grazie.",
   "settings.offer.applied": "L'offerta è applicata. Non c'è altro da fare.",
 
+  "settings.theme": "Aspetto: {theme}",
+
+  "settings.theme.classic": "Classico",
+
+  "settings.theme.mascot": "Mascotte",
+
+  "settings.theme.title": "Scegli l'aspetto",
+
+  "settings.theme.body": "Wrenchy si riavvia per applicarlo. Le tue auto e i tuoi interventi restano come sono.",
+
+  "settings.theme.cancel": "Annulla",
+
+  "settings.theme.restart": "Chiudi e riapri Wrenchy per vedere il nuovo aspetto.",
+
+  "settings.whatsnew": "Novità",
+
   "settings.replay": "Rivedi l'introduzione",
   "settings.replay.title": "Rivedere l'introduzione?",
   "settings.replay.body":

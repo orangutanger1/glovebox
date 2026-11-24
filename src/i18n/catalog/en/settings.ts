@@ -62,6 +62,22 @@ export const settings: Fragment = {
   "settings.pro.on": "Pro is on. Thank you.",
   "settings.offer.applied": "That offer is applied. Nothing else to do.",
 
+  "settings.theme": "Look: {theme}",
+
+  "settings.theme.classic": "Classic",
+
+  "settings.theme.mascot": "Mascot",
+
+  "settings.theme.title": "Choose a look",
+
+  "settings.theme.body": "Wrenchy restarts to apply it. Your cars and records stay as they are.",
+
+  "settings.theme.cancel": "Cancel",
+
+  "settings.theme.restart": "Close and reopen Wrenchy to see the new look.",
+
+  "settings.whatsnew": "What's new",
+
   "settings.replay": "Replay onboarding",
   "settings.replay.title": "Replay onboarding?",
   "settings.replay.body":

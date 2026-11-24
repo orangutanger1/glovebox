@@ -403,6 +403,22 @@ export const ptBR: Fragment = {
   "settings.pro.on": "O Pro está ativo. Obrigado.",
   "settings.offer.applied": "Essa oferta já está aplicada. Não há mais nada a fazer.",
 
+  "settings.theme": "Visual: {theme}",
+
+  "settings.theme.classic": "Clássico",
+
+  "settings.theme.mascot": "Mascote",
+
+  "settings.theme.title": "Escolha o visual",
+
+  "settings.theme.body": "O Wrenchy reinicia para aplicar. Seus carros e registros continuam como estão.",
+
+  "settings.theme.cancel": "Cancelar",
+
+  "settings.theme.restart": "Feche e abra o Wrenchy de novo para ver o novo visual.",
+
+  "settings.whatsnew": "Novidades",
+
   "settings.replay": "Refazer a introdução",
   "settings.replay.title": "Refazer a introdução?",
   "settings.replay.body":

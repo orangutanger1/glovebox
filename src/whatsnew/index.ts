@@ -11,6 +11,11 @@ export function getDueRelease(): Release | null {
   });
 }
 
+/** The newest release, for the Settings row. Null only if there are none. */
+export function latestRelease(): Release | null {
+  return RELEASES[RELEASES.length - 1] ?? null;
+}
+
 export function getRelease(id: string | undefined): Release | null {
   return RELEASES.find((r) => r.id === id) ?? null;
 }

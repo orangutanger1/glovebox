@@ -66,6 +66,11 @@ jest.mock("../src/experiments", () => ({
   getVariant: () => null,
 }));
 
+// The look on screen and whether the user picked it. Empty by default, like
+// the arm, so the exact event assertions below stay exact.
+let mockTheme: Record<string, unknown> = {};
+jest.mock("../src/design/theme", () => ({ themeProperties: () => mockTheme }));
+
 // The onboarding source answer, stamped the same way as the experiment arm.
 let mockSource: Record<string, string> = {};
 jest.mock("../src/survey/answers", () => ({
@@ -205,6 +210,26 @@ test("the experiment arm is read when the event fires, not when the client was b
     expect(appProperties()).not.toHaveProperty("exp_onboarding_symptoms");
   } finally {
     mockExperiments = {};
+  }
+});
+
+test("the look on screen and a Settings switch ride on every event beside the assigned arm", () => {
+  // A user who switched looks keeps their assigned `exp_app_design`; the
+  // `theme_override` flag is what lets the read leave them out.
+  try {
+    const analytics = load("phc_test");
+    mockExperiments = { exp_app_design: "classic" };
+    mockTheme = { theme: "redesign", theme_override: true };
+    analytics.track("service_logged");
+
+    expect(mockCapture).toHaveBeenCalledWith("service_logged", {
+      exp_app_design: "classic",
+      theme: "redesign",
+      theme_override: true,
+    });
+  } finally {
+    mockExperiments = {};
+    mockTheme = {};
   }
 });
 

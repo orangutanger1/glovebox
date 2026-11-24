@@ -410,6 +410,22 @@ export const sv: Fragment = {
   "settings.pro.on": "Pro är på. Tack.",
   "settings.offer.applied": "Erbjudandet är tillämpat. Inget mer att göra.",
 
+  "settings.theme": "Utseende: {theme}",
+
+  "settings.theme.classic": "Klassiskt",
+
+  "settings.theme.mascot": "Maskot",
+
+  "settings.theme.title": "Välj utseende",
+
+  "settings.theme.body": "Wrenchy startar om för att använda det. Dina bilar och poster är kvar som de är.",
+
+  "settings.theme.cancel": "Avbryt",
+
+  "settings.theme.restart": "Stäng och öppna Wrenchy igen för att se det nya utseendet.",
+
+  "settings.whatsnew": "Nyheter",
+
   "settings.replay": "Gör introduktionen igen",
   "settings.replay.title": "Gör introduktionen igen?",
   "settings.replay.body":
