@@ -762,7 +762,7 @@ document, build the widget before document photos.
 - **New event properties:** every event gains `theme` (`classic`/`redesign`, the look on screen) and `theme_override` (bool). New event `theme_changed {from, to}`. `whats_new_shown`/`whats_new_closed` gain `source` (`launch`/`settings`).
 - **Funnel effect:** none on onboarding or the paywalls (Settings is reached after onboarding). `app_design` read: exclude installs with `theme_override = true`, and drop secondary metrics from an install's first `theme_changed` on. Reaches 1.3.2 installs only.
 
-### 2026-11-23 — What's new release `1.3.2` (not yet published)
+### 2026-11-23 — OTA `01a20be8` (runtime 1.3.2, production): What's new release `1.3.2`
 
 - On their next launch after this update, existing installs whose first car predates 2026-11-23 see "What's new" (warning-light reader; plus the October items if they never saw `2026.11`), then the rate screen unless in cooldown.
 - **Funnel effect:** none on onboarding or paywalls (fresh installs never see a release). Expect a bump in `whats_new_shown`, `rate_screen_shown` and App Store ratings from the publish day; compare ratings per day before vs after.
