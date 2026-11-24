@@ -64,7 +64,7 @@ export default function PaywallRoute() {
     if (router.canGoBack()) router.back();
   }
 
-  const { busy, msg, purchase, restore } = usePurchase({
+  const { busy, msg, purchase, restore, redeem } = usePurchase({
     offering,
     restoreSource: `paywall_${source}`,
     onOwned: () => leave("purchased"),
@@ -93,7 +93,7 @@ export default function PaywallRoute() {
             <PlansPending loading={loading} retry={retry} />
           )}
           <PaywallMessage msg={msg} />
-          <BuyFooter plan={chosen} busy={busy} onBuy={() => void purchase(chosen)} onRestore={restore} />
+          <BuyFooter plan={chosen} busy={busy} onBuy={() => void purchase(chosen)} onRestore={restore} onRedeem={() => void redeem()} />
         </>
       }
     >

@@ -27,7 +27,18 @@ jest.mock("react-native-purchases", () => ({ __esModule: true, default: {} }));
 jest.mock("react-native-purchases-ui", () => ({ __esModule: true, default: {} }));
 const mockTrack = jest.fn();
 jest.mock("../src/analytics", () => ({ track: (e: string, p?: unknown) => mockTrack(e, p) }));
-jest.mock("../src/purchases", () => ({ restore: async () => false, DISCOUNT_OFFERING: "discount" }));
+let mockProArrives: (() => void) | null = null;
+const mockDetach = jest.fn();
+const mockRedeemShown = { value: true };
+jest.mock("../src/purchases", () => ({
+  restore: async () => false,
+  DISCOUNT_OFFERING: "discount",
+  presentRedeemSheet: async () => mockRedeemShown.value,
+  whenProArrives: (cb: () => void) => {
+    mockProArrives = cb;
+    return mockDetach;
+  },
+}));
 jest.mock("../src/review", () => ({ notePurchase: jest.fn() }));
 
 const settled: string[] = [];
@@ -89,6 +100,9 @@ beforeEach(() => {
   mockTrack.mockReset();
   mockBuy.mockReset();
   mockBuy.mockResolvedValue("dismissed");
+  mockProArrives = null;
+  mockDetach.mockReset();
+  mockRedeemShown.value = true;
 });
 
 test("draws the plans, the review, and the footer, and reports the show", () => {
@@ -137,4 +151,36 @@ test("unmounting without an answer settles as dismissed exactly once", () => {
   const tree = render();
   act(() => tree.unmount());
   expect(settled).toEqual(["dismissed"]);
+});
+
+test("a redeemed offer code settles as purchased and leaves", async () => {
+  const tree = render();
+  await act(async () => {
+    await press(tree, t("paywall.redeem"));
+  });
+  expect(mockTrack).toHaveBeenCalledWith("code_redeem_opened", { source: "paywall_settings", shown: true });
+  expect(navigated).toEqual([]);
+  act(() => mockProArrives?.());
+  expect(mockTrack).toHaveBeenCalledWith("code_redeemed", { source: "paywall_settings" });
+  expect(settled).toEqual(["purchased"]);
+  expect(navigated).toEqual(["back"]);
+});
+
+test("an offer-code sheet that cannot open says so and listens for nothing", async () => {
+  mockRedeemShown.value = false;
+  const tree = render();
+  await act(async () => {
+    await press(tree, t("paywall.redeem"));
+  });
+  expect(mockProArrives).toBeNull();
+  expect(texts(tree)).toContain(t("settings.store.error"));
+});
+
+test("leaving after opening the code sheet detaches the listener", async () => {
+  const tree = render();
+  await act(async () => {
+    await press(tree, t("paywall.redeem"));
+  });
+  act(() => tree.unmount());
+  expect(mockDetach).toHaveBeenCalledTimes(1);
 });

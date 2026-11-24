@@ -50,7 +50,9 @@ export function useAdvance(from: OnboardingRoute, mode: "push" | "replace" = "pu
  * period any more (2026-09-17), so no screen can produce it, and a type that
  * still offered it invited the discount sale to be filed under it.
  */
-export type OnboardingExit = "paid" | "restored" | "free";
+/** `redeemed`: an Apple offer code from the paywall's "Have a code?". No sale
+ *  at the paywall's price, so it is its own reason, like `restored`. */
+export type OnboardingExit = "paid" | "restored" | "redeemed" | "free";
 
 export function useFinish(): (exit: OnboardingExit) => void {
   const router = useRouter();

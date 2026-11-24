@@ -690,6 +690,7 @@ export const sv: Fragment = {
   "paywall.terms": "Villkor",
   "paywall.privacy": "Integritet",
   "paywall.restore": "Återställ",
+  "paywall.redeem": "Har du en kod?",
   "paywall.included": "Ingår i Pro",
   "paywall.loading": "Hämtar priser",
   "paywall.retry": "Försök igen",

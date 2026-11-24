@@ -684,6 +684,7 @@ export const ptBR: Fragment = {
   "paywall.terms": "Termos",
   "paywall.privacy": "Privacidade",
   "paywall.restore": "Restaurar",
+  "paywall.redeem": "Tem um código?",
   "paywall.included": "Incluído no Pro",
   "paywall.loading": "Carregando preços",
   "paywall.retry": "Tentar de novo",

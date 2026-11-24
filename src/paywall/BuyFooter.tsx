@@ -27,6 +27,7 @@ export function BuyFooter({
   busy,
   onBuy,
   onRestore,
+  onRedeem,
   label: labelOverride,
   variant = "primary",
   lead,
@@ -36,6 +37,10 @@ export function BuyFooter({
   busy: boolean;
   onBuy: () => void;
   onRestore: () => void;
+  /** "Have a code?": Apple's offer-code sheet. Drawn only where given, as its
+   *  own line under the legal links so the three review looks for stay one
+   *  row in every language. */
+  onRedeem?: () => void;
   /** Replaces the per-period CTA once a plan is in hand. The trial screen
    *  sells an introductory week, and "Continue with weekly" on it names the
    *  renewal rather than the offer. */
@@ -78,6 +83,11 @@ export function BuyFooter({
         <Dot />
         <Link label={t("paywall.restore")} onPress={onRestore} disabled={busy} />
       </View>
+      {onRedeem ? (
+        <View style={{ alignItems: "center" }}>
+          <Link label={t("paywall.redeem")} onPress={onRedeem} disabled={busy} />
+        </View>
+      ) : null}
     </View>
   );
 }

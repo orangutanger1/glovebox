@@ -706,6 +706,7 @@ export const de: Fragment = {
   "paywall.terms": "Nutzungsbedingungen",
   "paywall.privacy": "Datenschutz",
   "paywall.restore": "Wiederherstellen",
+  "paywall.redeem": "Code einlösen",
   "paywall.included": "In Pro enthalten",
   "paywall.loading": "Preise werden geladen",
   "paywall.retry": "Erneut versuchen",

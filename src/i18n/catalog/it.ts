@@ -688,6 +688,7 @@ export const it: Fragment = {
   "paywall.terms": "Termini",
   "paywall.privacy": "Privacy",
   "paywall.restore": "Ripristina",
+  "paywall.redeem": "Hai un codice?",
   "paywall.included": "Incluso in Pro",
   "paywall.loading": "Caricamento prezzi",
   "paywall.retry": "Riprova",

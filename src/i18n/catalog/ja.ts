@@ -672,6 +672,7 @@ export const ja: Fragment = {
   "paywall.terms": "利用規約",
   "paywall.privacy": "プライバシー",
   "paywall.restore": "復元",
+  "paywall.redeem": "コードをお持ちの方",
   "paywall.included": "Proに含まれる機能",
   "paywall.loading": "価格を読み込み中",
   "paywall.retry": "再試行",

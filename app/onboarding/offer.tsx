@@ -101,7 +101,7 @@ export default function OnboardingOffer() {
 
   /** Where a successful purchase goes. A relaunched subscriber finished
    *  onboarding long ago and must not be counted as a completion. */
-  function paid(exit: "paid" | "restored") {
+  function paid(exit: "paid" | "restored" | "redeemed") {
     if (relaunched) {
       router.replace("/");
       return;

@@ -196,6 +196,38 @@ export async function restore(): Promise<boolean> {
 }
 
 /**
+ * Apple's offer-code sheet ("Have a code?" on the paywall).
+ *
+ * The sheet is StoreKit's own: the app never sees the code, and the promise
+ * resolves when the sheet is up, not when anything was redeemed. A redeemed
+ * code arrives later as a customer-info update, which is where the caller
+ * finds out (see `usePurchase().redeem`). Returns false with no store
+ * configured, where presenting would be a native crash.
+ */
+export async function presentRedeemSheet(): Promise<boolean> {
+  if (!(await configured())) return false;
+  await Purchases.presentCodeRedemptionSheet();
+  return true;
+}
+
+/** Calls `onPro` once, the first time customer info shows the entitlement.
+ *  Returns the detach, for a screen that leaves first. */
+export function whenProArrives(onPro: () => void): () => void {
+  let done = false;
+  const listener = (info: CustomerInfo) => {
+    if (done || !proFrom(info)) return;
+    done = true;
+    Purchases.removeCustomerInfoUpdateListener(listener);
+    onPro();
+  };
+  Purchases.addCustomerInfoUpdateListener(listener);
+  return () => {
+    done = true;
+    Purchases.removeCustomerInfoUpdateListener(listener);
+  };
+}
+
+/**
  * The only way out of a subscription from inside the app.
  *
  * `presentPaywall` routes to the app's own paywall screen, which does nothing

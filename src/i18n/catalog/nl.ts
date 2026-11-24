@@ -717,6 +717,7 @@ export const nl: Fragment = {
   "paywall.terms": "Voorwaarden",
   "paywall.privacy": "Privacy",
   "paywall.restore": "Herstellen",
+  "paywall.redeem": "Heb je een code?",
   "paywall.included": "Inbegrepen bij Pro",
   "paywall.loading": "Prijzen laden",
   "paywall.retry": "Opnieuw proberen",

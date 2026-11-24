@@ -692,6 +692,7 @@ export const ko: Fragment = {
   "paywall.terms": "이용약관",
   "paywall.privacy": "개인정보",
   "paywall.restore": "복원",
+  "paywall.redeem": "코드가 있으신가요?",
   "paywall.included": "Pro에 포함",
   "paywall.loading": "가격 불러오는 중",
   "paywall.retry": "다시 시도",

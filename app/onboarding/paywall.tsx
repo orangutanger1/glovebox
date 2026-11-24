@@ -54,7 +54,7 @@ export default function OnboardingPaywall() {
   const { plans, chosen, select, loading, retry } = usePaywallPlans("default");
   usePaywallShown("default", plans);
 
-  const { busy, msg, purchase, restore } = usePurchase({
+  const { busy, msg, purchase, restore, redeem } = usePurchase({
     offering: "default",
     restoreSource: "onboarding_paywall",
     onOwned: finish,
@@ -89,7 +89,7 @@ export default function OnboardingPaywall() {
             <PlansPending loading={loading} retry={retry} />
           )}
           <PaywallMessage msg={msg} />
-          <BuyFooter plan={chosen} busy={busy} onBuy={() => void purchase(chosen)} onRestore={restore} />
+          <BuyFooter plan={chosen} busy={busy} onBuy={() => void purchase(chosen)} onRestore={restore} onRedeem={() => void redeem()} />
         </>
       }
     >

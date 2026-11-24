@@ -41,6 +41,7 @@ export const paywall: Fragment = {
   "paywall.terms": "Terms",
   "paywall.privacy": "Privacy",
   "paywall.restore": "Restore",
+  "paywall.redeem": "Have a code?",
 
   "paywall.included": "Included with Pro",
   "paywall.loading": "Loading prices",
