@@ -94,5 +94,17 @@
 		"dirty": false,
 		"message": "What's new: 1.3.2 warning-light reader (1570d59)",
 		"at": "2026-11-24T04:55:07.401Z"
+	},
+	{
+		"updateId": "01a20fb6-c9b4-7c41-851b-b7292e4358e3",
+		"group": "c100a1dd-8a8e-4f7b-a5e9-a87bfc51e170",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "c8585dd58e442fd1ba186e8ac4c2b7223b16a444",
+		"dirty": false,
+		"message": "Paywall: Have a code? opens Apple's offer-code sheet (c8585dd)",
+		"at": "2026-11-24T22:39:28.431Z"
 	}
 ]

@@ -767,3 +767,9 @@ document, build the widget before document photos.
 - On their next launch after this update, existing installs whose first car predates 2026-11-23 see "What's new" (warning-light reader; plus the October items if they never saw `2026.11`), then the rate screen unless in cooldown.
 - **Funnel effect:** none on onboarding or paywalls (fresh installs never see a release). Expect a bump in `whats_new_shown`, `rate_screen_shown` and App Store ratings from the publish day; compare ratings per day before vs after.
 
+
+### 2026-11-24 — OTA `01a20fb6` (runtime 1.3.2, production): "Have a code?" on the paywalls
+
+- Onboarding paywall and in-app paywall (not the exit offer): a "Have a code?" link under Terms · Privacy · Restore opens Apple's offer-code sheet. A code that unlocks Pro closes the paywall like a purchase; onboarding ends `onboarding_completed {exit: "redeemed"}`.
+- **New events:** `code_redeem_opened {source, shown}`, `code_redeemed {source}`.
+- **Funnel effect:** a paywall change in both `app_design` arms equally (overrides the freeze, user's call; see DECISIONS). Split the `app_design` read before/after this OTA and drop `exit: "redeemed"` installs from buy-tap rates. A second way off the paywall; watch buy taps per viewer from 11-24. First offer code: "Designer preview 1 month" (`pro_monthly`, free month, no auto-renew, expires 2026-12-24).
