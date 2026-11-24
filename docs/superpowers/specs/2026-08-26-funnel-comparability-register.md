@@ -755,7 +755,7 @@ document, build the widget before document photos.
 - **Funnel effect:** none expected on the read's screens. Warning reminders take notification slots before services, so a car with lit warnings may get fewer service reminders scheduled at once (at most 8 of 64).
 - Not on the App Store yet; this entry gets the build number and release date when 1.3.2 ships.
 
-### 2026-11-23 — OTA (runtime 1.3.2, production): look switch and "What's new" in Settings
+### 2026-11-23 — OTA `01a20bb9` (runtime 1.3.2, production): look switch and "What's new" in Settings
 
 - Settings > Preferences: "Look: Classic / Mascot". Picking one stores `design.theme` and reloads the app. The assigned `app_design` row is untouched.
 - Settings > About: "What's new" opens the newest release (`2026.11`), then back to Settings; no rate screen from there.
