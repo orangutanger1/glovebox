@@ -1,4 +1,5 @@
-import { dueRelease, RELEASES, type Release } from "../src/whatsnew/state";
+import { dueRelease, NO_RELEASE, RELEASES, unseenItems, type Release } from "../src/whatsnew/state";
+import appJson from "../app.json";
 import { en } from "../src/i18n/catalog/en";
 
 const R: Release[] = [
@@ -38,4 +39,45 @@ test("every release item has copy", () => {
       expect(en[`whatsnew.${item}.body`]).toBeDefined();
     }
   }
+});
+
+describe("unseenItems", () => {
+  const Rs: Release[] = [
+    { id: "a", since: "2026-06-01T00:00:00.000Z", items: ["x"] },
+    { id: "b", since: "2026-10-25T00:00:00.000Z", items: ["y", "z"] },
+    { id: "c", since: "2026-11-23T00:00:00.000Z", items: ["w"] },
+  ];
+
+  test("an install that missed two releases hears about both, newest first", () => {
+    expect(unseenItems({ releases: Rs, seen: "a", installedAt: "2026-05-01T00:00:00Z" })).toEqual(["w", "y", "z"]);
+  });
+
+  test("a release from before the install is not news", () => {
+    expect(unseenItems({ releases: Rs, seen: null, installedAt: "2026-11-01T00:00:00Z" })).toEqual(["w"]);
+  });
+
+  test("nothing past the newest seen release", () => {
+    expect(unseenItems({ releases: Rs, seen: "c", installedAt: "2026-05-01T00:00:00Z" })).toEqual([]);
+    expect(unseenItems({ releases: Rs, seen: null, installedAt: null })).toEqual([]);
+  });
+
+  test("capped at five", () => {
+    const many: Release[] = [{ id: "m", since: "2026-11-23T00:00:00.000Z", items: ["1", "2", "3", "4", "5", "6"] }];
+    expect(unseenItems({ releases: many, seen: null, installedAt: "2026-01-01T00:00:00Z" })).toHaveLength(5);
+  });
+});
+
+// A version bump has to decide what users are told: a "What's new" entry, or a
+// line in NO_RELEASE saying there is nothing to announce.
+test("the app version has a What's new release or is marked as having none", () => {
+  const version = (appJson as { expo: { version: string } }).expo.version;
+  const ids = RELEASES.map((r) => r.id);
+  expect(ids.includes(version) || NO_RELEASE.includes(version)).toBe(true);
+});
+
+test("release ids are unique and in shipping order", () => {
+  const ids = RELEASES.map((r) => r.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  const times = RELEASES.map((r) => new Date(r.since).getTime());
+  expect([...times].sort((a, b) => a - b)).toEqual(times);
 });

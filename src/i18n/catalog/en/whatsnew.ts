@@ -17,6 +17,10 @@ export const whatsnew: Fragment = {
   "whatsnew.cards.body": "Each opens a short card: what it is, why it matters, and whether you can do it yourself.",
   "whatsnew.widget.title": "Next service on your Home Screen",
   "whatsnew.widget.body": "Add the Wrenchy widget to see what's due without opening the app.",
+  "whatsnew.warnings.title": "Read a dashboard warning light",
+  "whatsnew.warnings.body": "Open your car and photograph a lit light to see what it means and how soon to get it checked. Knows 40 symbols, from check engine to ABS. The photo is read on your iPhone and stays there.",
+  "whatsnew.warningsTodo.title": "Keep track of a light",
+  "whatsnew.warningsTodo.body": "Add it to your car's To-do, or get a reminder to have it checked.",
   "whatsnew.cta": "Continue",
 
   "whatsnew.rate.title": "Enjoying Wrenchy?",

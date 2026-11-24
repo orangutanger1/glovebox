@@ -97,4 +97,8 @@ export const frCA: Fragment = {
   "explain.Inspection.why": "Sans inspection quand elle est exigée, vous ne pouvez pas immatriculer ni transférer le véhicule.",
   "explain.Inspection.diy": "Dans un centre mandataire de la SAAQ. Faites réparer les voyants allumés avant.",
   ...warningsFrCA,
+  "whatsnew.warnings.title": "Lire un voyant du tableau de bord",
+  "whatsnew.warnings.body": "Ouvrez votre auto et prenez en photo un voyant allumé pour savoir ce qu’il signifie et quand passer au garage. Reconnaît 40 symboles, du voyant moteur à l’ABS. La photo est lue sur votre iPhone et y reste.",
+  "whatsnew.warningsTodo.title": "Garder un œil sur un voyant",
+  "whatsnew.warningsTodo.body": "Ajoutez-le à la liste de votre auto, ou recevez un rappel pour le faire vérifier.",
 };

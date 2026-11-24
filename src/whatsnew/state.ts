@@ -3,9 +3,13 @@ export const WHATS_NEW_SEEN_KEY = "whats_new_seen";
 /**
  * A major release: one "What's new" screen, then the rate screen.
  *
- * Not every update earns one. A release is a few times a year, when something
- * big ships, and the id is bumped by hand (`2026.11`, the month it went out).
- * OTA updates can carry one, so it is keyed here and not on the native version.
+ * One per version that brings something a user would notice (a new feature, or
+ * a couple of smaller ones together). From 1.3.2 the id is the app version
+ * (`1.3.2`); the first release predates that and is keyed by month (`2026.11`).
+ * An OTA that adds features between native versions appends its own entry
+ * (`1.3.2.1`, …). A version with only fixes goes in `NO_RELEASE` instead, and
+ * `tests/whatsnew-state.test.ts` fails until app.json's version is in one or
+ * the other.
  *
  * `since` is when the newest feature in it reached users. An install whose
  * first car is newer than that already has everything on the list, and
@@ -28,7 +32,19 @@ export const RELEASES: readonly Release[] = [
     since: "2026-10-25T00:00:00.000Z",
     items: ["reminders", "cards", "widget"],
   },
+  {
+    id: "1.3.2",
+    // 1.3.2 on the App Store (phased release from 2026-11-23).
+    since: "2026-11-23T00:00:00.000Z",
+    items: ["warnings", "warningsTodo"],
+  },
 ];
+
+/** Versions shipped with fixes only: nothing to announce. */
+export const NO_RELEASE: readonly string[] = [];
+
+/** Most items one screen shows when several releases were missed. */
+const MAX_ITEMS = 5;
 
 /**
  * The release this launch should show, or null.
@@ -46,4 +62,28 @@ export function dueRelease(input: {
   const installed = new Date(input.installedAt).getTime();
   if (!Number.isFinite(installed)) return null;
   return installed < new Date(latest.since).getTime() ? latest : null;
+}
+
+/**
+ * What the launch screen lists: every release this install has not seen and
+ * was installed before, newest first, so someone who skipped an update hears
+ * about both. Capped at `MAX_ITEMS`; the newest release's items always come
+ * first.
+ */
+export function unseenItems(input: {
+  releases: readonly Release[];
+  seen: string | null;
+  installedAt: string | null;
+}): string[] {
+  if (!input.installedAt) return [];
+  const installed = new Date(input.installedAt).getTime();
+  if (!Number.isFinite(installed)) return [];
+  const seenAt = input.releases.findIndex((r) => r.id === input.seen);
+  const items: string[] = [];
+  for (let i = input.releases.length - 1; i > seenAt; i--) {
+    const r = input.releases[i];
+    if (installed >= new Date(r.since).getTime()) break;
+    for (const item of r.items) if (!items.includes(item)) items.push(item);
+  }
+  return items.slice(0, MAX_ITEMS);
 }

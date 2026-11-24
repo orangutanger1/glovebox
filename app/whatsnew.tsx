@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { View, Text } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "../src/design/Screen";
@@ -6,7 +6,7 @@ import { Button } from "../src/design/Button";
 import { Panel } from "../src/design/Surface";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
-import { getRelease, markReleaseSeen } from "../src/whatsnew";
+import { getRelease, getUnseenItems, markReleaseSeen } from "../src/whatsnew";
 import { rateScreenDue } from "../src/review";
 import { rateHref } from "../src/routes";
 import { track } from "../src/analytics";
@@ -28,6 +28,18 @@ export default function WhatsNew() {
   const { release: id, from } = useLocalSearchParams<{ release?: string; from?: string }>();
   const release = getRelease(id);
   const fromSettings = from === "settings";
+  // From launch, everything this install missed (read once, before the
+  // release is marked seen); from Settings, the newest release alone.
+  const [items] = useState<readonly string[]>(() => {
+    if (!release) return [];
+    if (fromSettings) return release.items;
+    try {
+      const unseen = getUnseenItems();
+      return unseen.length > 0 ? unseen : release.items;
+    } catch {
+      return release.items;
+    }
+  });
 
   useEffect(() => {
     if (!release) {
@@ -67,7 +79,7 @@ export default function WhatsNew() {
       </Text>
       <Panel>
         <View style={{ padding: tokens.space.md, gap: tokens.space.lg }}>
-          {release.items.map((item) => (
+          {items.map((item) => (
             <View key={item} style={{ gap: tokens.space.xs }}>
               <Text style={{ ...tokens.text.body, color: tokens.color.text, fontWeight: "600" }}>
                 {t(`whatsnew.${item}.title`)}

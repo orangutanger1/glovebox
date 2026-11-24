@@ -90,18 +90,45 @@ const button = (tree: TestRenderer.ReactTestRenderer, label: string) =>
   tree.root.find((n) => typeof n.type === "function" && n.type.name === "Button" && n.props.label === label);
 
 test("an install from before the release is due it; a newer one is not", () => {
-  expect(getDueRelease()?.id).toBe("2026.11");
-  getDb().runSync("UPDATE vehicles SET created_at = ?", ["2026-10-28T00:00:00.000Z"]);
+  expect(getDueRelease()?.id).toBe("1.3.2");
+  getDb().runSync("UPDATE vehicles SET created_at = ?", ["2026-11-24T00:00:00.000Z"]);
   expect(getDueRelease()).toBeNull();
 });
 
-test("What's new is marked seen and hands over to the rate screen", () => {
-  mockParams = { release: "2026.11" };
+const texts = (tree: TestRenderer.ReactTestRenderer) =>
+  tree.root
+    .findAll((n) => (n.type as unknown) === "Text" || (n.type as { displayName?: string }).displayName === "Text")
+    .map((n) => [n.props.children].flat().join(""));
+
+test("an install that missed two releases is told about both, newest first", () => {
+  mockParams = { release: "1.3.2" };
+  const all = texts(render(WhatsNew)).join("|");
+  expect(all.indexOf("Read a dashboard warning light")).toBeGreaterThan(-1);
+  expect(all.indexOf("Reminders a week ahead")).toBeGreaterThan(all.indexOf("Read a dashboard warning light"));
+});
+
+test("an install that saw the October release hears only about the new one", () => {
+  setState(WHATS_NEW_SEEN_KEY, "2026.11");
+  mockParams = { release: "1.3.2" };
+  const all = texts(render(WhatsNew)).join("|");
+  expect(all).toContain("Read a dashboard warning light");
+  expect(all).not.toContain("Reminders a week ahead");
+});
+
+test("from Settings it goes back to Settings and never to the rate screen", () => {
+  mockParams = { release: "1.3.2", from: "settings" };
   const tree = render(WhatsNew);
-  expect(getState(WHATS_NEW_SEEN_KEY)).toBe("2026.11");
+  act(() => button(tree, "Continue").props.onPress());
+  expect(navigated).toEqual(["back"]);
+});
+
+test("What's new is marked seen and hands over to the rate screen", () => {
+  mockParams = { release: "1.3.2" };
+  const tree = render(WhatsNew);
+  expect(getState(WHATS_NEW_SEEN_KEY)).toBe("1.3.2");
   expect(getDueRelease()).toBeNull();
   act(() => button(tree, "Continue").props.onPress());
-  expect(navigated).toEqual(["replace:/rate?release=2026.11"]);
+  expect(navigated).toEqual(["replace:/rate?release=1.3.2"]);
 });
 
 test("skips the rate screen inside the cooldown", () => {

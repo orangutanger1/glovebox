@@ -125,4 +125,8 @@ export const esMX: Fragment = {
   "explain.Inspection.diy": "Solo en un verificentro autorizado. Arregla antes cualquier testigo encendido, puede hacer que no la pases.",
   "settings.theme.body": "Wrenchy se reinicia para aplicarlo. Tus carros y registros se quedan como están.",
   ...warningsEsMX,
+  "whatsnew.warnings.title": "Lee los focos del tablero",
+  "whatsnew.warnings.body": "Abre tu carro y tómale una foto a un foco prendido para ver qué significa y cuándo llevarlo al taller. Reconoce 40 símbolos, del check engine al ABS. La foto se lee en tu iPhone y se queda ahí.",
+  "whatsnew.warningsTodo.title": "No pierdas de vista un foco",
+  "whatsnew.warningsTodo.body": "Agrégalo a los pendientes de tu carro o pide que te recuerde llevarlo a revisar.",
 };
