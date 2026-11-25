@@ -106,5 +106,17 @@
 		"dirty": false,
 		"message": "Paywall: Have a code? opens Apple's offer-code sheet (c8585dd)",
 		"at": "2026-11-24T22:39:28.431Z"
+	},
+	{
+		"updateId": "01a210b0-465b-7ed0-939f-180cd43c6747",
+		"group": "7bc5cc1f-c3ea-4035-a57e-bf3144df1e3c",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "ce65d9b3c2d00289d2e397952ba7a60b5d2c5275",
+		"dirty": false,
+		"message": "What's new: Apple's review prompt replaces the rate screen (ce65d9b)",
+		"at": "2026-11-25T03:11:58.809Z"
 	}
 ]

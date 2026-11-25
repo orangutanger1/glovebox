@@ -773,3 +773,9 @@ document, build the widget before document photos.
 - Onboarding paywall and in-app paywall (not the exit offer): a "Have a code?" link under Terms · Privacy · Restore opens Apple's offer-code sheet. A code that unlocks Pro closes the paywall like a purchase; onboarding ends `onboarding_completed {exit: "redeemed"}`.
 - **New events:** `code_redeem_opened {source, shown}`, `code_redeemed {source}`.
 - **Funnel effect:** a paywall change in both `app_design` arms equally (overrides the freeze, user's call; see DECISIONS). Split the `app_design` read before/after this OTA and drop `exit: "redeemed"` installs from buy-tap rates. A second way off the paywall; watch buy taps per viewer from 11-24. First offer code: "Designer preview 1 month" (`pro_monthly`, free month, no auto-renew, expires 2026-12-24).
+
+### 2026-11-24 — OTA `01a210b0` (runtime 1.3.2, production): Apple's review prompt replaces the rate screen
+
+- Launch "What's new" → Continue → garage, then StoreKit's review sheet ("Enjoying Wrenchy?") about 1.2 s later, if the 3-a-year budget allows and the install did not tap Rate on the old screen within a year. The app's rate screen (`/rate`), its rating lookup and its feedback link are gone.
+- **Events:** `rate_screen_shown` / `rate_screen_action` stop; `review_prompt {trigger: "whats_new", release}` replaces `trigger: "rate_screen"`. `whats_new_closed` loses `rate_screen`.
+- **Funnel effect:** none on onboarding or paywalls (fresh installs never see a release). Ratings: compare ratings per day in App Store Connect against the rate-screen period (11-23 → 11-24); `review_prompt` "requested" is an upper bound (iOS may draw nothing).
