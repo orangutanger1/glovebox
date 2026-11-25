@@ -104,9 +104,6 @@ export const whatsNewHref = (releaseId: string, from?: "settings") =>
     ? (`/whatsnew?release=${encodeURIComponent(releaseId)}&from=${from}` as const)
     : (`/whatsnew?release=${encodeURIComponent(releaseId)}` as const);
 
-export const rateHref = (releaseId: string) =>
-  `/rate?release=${encodeURIComponent(releaseId)}` as const;
-
 /**
  * The garage, with the car pushed on top when there is one: the end of
  * onboarding must not sit behind the car for a back-swipe to walk into, and

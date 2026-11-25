@@ -2,7 +2,6 @@ import { DAY_MS } from "../time";
 import { track } from "../analytics";
 import { getDb } from "../db/client";
 import { getState, setState } from "../db/state";
-import { Linking } from "react-native";
 import {
   canAsk,
   shouldRequestFirstActionReview,
@@ -13,15 +12,9 @@ import {
   REVIEW_FIRST_ACTION_KEY,
   REVIEW_ONBOARDING_KEY,
   RATE_SCREEN_RATED_KEY,
-  APP_STORE_ID,
   shouldShowRateScreen,
   type ReviewEvent,
 } from "./state";
-
-export { fetchRatingProof } from "./proof";
-
-/** The App Store's own review page for Wrenchy, with the compose sheet open. */
-export const WRITE_REVIEW_URL = `https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`;
 
 /**
  * How long an ask waits after it is triggered, so StoreKit presents onto a
@@ -155,9 +148,9 @@ function readState(): { events: ReviewEvent[]; lastAskedAt: string | null; askCo
   };
 }
 
-/** Which rule decided to ask. Sent with every `review_prompt`. ("launch" and
- *  "happiness" are retired; older events still carry them.) */
-type ReviewTrigger = "onboarding" | "first_log" | "rate_screen";
+/** Which rule decided to ask. Sent with every `review_prompt`. ("launch",
+ *  "happiness" and "rate_screen" are retired; older events still carry them.) */
+type ReviewTrigger = "onboarding" | "first_log" | "whats_new";
 
 /**
  * Spends one of the year's asks and hands the prompt to StoreKit.
@@ -197,45 +190,29 @@ async function ask(
   }
 }
 
-/** Whether the rate screen follows "What's new" on this launch. */
-export function rateScreenDue(now: Date = new Date()): boolean {
-  return shouldShowRateScreen({ ratedAt: getState(RATE_SCREEN_RATED_KEY), now });
-}
-
 /**
- * The rate screen's Rate button: the in-app sheet while the year's budget
- * lasts, the App Store's review page once it is spent.
+ * Apple's own "Enjoying Wrenchy?" prompt, right after "What's new" closes.
  *
- * The tap is stamped before StoreKit is asked: the choice to rate is what the
- * rate screen's cooldown counts, whatever iOS then draws.
- *
- * The tap is the user asking to rate, so something must happen. iOS draws
- * nothing for a fourth ask in a year and says nothing about it, which on a
- * button the user just pressed reads as broken. Past the budget, or if
- * StoreKit cannot show a prompt or throws, the review page in the App Store
- * opens instead. Returns which one it used.
+ * It replaced the app's rate screen (2026-11-24, user's call): one sheet
+ * instead of a screen and then a sheet. Asked after a settle, so StoreKit
+ * draws over the garage rather than mid-transition, and only while the year's
+ * three asks last; iOS may still draw nothing, and never says. An install that
+ * tapped Rate on the old screen within the last year is left alone. Returns
+ * the cancel for the delay.
  */
-export async function rateFromScreen(release: string): Promise<"sheet" | "store"> {
-  setState(RATE_SCREEN_RATED_KEY, new Date().toISOString());
-  try {
-    const state = readState();
-    const now = new Date();
-    if (canAsk(state, now)) {
-      const outcome = await ask(state, now, "rate_screen", { release });
-      if (outcome === "requested") return "sheet";
-    }
-  } catch {
-    // Fall through to the store page.
-  }
-  await openWriteReview();
-  return "store";
+export function requestReviewAfterWhatsNew(release: string): () => void {
+  const timer = setTimeout(() => void askAfterWhatsNew(release), SETTLE_MS);
+  return () => clearTimeout(timer);
 }
 
-/** The App Store's write-a-review page. Never throws. */
-export async function openWriteReview(): Promise<void> {
+async function askAfterWhatsNew(release: string): Promise<void> {
   try {
-    await Linking.openURL(WRITE_REVIEW_URL);
+    const now = new Date();
+    if (!shouldShowRateScreen({ ratedAt: getState(RATE_SCREEN_RATED_KEY), now })) return;
+    const state = readState();
+    if (!canAsk(state, now)) return;
+    await ask(state, now, "whats_new", { release });
   } catch {
-    // No handler, nothing to do.
+    // A rating prompt is never the reason a launch looks broken.
   }
 }

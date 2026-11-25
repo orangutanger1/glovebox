@@ -12,7 +12,6 @@ import {
   parseCheckinSource,
   parsePaywallParams,
   parseWalled,
-  rateHref,
   vehicleHref,
   WALLED_OFFER_HREF,
   whatsNewHref,
@@ -30,7 +29,6 @@ test("builders produce the hrefs the screens are registered under", () => {
   expect(checkinHref("v1", "notification")).toBe("/checkin?vehicle=v1&source=notification");
   expect(paywallHref("discount", "trial menu")).toBe("/paywall?offering=discount&source=trial%20menu");
   expect(whatsNewHref("2026.11")).toBe("/whatsnew?release=2026.11");
-  expect(rateHref("2026.11")).toBe("/rate?release=2026.11");
   expect(WALLED_OFFER_HREF).toBe("/onboarding/offer?walled=1");
 });
 

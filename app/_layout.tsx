@@ -554,7 +554,6 @@ function Chrome({
             housing, not a page. */}
         <Stack.Screen name="winback" options={{ headerShown: false }} />
         <Stack.Screen name="whatsnew" options={{ headerShown: false, gestureEnabled: false }} />
-        <Stack.Screen name="rate" options={{ headerShown: false, gestureEnabled: false }} />
         {/* Every feature gate awaits this route through `openPaywall`; a full
             screen modal reads as the sheet it replaced, without the header
             or swipe-back a normal push would add. */}

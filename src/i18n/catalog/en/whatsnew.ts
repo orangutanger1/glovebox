@@ -22,14 +22,4 @@ export const whatsnew: Fragment = {
   "whatsnew.warningsTodo.title": "Keep track of a light",
   "whatsnew.warningsTodo.body": "Add it to your car's To-do, or get a reminder to have it checked.",
   "whatsnew.cta": "Continue",
-
-  "whatsnew.rate.title": "Enjoying Wrenchy?",
-  "whatsnew.rate.body": "A rating is how other drivers find Wrenchy. It takes a few seconds.",
-  "whatsnew.rate.proof": { one: "{rating} ★ from {count} rating", other: "{rating} ★ from {count} ratings" },
-  "whatsnew.rate.cta": "Rate Wrenchy",
-  "whatsnew.rate.thanks": "Thank you. If you'd like to say more, a written review helps other drivers most.",
-  "whatsnew.rate.write": "Write a review",
-  "whatsnew.rate.feedback": "Send feedback",
-  "whatsnew.rate.close": "Not now",
-  "whatsnew.rate.done": "Done",
 };

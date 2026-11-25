@@ -7,12 +7,12 @@ import { Panel } from "../src/design/Surface";
 import { tokens } from "../src/design/tokens";
 import { t } from "../src/i18n";
 import { getRelease, getUnseenItems, markReleaseSeen } from "../src/whatsnew";
-import { rateScreenDue } from "../src/review";
-import { rateHref } from "../src/routes";
+import { requestReviewAfterWhatsNew } from "../src/review";
 import { track } from "../src/analytics";
 
 /**
- * "What's new" after a major release, then the rate screen.
+ * "What's new" after a major release, then Apple's review prompt ("Enjoying
+ * Wrenchy?") over the garage.
  *
  * Reached only from the launch guard, on the first launch that carries a
  * release this install has not seen (see `dueRelease`). It never interrupts
@@ -20,8 +20,8 @@ import { track } from "../src/analytics";
  * people who still open the app after an update ever get here.
  *
  * Settings also opens it (`from=settings`) for anyone who wants to look again.
- * That visit goes back to Settings and never leads to the rate screen: the user
- * came to read, not to be asked.
+ * That visit goes back to Settings and never asks for a rating: the user came
+ * to read, not to be asked.
  */
 export default function WhatsNew() {
   const router = useRouter();
@@ -56,14 +56,14 @@ export default function WhatsNew() {
   function onContinue() {
     if (!release) return;
     if (fromSettings) {
-      track("whats_new_closed", { release: release.id, rate_screen: false, source: "settings" });
+      track("whats_new_closed", { release: release.id, source: "settings" });
       router.back();
       return;
     }
-    const rate = rateScreenDue();
-    track("whats_new_closed", { release: release.id, rate_screen: rate, source: "launch" });
-    if (rate) router.replace(rateHref(release.id));
-    else router.replace("/");
+    track("whats_new_closed", { release: release.id, source: "launch" });
+    router.replace("/");
+    // Apple's "Enjoying Wrenchy?" sheet, over the garage once it has settled.
+    requestReviewAfterWhatsNew(release.id);
   }
 
   return (

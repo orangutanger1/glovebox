@@ -107,11 +107,7 @@ export function shouldRequestFirstActionReview(
  */
 export const RATE_COOLDOWN_DAYS = 365;
 
-/** Below this, a rating count is not proof of anything, and showing "16
- *  ratings" argues the other way. */
-export const PROOF_MIN_RATINGS = 50;
-
-/** Whether the rate screen follows "What's new". */
+/** Outside the year after a Rate tap on the retired rate screen. */
 export function shouldShowRateScreen(input: { ratedAt: string | null; now: Date }): boolean {
   if (!input.ratedAt) return true;
   const since = input.now.getTime() - new Date(input.ratedAt).getTime();
@@ -119,8 +115,4 @@ export function shouldShowRateScreen(input: { ratedAt: string | null; now: Date 
   // gives a negative gap and stays in the cooldown.
   if (!Number.isFinite(since)) return true;
   return since >= RATE_COOLDOWN_DAYS * DAY_MS;
-}
-
-export function showsProof(rating: { average: number; count: number } | null): boolean {
-  return rating !== null && rating.count >= PROOF_MIN_RATINGS && rating.average > 0;
 }
