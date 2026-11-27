@@ -435,6 +435,11 @@ export const de: Fragment = {
   "settings.theme.cancel": "Abbrechen",
 
   "settings.theme.restart": "Schließe Wrenchy und öffne es erneut, um das neue Design zu sehen.",
+  "settings.look.title": "Wähle dein Design",
+  "settings.look.body": "Du kannst es jederzeit in den Einstellungen ändern.",
+  "settings.look.current": "Aktuell",
+  "settings.look.mascot.caption": "Hell, mit dem Auto-Maskottchen",
+  "settings.look.classic.caption": "Dunkel und schlicht",
 
   "settings.whatsnew": "Neuigkeiten",
 

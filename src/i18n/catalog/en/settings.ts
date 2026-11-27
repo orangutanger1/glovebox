@@ -75,6 +75,11 @@ export const settings: Fragment = {
   "settings.theme.cancel": "Cancel",
 
   "settings.theme.restart": "Close and reopen Wrenchy to see the new look.",
+  "settings.look.title": "Pick your look",
+  "settings.look.body": "You can change it any time in Settings.",
+  "settings.look.current": "Current",
+  "settings.look.mascot.caption": "Light, with the car mascot",
+  "settings.look.classic.caption": "Dark and minimal",
 
   "settings.whatsnew": "What's new",
 

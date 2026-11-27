@@ -416,6 +416,11 @@ export const ptBR: Fragment = {
   "settings.theme.cancel": "Cancelar",
 
   "settings.theme.restart": "Feche e abra o Wrenchy de novo para ver o novo visual.",
+  "settings.look.title": "Escolha seu visual",
+  "settings.look.body": "Você pode mudar quando quiser em Ajustes.",
+  "settings.look.current": "Atual",
+  "settings.look.mascot.caption": "Claro, com o mascote carro",
+  "settings.look.classic.caption": "Escuro e minimalista",
 
   "settings.whatsnew": "Novidades",
 

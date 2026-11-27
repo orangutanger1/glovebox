@@ -423,6 +423,11 @@ export const sv: Fragment = {
   "settings.theme.cancel": "Avbryt",
 
   "settings.theme.restart": "Stäng och öppna Wrenchy igen för att se det nya utseendet.",
+  "settings.look.title": "Välj utseende",
+  "settings.look.body": "Du kan ändra det när som helst i Inställningar.",
+  "settings.look.current": "Nuvarande",
+  "settings.look.mascot.caption": "Ljust, med bilmaskoten",
+  "settings.look.classic.caption": "Mörkt och avskalat",
 
   "settings.whatsnew": "Nyheter",
 

@@ -422,6 +422,11 @@ export const ko: Fragment = {
   "settings.theme.cancel": "취소",
 
   "settings.theme.restart": "새 디자인을 보려면 Wrenchy를 닫았다가 다시 여세요.",
+  "settings.look.title": "디자인을 선택하세요",
+  "settings.look.body": "설정에서 언제든지 바꿀 수 있어요.",
+  "settings.look.current": "현재",
+  "settings.look.mascot.caption": "밝은 화면, 자동차 마스코트",
+  "settings.look.classic.caption": "어둡고 깔끔한 화면",
 
   "settings.whatsnew": "새로운 기능",
 

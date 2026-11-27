@@ -315,6 +315,11 @@ export const nl: Fragment = {
   "settings.theme.cancel": "Annuleren",
 
   "settings.theme.restart": "Sluit Wrenchy en open het opnieuw om het nieuwe uiterlijk te zien.",
+  "settings.look.title": "Kies je uiterlijk",
+  "settings.look.body": "Je kunt het altijd wijzigen in Instellingen.",
+  "settings.look.current": "Huidig",
+  "settings.look.mascot.caption": "Licht, met de automascotte",
+  "settings.look.classic.caption": "Donker en minimalistisch",
 
   "settings.whatsnew": "Wat is er nieuw",
 

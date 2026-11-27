@@ -402,6 +402,11 @@ export const ja: Fragment = {
   "settings.theme.cancel": "キャンセル",
 
   "settings.theme.restart": "新しいデザインを表示するには、Wrenchyを閉じてもう一度開いてください。",
+  "settings.look.title": "デザインを選んでください",
+  "settings.look.body": "設定からいつでも変更できます。",
+  "settings.look.current": "現在",
+  "settings.look.mascot.caption": "明るく、クルマのマスコット付き",
+  "settings.look.classic.caption": "ダークでシンプル",
 
   "settings.whatsnew": "新機能",
 

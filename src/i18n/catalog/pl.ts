@@ -480,6 +480,11 @@ export const pl: Fragment = {
   "settings.theme.cancel": "Anuluj",
 
   "settings.theme.restart": "Zamknij i otwórz Wrenchy ponownie, aby zobaczyć nowy wygląd.",
+  "settings.look.title": "Wybierz wygląd",
+  "settings.look.body": "Możesz go zmienić w każdej chwili w Ustawieniach.",
+  "settings.look.current": "Obecny",
+  "settings.look.mascot.caption": "Jasny, z samochodową maskotką",
+  "settings.look.classic.caption": "Ciemny i minimalistyczny",
 
   "settings.whatsnew": "Co nowego",
 

@@ -446,6 +446,11 @@ export const fr: Fragment = {
   "settings.theme.cancel": "Annuler",
 
   "settings.theme.restart": "Fermez et rouvrez Wrenchy pour voir la nouvelle apparence.",
+  "settings.look.title": "Choisissez votre apparence",
+  "settings.look.body": "Vous pouvez la changer à tout moment dans les Réglages.",
+  "settings.look.current": "Actuelle",
+  "settings.look.mascot.caption": "Clair, avec la mascotte voiture",
+  "settings.look.classic.caption": "Sombre et épuré",
 
   "settings.whatsnew": "Nouveautés",
 
