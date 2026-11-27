@@ -45,8 +45,7 @@ export const RELEASES: readonly Release[] = [
     id: "1.3.2.1",
     // OTA: Classic gets Mascot's features (Next up, Today and Upcoming across
     // cars, the To-do / Care plan / History split). Mascot had them already.
-    // `since` is the day the OTA reaches users; set it when it ships.
-    since: "2026-11-27T00:00:00.000Z",
+    since: "2026-11-26T00:00:00.000Z",
     items: ["classicToday", "classicPlan"],
     look: "classic",
   },
