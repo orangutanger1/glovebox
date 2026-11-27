@@ -1,6 +1,6 @@
 import { UndoBar } from "../../src/vehicles/UndoBar";
 import { SwipeDeleteAction } from "../../src/design/SwipeDeleteAction";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   checkinHref,
   documentHref,
@@ -45,6 +45,11 @@ import { FuelSummary, fillSubtitle, recordSubtitle } from "../../src/vehicles/ro
 import { isRedesign } from "../../src/design/theme";
 import { RedesignVehicle } from "../../src/redesign/VehicleScreen";
 import { CarHero } from "../../src/carlook/CarHero";
+import { LoggedMoment } from "../../src/redesign/LoggedMoment";
+import { useLoggedMoment } from "../../src/mascot/celebrate";
+import { nextFor, vehicleView } from "../../src/redesign/model";
+import { Segmented } from "../../src/redesign/ui";
+import { CarePlan, NextServiceCard } from "../../src/classic/VehicleSections";
 import { hasExplainer } from "../../src/explain";
 import {
   RECENT_FILLS,
@@ -113,6 +118,10 @@ function VehicleDetail() {
   const [records, setRecords] = useState<ServiceRecord[]>([]);
   const [fuel, setFuel] = useState<FuelRow[]>([]);
   const [documents, setDocuments] = useState<GloveboxDocument[]>([]);
+  // Mascot's three panes, in Classic since 2026-11-26.
+  const [pane, setPane] = useState<"todo" | "plan" | "history">("todo");
+  const moment = useLoggedMoment();
+  const takeMoment = moment.take;
 
   const refresh = useCallback(() => {
     setVehicle(getVehicle(id));
@@ -121,7 +130,12 @@ function VehicleDetail() {
     setDocuments(listDocuments(id));
   }, [id]);
 
-  useFocusEffect(refresh);
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+      takeMoment();
+    }, [refresh, takeMoment])
+  );
 
   const { undoId, onDelete, onUndo } = useUndoableDelete({
     remove: softDeleteRecord,
@@ -137,6 +151,10 @@ function VehicleDetail() {
   const due = vehicle ? dueItems(vehicle, records) : [];
   const spec = vehicleSpec(vehicle);
   const lastService = records[0];
+  const intervals = useMemo(() => getIntervals(), [records]);
+  const view = vehicle
+    ? vehicleView({ vehicle, records, intervals, unit: getDistanceUnit(), now: new Date().toISOString() })
+    : null;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.housing }} edges={["bottom"]}>
@@ -193,7 +211,7 @@ function VehicleDetail() {
         }}
       />
       <FlatList
-        data={records}
+        data={pane === "history" ? records : []}
         keyExtractor={(r) => r.id}
         contentContainerStyle={{
           ...tokens.layout.column,
@@ -270,6 +288,20 @@ function VehicleDetail() {
               </View>
             </Panel>
 
+            {vehicle ? <NextServiceCard next={view?.next} onLog={(type) => router.push(logHref(id, type))} /> : null}
+
+            <Segmented
+              items={[
+                { value: "todo", label: t("redesign.car.tab.todo") },
+                { value: "plan", label: t("redesign.car.tab.plan") },
+                { value: "history", label: t("redesign.car.tab.history") },
+              ]}
+              value={pane}
+              onChange={setPane}
+            />
+
+            {pane === "todo" ? (
+              <>
             {/* Open dashboard lights head the Due list, and draw it on their own when nothing else is due. */}
             {due.length === 0 ? (
               <WarningItems vehicleId={id} legend={<SectionLegend>{t("vehicle.due")}</SectionLegend>} />
@@ -312,6 +344,22 @@ function VehicleDetail() {
                 onAdd={() => router.push(documentHref(id))}
               />
             ) : null}
+              </>
+            ) : null}
+
+            {pane === "plan" && view ? (
+              <CarePlan
+                view={view}
+                intervals={intervals}
+                onOdometerGap={() => router.push(checkinHref(id, "plan"))}
+                onLog={(type) => router.push(logHref(id, type))}
+                onExplain={(type, due) => router.push(explainHref(type, due ? "due_row" : "service_row", id))}
+                onEditIntervals={() => router.push("/intervals")}
+              />
+            ) : null}
+
+            {pane === "history" ? (
+              <>
 
             {/* A section of its own, never interleaved with the history below.
                 After a few months this is forty fill-ups, and an oil change
@@ -354,15 +402,19 @@ function VehicleDetail() {
             </View>
 
             <SectionLegend>{t("vehicle.history")}</SectionLegend>
+              </>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
-          <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
-            {t("vehicle.history.empty")}
-          </Text>
+          pane === "history" ? (
+            <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
+              {t("vehicle.history.empty")}
+            </Text>
+          ) : null
         }
         ListFooterComponent={
-          vehicle ? (
+          vehicle && pane === "history" ? (
             // Delete, alone. The rename that used to sit above it is the header
             // now: it belongs on the name it changes, and the two were a pair
             // only in the sense that both change what the vehicle is — one of
@@ -428,6 +480,15 @@ function VehicleDetail() {
           </View>
         </View>
       </Glass>
+
+      {moment.logged ? (
+        <LoggedMoment
+          visible
+          service={moment.logged.service}
+          next={view ? nextFor(view, moment.logged.service) : null}
+          onDone={moment.clear}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

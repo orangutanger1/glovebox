@@ -119,6 +119,15 @@ function render(): TestRenderer.ReactTestRenderer {
   act(() => {
     tree = TestRenderer.create(createElement(VehicleDetail) as ReactElement);
   });
+  // Fuel and the service history sit under History since 2026-11-26, when
+  // Classic's vehicle screen took Mascot's To-do / Care plan / History split.
+  const history = tree.root.find(
+    (n) =>
+      n.props.accessibilityRole === "tab" &&
+      typeof n.props.onPress === "function" &&
+      n.findAll((c) => c.props.children === t("redesign.car.tab.history")).length > 0
+  );
+  act(() => history.props.onPress());
   return tree;
 }
 
@@ -169,7 +178,7 @@ test("the fuel section is separate from the service history", () => {
 
   // Fills above the history heading, the oil change below it, and no fill
   // (a row carrying a volume) among the history.
-  const history = printed.indexOf(t("vehicle.history"));
+  const history = printed.lastIndexOf(t("vehicle.history")) // the legend, not the History tab above it;
   expect(history).toBeGreaterThan(-1);
   expect(printed.findIndex((s) => s.includes("gal"))).toBeLessThan(history);
   expect(printed.lastIndexOf("Oil Change")).toBeGreaterThan(history);
