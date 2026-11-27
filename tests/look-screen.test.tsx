@@ -155,3 +155,9 @@ describe("from Settings", () => {
     expect(mockReload).toHaveBeenCalledTimes(1);
   });
 });
+
+test("each look is previewed with a picture of its own garage", async () => {
+  const { Image } = require("react-native");
+  const tree = await render();
+  expect(tree.root.findAllByType(Image)).toHaveLength(2);
+});
