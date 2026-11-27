@@ -226,12 +226,6 @@ function Garage() {
           onOpen={(task) => router.push(vehicleHref(task.vehicleId))}
         />
       ) : null}
-      <UpcomingList
-        items={upcoming}
-        single={single}
-        onLog={(item) => logFor(item.vehicleId, item.type, "upcoming")}
-      />
-
       {vehicles.length === 0 ? (
         <Card>
           <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
@@ -311,6 +305,14 @@ function Garage() {
           );
         })
       )}
+
+      {/* After the cars, not above them: with several cars, Next up, Today and
+          Upcoming together pushed every car card below the first screen. */}
+      <UpcomingList
+        items={upcoming}
+        single={single}
+        onLog={(item) => logFor(item.vehicleId, item.type, "upcoming")}
+      />
 
       {single ? (
         <>

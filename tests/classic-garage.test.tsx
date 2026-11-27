@@ -192,3 +192,13 @@ describe("pickVehicleToLog", () => {
     }
   });
 });
+
+test("the car cards come before Upcoming, so a full garage still opens on its cars", () => {
+  const id = overdueCivic();
+  addRecord({ vehicle_id: id, service_type: "Wiper Blades", performed_at: new Date(Date.now() - 100 * DAY).toISOString() });
+  const all = texts(render());
+  const upcoming = all.indexOf("Upcoming");
+  expect(upcoming).toBeGreaterThan(-1);
+  expect(all.indexOf("Civic")).toBeGreaterThan(-1);
+  expect(all.indexOf("Civic")).toBeLessThan(upcoming);
+});
