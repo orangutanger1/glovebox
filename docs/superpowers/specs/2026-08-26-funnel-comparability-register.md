@@ -780,7 +780,7 @@ document, build the widget before document photos.
 - **Events:** `rate_screen_shown` / `rate_screen_action` stop; `review_prompt {trigger: "whats_new", release}` replaces `trigger: "rate_screen"`. `whats_new_closed` loses `rate_screen`.
 - **Funnel effect:** none on onboarding or paywalls (fresh installs never see a release). Ratings: compare ratings per day in App Store Connect against the rate-screen period (11-23 → 11-24); `review_prompt` "requested" is an upper bound (iOS may draw nothing).
 
-### 2026-11-2x — OTA `pending` (runtime 1.3.2, production): `app_design` ended, Classic default, Classic gets Mascot's features, one-time look choice
+### 2026-11-26 — OTA `01a21b4f` (runtime 1.3.2, production): `app_design` ended, Classic default, Classic gets Mascot's features, one-time look choice
 
 - **`app_design` ended (user's call, 2026-11-26), before its read.** Fresh installs are no longer assigned (`ENDED` in `src/experiments/index.ts`); no row = Classic: Classic onboarding, no launch intro, no mascot. Installs already assigned keep their row and arm; `exp_app_design` reports `unassigned` for new installs from this OTA on.
 - **Classic gains Mascot's features in its own look and shape:** the garage leads with a status line, Next up (one figure), Today's tasks across every car with a check that logs it, and Upcoming across every car (replaces the one-car "Coming up"). "Log a service" works with any number of cars (car picker). The car screen is split into To-do / Care plan / History (fuel moves under History), with a next-service card, interval bars and the odometer/service gap prompts. A full-screen logged moment follows a log.

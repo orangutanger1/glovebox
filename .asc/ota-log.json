@@ -118,5 +118,17 @@
 		"dirty": false,
 		"message": "What's new: Apple's review prompt replaces the rate screen (ce65d9b)",
 		"at": "2026-11-25T03:11:58.809Z"
+	},
+	{
+		"updateId": "01a21b4f-ab13-7fe7-bfeb-8ac4f6a2cd06",
+		"group": "868bf6ce-37ea-4abb-8b03-3c5744cf8fe2",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "87e28067d41815b91f15b04089b423cb958e3ed7",
+		"dirty": false,
+		"message": "app_design ended: Classic default, Classic gets Mascot's features, one-time look choice (87e2806)",
+		"at": "2026-11-27T04:42:18.993Z"
 	}
 ]
