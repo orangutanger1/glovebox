@@ -8,6 +8,7 @@ import { t, formatNumber, formatShortDate } from "../i18n";
 import { distanceUnitLabel } from "../units/format";
 import { serviceName } from "../schedule/names";
 import { Mascot } from "../mascot/Mascot";
+import { isRedesign } from "../design/theme";
 
 const EASE = Easing.bezier(...tokens.motion.easeOut);
 
@@ -20,6 +21,10 @@ const EASE = Easing.bezier(...tokens.motion.easeOut);
  * The car is the still (the loops have the page colour baked in) and pops in
  * through `Mascot`'s own mood pop; it never hops. No haptic: the log form
  * already fires the success one on save.
+ *
+ * Classic gets the same moment in its own look (since 2026-11-26, when Classic
+ * took Mascot's features): the dark page, a green check in place of the car,
+ * the system face, the same Done.
  */
 export function LoggedMoment({
   service,
@@ -63,10 +68,13 @@ export function LoggedMoment({
         : null
     : null;
   const upper = v2.label().textTransform === "uppercase";
+  const classic = !isRedesign();
+  const page = classic ? tokens.color.housing : tokens.redesign.accentDeep;
+  const ink = classic ? tokens.color.text : tokens.color.onAccent;
 
   return (
     <Modal transparent animationType="none" statusBarTranslucent visible onRequestClose={onDone}>
-      <Animated.View style={{ flex: 1, backgroundColor: tokens.redesign.accentDeep, opacity: fade }}>
+      <Animated.View style={{ flex: 1, backgroundColor: page, opacity: fade }}>
         <Animated.View
           style={{
             flex: 1,
@@ -77,23 +85,40 @@ export function LoggedMoment({
             transform: [{ translateY: rise }],
           }}
         >
-          <Mascot mood="celebrating" size={200} />
+          {classic ? (
+            <View
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+              style={{
+                width: 96,
+                height: 96,
+                borderRadius: 48,
+                backgroundColor: tokens.color.green,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Text style={{ fontSize: 44, fontWeight: "700", color: tokens.color.housing }}>{"✓"}</Text>
+            </View>
+          ) : (
+            <Mascot mood="celebrating" size={200} />
+          )}
           <Text
             ref={title}
             accessibilityRole="header"
-            style={{ ...v2.greeting(), color: tokens.color.onAccent, textAlign: "center" }}
+            style={{ ...(classic ? tokens.text.title : v2.greeting()), color: ink, textAlign: "center" }}
           >
             {t("redesign.logged.title", { service: serviceName(service) })}
           </Text>
           {line ? (
             <Text
               style={{
-                ...v2.value(),
+                ...(classic ? tokens.text.body : v2.value()),
                 fontSize: 15,
                 // Plain white: 85% white is 4.2:1 on this blue at 15 pt.
-                color: "#FFFFFF",
+                color: classic ? tokens.color.textMuted : "#FFFFFF",
                 textAlign: "center",
-                ...(upper ? { textTransform: "uppercase" as const, letterSpacing: 1.2 } : {}),
+                ...(upper && !classic ? { textTransform: "uppercase" as const, letterSpacing: 1.2 } : {}),
               }}
             >
               {line}
@@ -113,7 +138,7 @@ export function LoggedMoment({
               opacity: pressed ? 0.85 : 1,
             })}
           >
-            <Text style={{ ...tokens.text.body, fontWeight: "600", color: tokens.redesign.ink }}>{t("redesign.logged.done")}</Text>
+            <Text style={{ ...tokens.text.body, fontWeight: "600", color: classic ? tokens.color.housing : tokens.redesign.ink }}>{t("redesign.logged.done")}</Text>
           </Pressable>
         </View>
       </Animated.View>
