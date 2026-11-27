@@ -9,27 +9,15 @@ import { ServiceSticker } from "./stickers";
 import { LifeBar } from "./ui";
 import { statusHeading } from "./copy";
 
-/**
- * A v2's Today hero: the most urgent thing as one number ("2,210 mi over", or
- * a date), where arm A has Bevel's ring row. The figure is the user's own
- * interval overrun or what is left of it, never a score.
- *
- * The card is the button that logs its service, the way a task's check is on
- * the rows below: the hero is left out of that list, and logging the most
- * urgent thing must not take a detour through "+".
- */
-export function HeroCard({
-  fig,
-  showCar,
-  onLog,
-}: {
-  fig: HeroFigure;
-  showCar: boolean;
-  onLog?: () => void;
-}) {
-  const over = fig.kind === "over";
+/** The hero's words, shared with Classic's Next up card. */
+export function heroLines(fig: HeroFigure, showCar: boolean): {
+  status: "due" | "soon" | "ok";
+  label: string;
+  figure: string;
+  unit: string;
+  caption: string;
+} {
   const status = fig.kind === "over" ? "due" : fig.status;
-  const tone = statusInk(status);
   const label = `${serviceName(fig.type)} · ${statusHeading(status)}`;
   const figure =
     fig.kind === "over"
@@ -54,6 +42,30 @@ export function HeroCard({
       : null;
   const caption = [showCar ? fig.vehicleName : null, foot].filter(Boolean).join(" · ");
 
+  return { status, label, figure, unit, caption };
+}
+
+/**
+ * A v2's Today hero: the most urgent thing as one number ("2,210 mi over", or
+ * a date), where arm A has Bevel's ring row. The figure is the user's own
+ * interval overrun or what is left of it, never a score.
+ *
+ * The card is the button that logs its service, the way a task's check is on
+ * the rows below: the hero is left out of that list, and logging the most
+ * urgent thing must not take a detour through "+".
+ */
+export function HeroCard({
+  fig,
+  showCar,
+  onLog,
+}: {
+  fig: HeroFigure;
+  showCar: boolean;
+  onLog?: () => void;
+}) {
+  const over = fig.kind === "over";
+  const { status, label, figure, unit, caption } = heroLines(fig, showCar);
+  const tone = statusInk(status);
   return (
     <Pressable
       onPress={onLog}

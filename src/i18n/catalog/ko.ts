@@ -71,6 +71,7 @@ export const ko: Fragment = {
   // garage
   "garage.title": "차고",
   "garage.logService": "정비 기록하기",
+  "garage.status.sleepy": "첫 정비를 기록하면 일정이 시작돼요.",
   "garage.addVehicle": "차량 추가",
   "garage.comingUp": "다음 예정",
   "garage.quickLog": "한 번에 기록",

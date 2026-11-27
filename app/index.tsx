@@ -1,6 +1,6 @@
 import { Chevron } from "../src/design/Chevron";
 import { SwipeDeleteAction } from "../src/design/SwipeDeleteAction";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { View, Text } from "react-native";
 import { Swipeable } from "react-native-gesture-handler";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -13,8 +13,6 @@ import { Badge } from "../src/design/Badge";
 import { Chip } from "../src/design/Chip";
 import { ListRow } from "../src/design/ListRow";
 import { PressableScale } from "../src/design/PressableScale";
-import { Panel } from "../src/design/Surface";
-import { upcomingDueDates } from "../src/notify/collect";
 import { tokens } from "../src/design/tokens";
 import { listVehicles, type Vehicle } from "../src/db/vehicles";
 import { listRecords } from "../src/db/records";
@@ -26,6 +24,11 @@ import { formatDistance, distanceUnitLabel } from "../src/units/format";
 import { serviceName } from "../src/schedule/names";
 import { isRedesign } from "../src/design/theme";
 import { RedesignHome } from "../src/redesign/Home";
+import { LoggedMoment } from "../src/redesign/LoggedMoment";
+import { useLoggedMoment } from "../src/mascot/celebrate";
+import { heroFigure, nextFor, taskLogType, todayTasks, upcomingItems, vehicleView } from "../src/redesign/model";
+import { NextUpCard, StatusLine, TodayList, UpcomingList } from "../src/classic/GarageSections";
+import { pickVehicleToLog } from "../src/vehicles/logPicker";
 import {
   QUICK_LOG,
   addVehicle,
@@ -108,8 +111,17 @@ function Garage() {
   const router = useRouter();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [msg, setMsg] = useState("");
+  const [epoch, setEpoch] = useState(0);
+  const moment = useLoggedMoment();
+  const takeMoment = moment.take;
 
-  useFocusEffect(useCallback(() => setVehicles(listVehicles()), []));
+  useFocusEffect(
+    useCallback(() => {
+      setVehicles(listVehicles());
+      setEpoch((n) => n + 1);
+      takeMoment();
+    }, [takeMoment])
+  );
 
   useHomeFirstView();
 
@@ -120,10 +132,22 @@ function Garage() {
   // One vehicle: skip the picker and go straight to logging. With several,
   // the user has to say which car — sending them to the first vehicle's detail
   // screen silently picked one for them.
+  // Any number of cars (since 2026-11-26): one goes straight to the form,
+  // several ask which, the way Mascot's "+" does.
   function onLog() {
-    if (vehicles.length !== 1) return;
-    trackLogStart("garage");
-    router.push(logHref(vehicles[0].id));
+    pickVehicleToLog(
+      vehicles,
+      (vehicleId) => {
+        trackLogStart("garage");
+        router.push(logHref(vehicleId));
+      },
+      () => void onAdd()
+    );
+  }
+
+  function logFor(vehicleId: string, type: string, source: string) {
+    trackLogStart(source);
+    router.push(logHref(vehicleId, type));
   }
 
   /**
@@ -149,19 +173,25 @@ function Garage() {
   const single = vehicles.length === 1;
 
   /**
-   * The next few services this car has coming, and the one-tap way to record
-   * one.
-   *
-   * The garage used to be a single status card on an otherwise black screen —
-   * the app's home, after a flow that just computed a twelve-service schedule,
-   * showing none of it. These are the same dated reminders the scheduler would
-   * send, read from the same place, so the home screen and the notifications
-   * cannot disagree about what is next.
-   *
-   * Only for a one-car garage. With several, "coming up" has to say which car
-   * on every row, and that list is the vehicle screen.
+   * Mascot's home, in Classic (2026-11-26): what is next, what is due today
+   * and what is coming up, across every car, from the same model Mascot's
+   * Today reads. Classic keeps its one garage screen; these sit above the cars.
    */
-  const upcoming = single ? upcomingDueDates(vehicles[0].id, UPCOMING) : [];
+  const views = useMemo(() => {
+    const intervals = getIntervals();
+    const unit = getDistanceUnit();
+    const now = new Date().toISOString();
+    return vehicles.map((vehicle) =>
+      vehicleView({ vehicle, records: listRecords(vehicle.id), intervals, unit, now })
+    );
+  }, [vehicles, epoch]);
+  const tasks = todayTasks(views);
+  const hero = heroFigure(views);
+  const upcoming = upcomingItems(views).slice(0, UPCOMING * 2);
+  const logged = views.reduce((n, v) => n + v.records.length, 0);
+  const loggedView = moment.logged
+    ? views.find((v) => v.vehicle.id === moment.logged?.vehicleId)
+    : undefined;
 
   return (
     <Screen
@@ -171,7 +201,7 @@ function Garage() {
           {msg ? (
             <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{msg}</Text>
           ) : null}
-          {single ? <Button label={t("garage.logService")} onPress={onLog} /> : null}
+          {vehicles.length > 0 ? <Button label={t("garage.logService")} onPress={onLog} /> : null}
           <Button
             label={t("garage.addVehicle")}
             variant={vehicles.length > 0 ? "secondary" : "primary"}
@@ -180,6 +210,28 @@ function Garage() {
         </>
       }
     >
+      {vehicles.length > 0 ? <StatusLine views={views} tasks={tasks} /> : null}
+      {hero ? (
+        <NextUpCard
+          fig={hero}
+          showCar={!single}
+          onLog={() => logFor(hero.vehicleId, hero.type, "today_task")}
+        />
+      ) : null}
+      {logged > 0 ? (
+        <TodayList
+          tasks={tasks}
+          single={single}
+          onLog={(task) => logFor(task.vehicleId, taskLogType(task), "today_task")}
+          onOpen={(task) => router.push(vehicleHref(task.vehicleId))}
+        />
+      ) : null}
+      <UpcomingList
+        items={upcoming}
+        single={single}
+        onLog={(item) => logFor(item.vehicleId, item.type, "upcoming")}
+      />
+
       {vehicles.length === 0 ? (
         <Card>
           <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
@@ -262,25 +314,6 @@ function Garage() {
 
       {single ? (
         <>
-          {upcoming.length > 0 ? (
-            <View style={{ gap: tokens.space.sm }}>
-              <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>
-                {t("garage.comingUp")}
-              </Text>
-              <Panel>
-                <View style={{ padding: tokens.space.md, gap: tokens.space.xs }}>
-                  {upcoming.map((r) => (
-                    <ListRow
-                      key={r.serviceType}
-                      title={serviceName(r.serviceType)}
-                      subtitle={formatDate(r.dueAt)}
-                    />
-                  ))}
-                </View>
-              </Panel>
-            </View>
-          ) : null}
-
           <View style={{ gap: tokens.space.sm }}>
             <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>
               {t("garage.quickLog")}
@@ -317,6 +350,15 @@ function Garage() {
           title={t("insights.open")}
           onPress={() => router.push("/insights")}
           right={<Chevron />}
+        />
+      ) : null}
+      {/* Mounted only while showing: an idle moment needs no insets or timers. */}
+      {moment.logged ? (
+        <LoggedMoment
+          visible
+          service={moment.logged.service}
+          next={loggedView ? nextFor(loggedView, moment.logged.service) : null}
+          onDone={moment.clear}
         />
       ) : null}
     </Screen>

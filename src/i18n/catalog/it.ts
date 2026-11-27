@@ -60,6 +60,7 @@ export const it: Fragment = {
 
   "garage.title": "Garage",
   "garage.logService": "Registra un tagliando",
+  "garage.status.sleepy": "Registra il tuo primo intervento per avviare il programma.",
   "garage.addVehicle": "Aggiungi veicolo",
   "garage.comingUp": "In arrivo",
   "garage.quickLog": "Registra con un tocco",

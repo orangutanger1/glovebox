@@ -12,6 +12,7 @@ import type { Fragment } from "../types";
 export const garage: Fragment = {
   "garage.title": "Garage",
   "garage.logService": "Log a service",
+  "garage.status.sleepy": "Log your first service to start your schedule.",
   "garage.addVehicle": "Add vehicle",
   "garage.comingUp": "Coming up",
   "garage.quickLog": "Log in one tap",

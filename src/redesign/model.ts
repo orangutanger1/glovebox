@@ -158,7 +158,7 @@ export function taskLogType(task: Task): string {
   return task.type === "tread" ? TREAD_SERVICE : task.type;
 }
 
-type TodayTask = Task & { status: "due" | "soon" };
+export type TodayTask = Task & { status: "due" | "soon" };
 
 /** Planta's "Today": every overdue or due-soon service, across all cars,
  *  overdue first. Worn tread is a task too — it is what the tread field is for. */

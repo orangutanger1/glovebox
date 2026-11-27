@@ -28,6 +28,7 @@ export const nl: Fragment = {
   // garage
   "garage.title": "Garage",
   "garage.logService": "Onderhoud vastleggen",
+  "garage.status.sleepy": "Leg je eerste onderhoud vast om je schema te starten.",
   "garage.addVehicle": "Voertuig toevoegen",
   "garage.comingUp": "Binnenkort",
   "garage.quickLog": "Vastleggen met één tik",

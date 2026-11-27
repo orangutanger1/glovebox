@@ -60,6 +60,7 @@ export const ptBR: Fragment = {
 
   "garage.title": "Garagem",
   "garage.logService": "Registrar um serviço",
+  "garage.status.sleepy": "Registre seu primeiro serviço para começar sua agenda.",
   "garage.addVehicle": "Adicionar veículo",
   "garage.comingUp": "A seguir",
   "garage.quickLog": "Registrar com um toque",

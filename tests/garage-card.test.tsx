@@ -71,7 +71,7 @@ import { addRecord } from "../src/db/records";
 import { upcomingDueDates } from "../src/notify/collect";
 import { serviceName } from "../src/schedule/names";
 import { tokens } from "../src/design/tokens";
-import { formatDate, t, setLanguage } from "../src/i18n";
+import { formatDueIn, t, setLanguage } from "../src/i18n";
 import { setDistanceUnit } from "../src/units";
 
 const NAME = "2016 Honda Civic";
@@ -200,10 +200,10 @@ test("coming up lists the reminders this car would actually get", () => {
   });
 
   const printed = texts(render().root);
-  expect(printed).toContain(t("garage.comingUp"));
-  // The row is the scheduled reminder, so the home screen and the notification
-  // cannot disagree about what is next.
-  expect(printed).toContain(formatDate(upcomingDueDates(car.id, 1)[0].dueAt));
+  // Since 2026-11-26 "Coming up" is Mascot's Upcoming list (every car), with
+  // the same due date the reminder is scheduled for, as a relative date.
+  expect(printed).toContain(t("redesign.segment.upcoming"));
+  expect(printed).toContain(formatDueIn(upcomingDueDates(car.id, 1)[0].dueAt));
 });
 
 test("a catch-all service is logged, not scheduled", () => {

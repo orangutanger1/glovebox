@@ -37,6 +37,7 @@ export const pl: Fragment = {
   // garage
   "garage.title": "Garaż",
   "garage.logService": "Zapisz serwis",
+  "garage.status.sleepy": "Zapisz pierwszy serwis, aby rozpocząć harmonogram.",
   "garage.addVehicle": "Dodaj pojazd",
   "garage.comingUp": "Wkrótce",
   "garage.quickLog": "Zapisz jednym dotknięciem",

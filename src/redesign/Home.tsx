@@ -1,9 +1,7 @@
+import { pickVehicleToLog } from "../vehicles/logPicker";
 import { SwipeDeleteAction } from "../design/SwipeDeleteAction";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
-  ActionSheetIOS,
-  Alert,
-  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -174,28 +172,7 @@ export function RedesignHome() {
   /** The "+": straight to the form with one car, a choice with several, and
    *  the add-vehicle flow with none. */
   function onPlus() {
-    if (vehicles.length === 0) return void onAdd();
-    if (single) return logFor(vehicles[0].id, undefined, "plus");
-    const names = vehicles.map((v) => v.name);
-    if (Platform.OS === "ios") {
-      ActionSheetIOS.showActionSheetWithOptions(
-        {
-          options: [...names, t("vehicle.delete.cancel")],
-          cancelButtonIndex: names.length,
-        },
-        (i) => {
-          if (i < names.length) logFor(vehicles[i].id, undefined, "plus");
-        },
-      );
-    } else {
-      Alert.alert(t("redesign.plus"), undefined, [
-        ...vehicles.map((v) => ({
-          text: v.name,
-          onPress: () => logFor(v.id, undefined, "plus"),
-        })),
-        { text: t("vehicle.delete.cancel"), style: "cancel" as const },
-      ]);
-    }
+    pickVehicleToLog(vehicles, (id) => logFor(id, undefined, "plus"), () => void onAdd());
   }
 
   function onDeleteVehicle(vehicle: Vehicle) {

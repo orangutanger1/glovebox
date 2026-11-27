@@ -62,6 +62,7 @@ export const ja: Fragment = {
   // garage
   "garage.title": "ガレージ",
   "garage.logService": "整備を記録",
+  "garage.status.sleepy": "最初の整備を記録すると、スケジュールが始まります。",
   "garage.addVehicle": "車を追加",
   "garage.comingUp": "次の予定",
   "garage.quickLog": "ワンタップで記録",

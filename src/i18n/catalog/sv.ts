@@ -67,6 +67,7 @@ export const sv: Fragment = {
 
   "garage.title": "Garaget",
   "garage.logService": "Logga en service",
+  "garage.status.sleepy": "Logga din första service för att starta ditt schema.",
   "garage.addVehicle": "Lägg till fordon",
   "garage.comingUp": "Närmast",
   "garage.quickLog": "Logga med en tryckning",
