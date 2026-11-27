@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { DevSettings, Pressable, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { Alert, DevSettings, Pressable, Text, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Updates from "expo-updates";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
@@ -25,14 +25,20 @@ const CLASSIC_CARD = "#131518";
  * a choice like the other and there is no close without choosing. Either way
  * the choice is stored as the override, so the look stays what the user said.
  * Only a change reloads: the look is read in styles across the tree.
+ *
+ * Settings opens the same screen (`from=settings`) so the look can be changed
+ * with both previews in view. That visit has a Cancel, goes back to Settings,
+ * and is logged as a Settings change, not as an answer to the launch prompt.
  */
 export default function Look() {
   const router = useRouter();
   const current: Theme = isRedesign() ? "redesign" : "classic";
   const pro = useRef<boolean | null>(null);
+  const fromSettings = useLocalSearchParams<{ from?: string }>().from === "settings";
 
   useEffect(() => {
     markLookAsked();
+    if (fromSettings) return;
     isPro()
       .catch(() => null)
       .then((p) => {
@@ -41,27 +47,53 @@ export default function Look() {
       });
   }, []);
 
+  function leave() {
+    if (fromSettings) router.back();
+    else router.replace("/");
+  }
+
   function choose(to: Theme) {
-    track("look_prompt_answered", { current, chosen: to, pro: pro.current });
-    setThemeOverride(to);
+    if (!fromSettings) track("look_prompt_answered", { current, chosen: to, pro: pro.current });
     if (to === current) {
-      router.replace("/");
+      // The launch prompt stores a kept look too, so the choice sticks; from
+      // Settings nothing changed and nothing is written.
+      if (!fromSettings) setThemeOverride(to);
+      leave();
       return;
     }
-    track("theme_changed", { from: current, to, source: "prompt" });
+    setThemeOverride(to);
+    track("theme_changed", { from: current, to, source: fromSettings ? "settings" : "prompt" });
     markLookSwitched();
     Updates.reloadAsync().catch(() => {
       try {
         DevSettings.reload();
       } catch {
-        router.replace("/");
+        // No reload available: say so rather than carry on in half the look.
+        leave();
+        Alert.alert(t("settings.theme.restart"));
       }
     });
   }
 
   return (
-    <Screen title={t("settings.look.title")} edges={["top", "bottom"]}>
-      <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{t("settings.look.body")}</Text>
+    <Screen
+      title={t(fromSettings ? "settings.theme.title" : "settings.look.title")}
+      edges={["top", "bottom"]}
+      footer={
+        fromSettings ? (
+          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("settings.theme.cancel")} hitSlop={8}>
+            {({ pressed }) => (
+              <Text style={{ ...tokens.text.body, fontWeight: "600", textAlign: "center", color: pressed ? tokens.color.text : tokens.color.textMuted, paddingVertical: tokens.space.sm }}>
+                {t("settings.theme.cancel")}
+              </Text>
+            )}
+          </Pressable>
+        ) : undefined
+      }
+    >
+      <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
+        {t(fromSettings ? "settings.theme.body" : "settings.look.body")}
+      </Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: tokens.space.md }}>
         <Option
           label={t("settings.theme.mascot")}

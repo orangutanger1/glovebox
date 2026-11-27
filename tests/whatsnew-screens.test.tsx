@@ -121,6 +121,22 @@ test("from Settings it goes back to Settings and never asks for a rating", () =>
   jest.useRealTimers();
 });
 
+test("from Settings it is the update log: every release, newest first, each dated", () => {
+  setState(WHATS_NEW_SEEN_KEY, LATEST);
+  mockParams = { release: LATEST, from: "settings" };
+  const all = texts(render(WhatsNew)).join("|");
+  const newest = all.indexOf("Today, across all your cars");
+  const warnings = all.indexOf("Read a dashboard warning light");
+  const reminders = all.indexOf("Reminders a week ahead");
+  expect(newest).toBeGreaterThan(-1);
+  expect(warnings).toBeGreaterThan(newest);
+  expect(reminders).toBeGreaterThan(warnings);
+  expect(all).toContain("Nov 26, 2026");
+  expect(all).toContain("Nov 23, 2026");
+  expect(all).toContain("Oct 25, 2026");
+  expect(all).not.toContain("Since you set up Wrenchy:");
+});
+
 test("What's new is marked seen, goes to the garage, then Apple's prompt is asked", async () => {
   jest.useFakeTimers();
   mockParams = { release: LATEST };

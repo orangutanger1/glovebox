@@ -73,6 +73,12 @@ export function latestFor(releases: readonly Release[], look?: "classic" | "rede
   return null;
 }
 
+/** The update log in Settings: every release this look is shown, newest
+ *  first. */
+export function historyFor(releases: readonly Release[], look?: "classic" | "redesign"): Release[] {
+  return releases.filter((r) => !r.look || !look || r.look === look).reverse();
+}
+
 export function dueRelease(input: {
   releases: readonly Release[];
   seen: string | null;

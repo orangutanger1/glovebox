@@ -1,7 +1,7 @@
 import { getState, setState } from "../db/state";
 import { firstVehicleCreatedAt } from "../db/vehicles";
 import { isRedesign } from "../design/theme";
-import { dueRelease, latestFor, RELEASES, unseenItems, WHATS_NEW_SEEN_KEY, type Release } from "./state";
+import { dueRelease, historyFor, latestFor, RELEASES, unseenItems, WHATS_NEW_SEEN_KEY, type Release } from "./state";
 
 /** The release to show on this launch, or null. Reads the database. */
 export function getDueRelease(): Release | null {
@@ -26,6 +26,11 @@ export function getUnseenItems(): string[] {
 /** The newest release, for the Settings row. Null only if there are none. */
 export function latestRelease(): Release | null {
   return latestFor(RELEASES, isRedesign() ? "redesign" : "classic");
+}
+
+/** Every release this look is shown, newest first, for the Settings log. */
+export function releaseHistory(): Release[] {
+  return historyFor(RELEASES, isRedesign() ? "redesign" : "classic");
 }
 
 export function getRelease(id: string | undefined): Release | null {

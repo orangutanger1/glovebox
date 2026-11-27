@@ -5,8 +5,9 @@ import { Screen } from "../src/design/Screen";
 import { Button } from "../src/design/Button";
 import { Panel } from "../src/design/Surface";
 import { tokens } from "../src/design/tokens";
-import { t } from "../src/i18n";
-import { getRelease, getUnseenItems, markReleaseSeen } from "../src/whatsnew";
+import { formatDate, t } from "../src/i18n";
+import { getRelease, getUnseenItems, markReleaseSeen, releaseHistory } from "../src/whatsnew";
+import type { Release } from "../src/whatsnew/state";
 import { requestReviewAfterWhatsNew } from "../src/review";
 import { track } from "../src/analytics";
 
@@ -19,9 +20,10 @@ import { track } from "../src/analytics";
  * someone mid-task: it is the first thing on the launch, after news, and only
  * people who still open the app after an update ever get here.
  *
- * Settings also opens it (`from=settings`) for anyone who wants to look again.
- * That visit goes back to Settings and never asks for a rating: the user came
- * to read, not to be asked.
+ * Settings also opens it (`from=settings`) as the update log: every release
+ * this look was shown, newest first, each under the day it shipped. That visit
+ * goes back to Settings and never asks for a rating: the user came to read,
+ * not to be asked.
  */
 export default function WhatsNew() {
   const router = useRouter();
@@ -29,10 +31,10 @@ export default function WhatsNew() {
   const release = getRelease(id);
   const fromSettings = from === "settings";
   // From launch, everything this install missed (read once, before the
-  // release is marked seen); from Settings, the newest release alone.
+  // release is marked seen). From Settings, the whole log instead.
+  const [log] = useState<readonly Release[]>(() => (fromSettings ? releaseHistory() : []));
   const [items] = useState<readonly string[]>(() => {
-    if (!release) return [];
-    if (fromSettings) return release.items;
+    if (!release || fromSettings) return [];
     try {
       const unseen = getUnseenItems();
       return unseen.length > 0 ? unseen : release.items;
@@ -74,23 +76,46 @@ export default function WhatsNew() {
       title={t("whatsnew.title")}
       footer={<Button label={t("whatsnew.cta")} onPress={onContinue} />}
     >
-      <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
-        {t("whatsnew.subtitle")}
-      </Text>
-      <Panel>
-        <View style={{ padding: tokens.space.md, gap: tokens.space.lg }}>
-          {items.map((item) => (
-            <View key={item} style={{ gap: tokens.space.xs }}>
-              <Text style={{ ...tokens.text.body, color: tokens.color.text, fontWeight: "600" }}>
-                {t(`whatsnew.${item}.title`)}
-              </Text>
-              <Text style={{ ...tokens.text.caption, color: tokens.color.textMuted }}>
-                {t(`whatsnew.${item}.body`)}
-              </Text>
-            </View>
-          ))}
-        </View>
-      </Panel>
+      {fromSettings ? (
+        log.map((r) => (
+          <View key={r.id} style={{ gap: tokens.space.sm }}>
+            <Text style={{ ...tokens.text.legend, color: tokens.color.textFaint }}>{shippedOn(r)}</Text>
+            <Items items={r.items} />
+          </View>
+        ))
+      ) : (
+        <>
+          <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>
+            {t("whatsnew.subtitle")}
+          </Text>
+          <Items items={items} />
+        </>
+      )}
     </Screen>
+  );
+}
+
+/** The day a release reached users, as its calendar day everywhere: `since`
+ *  is UTC midnight, which is the evening before west of Greenwich. */
+function shippedOn(r: Release): string {
+  return formatDate(`${r.since.slice(0, 10)}T12:00:00`);
+}
+
+function Items({ items }: { items: readonly string[] }) {
+  return (
+    <Panel>
+      <View style={{ padding: tokens.space.md, gap: tokens.space.lg }}>
+        {items.map((item) => (
+          <View key={item} style={{ gap: tokens.space.xs }}>
+            <Text style={{ ...tokens.text.body, color: tokens.color.text, fontWeight: "600" }}>
+              {t(`whatsnew.${item}.title`)}
+            </Text>
+            <Text style={{ ...tokens.text.caption, color: tokens.color.textMuted }}>
+              {t(`whatsnew.${item}.body`)}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </Panel>
   );
 }

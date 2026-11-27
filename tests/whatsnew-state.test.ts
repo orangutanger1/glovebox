@@ -1,4 +1,4 @@
-import { dueRelease, latestFor, NO_RELEASE, RELEASES, unseenItems, type Release } from "../src/whatsnew/state";
+import { dueRelease, historyFor, latestFor, NO_RELEASE, RELEASES, unseenItems, type Release } from "../src/whatsnew/state";
 import appJson from "../app.json";
 import { en } from "../src/i18n/catalog/en";
 
@@ -55,6 +55,11 @@ describe("a release for one look", () => {
     expect(dueRelease({ releases: L, seen: "2026.11", installedAt: old, look: "redesign" })).toBeNull();
     expect(unseenItems({ releases: L, seen: null, installedAt: old, look: "redesign" })).toEqual(["a"]);
     expect(unseenItems({ releases: L, seen: null, installedAt: old, look: "classic" })).toEqual(["c", "a"]);
+  });
+
+  test("the update log lists every release for the look, newest first", () => {
+    expect(historyFor(L, "classic").map((r) => r.id)).toEqual(["1.3.2.1", "2026.11"]);
+    expect(historyFor(L, "redesign").map((r) => r.id)).toEqual(["2026.11"]);
   });
 });
 

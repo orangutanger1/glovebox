@@ -14,7 +14,9 @@ jest.mock("expo-router", () => ({
     back: () => navigated.push("back"),
     canGoBack: () => true,
   }),
+  useLocalSearchParams: () => mockParams,
 }));
+let mockParams: Record<string, string> = {};
 jest.mock("../src/db/client", () => {
   const Sqlite = require("better-sqlite3");
   const db = new Sqlite(":memory:");
@@ -52,6 +54,7 @@ beforeEach(() => {
   navigated.length = 0;
   tracked.length = 0;
   mockReload.mockClear();
+  mockParams = {};
   getDb().runSync("DELETE FROM app_state", []);
   resetDesignCache();
 });
@@ -107,4 +110,48 @@ test("the screen claims the top safe area (no native header above it)", async ()
   const tree = await render();
   const screen = tree.root.find((n) => Array.isArray(n.props.edges));
   expect(screen.props.edges).toEqual(expect.arrayContaining(["top", "bottom"]));
+});
+
+describe("from Settings", () => {
+  beforeEach(() => {
+    mockParams = { from: "settings" };
+  });
+
+  test("shows both previews with a Cancel, and isn't logged as the launch prompt", async () => {
+    setState("experiment.app_design", "redesign");
+    const tree = await render();
+    const all = texts(tree);
+    expect(all).toContain("Choose a look");
+    expect(all).toContain("Mascot");
+    expect(all).toContain("Classic");
+    expect(all).toContain("Cancel");
+    expect(tracked.map(([e]) => e)).not.toContain("look_prompt_shown");
+  });
+
+  test("Cancel goes back and changes nothing", async () => {
+    setState("experiment.app_design", "redesign");
+    const tree = await render();
+    const cancel = tree.root.find((n) => n.props.accessibilityRole === "button" && n.props.accessibilityLabel === "Cancel" && typeof n.props.onPress === "function");
+    await act(async () => cancel.props.onPress());
+    expect(navigated).toEqual(["back"]);
+    expect(getState("design.theme")).toBeNull();
+  });
+
+  test("keeping the current look goes back to Settings without a reload", async () => {
+    setState("experiment.app_design", "redesign");
+    const tree = await render();
+    await act(async () => option(tree, "Mascot").props.onPress());
+    expect(navigated).toEqual(["back"]);
+    expect(mockReload).not.toHaveBeenCalled();
+  });
+
+  test("switching logs it as a Settings change and reloads", async () => {
+    setState("experiment.app_design", "redesign");
+    const tree = await render();
+    await act(async () => option(tree, "Classic").props.onPress());
+    expect(getState("design.theme")).toBe("classic");
+    expect(tracked).toContainEqual(["theme_changed", { from: "redesign", to: "classic", source: "settings" }]);
+    expect(tracked.map(([e]) => e)).not.toContain("look_prompt_answered");
+    expect(mockReload).toHaveBeenCalledTimes(1);
+  });
 });

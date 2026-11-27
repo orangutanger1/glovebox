@@ -97,6 +97,8 @@ export const WALLED_OFFER_HREF = "/onboarding/offer?walled=1";
 
 /** The one-time look choice (Classic or Mascot). */
 export const LOOK_HREF = "/look";
+/** The same screen opened from Settings: a Cancel, and back to Settings after. */
+export const LOOK_FROM_SETTINGS_HREF = "/look?from=settings";
 
 export function parseWalled(params: { walled?: string }): boolean {
   return params.walled === "1";
