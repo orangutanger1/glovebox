@@ -52,7 +52,10 @@ import WhatsNew from "../app/whatsnew";
 import { getDb } from "../src/db/client";
 import { getState, setState } from "../src/db/state";
 import { getDueRelease } from "../src/whatsnew";
-import { WHATS_NEW_SEEN_KEY } from "../src/whatsnew/state";
+import { RELEASES, WHATS_NEW_SEEN_KEY } from "../src/whatsnew/state";
+
+/** The newest release: the one a launch is due. */
+const LATEST = RELEASES[RELEASES.length - 1].id;
 import { RATE_SCREEN_RATED_KEY } from "../src/review/state";
 import { setLanguage } from "../src/i18n";
 
@@ -82,8 +85,8 @@ const button = (tree: TestRenderer.ReactTestRenderer, label: string) =>
   tree.root.find((n) => typeof n.type === "function" && n.type.name === "Button" && n.props.label === label);
 
 test("an install from before the release is due it; a newer one is not", () => {
-  expect(getDueRelease()?.id).toBe("1.3.2");
-  getDb().runSync("UPDATE vehicles SET created_at = ?", ["2026-11-24T00:00:00.000Z"]);
+  expect(getDueRelease()?.id).toBe(LATEST);
+  getDb().runSync("UPDATE vehicles SET created_at = ?", ["2026-11-28T00:00:00.000Z"]);
   expect(getDueRelease()).toBeNull();
 });
 
@@ -120,9 +123,9 @@ test("from Settings it goes back to Settings and never asks for a rating", () =>
 
 test("What's new is marked seen, goes to the garage, then Apple's prompt is asked", async () => {
   jest.useFakeTimers();
-  mockParams = { release: "1.3.2" };
+  mockParams = { release: LATEST };
   const tree = render(WhatsNew);
-  expect(getState(WHATS_NEW_SEEN_KEY)).toBe("1.3.2");
+  expect(getState(WHATS_NEW_SEEN_KEY)).toBe(LATEST);
   expect(getDueRelease()).toBeNull();
   act(() => button(tree, "Continue").props.onPress());
   expect(navigated).toEqual(["replace:/"]);

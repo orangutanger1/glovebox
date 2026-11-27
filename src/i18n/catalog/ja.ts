@@ -912,6 +912,10 @@ export const ja: Fragment = {
   "whatsnew.warnings.body": "車を開いて点灯した警告灯を撮影すると、意味と整備に出す目安がわかります。エンジン警告灯からABSまで40種類に対応。写真はこのiPhoneで読み取り、外には送りません。",
   "whatsnew.warningsTodo.title": "警告灯を記録しておく",
   "whatsnew.warningsTodo.body": "車のやることに追加したり、点検のリマインドを設定したりできます。",
+  "whatsnew.classicToday.title": "すべてのクルマの「今日」",
+  "whatsnew.classicToday.body": "ガレージの先頭に、次の整備、今日の予定、これからの予定をすべてのクルマについて表示します。チェックをタップすると記録できます。",
+  "whatsnew.classicPlan.title": "クルマごとのケアプラン",
+  "whatsnew.classicPlan.body": "クルマを開くと、To-do・ケアプラン・履歴と、各間隔の残りが見られます。",
   "whatsnew.cta": "続ける",
   ...warningsJa,
 };

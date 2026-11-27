@@ -1,5 +1,6 @@
 import { getState, setState } from "../db/state";
 import { firstVehicleCreatedAt } from "../db/vehicles";
+import { isRedesign } from "../design/theme";
 import { dueRelease, RELEASES, unseenItems, WHATS_NEW_SEEN_KEY, type Release } from "./state";
 
 /** The release to show on this launch, or null. Reads the database. */
@@ -8,6 +9,7 @@ export function getDueRelease(): Release | null {
     releases: RELEASES,
     seen: getState(WHATS_NEW_SEEN_KEY),
     installedAt: firstVehicleCreatedAt(),
+    look: isRedesign() ? "redesign" : "classic",
   });
 }
 
@@ -17,6 +19,7 @@ export function getUnseenItems(): string[] {
     releases: RELEASES,
     seen: getState(WHATS_NEW_SEEN_KEY),
     installedAt: firstVehicleCreatedAt(),
+    look: isRedesign() ? "redesign" : "classic",
   });
 }
 

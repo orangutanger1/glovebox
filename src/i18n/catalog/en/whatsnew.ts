@@ -21,5 +21,9 @@ export const whatsnew: Fragment = {
   "whatsnew.warnings.body": "Open your car and photograph a lit light to see what it means and how soon to get it checked. Knows 40 symbols, from check engine to ABS. The photo is read on your iPhone and stays there.",
   "whatsnew.warningsTodo.title": "Keep track of a light",
   "whatsnew.warningsTodo.body": "Add it to your car's To-do, or get a reminder to have it checked.",
+  "whatsnew.classicToday.title": "Today, across all your cars",
+  "whatsnew.classicToday.body": "Your garage now leads with what's next, what's due today and what's coming up, for every car. Tap the check to log it.",
+  "whatsnew.classicPlan.title": "A care plan for each car",
+  "whatsnew.classicPlan.body": "Open a car for To-do, Care plan and History, with how much of each interval is left.",
   "whatsnew.cta": "Continue",
 };

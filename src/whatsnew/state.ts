@@ -22,6 +22,9 @@ export type Release = {
   since: string;
   /** Catalog keys under `whatsnew.<item>.title` / `.body`, in order. */
   items: readonly string[];
+  /** Only for installs on this look; the other look never sees it. Unset is
+   *  everyone. (A Mascot install that later switches to Classic does.) */
+  look?: "classic" | "redesign";
 };
 
 /** Newest last. Only the newest is ever shown. */
@@ -37,6 +40,15 @@ export const RELEASES: readonly Release[] = [
     // 1.3.2 on the App Store (phased release from 2026-11-23).
     since: "2026-11-23T00:00:00.000Z",
     items: ["warnings", "warningsTodo"],
+  },
+  {
+    id: "1.3.2.1",
+    // OTA: Classic gets Mascot's features (Next up, Today and Upcoming across
+    // cars, the To-do / Care plan / History split). Mascot had them already.
+    // `since` is the day the OTA reaches users; set it when it ships.
+    since: "2026-11-27T00:00:00.000Z",
+    items: ["classicToday", "classicPlan"],
+    look: "classic",
   },
 ];
 
@@ -56,9 +68,11 @@ export function dueRelease(input: {
   releases: readonly Release[];
   seen: string | null;
   installedAt: string | null;
+  look?: "classic" | "redesign";
 }): Release | null {
   const latest = input.releases[input.releases.length - 1];
   if (!latest || input.seen === latest.id || !input.installedAt) return null;
+  if (latest.look && input.look && latest.look !== input.look) return null;
   const installed = new Date(input.installedAt).getTime();
   if (!Number.isFinite(installed)) return null;
   return installed < new Date(latest.since).getTime() ? latest : null;
@@ -74,6 +88,7 @@ export function unseenItems(input: {
   releases: readonly Release[];
   seen: string | null;
   installedAt: string | null;
+  look?: "classic" | "redesign";
 }): string[] {
   if (!input.installedAt) return [];
   const installed = new Date(input.installedAt).getTime();
@@ -83,6 +98,7 @@ export function unseenItems(input: {
   for (let i = input.releases.length - 1; i > seenAt; i--) {
     const r = input.releases[i];
     if (installed >= new Date(r.since).getTime()) break;
+    if (r.look && input.look && r.look !== input.look) continue;
     for (const item of r.items) if (!items.includes(item)) items.push(item);
   }
   return items.slice(0, MAX_ITEMS);

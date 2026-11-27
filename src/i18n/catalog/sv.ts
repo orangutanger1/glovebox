@@ -930,6 +930,10 @@ export const sv: Fragment = {
   "whatsnew.warnings.body": "Öppna din bil och fotografera en tänd lampa för att se vad den betyder och hur snart du behöver till verkstaden. Känner igen 40 symboler, från motorlampan till ABS. Fotot läses på din iPhone och stannar där.",
   "whatsnew.warningsTodo.title": "Håll koll på en lampa",
   "whatsnew.warningsTodo.body": "Lägg till den i bilens att göra eller få en påminnelse om att låta kolla den.",
+  "whatsnew.classicToday.title": "I dag, för alla dina bilar",
+  "whatsnew.classicToday.body": "Garaget börjar nu med vad som är näst på tur, vad som ska göras i dag och vad som kommer, för varje bil. Tryck på bocken för att logga det.",
+  "whatsnew.classicPlan.title": "En skötselplan för varje bil",
+  "whatsnew.classicPlan.body": "Öppna en bil för Att göra, Skötselplan och Historik, med hur mycket som är kvar av varje intervall.",
   "whatsnew.cta": "Fortsätt",
   ...warningsSv,
 };

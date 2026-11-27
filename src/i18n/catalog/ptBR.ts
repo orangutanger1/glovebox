@@ -924,6 +924,10 @@ export const ptBR: Fragment = {
   "whatsnew.warnings.body": "Abra seu carro e tire uma foto de uma luz acesa para ver o que ela significa e quando levar à oficina. Reconhece 40 símbolos, da injeção ao ABS. A foto é lida no seu iPhone e fica nele.",
   "whatsnew.warningsTodo.title": "Acompanhe uma luz",
   "whatsnew.warningsTodo.body": "Adicione às pendências do seu carro ou receba um lembrete para levar à oficina.",
+  "whatsnew.classicToday.title": "Hoje, em todos os seus carros",
+  "whatsnew.classicToday.body": "Sua garagem agora começa pelo próximo serviço, pelo que vence hoje e pelo que vem aí, para cada carro. Toque no visto para registrar.",
+  "whatsnew.classicPlan.title": "Um plano de cuidados para cada carro",
+  "whatsnew.classicPlan.body": "Abra um carro para ver A fazer, Plano de cuidados e Histórico, com quanto falta de cada intervalo.",
   "whatsnew.cta": "Continuar",
   ...warningsPtBR,
 };

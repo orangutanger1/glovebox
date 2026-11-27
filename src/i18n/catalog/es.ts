@@ -946,6 +946,10 @@ export const es: Fragment = {
   "whatsnew.warnings.body": "Abre tu coche y haz una foto a un testigo encendido para ver qué significa y cuándo llevarlo al taller. Reconoce 40 símbolos, del fallo de motor al ABS. La foto se lee en tu iPhone y se queda ahí.",
   "whatsnew.warningsTodo.title": "No pierdas de vista un testigo",
   "whatsnew.warningsTodo.body": "Añádelo a los pendientes de tu coche o pide que te recuerde llevarlo a revisar.",
+  "whatsnew.classicToday.title": "Hoy, en todos tus coches",
+  "whatsnew.classicToday.body": "Tu garaje ahora empieza por lo siguiente, lo que toca hoy y lo que viene, para cada coche. Toca la marca para registrarlo.",
+  "whatsnew.classicPlan.title": "Un plan de cuidado para cada coche",
+  "whatsnew.classicPlan.body": "Abre un coche para ver Pendientes, Plan de cuidado e Historial, con cuánto queda de cada intervalo.",
   "whatsnew.cta": "Continuar",
   ...warningsEs,
 };

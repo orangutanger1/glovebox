@@ -957,6 +957,10 @@ export const nl: Fragment = {
   "whatsnew.warnings.body": "Open je auto en maak een foto van een brandend lampje om te zien wat het betekent en hoe snel je naar de garage moet. Herkent 40 symbolen, van motorstoring tot ABS. De foto wordt op je iPhone gelezen en blijft daar.",
   "whatsnew.warningsTodo.title": "Houd een lampje in de gaten",
   "whatsnew.warningsTodo.body": "Zet het op de to-do's van je auto of krijg een herinnering om het te laten nakijken.",
+  "whatsnew.classicToday.title": "Vandaag, voor al je auto's",
+  "whatsnew.classicToday.body": "Je garage begint nu met wat er hierna komt, wat vandaag moet en wat eraan komt, voor elke auto. Tik op het vinkje om het vast te leggen.",
+  "whatsnew.classicPlan.title": "Een onderhoudsplan per auto",
+  "whatsnew.classicPlan.body": "Open een auto voor To-do, Onderhoudsplan en Geschiedenis, met hoeveel er van elk interval over is.",
   "whatsnew.cta": "Doorgaan",
   ...warningsNl,
 };

@@ -928,6 +928,10 @@ export const it: Fragment = {
   "whatsnew.warnings.body": "Apri la tua auto e fotografa una spia accesa per scoprire cosa significa e quando andare in officina. Riconosce 40 simboli, dall’avaria motore all’ABS. La foto viene letta sul tuo iPhone e resta lì.",
   "whatsnew.warningsTodo.title": "Tieni d’occhio una spia",
   "whatsnew.warningsTodo.body": "Aggiungila alle cose da fare della tua auto o fatti ricordare di farla controllare.",
+  "whatsnew.classicToday.title": "Oggi, per tutte le tue auto",
+  "whatsnew.classicToday.body": "Il tuo garage ora mostra prima cosa viene dopo, cosa scade oggi e cosa arriva, per ogni auto. Tocca la spunta per registrarlo.",
+  "whatsnew.classicPlan.title": "Un piano di cura per ogni auto",
+  "whatsnew.classicPlan.body": "Apri un'auto per Da fare, Piano di cura e Storico, con quanto resta di ogni intervallo.",
   "whatsnew.cta": "Continua",
   ...warningsIt,
 };

@@ -959,6 +959,10 @@ export const fr: Fragment = {
   "whatsnew.warnings.body": "Ouvrez votre voiture et prenez en photo un voyant allumé pour savoir ce qu’il signifie et quand passer au garage. Reconnaît 40 symboles, du voyant moteur à l’ABS. La photo est lue sur votre iPhone et y reste.",
   "whatsnew.warningsTodo.title": "Garder un œil sur un voyant",
   "whatsnew.warningsTodo.body": "Ajoutez-le à la liste de votre voiture, ou recevez un rappel pour le faire vérifier.",
+  "whatsnew.classicToday.title": "Aujourd'hui, pour toutes vos voitures",
+  "whatsnew.classicToday.body": "Votre garage affiche d'abord la suite, ce qui est dû aujourd'hui et ce qui arrive, pour chaque voiture. Touchez la coche pour l'enregistrer.",
+  "whatsnew.classicPlan.title": "Un plan d'entretien pour chaque voiture",
+  "whatsnew.classicPlan.body": "Ouvrez une voiture pour À faire, Plan d'entretien et Historique, avec ce qu'il reste de chaque intervalle.",
   "whatsnew.cta": "Continuer",
   ...warningsFr,
 };

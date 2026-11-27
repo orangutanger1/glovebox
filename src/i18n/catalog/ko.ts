@@ -932,6 +932,10 @@ export const ko: Fragment = {
   "whatsnew.warnings.body": "차를 열고 켜진 경고등을 찍으면 무슨 뜻인지, 언제 정비소에 가야 하는지 알려 드려요. 엔진 경고등부터 ABS까지 40가지 기호를 알아봐요. 사진은 iPhone에서 읽고 밖으로 보내지 않아요.",
   "whatsnew.warningsTodo.title": "경고등 챙기기",
   "whatsnew.warningsTodo.body": "차의 할 일에 추가하거나 점검 알림을 받을 수 있어요.",
+  "whatsnew.classicToday.title": "모든 차의 오늘",
+  "whatsnew.classicToday.body": "이제 차고 맨 위에 모든 차의 다음 정비, 오늘 할 일, 다가오는 일정이 보여요. 체크를 탭하면 기록돼요.",
+  "whatsnew.classicPlan.title": "차마다 관리 계획",
+  "whatsnew.classicPlan.body": "차를 열면 할 일, 관리 계획, 기록과 각 주기가 얼마나 남았는지 볼 수 있어요.",
   "whatsnew.cta": "계속",
   ...warningsKo,
 };

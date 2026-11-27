@@ -31,6 +31,30 @@ describe("dueRelease", () => {
   });
 });
 
+describe("a release for one look", () => {
+  const L: Release[] = [
+    { id: "2026.11", since: "2026-10-25T00:00:00.000Z", items: ["a"] },
+    { id: "1.3.2.1", since: "2026-11-27T00:00:00.000Z", items: ["c"], look: "classic" },
+  ];
+  const old = "2026-09-01T00:00:00Z";
+
+  test("is due on that look", () => {
+    expect(dueRelease({ releases: L, seen: "2026.11", installedAt: old, look: "classic" })?.id).toBe("1.3.2.1");
+  });
+
+  test("is never due on the other look, and its items aren't listed there", () => {
+    expect(dueRelease({ releases: L, seen: "2026.11", installedAt: old, look: "redesign" })).toBeNull();
+    expect(unseenItems({ releases: L, seen: null, installedAt: old, look: "redesign" })).toEqual(["a"]);
+    expect(unseenItems({ releases: L, seen: null, installedAt: old, look: "classic" })).toEqual(["c", "a"]);
+  });
+});
+
+test("1.3.2.1 announces Classic's new features to Classic only", () => {
+  const r = RELEASES.find((x) => x.id === "1.3.2.1");
+  expect(r?.look).toBe("classic");
+  expect(r?.items).toEqual(["classicToday", "classicPlan"]);
+});
+
 test("every release item has copy", () => {
   for (const release of RELEASES) {
     expect(Number.isFinite(new Date(release.since).getTime())).toBe(true);

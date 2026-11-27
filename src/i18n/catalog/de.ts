@@ -946,6 +946,10 @@ export const de: Fragment = {
   "whatsnew.warnings.body": "Öffne dein Auto und fotografier eine leuchtende Kontrollleuchte: Du siehst, was sie bedeutet und wie schnell du in die Werkstatt solltest. Kennt 40 Symbole, von der Motorkontrollleuchte bis ABS. Das Foto wird auf deinem iPhone gelesen und bleibt dort.",
   "whatsnew.warningsTodo.title": "Leuchten im Blick behalten",
   "whatsnew.warningsTodo.body": "Füge sie zu den To-dos deines Autos hinzu oder lass dich an den Werkstattbesuch erinnern.",
+  "whatsnew.classicToday.title": "Heute, für alle deine Autos",
+  "whatsnew.classicToday.body": "Deine Garage zeigt jetzt zuerst, was als Nächstes ansteht, was heute fällig ist und was bald kommt – für jedes Auto. Tippe auf den Haken, um es einzutragen.",
+  "whatsnew.classicPlan.title": "Ein Pflegeplan für jedes Auto",
+  "whatsnew.classicPlan.body": "Öffne ein Auto für To-do, Pflegeplan und Verlauf – mit dem Rest jedes Intervalls.",
   "whatsnew.cta": "Weiter",
   ...warningsDe,
 };

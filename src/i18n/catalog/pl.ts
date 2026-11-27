@@ -1004,6 +1004,10 @@ export const pl: Fragment = {
   "whatsnew.warnings.body": "Otwórz swoje auto i zrób zdjęcie świecącej kontrolki, by zobaczyć, co oznacza i jak szybko jechać do mechanika. Rozpoznaje 40 symboli, od check engine po ABS. Zdjęcie jest odczytywane na Twoim iPhonie i tam zostaje.",
   "whatsnew.warningsTodo.title": "Miej kontrolkę na oku",
   "whatsnew.warningsTodo.body": "Dodaj ją do zadań auta albo ustaw przypomnienie o wizycie u mechanika.",
+  "whatsnew.classicToday.title": "Dzisiaj, dla wszystkich aut",
+  "whatsnew.classicToday.body": "Garaż zaczyna się teraz od tego, co następne, co na dziś i co nadchodzi – dla każdego auta. Dotknij znacznika, aby to zapisać.",
+  "whatsnew.classicPlan.title": "Plan opieki dla każdego auta",
+  "whatsnew.classicPlan.body": "Otwórz auto, aby zobaczyć Do zrobienia, Plan opieki i Historię oraz ile zostało z każdego interwału.",
   "whatsnew.cta": "Dalej",
   ...warningsPl,
 };
