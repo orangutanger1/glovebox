@@ -48,6 +48,18 @@ export const EXPERIMENTS = {
 export type ExperimentName = keyof typeof EXPERIMENTS;
 export type Variant<E extends ExperimentName> = (typeof EXPERIMENTS)[E][number];
 
+/**
+ * Experiments that no longer assign. Their rows are still read, so an install
+ * keeps the arm it was given, but a fresh install gets none (the control).
+ *
+ * `app_design` ran 2026-10-13 → 2026-11-26 and was ended by the user before
+ * its read: 20/180 vs 26/187 main-paywall buy taps (A vs B, p ≈ 0.44), Classic
+ * is the default from here, Classic gained arm A's features, and subscribers
+ * and arm-A installs get a one-time look choice (`src/design/lookPrompt.ts`).
+ * See docs/DECISIONS.md.
+ */
+export const ENDED: readonly ExperimentName[] = ["app_design"];
+
 const NAMES = Object.keys(EXPERIMENTS) as ExperimentName[];
 const key = (name: ExperimentName) => `experiment.${name}`;
 
@@ -77,6 +89,7 @@ export function assignExperiments(
   const assigned: Partial<Record<ExperimentName, string>> = {};
   if (!eligible) return assigned;
   for (const name of NAMES) {
+    if (ENDED.includes(name)) continue;
     // A row of any value means the question was already answered for this
     // install, even if the answer is one this build no longer recognises.
     if (getState(key(name)) !== null) continue;

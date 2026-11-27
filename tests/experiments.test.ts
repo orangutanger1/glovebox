@@ -16,6 +16,7 @@ jest.mock("../src/db/client", () => {
 });
 
 import {
+  ENDED,
   EXPERIMENTS,
   assignExperiments,
   experimentProperties,
@@ -34,16 +35,19 @@ test("the registry holds the design test", () => {
   });
 });
 
-test("a fresh install is assigned once, persisted, and never re-flipped", () => {
-  expect(assignExperiments(true, () => 0.99)).toEqual({
-    app_design: "redesign",
-  });
-  expect(getVariant("app_design")).toBe("redesign");
+test("app_design has ended: a fresh install is not assigned and reads as classic", () => {
+  expect(ENDED).toContain("app_design");
+  expect(assignExperiments(true, () => 0.99)).toEqual({});
+  expect(getState("experiment.app_design")).toBeNull();
+  expect(getVariant("app_design")).toBeNull();
+  expect(experimentProperties()).toEqual({ exp_app_design: "unassigned" });
+});
+
+test("an install assigned before the end keeps its row and its arm", () => {
+  setState("experiment.app_design", "redesign");
   expect(assignExperiments(true, () => 0)).toEqual({});
   expect(getVariant("app_design")).toBe("redesign");
-  expect(experimentProperties()).toEqual({
-    exp_app_design: "redesign",
-  });
+  expect(experimentProperties()).toEqual({ exp_app_design: "redesign" });
 });
 
 test("an ineligible install is left alone and reports unassigned", () => {
@@ -64,7 +68,7 @@ test("rows from ended experiments are kept and not reported", () => {
   expect(getState("experiment.exit_offer_plans")).toBe("with_monthly");
   expect(getVariant("onboarding_symptoms" as never)).toBeNull();
   expect(getVariant("exit_offer_plans" as never)).toBeNull();
-  expect(experimentProperties()).toEqual({ exp_app_design: "classic" });
+  expect(experimentProperties()).toEqual({ exp_app_design: "unassigned" });
 });
 
 test("a stored value outside the variant list reads as unassigned and is not overwritten", () => {
@@ -98,7 +102,7 @@ test("the design arm the experiment writes is the one the screens read", () => {
   resetDesignCache();
   expect(isRedesign()).toBe(false);
 
-  assignExperiments(true, () => 0.99);
+  setState("experiment.app_design", "redesign");
   expect(getVariant("app_design")).toBe("redesign");
   expect(isRedesign()).toBe(true);
 
