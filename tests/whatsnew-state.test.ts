@@ -1,4 +1,4 @@
-import { dueRelease, NO_RELEASE, RELEASES, unseenItems, type Release } from "../src/whatsnew/state";
+import { dueRelease, latestFor, NO_RELEASE, RELEASES, unseenItems, type Release } from "../src/whatsnew/state";
 import appJson from "../app.json";
 import { en } from "../src/i18n/catalog/en";
 
@@ -40,6 +40,15 @@ describe("a release for one look", () => {
 
   test("is due on that look", () => {
     expect(dueRelease({ releases: L, seen: "2026.11", installedAt: old, look: "classic" })?.id).toBe("1.3.2.1");
+  });
+
+  test("the other look still gets the newest release meant for it", () => {
+    expect(dueRelease({ releases: L, seen: null, installedAt: old, look: "redesign" })?.id).toBe("2026.11");
+  });
+
+  test("the newest release for a look skips the other look's", () => {
+    expect(latestFor(L, "redesign")?.id).toBe("2026.11");
+    expect(latestFor(L, "classic")?.id).toBe("1.3.2.1");
   });
 
   test("is never due on the other look, and its items aren't listed there", () => {

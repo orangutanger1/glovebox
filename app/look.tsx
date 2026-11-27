@@ -5,7 +5,7 @@ import * as Updates from "expo-updates";
 import { Screen } from "../src/design/Screen";
 import { tokens } from "../src/design/tokens";
 import { isRedesign, setThemeOverride, type Theme } from "../src/design/theme";
-import { markLookAsked } from "../src/design/lookPrompt";
+import { markLookAsked, markLookSwitched } from "../src/design/lookPrompt";
 import { Mascot } from "../src/mascot/Mascot";
 import { isPro } from "../src/purchases";
 import { track } from "../src/analytics";
@@ -49,6 +49,7 @@ export default function Look() {
       return;
     }
     track("theme_changed", { from: current, to, source: "prompt" });
+    markLookSwitched();
     Updates.reloadAsync().catch(() => {
       try {
         DevSettings.reload();
@@ -59,7 +60,7 @@ export default function Look() {
   }
 
   return (
-    <Screen title={t("settings.look.title")}>
+    <Screen title={t("settings.look.title")} edges={["top", "bottom"]}>
       <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{t("settings.look.body")}</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: tokens.space.md }}>
         <Option

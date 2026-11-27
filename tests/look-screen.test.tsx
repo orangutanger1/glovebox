@@ -88,6 +88,7 @@ test("keeping the current look writes it, doesn't reload and goes to the garage"
   expect(mockReload).not.toHaveBeenCalled();
   expect(navigated).toEqual(["replace:/"]);
   expect(tracked.map(([e]) => e)).not.toContain("theme_changed");
+  expect(getState("design.look_switched")).toBeNull();
   expect(tracked).toContainEqual(["look_prompt_answered", { current: "redesign", chosen: "redesign", pro: true }]);
 });
 
@@ -98,4 +99,12 @@ test("picking the other look stores it, logs the switch and reloads", async () =
   expect(getState("design.theme")).toBe("classic");
   expect(tracked).toContainEqual(["theme_changed", { from: "redesign", to: "classic", source: "prompt" }]);
   expect(mockReload).toHaveBeenCalledTimes(1);
+  // The launch after the reload skips What's new and the win-back.
+  expect(getState("design.look_switched")).not.toBeNull();
+});
+
+test("the screen claims the top safe area (no native header above it)", async () => {
+  const tree = await render();
+  const screen = tree.root.find((n) => Array.isArray(n.props.edges));
+  expect(screen.props.edges).toEqual(expect.arrayContaining(["top", "bottom"]));
 });

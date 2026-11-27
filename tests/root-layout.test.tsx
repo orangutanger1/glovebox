@@ -62,6 +62,12 @@ jest.mock("../src/design/theme", () => ({
   ...jest.requireActual("../src/design/theme"),
   isRedesign: () => mockArmA,
 }));
+// Its reads go through the database too; pinned so the count stays boots.
+jest.mock("../src/design/lookPrompt", () => ({
+  consumeLookSwitched: () => false,
+  isLookAsked: () => true,
+  shouldAskLook: () => false,
+}));
 let mockDbBoots = 0;
 jest.mock("../src/db/client", () => ({
   getDb: () => {

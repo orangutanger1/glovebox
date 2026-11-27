@@ -64,15 +64,24 @@ const MAX_ITEMS = 5;
  * `installedAt` is the install's first car. Null means there is none, which is
  * an install that never got past the vehicle step: nothing to tell it about.
  */
+/** The newest release this look is shown: one meant for the other look is
+ *  skipped, so it never hides an older release that is everyone's. */
+export function latestFor(releases: readonly Release[], look?: "classic" | "redesign"): Release | null {
+  for (let i = releases.length - 1; i >= 0; i--) {
+    const r = releases[i];
+    if (!r.look || !look || r.look === look) return r;
+  }
+  return null;
+}
+
 export function dueRelease(input: {
   releases: readonly Release[];
   seen: string | null;
   installedAt: string | null;
   look?: "classic" | "redesign";
 }): Release | null {
-  const latest = input.releases[input.releases.length - 1];
+  const latest = latestFor(input.releases, input.look);
   if (!latest || input.seen === latest.id || !input.installedAt) return null;
-  if (latest.look && input.look && latest.look !== input.look) return null;
   const installed = new Date(input.installedAt).getTime();
   if (!Number.isFinite(installed)) return null;
   return installed < new Date(latest.since).getTime() ? latest : null;

@@ -1,4 +1,4 @@
-import { getState, setState } from "../db/state";
+import { deleteState, getState, setState } from "../db/state";
 import type { Theme } from "./theme";
 
 /**
@@ -29,6 +29,24 @@ const ASKED_KEY = "design.look_asked";
 
 export function isLookAsked(): boolean {
   return getState(ASKED_KEY) !== null;
+}
+
+const SWITCHED_KEY = "design.look_switched";
+
+/**
+ * Set just before the look screen reloads the app into the other look. The
+ * reload is a new launch to the code but not to the user, so the launch it
+ * starts takes this and skips What's new and the win-back: no prompt piled on
+ * the choice they just made. Read once.
+ */
+export function markLookSwitched(): void {
+  setState(SWITCHED_KEY, new Date().toISOString());
+}
+
+export function consumeLookSwitched(): boolean {
+  if (getState(SWITCHED_KEY) === null) return false;
+  deleteState(SWITCHED_KEY);
+  return true;
 }
 
 /** Stamped when the screen appears, like What's new: a force-quit has still

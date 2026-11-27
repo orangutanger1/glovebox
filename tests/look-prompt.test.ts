@@ -14,7 +14,7 @@ jest.mock("../src/db/client", () => {
   };
 });
 
-import { isLookAsked, markLookAsked, shouldAskLook } from "../src/design/lookPrompt";
+import { consumeLookSwitched, isLookAsked, markLookAsked, markLookSwitched, shouldAskLook } from "../src/design/lookPrompt";
 import { getDb } from "../src/db/client";
 
 const base = { asked: false, override: null, pro: false, mascot: false } as const;
@@ -48,4 +48,11 @@ test("the asked mark persists", () => {
   expect(isLookAsked()).toBe(false);
   markLookAsked();
   expect(isLookAsked()).toBe(true);
+});
+
+test("a switch made on the look screen quiets exactly the next launch", () => {
+  expect(consumeLookSwitched()).toBe(false);
+  markLookSwitched();
+  expect(consumeLookSwitched()).toBe(true);
+  expect(consumeLookSwitched()).toBe(false);
 });

@@ -4,7 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { FONT_ASSETS, markFontsLoaded } from "../src/design/type";
 import { getThemeOverride, isRedesign } from "../src/design/theme";
-import { isLookAsked, shouldAskLook } from "../src/design/lookPrompt";
+import { consumeLookSwitched, isLookAsked, shouldAskLook } from "../src/design/lookPrompt";
 import { LaunchCurtain } from "../src/redesign/LaunchCurtain";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Stack, useRouter, type ErrorBoundaryProps } from "expo-router";
@@ -349,7 +349,10 @@ export default function RootLayout() {
 
     // A major release this install predates. Read now, routed below once the
     // wall has had its say. A throw is no release: the launch goes on.
-    const whatsNew = boot("whatsnew", getDueRelease) ?? null;
+    // The launch right after a switch on the look screen stays quiet (see
+    // `markLookSwitched`): no news, no win-back on top of the choice.
+    const justSwitched = boot("look_switched", consumeLookSwitched) ?? false;
+    const whatsNew = justSwitched ? null : (boot("whatsnew", getDueRelease) ?? null);
 
     // Both answers are network-bound, so the garage renders first and the
     // win-back replaces it a beat later if it applies. Blocking the launch on
@@ -393,7 +396,7 @@ export default function RootLayout() {
           grandfathered,
           fromMenuOrNotification: Boolean(QuickActions.initial) || openedFromNotification.current,
           whatsNew: whatsNew?.id ?? null,
-          winbackDue: shouldOfferWinback({
+          winbackDue: !justSwitched && shouldOfferWinback({
             lastOpenAt: previousOpen,
             lastShownAt,
             now: new Date(),
