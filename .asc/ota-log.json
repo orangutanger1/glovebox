@@ -130,5 +130,17 @@
 		"dirty": false,
 		"message": "app_design ended: Classic default, Classic gets Mascot's features, one-time look choice (87e2806)",
 		"at": "2026-11-27T04:42:18.993Z"
+	},
+	{
+		"updateId": "01a21b61-e073-7f9f-be7a-12dd1a3d3c1e",
+		"group": "9839e80a-d5b6-4171-b78e-c13f8dade67b",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "39ba781e90f6a91e31b0bc997008a9d80ddb7a9b",
+		"dirty": false,
+		"message": "Settings: dated update log in What's new; look picker with real previews (39ba781)",
+		"at": "2026-11-27T05:02:10.139Z"
 	}
 ]

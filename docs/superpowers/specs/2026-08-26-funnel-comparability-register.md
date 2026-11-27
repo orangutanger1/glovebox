@@ -788,3 +788,10 @@ document, build the widget before document photos.
 - **What's new `1.3.2.1`** (Classic only): `classicToday`, `classicPlan`.
 - **New events:** `look_prompt_shown {current, pro}`, `look_prompt_answered {current, chosen, pro}`, `theme_changed` gains `source: "prompt"`. `trackLogStart` gains source `upcoming`.
 - **Funnel effect:** from this OTA there is no design A/B on new installs; every fresh install's onboarding and paywalls are Classic. Compare main-paywall buy taps per viewer before/after against the Classic arm only (B ran 26/187 on 1.3.1+). Post-onboarding Classic changes (garage, car screen) can move `first_core_action` and `service_logged`; compare Classic installs before vs after. Expect `theme_changed {source: "prompt"}` spikes on publish day.
+
+### 2026-11-26 — OTA `01a21b61` (runtime 1.3.2, production): update log in What's new, look picker with previews
+
+- **Settings → What's new** is now the update log: every release this look was shown, newest first, each under the day it shipped. The launch What's new is unchanged.
+- **Settings → Look** opens the `/look` screen (title "Choose a look", a Cancel) instead of the text alert. Both looks are previewed with a picture of their own garage (demo cars, `assets/look/`); the launch prompt uses the same pictures.
+- **Events:** `settings_action {action: "look"}` on opening it; a switch from Settings logs `theme_changed {source: "settings"}` (was no `source`). The launch prompt's `look_prompt_*` events don't fire from Settings.
+- **Funnel effect:** none expected; post-purchase Settings only. Look switches from Settings may rise now that the previews show the screens.
