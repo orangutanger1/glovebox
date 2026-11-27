@@ -6,6 +6,7 @@ const base: LaunchInput = {
   fromMenuOrNotification: false,
   whatsNew: null,
   winbackDue: false,
+  lookPrompt: false,
 };
 const route = (over: Partial<LaunchInput>) => launchRoute({ ...base, ...over });
 
@@ -36,6 +37,15 @@ describe("launchRoute", () => {
 
   test("the win-back when due", () => {
     expect(route({ winbackDue: true })).toBe("/winback");
+  });
+
+  test("the look prompt comes before news and the win-back", () => {
+    expect(route({ lookPrompt: true, whatsNew: "1.3.2.1", winbackDue: true })).toBe("/look");
+  });
+
+  test("the wall and a launch with a destination beat the look prompt", () => {
+    expect(route({ lookPrompt: true, pro: false })).toBe("/onboarding/offer?walled=1");
+    expect(route({ lookPrompt: true, fromMenuOrNotification: true })).toBeNull();
   });
 
   test("otherwise the garage", () => {

@@ -1,5 +1,5 @@
 import { isLocked } from "./paywall/state";
-import { WALLED_OFFER_HREF, whatsNewHref } from "./routes";
+import { LOOK_HREF, WALLED_OFFER_HREF, whatsNewHref } from "./routes";
 
 export type LaunchInput = {
   /** The store's answer; `null` is a store that could not answer. */
@@ -10,6 +10,8 @@ export type LaunchInput = {
   /** The id of a "What's new" release this install is due, or null. */
   whatsNew: string | null;
   winbackDue: boolean;
+  /** The one-time look choice is due (`src/design/lookPrompt.ts`). */
+  lookPrompt: boolean;
 };
 
 /**
@@ -36,6 +38,9 @@ export function launchRoute(input: LaunchInput): string | null {
     return WALLED_OFFER_HREF;
   }
   if (input.fromMenuOrNotification) return null;
+  // Before the news: the news on this launch would describe a look the user
+  // may be about to leave. What's new stays due and shows on a later launch.
+  if (input.lookPrompt) return LOOK_HREF;
   if (input.whatsNew) return whatsNewHref(input.whatsNew);
   if (input.winbackDue) return "/winback";
   return null;

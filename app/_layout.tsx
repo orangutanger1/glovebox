@@ -3,7 +3,8 @@ import { Pressable, Text, View, type ViewStyle } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { FONT_ASSETS, markFontsLoaded } from "../src/design/type";
-import { isRedesign } from "../src/design/theme";
+import { getThemeOverride, isRedesign } from "../src/design/theme";
+import { isLookAsked, shouldAskLook } from "../src/design/lookPrompt";
 import { LaunchCurtain } from "../src/redesign/LaunchCurtain";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Stack, useRouter, type ErrorBoundaryProps } from "expo-router";
@@ -374,7 +375,20 @@ export default function RootLayout() {
         // is the one mistake worth more than the sale.
         void syncQuickActions(pro === false && hasOffer);
 
+        // A throw is "not due": the look prompt is never worth a broken launch.
+        let lookPrompt = false;
+        try {
+          lookPrompt = shouldAskLook({
+            asked: isLookAsked(),
+            override: getThemeOverride(),
+            pro,
+            mascot: isRedesign(),
+          });
+        } catch {
+          lookPrompt = false;
+        }
         const href = launchRoute({
+          lookPrompt,
           pro,
           grandfathered,
           fromMenuOrNotification: Boolean(QuickActions.initial) || openedFromNotification.current,
@@ -554,6 +568,7 @@ function Chrome({
             housing, not a page. */}
         <Stack.Screen name="winback" options={{ headerShown: false }} />
         <Stack.Screen name="whatsnew" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="look" options={{ headerShown: false, gestureEnabled: false }} />
         {/* Every feature gate awaits this route through `openPaywall`; a full
             screen modal reads as the sheet it replaced, without the header
             or swipe-back a normal push would add. */}

@@ -95,6 +95,9 @@ export function parsePaywallParams(params: { offering?: string; source?: string 
 /** The offer screen relaunched as the wall, for an install with no entitlement. */
 export const WALLED_OFFER_HREF = "/onboarding/offer?walled=1";
 
+/** The one-time look choice (Classic or Mascot). */
+export const LOOK_HREF = "/look";
+
 export function parseWalled(params: { walled?: string }): boolean {
   return params.walled === "1";
 }
