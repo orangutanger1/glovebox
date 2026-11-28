@@ -1,0 +1,27 @@
+# Run "v640g" (2026-11-26, round 4): fine-tunes v640d on v1 + synth2 + synth4 (lit colour randomised on 70% of
+# synthetic symbols, more close-ups) so the detector reads shape; the app asks the colour. Build: run.py mix --run v640g.
+_BASE_: [picodet_wl_v640.yml]
+weights: output/picodet_wl_v640g/best_model
+save_dir: output/picodet_wl_v640g
+LearningRate:
+  base_lr: 0.003
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 5
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 100
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/v640g/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class']
+# Best-epoch selection on val + its zoomed-out copy (wl/valzoom.py): val alone is close-ups and would pick the
+# epoch best at large symbols. train_run sets EvalDataset.dataset_dir to data/v1, hence the ../ paths.
+EvalDataset:
+  name: COCODataSet
+  dataset_dir: data/v1
+  image_dir: ../v1-valmix/images/val
+  anno_path: ../v1-valmix/labels/val/annotations.json
+  allow_empty: true

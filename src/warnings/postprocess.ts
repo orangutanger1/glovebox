@@ -4,8 +4,9 @@
 //
 // One photo is read through several views (two models x input sizes, a zoomed-out copy, and crops around
 // bright red blobs). `fuse` votes across views: a lamp's score is the weighted mean of each view's best score,
-// a view that saw nothing counting 0. `redPriority` then drops a milder reading that sits on the same lamp as
-// a stop-level one.
+// a view that saw nothing counting 0. `lamps` then groups every symbol's boxes by place: one lamp, its candidate
+// symbols best first. (`redPriority`, which dropped a milder reading under a stop-level one, is no longer used:
+// it turned amber check-engine lamps into "battery" cards. The user's colour answer chooses among candidates now.)
 
 import { SYMBOLS } from "./catalog";
 
@@ -106,6 +107,21 @@ export function uncrop(preds: Pred[], window: Rect, blobs: Rect[], pad = 0.25): 
         b[1] - pad * (b[3] - b[1]) <= cy && cy <= b[3] + pad * (b[3] - b[1]),
     );
     if (near) out.push({ ...p, box: [x, y, p.box[2], p.box[3]] });
+  }
+  return out;
+}
+
+/** One lit lamp: where it is, and every symbol the detector scored there, best first. */
+export type Lamp = { box: Box; cands: { cls: number; score: number }[] };
+
+/** Fused predictions of every class -> lamps: greedy by score, a box joins the lamp whose best box it overlaps
+ * (IoU >= minIou); a lamp keeps each class's best score. Mirrors wl/postprocess.py `lamps`. */
+export function lamps(preds: Pred[], minIou = 0.3): Lamp[] {
+  const out: Lamp[] = [];
+  for (const p of [...preds].sort((a, b) => b.score - a.score)) {
+    const l = out.find((k) => iou(p.box, k.box) >= minIou);
+    if (!l) out.push({ box: p.box, cands: [{ cls: p.cls, score: p.score }] });
+    else if (!l.cands.some((c) => c.cls === p.cls)) l.cands.push({ cls: p.cls, score: p.score });
   }
   return out;
 }

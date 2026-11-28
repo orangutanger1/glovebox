@@ -12,18 +12,43 @@ import { needsTodo, severityFor, sortByUrgency, symbolDef, type Answers, type Se
 import { recordWarning } from "../../../src/db/warnings";
 import { ResultCard, type Crop } from "../../../src/warnings/ResultCard";
 import { SymbolGrid } from "../../../src/warnings/SymbolArt";
+import { alternatives, answerColour, litIn, pickForColour, type Cand, type SeenColour } from "../../../src/warnings/verify";
 import { warningPickHref } from "../../../src/routes";
 
-type Item = { key: string; symbol: string; answers: Answers; todo: boolean; remind: boolean; crop?: Crop };
-type Phase = "capture" | "reading" | "result" | "unsure";
+/** Scanned items also carry the detector's candidates and the user's check (src/warnings/verify.ts): a scanned
+ * item is only explained, and only saved, once its colour is answered and a symbol matches it. */
+type Item = {
+  key: string;
+  symbol: string;
+  answers: Answers;
+  todo: boolean;
+  remind: boolean;
+  crop?: Crop;
+  cands?: Cand[];
+  detected?: string;
+  seen?: SeenColour;
+  unmatched?: boolean;
+};
+type Phase = "capture" | "reading" | "result" | "unsure" | "small";
 
 const RANK: Record<Severity, number> = { stop: 0, soon: 1, info: 2 };
 
-function newItem(symbol: string, crop?: Crop): Item {
+function newItem(symbol: string, crop?: Crop, cands?: Cand[]): Item {
   const severity = severityFor(symbol, {});
   // pre-ticked, with reminders on, for anything that needs a mechanic
-  return { key: `${symbol}-${Math.random().toString(36).slice(2, 7)}`, symbol, answers: {}, todo: needsTodo(symbol, severity), remind: true, crop };
+  return {
+    key: `${symbol}-${Math.random().toString(36).slice(2, 7)}`,
+    symbol,
+    answers: {},
+    todo: needsTodo(symbol, severity),
+    remind: true,
+    crop,
+    cands,
+    detected: cands ? symbol : undefined,
+  };
 }
+
+const checked = (it: Item) => !it.cands || (it.seen !== undefined && !it.unmatched);
 
 /**
  * The warning-light reader: photograph the dashboard (or pick a photo, or pick the symbol from a list), see each
@@ -64,10 +89,9 @@ export default function WarningReader() {
     const uri = warningPhotoUri(name);
     const res = await detect(uri).catch(() => ({ status: "unavailable" as const }));
     if (res.status === "found") {
-      // one card per symbol: the most confident box
-      const best = new Map<string, (typeof res.detections)[number]>();
-      for (const d of res.detections) if ((best.get(d.symbol)?.score ?? -1) < d.score) best.set(d.symbol, d);
-      const found = [...best.values()].map((d) => newItem(d.symbol, { uri, box: d.box, width: res.width, height: res.height }));
+      // one card per detected lamp (lamps() already merged overlapping boxes at one place), so two distinct
+      // physical lamps that share a top guess both stay visible until the user checks each crop
+      const found = res.detections.map((d) => newItem(d.symbol, { uri, box: d.box, width: res.width, height: res.height }, d.cands));
       const sorted = sortByUrgency(found.map((i) => ({ ...i, severity: severityFor(i.symbol, {}) })));
       setItems(sorted);
       setPhase("result");
@@ -78,6 +102,10 @@ export default function WarningReader() {
         ms: Date.now() - started,
         fell_back: false,
       });
+    } else if (res.status === "small") {
+      setItems([]);
+      setPhase("small");
+      track("warning_scan_result", { count: 0, classes: "", max_severity: "none", ms: Date.now() - started, fell_back: true, small: true });
     } else {
       setItems([]);
       setPhase("unsure");
@@ -91,12 +119,38 @@ export default function WarningReader() {
     setPhase("result");
   }
 
+  function checkColour(it: Item, c: SeenColour) {
+    // the symbol on the card (the detector's best, or one the user switched to) stays if it is lit in that colour
+    const sym = litIn(it.symbol, c) ? it.symbol : pickForColour(it.cands ?? [], c);
+    const symbol = sym ?? it.symbol;
+    const answers = { ...it.answers, colour: answerColour(c) };
+    update(it.key, { seen: c, unmatched: sym === null, symbol, answers, todo: needsTodo(symbol, severityFor(symbol, answers)) });
+    track("warning_scan_checked", { detected: it.detected ?? "", shown: symbol, colour: c, matched: sym !== null, changed: symbol !== it.detected });
+  }
+
+  function switchTo(it: Item, symbol: string) {
+    update(it.key, { symbol, unmatched: false, todo: needsTodo(symbol, severityFor(symbol, it.answers)) });
+    track("warning_scan_switched", { detected: it.detected ?? "", to: symbol });
+  }
+
+  function noneOfThese(it: Item) {
+    track("warning_scan_rejected", { detected: it.detected ?? "", colour: it.seen ?? "" });
+    const next = items.filter((i) => i.key !== it.key);
+    setItems(next);
+    if (next.length === 0) setPhase("unsure");
+  }
+
   function done() {
     if (!id) return;
     let saved = false;
+    const recorded = new Set<string>();
     for (const it of items) {
+      // a scanned light the user hasn't checked is not saved
+      if (!checked(it)) continue;
       const severity = severityOf(it);
       if (!it.todo || !needsTodo(it.symbol, severity)) continue;
+      if (recorded.has(it.symbol)) continue;
+      recorded.add(it.symbol);
       recordWarning(id, { symbol: it.symbol, severity, flashing: it.answers.flashing, colour: it.answers.colour, photo, remind: it.remind });
       track("warning_added_to_todo", { symbol: it.symbol, severity, remind: it.remind });
       saved = true;
@@ -140,6 +194,16 @@ export default function WarningReader() {
     );
   }
 
+  if (phase === "small") {
+    return (
+      <Screen title={t("warnings.small.title")}>
+        <Text style={{ ...tokens.text.body, color: tokens.color.textMuted }}>{t("warnings.small.body")}</Text>
+        <Button label={t("warnings.capture.take")} onPress={() => void scan("camera")} />
+        <Button label={t("warnings.capture.pick")} variant="secondary" onPress={() => setPhase("unsure")} />
+      </Screen>
+    );
+  }
+
   if (phase === "unsure") {
     return (
       <Screen title={t("warnings.result.unsure")}>
@@ -171,6 +235,18 @@ export default function WarningReader() {
             onToggleTodo={() => update(it.key, { todo: !it.todo })}
             onToggleRemind={(on) => update(it.key, { remind: on })}
             showTodo={needsTodo(it.symbol, severity)}
+            verify={
+              it.cands
+                ? {
+                    colour: it.seen,
+                    unmatched: !!it.unmatched,
+                    alts: alternatives(it.cands, it.symbol, it.seen),
+                    onColour: (c) => checkColour(it, c),
+                    onAlt: (a) => switchTo(it, a),
+                    onNone: () => noneOfThese(it),
+                  }
+                : undefined
+            }
           />
         );
       })}

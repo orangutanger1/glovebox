@@ -1,0 +1,60 @@
+# Run "m640" (2026-11-27, round 5): PP-PicoDet-M (LCNet x1.5, LCPAN 128, PicoHeadV2 4 convs) at 640x640
+# trained from ImageNet pretrained LCNet x1.5 on v1 + synth2 + synth5 (15% random-colour shape augmentation,
+# text/digit hard negatives, 1.5x red / 2x rare weights, 12% close-ups, 20% tiles).
+# Same PicoHeadV2 strides [8,16,32,64], reg_max 7, cell_offset 0.5 -> drop-in compatible with ONNX/Core ML/Swift.
+_BASE_: [picodet_wl_v640.yml]
+pretrain_weights: https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/legendary_models/PPLCNet_x1_5_pretrained.pdparams
+weights: output/picodet_wl_m640/best_model
+save_dir: output/picodet_wl_m640
+epoch: 28
+snapshot_epoch: 2
+
+LCNet:
+  scale: 1.5
+  feature_maps: [3, 4, 5]
+
+LCPAN:
+  out_channels: 128
+  use_depthwise: True
+  num_features: 4
+
+PicoHeadV2:
+  conv_feat:
+    name: PicoFeat
+    feat_in: 128
+    feat_out: 128
+    num_convs: 4
+    num_fpn_stride: 4
+    norm_type: bn
+    share_cls_reg: True
+    use_se: True
+  feat_in_chan: 128
+  static_assigner_epoch: 8
+  eval_size: [640, 640]
+
+LearningRate:
+  base_lr: 0.03
+  schedulers:
+  - name: CosineDecay
+    max_epochs: 28
+  - name: LinearWarmup
+    start_factor: 0.1
+    steps: 300
+
+TrainDataset:
+  name: COCODataSet
+  dataset_dir: data
+  image_dir: ''
+  anno_path: mix/m640/train.json
+  data_fields: ['image', 'gt_bbox', 'gt_class']
+
+TrainReader:
+  batch_size: 24
+  mosaic_epoch: 23
+
+EvalDataset:
+  name: COCODataSet
+  dataset_dir: data/v1
+  image_dir: ../v1-valmix/images/val
+  anno_path: ../v1-valmix/labels/val/annotations.json
+  allow_empty: true

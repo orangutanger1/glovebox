@@ -98,7 +98,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "airbag",
     severity: "soon",
-    colours: ["red"],
+    colours: ["red", "amber"],
     colourDecides: false,
     flashingQuestion: false,
     todo: true,
@@ -178,7 +178,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "parking_brake",
     severity: "info",
-    colours: ["red"],
+    colours: ["red", "amber"],
     colourDecides: false,
     flashingQuestion: false,
     todo: false,
@@ -186,7 +186,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "seat_belt",
     severity: "info",
-    colours: ["red"],
+    colours: ["red", "amber"],
     colourDecides: false,
     flashingQuestion: false,
     todo: false,
@@ -298,7 +298,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "door_open",
     severity: "info",
-    colours: ["red"],
+    colours: ["red", "amber", "white"],
     colourDecides: false,
     flashingQuestion: false,
     todo: false,
@@ -306,7 +306,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "hood_open",
     severity: "info",
-    colours: ["red"],
+    colours: ["red", "amber", "white"],
     colourDecides: false,
     flashingQuestion: false,
     todo: false,
@@ -314,7 +314,7 @@ export const SYMBOLS: readonly SymbolDef[] = [
   {
     id: "trunk_open",
     severity: "info",
-    colours: ["red"],
+    colours: ["red", "amber", "white"],
     colourDecides: false,
     flashingQuestion: false,
     todo: false,

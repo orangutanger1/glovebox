@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from wl.catalog import load_catalog  # noqa: E402
 from wl.fusion import fuse  # noqa: E402
-from wl.postprocess import red_priority  # noqa: E402
+from wl.postprocess import lamps as group_lamps, red_priority  # noqa: E402
 from wl.proposals import crop_windows, uncrop  # noqa: E402
 
 rng = random.Random(7)
@@ -29,7 +29,7 @@ def box(cx=None, cy=None, s=None):
             round(s * rng.uniform(0.8, 1.2), 2), round(s * rng.uniform(0.8, 1.2), 2)]
 
 
-cases = {"fuse": [], "red_priority": [], "crop_windows": [], "uncrop": []}
+cases = {"fuse": [], "red_priority": [], "lamps": [], "crop_windows": [], "uncrop": []}
 for _ in range(25):
     lamps = [(rng.uniform(50, 550), rng.uniform(50, 350), rng.uniform(10, 50), rng.randrange(ncls)) for _ in range(4)]
     views = []
@@ -46,6 +46,7 @@ for _ in range(25):
     cases["fuse"].append({"views": views, "weights": w, "out": fuse(views, w)})
     flat = [p for v in views for p in v]
     cases["red_priority"].append({"preds": flat, "out": red_priority(flat, cat)})
+    cases["lamps"].append({"preds": cases["fuse"][-1]["out"], "out": group_lamps(cases["fuse"][-1]["out"])})
     blobs = [tuple(round(x, 2) for x in (cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2)) for cx, cy, s, _ in lamps]
     blobs += [(b[0] + 2, b[1] + 2, b[0] + 6, b[1] + 6) for b in blobs[:1]]
     wins = crop_windows(blobs, 600, 400)

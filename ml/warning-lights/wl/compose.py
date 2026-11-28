@@ -18,6 +18,7 @@ import csv
 import io
 import json
 import math
+import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -35,6 +36,17 @@ SIZES = [(640, 480), (800, 600), (960, 720), (720, 540), (960, 540), (800, 450),
 MIN_W, MAX_W = 0.02, 0.12  # box width as a fraction of image width
 MIN_VISIBLE = 0.6
 LIT_NEG_COLOURS = ("white", "amber", "green", "blue", "red")
+# Round 4: with this probability (env WL_ANY_COLOUR, default 0 = the class's own colours) a lit symbol is drawn
+# in any lit colour, so the detector has to read the shape. The app asks the user the colour and uses the
+# catalog's colours to pick among the detector's shape candidates; a detector that reads "reddish glow" as
+# "a red class" told users an amber check-engine lamp was the charging light.
+ANY_COLOUR_P = float(os.environ.get("WL_ANY_COLOUR", "0"))
+
+
+def pick_colour(rng, sym) -> str:
+    if ANY_COLOUR_P and rng.random() < ANY_COLOUR_P:
+        return LIT_NEG_COLOURS[int(rng.integers(0, len(LIT_NEG_COLOURS)))]
+    return sym.colours[int(rng.integers(0, len(sym.colours)))]
 
 
 @dataclass
@@ -324,7 +336,7 @@ def closeup(rng, catalog, class_weights=None) -> SynthSample:
         h, w = m.shape
     x = int(rng.integers(1, max(2, W - w - 1)))
     y = int(rng.integers(1, max(2, H - h - 1)))
-    colour = sym.colours[int(rng.integers(0, len(sym.colours)))]
+    colour = pick_colour(rng, sym)
     flat = rng.random() < 0.5
     if flat:
         g0 = rng.uniform(0.0, 0.55, 3).astype(np.float32) * (1.0 if rng.random() < 0.5 else rng.uniform(0.1, 0.4))
@@ -393,13 +405,13 @@ def compose(rng, catalog, n_symbols: int, *, size=None, force_negatives: bool = 
         m = mask(v["file"], v["style"], max(6, int(round(s))), aspect, mirrored)
         wf = m.shape[1] / W
         if not MIN_W <= wf <= MAX_W:
-            target = float(np.clip(wf, MIN_W * 1.06, MAX_W * 0.95)) * W
+            target = float(np.clip(wf, MIN_W * 1.12, MAX_W * 0.95)) * W
             s = s * target / m.shape[1]
             m = mask(v["file"], v["style"], max(6, int(round(s))), aspect, mirrored)
         h, w = m.shape
         x = int(round(np.clip(cx - w / 2 + rng.uniform(-0.05, 0.05) * cell, 1, W - w - 1)))
         y = int(round(np.clip(cy - h / 2 + rng.uniform(-0.05, 0.05) * cell, 1, H - h - 1)))
-        colour = sym.colours[int(rng.integers(0, len(sym.colours)))]
+        colour = pick_colour(rng, sym)
         lp = _lit_params(rng, max(h, w), night)
         if tile_prob and rng.random() < tile_prob:
             # backlit tile (1990s-2000s clusters): the whole rounded tile glows and the symbol is a darker
@@ -481,19 +493,24 @@ def compose(rng, catalog, n_symbols: int, *, size=None, force_negatives: bool = 
             negatives.append(dict(kind="gear", grey=False, cls=None, box=(spot[0] / W, spot[1] / H, tw / W, ms[0].shape[0] / H)))
             neg_rects.append((spot[0], spot[1], tw, ms[0].shape[0]))
 
-    # menu icons and readout text, lit
+    # menu icons and readout text, lit (includes text lamps and glowing digits as hard negatives)
     n_menu = 1 if force_negatives else 0
-    if rng.random() < 0.4:
-        n_menu = max(n_menu, int(rng.integers(1, 4)))
+    if rng.random() < 0.55:
+        n_menu = max(n_menu, int(rng.integers(1, 5)))
     neg_art = negative_art()
+    neg_texts = [
+        "km/h", "°C", "TRIP", "12:34", "ODO", "AVG", "mi", "D3", "L/100km", "RANGE",
+        "CHECK", "BRAKE", "ABS", "SRS", "EPC", "VSC", "TRC", "OIL", "TEMP", "SERVICE",
+        "8", "0", "88:88", "88888", "12345", "68°F",
+    ]
     for _ in range(n_menu):
-        if rng.random() < 0.6:
+        if rng.random() < 0.45:
             f = neg_art[int(rng.integers(0, len(neg_art)))]
             m = mask(f, "plain", max(6, int(base_cell * rng.uniform(0.6, 0.95))))
             files.add(f)
         else:
-            t = ["km/h", "°C", "TRIP", "12:34", "ODO", "AVG", "mi", "D3", "L/100km", "RANGE"][int(rng.integers(0, 10))]
-            m = _text_mask(t, min(base_cell * rng.uniform(0.3, 0.55), 0.035 * H))
+            t = neg_texts[int(rng.integers(0, len(neg_texts)))]
+            m = _text_mask(t, min(base_cell * rng.uniform(0.35, 0.7), 0.045 * H))
         h, w = m.shape
         spot = free_spot(w, h)
         if not spot:

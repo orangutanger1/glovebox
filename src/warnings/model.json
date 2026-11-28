@@ -111,9 +111,8 @@
   "min_score": 0.05,
   "weights": "all 1"
  },
- "red_priority": {
-  "iou": 0.5,
-  "ratio": 0.5
+ "lamps": {
+  "iou": 0.3
  },
  "nms": {
   "score_threshold": 0.025,

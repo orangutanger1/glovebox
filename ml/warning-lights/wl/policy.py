@@ -3,7 +3,7 @@ detect(), src/warnings/detect.ts). Parameters come from src/warnings/model.json.
 
 Views per model: the photo at each of `sizes`, the photo centred on a `zoom_out.factor` x canvas at
 `zoom_out.size`, and windows around red blobs at `crops.size`. All views are fused by mean (a view that saw nothing
-counts 0), then red_priority, then per-class thresholds.
+counts 0), grouped into lamps, then per-class thresholds on each lamp's best class.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import numpy as np
 from wl.catalog import load_catalog
 from wl.export import predict
 from wl.fusion import fuse
-from wl.postprocess import red_priority
+from wl.postprocess import lamps
 from wl.proposals import crop_windows, red_blobs, uncrop
 
 APP = Path(__file__).resolve().parents[3]
@@ -54,11 +54,13 @@ class Policy:
         return out
 
     def read(self, img: np.ndarray, image_id: int = 0) -> list[dict]:
-        """Fused predictions (all scores), red_priority applied; thresholds are applied by the caller/app."""
+        """One prediction per lamp (its best class; all scores, `cands` = every class on the lamp); thresholds are
+        applied by the caller/app."""
         f = self.m["fusion"]
         views = [[{**p, "image_id": image_id} for p in v] for v in self.views(img)]
-        r = self.m["red_priority"]
-        return red_priority(fuse(views, iou=f["iou"], min_score=f["min_score"]), self.cat, iou=r["iou"], ratio=r["ratio"])
+        ls = lamps(fuse(views, iou=f["iou"], min_score=f["min_score"]), iou=self.m["lamps"]["iou"])
+        return [{"image_id": L["image_id"], "category_id": L["cands"][0][0], "score": L["cands"][0][1], "bbox": L["bbox"],
+                 "cands": L["cands"]} for L in ls]
 
     def detections(self, img: np.ndarray) -> list[dict]:
         th, ids = self.m["thresholds"], self.m["classes"]

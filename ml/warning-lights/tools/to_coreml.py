@@ -41,14 +41,28 @@ def fcn_cut(m: onnx.ModelProto) -> onnx.ModelProto:
     from onnx import TensorProto as T, helper as h
 
     prod = {o: n for n in m.graph.node for o in n.output}
-    up = lambda t, op: (prod[t] if prod[t].op_type == op else (_ for _ in ()).throw(ValueError(f"{t}: {prod[t].op_type} != {op}")))  # noqa: E731
+
+    def up(t, op):
+        while prod[t].op_type == "Identity":
+            t = prod[t].input[0]
+        if prod[t].op_type != op:
+            raise ValueError(f"{t}: {prod[t].op_type} != {op}")
+        return prod[t]
     outs = [o.name for o in m.graph.output]
     new, half = [], len(outs) // 2
     for i, o in enumerate(outs):
         t = up(up(o, "Transpose").input[0], "Reshape").input[0]
         if i < half:
-            x = up(up(t, "Sqrt").input[0], "Reshape").input[0]
-            m.graph.node.append(h.make_node("Sqrt", [x], [f"cls{i}"]))
+            sq = up(t, "Sqrt")
+            inp = sq.input[0]
+            while inp in prod and prod[inp].op_type == "Identity":
+                inp = prod[inp].input[0]
+            if inp in prod and prod[inp].op_type == "Reshape":
+                x = prod[inp].input[0]
+                m.graph.node.append(h.make_node("Sqrt", [x], [f"cls{i}"]))
+            else:
+                # newer paddle2onnx puts Sqrt directly on the [1, C, g, g] map without an inner Reshape
+                m.graph.node.append(h.make_node("Identity", [t], [f"cls{i}"]))
             new.append(f"cls{i}")
         else:
             m.graph.node.append(h.make_node("Identity", [t], [f"reg{i - half}"]))
@@ -65,12 +79,37 @@ def fcn_cut(m: onnx.ModelProto) -> onnx.ModelProto:
     return m
 
 
+def strip_identities(m: onnx.ModelProto) -> onnx.ModelProto:
+    """Collapse internal Identity pass-through nodes (inserted by newer paddle2onnx) so shape inference succeeds."""
+    outs = {o.name for o in m.graph.output}
+    alias: dict[str, str] = {}
+    keep = []
+    for n in m.graph.node:
+        for i, x in enumerate(n.input):
+            while x in alias:
+                x = alias[x]
+            n.input[i] = x
+        if n.op_type == "Identity" and n.output[0] not in outs:
+            alias[n.output[0]] = n.input[0]
+        else:
+            keep.append(n)
+    del m.graph.node[:]
+    m.graph.node.extend(keep)
+    return m
+
+
 def convert(src: Path, dst: Path) -> None:
     import coremltools as ct
     import torch
     from onnx2torch import convert as to_torch
 
-    tm = to_torch(fold_constants(fcn_cut(onnx.load(str(src))))).eval()
+    m = strip_identities(fold_constants(fcn_cut(onnx.load(str(src)))))
+    del m.graph.value_info[:]
+    for d, v in zip(m.graph.input[0].type.tensor_type.shape.dim, (1, 3, 640, 640)):
+        d.ClearField("dim_param")
+        d.dim_value = v
+    m = onnx.shape_inference.infer_shapes(m)
+    tm = to_torch(m).eval()
     ex = torch.rand(1, 3, 640, 640)
     traced = torch.jit.trace(tm, ex)
     shape = ct.EnumeratedShapes(shapes=[[1, 3, s, s] for s in SIZES], default=[1, 3, 640, 640])

@@ -318,7 +318,7 @@ def test_paddle_run_configs_and_mix(tmp_path):
             assert not any("RandomFlip" in op for op in ops)
             assert all(op["RandomDistort"]["random_channel"] is False for op in ops if "RandomDistort" in op)
     data = tmp_path / "data"
-    for d in ("v1", "v1-synth", "v1-synth2", "v1-synth3", "v1-aug", "v1-synth-aug"):
+    for d in ("v1", "v1-synth", "v1-synth2", "v1-synth3", "v1-synth4", "v1-synth5", "v1-aug", "v1-synth-aug"):
         _fixture(data / d)
     for run, sets in RUNS.items():
         info = build_mix(data, run)

@@ -53,6 +53,13 @@ export const warnings: Fragment = {
   "warnings.colour.question": "What colour is it?",
   "warnings.colour.red": "Red",
   "warnings.colour.amber": "Yellow or amber",
+  "warnings.colour.other": "Green, blue or white",
+  "warnings.verify.hint": "Check the symbol matches the light in your photo, then tap its colour.",
+  "warnings.verify.alts": "Or is it one of these?",
+  "warnings.verify.none": "None of these",
+  "warnings.verify.unmatched": "No light we know looks like this in that colour. Pick it from the list, or check the owner's manual.",
+  "warnings.small.title": "Photo too small to read",
+  "warnings.small.body": "The lights in this photo are only a few pixels across. Take a photo closer to the dashboard, or pick the symbol from the list.",
 
   // open items
   "warnings.item.found": "Found {date}",

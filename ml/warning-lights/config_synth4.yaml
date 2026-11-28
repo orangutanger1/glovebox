@@ -1,0 +1,106 @@
+seed: 4441
+catalog:
+  classes: classes.yaml
+  ts_out: ../../src/warnings/catalog.ts
+paths:
+  raw: raw
+  data: data
+  runs: runs
+paddledetection:
+  repo: https://github.com/PaddlePaddle/PaddleDetection
+  tag: v2.8.1
+train:
+  workers: 4
+intake:
+  mirror_margin: 0.2
+synth:
+  out: v1-synth4
+  count: 500
+  workers: 4
+  photo_prob: 0.5
+  red_weight: 1
+  rare_below: 50
+  rare_weight: 1
+  tile_prob: 0.35
+  closeup_prob: 0.35
+augment:
+  workers: 3
+  sets:
+    real:
+      src: v1
+      out: v1-aug
+    synth:
+      src: v1-synth
+      out: v1-synth-aug
+  out_size: 640
+  copies: 1
+  tries: 6
+  p:
+    flip: 0.5
+    perspective: 0.6
+    affine: 0.8
+    crop: 0.3
+    motion_blur: 0.2
+    defocus: 0.2
+    lens: 0.3
+    vignette: 0.4
+    chromatic: 0.3
+    tone: 0.9
+    white_balance: 0.5
+    color: 0.5
+    glare: 0.25
+    sun: 0.12
+    noise: 0.7
+    jpeg: 0.8
+    downscale: 0.3
+    moire: 0.08
+  perspective_scale:
+  - 0.03
+  - 0.14
+  rotate_deg: 15
+  scale:
+  - 0.6
+  - 1.4
+  crop_scale:
+  - 0.5
+  - 0.95
+  motion_blur_px:
+  - 3
+  - 9
+  defocus_radius:
+  - 1
+  - 3
+  lens_distort: 0.12
+  vignette:
+  - 0.15
+  - 0.6
+  chromatic_px: 1.5
+  ev: 1.5
+  gamma:
+  - 0.8
+  - 1.25
+  contrast:
+  - 0.8
+  - 1.2
+  white_balance: 0.05
+  color:
+    hue_deg: 3.0
+    saturation:
+    - 0.85
+    - 1.15
+  glare_alpha:
+  - 0.1
+  - 0.35
+  sun_alpha:
+  - 0.08
+  - 0.25
+  noise_sigma: 0.07
+  jpeg:
+  - 40
+  - 95
+  downscale:
+  - 0.35
+  - 0.8
+  moire_amp:
+  - 0.03
+  - 0.09

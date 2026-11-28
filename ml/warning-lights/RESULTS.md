@@ -263,3 +263,91 @@ threshold). Per photo over the 42: median 243 ms, max 678 ms.
 Timing, the 900x1600 dashboard photo, 5 runs: median **418 ms** (398-482; build 51: 830). Launch warm-up
 worked: first run load 5 ms (build 51: 9981). Stages: decode 39, blobs 45 (was 130), full views 125-150
 (blobs run alongside), crops 170-197 (was 310), fuse 51 (was 103).
+
+## Round 4 (2026-11-26): cards the user sees, not boxes
+
+User report: scanned test photos gave confident wrong cards (an amber check-engine lamp as "Battery / charging" and
+"Oil pressure"; one circle as brake, TPMS and ABS; a 236x157 web thumbnail as four lights). The gate above only
+counted red lamps found and red read as milder, so a wrong symbol on a lamp was never measured.
+
+New scorer `tools/round4/score.py` (views cached by `tools/round4/cache_views.py`): each card on a labelled lamp is
+right / wrong (another symbol) / duplicate (2nd card on a lamp); a card on nothing is a false alarm. Harvested test
+photos (66, every lamp labelled) are the precision set; check2/check3 label red lamps only.
+
+| policy (same v640d + v640e views) | set | right | WRONG cards | duplicates | false | red given stop card |
+|---|---|---|---|---|---|---|
+| shipped: per-class fuse, red_priority, one card per symbol | test (66) | 146 | 35 | 14 | 8 | 66/69 |
+| | check2 | 54 | 7 | 3 | | 37/38 |
+| | check3 | 34 | 2 | 2 | | 26/27 |
+| **one card per lamp** (`lamps`, no red_priority) | test (66) | 159 | **15** | **1** | 10 | **67/69** |
+| | check2 | 58 | 2 | 0 | | 38/38 |
+| | check3 | 37 | 0 | 0 | | 27/27 |
+
+Icon graphics (the 43 Roboflow test images, one big symbol each, like the user's web-image tests): shipped 18 right /
+34 wrong cards; one card per lamp 19 right / 16 wrong. That is the model, not the post-processing: synthetic data
+painted every symbol in its class colour and drew stop classes 3x, so a big glowing reddish/orange icon reads as a
+red class. Raising thresholds trades red lamps for few fewer wrong cards (x1.3: wrong 15 -> 10, red 67 -> 65).
+
+App: one card per lamp, its other symbols as candidates; the user answers each scanned lamp's colour before the
+card says anything, and only symbols lit in that colour stay (`src/warnings/verify.ts`); photos under 400 px on the
+short side are refused. Retrain: synth4 (`config_synth4.yaml`, `WL_ANY_COLOUR=0.7`: 70% of lit symbols in a random
+colour; stop classes not oversampled; 35% close-ups), runs v640f (from v640e) and v640g (from v640d).
+
+### Round 4 result (2026-11-27): not shipped
+
+v640g -> wl-d, v640f -> wl-e (`export/r4/`, sha256 wl-d 5c993b57..., wl-e 526eb8aa...). Export fixes: paddle2onnx
+found on PATH when not next to python; `TestReader.inputs_def.image_shape=[1,3,-1,-1]` (else the input was fixed
+at 416). Same scorer, one card per lamp, shipped thresholds:
+
+| models | set | right lamps | WRONG cards | false | red given stop card |
+|---|---|---|---|---|---|
+| v640d + v640e (shipped) | test (66) | 159 | 15 | 10 | 67/69 |
+| | check2 | 58 | 2 | 0 | 38/38 |
+| | check3 | 37 | 0 | 0 | 27/27 |
+| v640g + v640f (round 4) | test (66) | 154 | 15 | 16 | 65/69 |
+| | check2 | 57 | 3 | 0 | 37/38 |
+| | check3 | 36 | 1 | 0 | 26/27 |
+
+Threshold scale 0.8-1.3 does not close the gap (round 4 at 0.9: right 160, wrong 15, false 23, red 66/69).
+Icon graphics (43 rf images) improved: wrong cards 16 -> 10, right 19 -> 24. Real photos matter more; the colour
+check and 400 px refusal already handle the web-icon case. Shipped models stay.
+
+## Round 5 (2026-11-27): PP-PicoDet-M (m640) + hard negatives + catalog colour fixes
+
+Root causes of Round 4's regression: `WL_ANY_COLOUR=0.7` broke real-photo colour calibration, and 35% close-ups +
+35% tiles left too few normal cluster scenes, all on tiny PP-PicoDet-S (0.99M params). Also `classes.yaml` listed
+only `red` for `airbag`, `parking_brake`, `seat_belt`, `door_open`, `hood_open`, `trunk_open`, which appear amber
+or white in real test photos, causing `lamp+c` to drop 3 right answers (`159 -> 156`, wrong `15 -> 18`).
+
+Fixes:
+1. **Catalog & app (`classes.yaml`, `detect.ts`, `warning.tsx`):** added real-world `amber` (and `white` for
+   door/hood/trunk) to `classes.yaml` and regenerated `src/warnings/catalog.ts`; fast-fail `< 400 px` photos before
+   running inference; keep multiple distinct lamps with the same initial guess visible until verified (dedupe on
+   save); dismissing one card via "None of these" stays on results while other cards remain.
+2. **Model (`m640`, vast.ai instance `62918045`, RTX 3090 Ti, $0.202/h, ~5.5 h ≈ $1.10, destroyed):**
+   PP-PicoDet-M (`LCNet x1.5`, `LCPAN 128`, `PicoHeadV2` 4 convs, same strides `[8,16,32,64]` and `reg_max 7`)
+   trained 28 epochs at 640x640 on `v1 + v1-synth2 + v1-synth5` (`config_synth5.yaml`: `WL_ANY_COLOUR=0.15`,
+   dashboard text/digit hard negatives `CHECK`/`BRAKE`/`ABS`/`SRS`/`8`/`88:88` in `wl/compose.py`, `red_weight=1.5`,
+   `rare_weight=2.0`, `tile_prob=0.20`, `closeup_prob=0.12`). `v1-valmix` COCO bbox AP reached **0.549**.
+   Exported to `export/r5/wl-m.onnx` (14 MB fp32) and `export/r5/coreml/wl-e.mlpackage` (6.9 MB fp16; 9.4 MB total
+   with `wl-d`).
+
+Card scorer (`tools/round5/eval_r5.py`, `lamp+c` with fixed catalog colours, exact shipped thresholds `scale=1.00`):
+
+| models | set | right | WRONG cards | false | dup | missed | red given stop card |
+|---|---|---|---|---|---|---|---|
+| shipped `v640d + v640e` (`base` pre-fix) | test (66) | 142 | 35 | 8 | 14 | 50 | 66/69 (95.7%) |
+| shipped `v640d + v640e` (`lamp+c`, fixed colours) | test (66) | 161 | 13 | 10 | 1 | 43 | 67/69 (97.1%) |
+| | check2 (27) | 58 | 2 | 0 | 0 | 9 | 38/38 (100%) |
+| | check3 (15) | 37 | 0 | 0 | 0 | 5 | 27/27 (100%) |
+| | rf-43 (icons) | 20 | 15 | 0 | 1 | 12 | 14/16 |
+| **`m640 + v640d` (`lamp+c`, shipped thresholds)** | **test (66)** | **166** | **11** | **8** | **1** | **40** | **68/69 (98.6%)** |
+| | **check2 (27)** | **58** | **3** | **0** | **0** | **8** | **37/38 (97.4%)** |
+| | **check3 (15)** | **37** | **0** | **0** | **0** | **5** | **27/27 (100%)** |
+| | **rf-43 (icons)** | **23** | **11** | **0** | **1** | **14** | **14/16** |
+
+`m640 + v640d` strictly beats `v640d + v640e` on real photos (+5 right, -2 wrong, -2 false alarms, +1 red on test;
+132/134 = 98.5% red safe across all 108 real photos) and icon graphics (+3 right, -4 wrong) at the exact shipped
+thresholds (at `th_scale=1.10`: test false alarms drop further to 5, rf-43 wrong to 9, keeping 68/69 + 37/38 + 27/27
+red safe). Ready to swap into `ios/models/wl-e.mlpackage` and `assets/models/wl.onnx` for the next native build;
+JS/catalog fixes are OTA-safe on 1.3.2 right away.

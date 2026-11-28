@@ -1,23 +1,33 @@
 // On-device warning-light detector: the frozen reading policy of ml/warning-lights/wl/policy.py.
 // Views per model: the photo at each of model.json `sizes`, the photo centred on a 2.5x canvas, and windows
-// around red blobs; all fused by mean, then red priority, then per-class thresholds.
+// around red blobs; all fused by mean, grouped into lamps (every symbol scored at one place), and a lamp is shown
+// when its best symbol clears that symbol's threshold. The other symbols on the lamp are its candidates: the
+// result card asks the lamp's colour and offers them, so the user confirms what the detector read.
 //
 // The native runtime is required lazily (like src/documents/photos.ts): a binary built before it shipped has no
 // native module, and an OTA must not crash that build. `canDetect` lets screens hide the camera path.
 
-import { cropWindows, fuse, redPriority, uncrop, type Pred, type Rect } from "./postprocess";
+import { cropWindows, fuse, lamps, uncrop, type Lamp, type Pred, type Rect } from "./postprocess";
 import { maskBlobs } from "./blobs";
 import { base64Bytes, viewFeeds, type Image, type View } from "./pixels";
 import { WARNING_CAMERA, WARNING_WARMUP_TESTING } from "./flag";
 import { WlDetector, type NativeView, type NativeViewResult } from "../../modules/wl-detector";
 import meta from "./model.json";
 
-export type Detection = { symbol: string; score: number; box: [number, number, number, number] };
+/** `cands`: every symbol scored on this lamp, best first (the first is `symbol`), for the colour check and the
+ * "or is it…" choices. */
+export type Detection = { symbol: string; score: number; box: [number, number, number, number]; cands: { symbol: string; score: number }[] };
 /** `width`/`height`: the photo as read (pixels), so a screen can crop a detection square from it. */
 export type DetectResult =
   | { status: "found"; detections: Detection[]; width: number; height: number }
   | { status: "unsure" }
+  /** The photo is too small to read lamps from (a thumbnail or a screenshot of one). */
+  | { status: "small" }
   | { status: "unavailable" };
+
+/** Photos whose short side is under this many pixels are not read: lamps in them are a few pixels across and
+ * the detector's guesses there are noise (a 236x157 web thumbnail gave five confident wrong cards). */
+export const MIN_PHOTO_SIDE = 400;
 export type Timing = Record<string, number>;
 
 type Ort = typeof import("onnxruntime-react-native");
@@ -204,15 +214,17 @@ export async function photoViews(img: Image, opts: ReadOpts = {}): Promise<Pred[
   return [...full.flat(), ...crops];
 }
 
-const fuseViews = (views: Pred[][]) =>
-  redPriority(fuse(views, undefined, meta.fusion.iou, meta.fusion.min_score), meta.red_priority.iou, meta.red_priority.ratio);
+const fuseViews = (views: Pred[][]): Lamp[] => lamps(fuse(views, undefined, meta.fusion.iou, meta.fusion.min_score), meta.lamps.iou);
 
-/** All fused predictions before thresholds (for the dev screen and the parity check). */
+/** One prediction per lamp, its best symbol, before thresholds: what a card would name. */
+export const lampTops = (ls: Lamp[]): Pred[] => ls.map((l) => ({ cls: l.cands[0].cls, score: l.cands[0].score, box: l.box }));
+
+/** One prediction per lamp before thresholds (for the dev screen and the parity check). */
 export async function readPhoto(img: Image, opts: ReadOpts = {}): Promise<Pred[]> {
   const t = opts.timing ?? {};
   const views = await photoViews(img, { ...opts, timing: t });
   const t0 = Date.now();
-  const fused = fuseViews(views);
+  const fused = lampTops(fuseViews(views));
   t.fuse = Date.now() - t0;
   return fused;
 }
@@ -223,6 +235,8 @@ export type UriOpts = ReadOpts & {
   engine?: Engine;
   /** Core ML compute units for the native engine: all | ane | gpu | cpu. */
   units?: string;
+  /** Skip inference and return empty views when the photo's short side is under this many pixels. */
+  minSide?: number;
 };
 
 export function nativeAvailable(): boolean {
@@ -245,6 +259,7 @@ async function photoViewsNative(uri: string, opts: UriOpts): Promise<{ width: nu
   lap("decode");
   try {
     const { width: w, height: h } = ph;
+    if (opts.minSide && Math.min(w, h) < opts.minSide) return { width: w, height: h, views: [] };
     const minScore = meta.fusion.min_score;
     const pad = meta.preprocess.pad;
     const z = meta.zoom_out;
@@ -339,8 +354,8 @@ export function warmUpAtLaunch(delayMs = 4000): void {
   setTimeout(() => void warmUpDetector(), delayMs);
 }
 
-/** Photo file -> fused predictions (before thresholds) and the photo size they are in. */
-export async function readPhotoUri(uri: string, opts: UriOpts = {}): Promise<{ width: number; height: number; preds: Pred[] }> {
+/** Photo file -> lamps and one prediction per lamp (before thresholds), and the photo size they are in. */
+export async function readPhotoUri(uri: string, opts: UriOpts = {}): Promise<{ width: number; height: number; preds: Pred[]; lamps: Lamp[] }> {
   const t = opts.timing ?? {};
   const native = (opts.engine ?? (nativeAvailable() ? "native" : "ort")) === "native";
   let width: number;
@@ -354,26 +369,35 @@ export async function readPhotoUri(uri: string, opts: UriOpts = {}): Promise<{ w
     const img = await loadImage(uri);
     t.decode = Date.now() - t0;
     ({ width, height } = img);
+    if (opts.minSide && Math.min(width, height) < opts.minSide) return { width, height, preds: [], lamps: [] };
     views = await photoViews(img, { ...opts, timing: t });
   }
   const t0 = Date.now();
-  const preds = fuseViews(views);
+  const ls = views.length ? fuseViews(views) : [];
   t.fuse = Date.now() - t0;
-  return { width, height, preds };
+  return { width, height, preds: lampTops(ls), lamps: ls };
+}
+
+/** Lamps -> detections: a lamp is shown when its best symbol clears that symbol's threshold. */
+export function toDetections(ls: Lamp[], width: number, height: number): Detection[] {
+  const th = meta.thresholds as Record<string, number>;
+  const name = (cls: number) => meta.classes[cls];
+  return ls
+    .filter((l) => l.cands[0].score >= th[name(l.cands[0].cls)])
+    .map((l) => ({
+      symbol: name(l.cands[0].cls),
+      score: l.cands[0].score,
+      box: [l.box[0] / width, l.box[1] / height, l.box[2] / width, l.box[3] / height] as Detection["box"],
+      cands: l.cands.map((c) => ({ symbol: name(c.cls), score: c.score })),
+    }));
 }
 
 export async function detect(photoUri: string, opts: { force?: boolean; timing?: Timing } = {}): Promise<DetectResult> {
   if (!canDetect(opts.force)) return { status: "unavailable" };
   try {
-    const { width, height, preds } = await readPhotoUri(photoUri, { timing: opts.timing });
-    const th = meta.thresholds as Record<string, number>;
-    const dets = preds
-      .filter((p) => p.score >= th[meta.classes[p.cls]])
-      .map((p) => ({
-        symbol: meta.classes[p.cls],
-        score: p.score,
-        box: [p.box[0] / width, p.box[1] / height, p.box[2] / width, p.box[3] / height] as Detection["box"],
-      }));
+    const { width, height, lamps: ls } = await readPhotoUri(photoUri, { timing: opts.timing, minSide: MIN_PHOTO_SIDE });
+    if (Math.min(width, height) < MIN_PHOTO_SIDE) return { status: "small" };
+    const dets = toDetections(ls, width, height);
     return dets.length ? { status: "found", detections: dets, width, height } : { status: "unsure" };
   } catch {
     return { status: "unavailable" };

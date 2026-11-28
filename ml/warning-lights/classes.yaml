@@ -191,7 +191,7 @@ symbols:
   - id: airbag
     names_seen: [SRS warning light, Airbag warning light, Airbag Readiness Light, Fault in airbag or belt tensioner system, SRS-Airbag]
     severity: soon
-    colours: [red]
+    colours: [red, amber]
     colour_decides: false
     flashing_question: false
     flip_safe: false
@@ -334,7 +334,7 @@ symbols:
   - id: parking_brake
     names_seen: [Parking brake indicator, Electric Parking Brake Light, Electronic parking brake]
     severity: info
-    colours: [red]
+    colours: [red, amber]
     colour_decides: false
     flashing_question: false
     flip_safe: false
@@ -347,7 +347,7 @@ symbols:
   - id: seat_belt
     names_seen: [Seat belt reminder light, Seat belt warning light, Fasten Seatbelt, Fasten seat belt, Seatbelt, Seat belt buckles]
     severity: info
-    colours: [red]
+    colours: [red, amber]
     colour_decides: false
     flashing_question: false
     flip_safe: false
@@ -550,7 +550,7 @@ symbols:
   - id: door_open
     names_seen: [Door Ajar, Door Ajar Light, Door Ajar Warning Light, Door open indicator, Doors]
     severity: info
-    colours: [red]
+    colours: [red, amber, white]
     colour_decides: false
     flashing_question: false
     flip_safe: true
@@ -564,7 +564,7 @@ symbols:
   - id: hood_open
     names_seen: [Hood Ajar, Hood open indicator]
     severity: info
-    colours: [red]
+    colours: [red, amber, white]
     colour_decides: false
     flashing_question: false
     flip_safe: false
@@ -576,7 +576,7 @@ symbols:
   - id: trunk_open
     names_seen: [Tailgate Ajar, Tailgate Open Warning Light, Trunk open indicator]
     severity: info
-    colours: [red]
+    colours: [red, amber, white]
     colour_decides: false
     flashing_question: false
     flip_safe: false

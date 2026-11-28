@@ -7,6 +7,7 @@ scores [1, HW, C] (already sigmoid and task-aligned) then regression [1, HW, 4 x
 """
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -97,8 +98,9 @@ def export(run_dir: Path, config: Path, pd: Path, out: Path) -> Path:
     tmp = out.parent / f"_pd_{run_dir.name}"
     subprocess.run([sys.executable, "tools/export_model.py", "-c", str(config), "-o", "use_gpu=false",
                     f"weights={run_dir / 'model' / 'best_model.pdparams'}", "export.post_process=False",
-                    "export.nms=False", "--output_dir", str(tmp)], cwd=pd, check=True)
+                    "export.nms=False", "TestReader.inputs_def.image_shape=[1,3,-1,-1]", "--output_dir", str(tmp)], cwd=pd, check=True)
     m = next(tmp.rglob("model.pdmodel")).parent
-    subprocess.run([Path(sys.executable).parent / "paddle2onnx", "--model_dir", str(m), "--model_filename", "model.pdmodel",
+    p2o = Path(sys.executable).parent / "paddle2onnx"
+    subprocess.run([str(p2o) if p2o.exists() else (shutil.which("paddle2onnx") or "paddle2onnx"), "--model_dir", str(m), "--model_filename", "model.pdmodel",
                     "--params_filename", "model.pdiparams", "--save_file", str(out), "--opset_version", "13"], check=True)
     return out

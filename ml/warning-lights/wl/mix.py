@@ -26,6 +26,14 @@ RUNS = {
     # to keep an epoch near 29k images.
     "v640d": ["v1", "v1-synth2", "v1-synth3"],
     "v640e": ["v1", "v1-synth2", "v1-synth3"],  # v1 without the autocare Parking images
+    # 2026-11-26 (round 4): synth3 out, synth4 in: 70% of lit symbols in a random colour (the app asks the user
+    # the colour, the detector reads the shape), no 3x oversampling of stop classes, 35% full-frame close-ups.
+    # v640f fine-tunes v640e, v640g fine-tunes v640d (the shipped ensemble's two members).
+    "v640f": ["v1", "v1-synth2", "v1-synth4"],
+    "v640g": ["v1", "v1-synth2", "v1-synth4"],
+    # 2026-11-27 (round 5): PP-PicoDet-M at 640 on v1 + synth2 + synth5 (modest 15% colour randomisation,
+    # dashboard text/digit hard negatives, 1.5x red / 2x rare weights, 12% close-ups, 20% tiles).
+    "m640": ["v1", "v1-synth2", "v1-synth5"],
 }
 
 

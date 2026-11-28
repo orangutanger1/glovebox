@@ -48,3 +48,19 @@ def red_priority(preds: list, catalog, iou: float = 0.5, ratio: float = 0.5) -> 
                 continue
             out.append(p)
     return out
+
+
+def lamps(preds: list, iou: float = 0.3) -> list[dict]:
+    """Fused predictions of every class -> lamps (round 4, replaces red_priority in the policy): greedy by score,
+    a box joins the lamp whose best box it overlaps (IoU >= iou); a lamp keeps each class's best score.
+    Returns [{image_id, bbox, cands: [(category_id, score), ...] best first}]. Mirrors src/warnings/postprocess.ts."""
+    out: list[dict] = []
+    for p in sorted(preds, key=lambda q: -q["score"]):
+        for L in out:
+            if L["image_id"] == p["image_id"] and _iou(p["bbox"], L["bbox"]) >= iou:
+                if all(c != p["category_id"] for c, _ in L["cands"]):
+                    L["cands"].append((p["category_id"], p["score"]))
+                break
+        else:
+            out.append({"image_id": p["image_id"], "bbox": list(p["bbox"]), "cands": [(p["category_id"], p["score"])]})
+    return out
