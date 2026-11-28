@@ -795,3 +795,11 @@ document, build the widget before document photos.
 - **Settings → Look** opens the `/look` screen (title "Choose a look", a Cancel) instead of the text alert. Both looks are previewed with a picture of their own garage (demo cars, `assets/look/`); the launch prompt uses the same pictures.
 - **Events:** `settings_action {action: "look"}` on opening it; a switch from Settings logs `theme_changed {source: "settings"}` (was no `source`). The launch prompt's `look_prompt_*` events don't fire from Settings.
 - **Funnel effect:** none expected; post-purchase Settings only. Look switches from Settings may rise now that the previews show the screens.
+
+### 2026-11-27 — OTA `01a2204f` (runtime 1.3.2, production): warning-light scanner fixes (one card per lamp, colour check, 400 px guard)
+
+- **One card per lamp (`lamps` replaces `redPriority`):** overlapping class detections at the same physical lamp merge into one card with its candidate list instead of producing duplicate/conflicting cards or overwriting amber lamps with red look-alikes.
+- **Colour verification:** every scanned card shows the photo crop and asks its lit colour (red / yellow or amber / green, blue or white) before revealing meaning, urgency, or To-do; close look-alikes are offered under "Or is it one of these?", and "None of these" dismisses only that card while other cards remain. Fixed real-world `colours` in `classes.yaml` (`airbag`, `parking_brake`, `seat_belt`, `door_open`, `hood_open`, `trunk_open`).
+- **Small-photo guard:** photos under `400 px` on the short side fail fast ("Photo too small to read") before running inference.
+- **New events:** `warning_scan_checked {detected, shown, colour, matched, changed}`, `warning_scan_switched {detected, to}`, `warning_scan_rejected {detected, colour}`; `warning_scan_result` gains `small: true` on refused small photos.
+- **Funnel effect:** none expected (vehicle-screen feature only). Watch `warning_scan_checked` (`changed: true`) and `warning_scan_rejected` for live detector accuracy.
