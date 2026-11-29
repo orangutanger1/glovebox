@@ -67,6 +67,10 @@ final class WlEngine {
     try fm.createDirectory(at: support, withIntermediateDirectories: true)
     let dest = support.appendingPathComponent("\(name)-\(WlEngine.modelVersion).mlmodelc", isDirectory: true)
     if fm.fileExists(atPath: dest.path) { return dest }
+    // models compiled under an older modelVersion are dead weight after an upgrade
+    for old in (try? fm.contentsOfDirectory(atPath: support.path)) ?? [] where old.hasPrefix("\(name)-") && old != dest.lastPathComponent {
+      try? fm.removeItem(at: support.appendingPathComponent(old, isDirectory: true))
+    }
     guard let src = Bundle.main.url(forResource: name, withExtension: "mlp")
       ?? Bundle(for: WlEngine.self).url(forResource: name, withExtension: "mlp") else {
       throw WlError("model \(name).mlp is not in the app bundle")
