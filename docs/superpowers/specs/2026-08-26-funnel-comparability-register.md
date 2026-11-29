@@ -803,3 +803,10 @@ document, build the widget before document photos.
 - **Small-photo guard:** photos under `400 px` on the short side fail fast ("Photo too small to read") before running inference.
 - **New events:** `warning_scan_checked {detected, shown, colour, matched, changed}`, `warning_scan_switched {detected, to}`, `warning_scan_rejected {detected, colour}`; `warning_scan_result` gains `small: true` on refused small photos.
 - **Funnel effect:** none expected (vehicle-screen feature only). Watch `warning_scan_checked` (`changed: true`) and `warning_scan_rejected` for live detector accuracy.
+
+### 2026-11-28 — OTA `01a224a7` (runtime 1.3.2, production): same-day service records, higher odometer is the latest
+
+- **Due math (`dueDates`):** two records of one service on the same day tied on `performed_at` (all stored at noon), so insertion order chose the "last" one. An older 90,000 mi oil change logged after the real 95,454 one on the same date made the car read "454 mi over" straight after the service. Now a later day still wins; on the same day the higher odometer wins. History (`listRecords`) sorts the same way (`performed_at DESC, odometer DESC, rowid DESC`).
+- **Affects:** garage card, vehicle screen, widget snapshot, reminders — anything built on `dueStates`/`dueDates`.
+- **Events:** none new.
+- **Funnel effect:** none expected (post-onboarding bug fix). Fixes-only: when 1.3.2.x / next version ships with only this, it goes in `NO_RELEASE`.

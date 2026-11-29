@@ -142,5 +142,17 @@
 		"dirty": false,
 		"message": "Settings: dated update log in What's new; look picker with real previews (39ba781)",
 		"at": "2026-11-27T05:02:10.139Z"
+	},
+	{
+		"updateId": "01a224a7-15f3-7800-b8d7-0debb76ff78d",
+		"group": "9b658586-d10a-41fe-bac7-fd9d013f37d8",
+		"platform": "ios",
+		"branch": "production",
+		"environment": "production",
+		"runtime": "1.3.2",
+		"commit": "6a6680b82cdfb8fd643e69a1f538bc4550f179d0",
+		"dirty": false,
+		"message": "Same-day service records: higher odometer counts as the latest (no false 'mi over' after logging) (6a6680b)",
+		"at": "2026-11-29T00:14:20.922Z"
 	}
 ]
