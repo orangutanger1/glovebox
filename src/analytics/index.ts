@@ -356,9 +356,32 @@ export function trackQuizAnswer(
  * dialog, so iOS records nothing and the reminder feature — the whole reason
  * the app is worth paying for — is silently off for them.
  */
-export function trackNotificationPermission(outcome: "granted" | "denied" | "deferred"): void {
-  track("notification_permission", { outcome });
+export function trackNotificationPermission(
+  outcome: NotificationPermissionOutcome,
+  context?: NotificationPermissionContext
+): void {
+  track("notification_permission", { outcome, ...context });
 }
+
+/**
+ * `unavailable`: the OS call itself failed, so there is no answer to report.
+ * Not a denial; the app works without notifications.
+ */
+export type NotificationPermissionOutcome = "granted" | "denied" | "deferred" | "unavailable";
+
+/**
+ * Where the ask happened and whether iOS showed its dialog for it.
+ *
+ * `prompted: false` is an outcome read from iOS rather than given on this tap:
+ * permission was already granted, or iOS holds a denial it will not ask about
+ * again. Those used to send nothing, so an install that had already decided
+ * looked like one that never reached the ask. Events before this field have no
+ * `source` and all came from onboarding, prompted or not recorded.
+ */
+export type NotificationPermissionContext = {
+  source: "onboarding" | "settings";
+  prompted?: boolean;
+};
 
 /**
  * A moment in the vehicle form, with no trace of what was typed.

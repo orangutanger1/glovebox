@@ -52,6 +52,12 @@ export async function canAskPermission(): Promise<boolean> {
   return status !== "granted" && canAskAgain;
 }
 
+/** What iOS holds right now, read without asking anything. */
+export async function permissionState(): Promise<ReminderStatus["permission"]> {
+  const { status } = await Notifications.getPermissionsAsync();
+  return status === "granted" || status === "denied" ? status : "undetermined";
+}
+
 /**
  * The rebuild in progress, if any. Each call queues behind the previous one.
  *

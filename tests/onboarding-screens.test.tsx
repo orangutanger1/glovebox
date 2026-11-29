@@ -126,6 +126,7 @@ import OnboardingWorry from "../app/onboarding/worry";
 import OnboardingCost from "../app/onboarding/cost";
 import OnboardingCompare from "../app/onboarding/compare";
 import OnboardingNotify from "../app/onboarding/notify";
+import * as analyticsModule from "../src/analytics";
 import OnboardingPaywall from "../app/onboarding/paywall";
 import OnboardingOffer from "../app/onboarding/offer";
 import Subscribed from "../app/subscribed";
@@ -1027,6 +1028,50 @@ test("a permission iOS will not re-ask is not asked for, and does not block the 
     status: "granted",
     canAskAgain: false,
   });
+});
+
+/** The reminder event this tap sent, read off the real helper. */
+async function reminderEvents(
+  permissions: { status: string; canAskAgain: boolean } | Error,
+  request?: { status: string },
+): Promise<unknown[][]> {
+  const { requestPermissionsAsync, getPermissionsAsync } = notifications();
+  const car = createVehicle({ name: "2016 Subaru Outback", year: 2016, odometer: 112000 });
+  setOnboardingVehicleId(car.id);
+  if (permissions instanceof Error) getPermissionsAsync.mockRejectedValue(permissions);
+  else getPermissionsAsync.mockResolvedValue(permissions);
+  if (request) requestPermissionsAsync.mockResolvedValueOnce(request);
+  const spy = jest.spyOn(analyticsModule, "trackNotificationPermission");
+  try {
+    await pressAndSettle(render(OnboardingNotify), "Turn on reminders");
+    expect(navigated).toContain("/onboarding/drive");
+    return spy.mock.calls;
+  } finally {
+    spy.mockRestore();
+    getPermissionsAsync.mockResolvedValue({ status: "granted", canAskAgain: false });
+  }
+}
+
+test("every reminder tap sends one outcome, prompted or read from iOS", async () => {
+  // The dialog was shown and answered.
+  expect(await reminderEvents({ status: "undetermined", canAskAgain: true }, { status: "granted" })).toEqual([
+    ["granted", { source: "onboarding", prompted: true }],
+  ]);
+  expect(await reminderEvents({ status: "undetermined", canAskAgain: true }, { status: "denied" })).toEqual([
+    ["denied", { source: "onboarding", prompted: true }],
+  ]);
+  // Decided before this tap: these used to send nothing at all, so an install
+  // that had already said yes looked like one that never reached the ask.
+  expect(await reminderEvents({ status: "granted", canAskAgain: false })).toEqual([
+    ["granted", { source: "onboarding", prompted: false }],
+  ]);
+  expect(await reminderEvents({ status: "denied", canAskAgain: false })).toEqual([
+    ["denied", { source: "onboarding", prompted: false }],
+  ]);
+  // iOS itself failed: not an answer, but not silence either.
+  expect(await reminderEvents(new Error("no notifications module"))).toEqual([
+    ["unavailable", { source: "onboarding" }],
+  ]);
 });
 
 // The body-style step was cut on 2026-08-29. Nothing downstream read

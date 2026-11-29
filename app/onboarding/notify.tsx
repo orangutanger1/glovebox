@@ -12,7 +12,13 @@ import { formatDate, formatDueIn, getLanguage, t } from "../../src/i18n";
 import { getDistanceUnit } from "../../src/units";
 import { serviceName } from "../../src/schedule/names";
 import { planBadge, planItemLine, planRowStatus } from "../../src/onboarding/plan";
-import { canAskPermission, reminderStatus, requestPermission, rescheduleAll } from "../../src/notify";
+import {
+  canAskPermission,
+  permissionState,
+  reminderStatus,
+  requestPermission,
+  rescheduleAll,
+} from "../../src/notify";
 import { nextDueDate } from "../../src/notify/collect";
 import { trackNotificationPermission } from "../../src/analytics";
 import { OnboardingScreen } from "../../src/onboarding/Screen";
@@ -127,13 +133,20 @@ export default function OnboardingNotify() {
   async function onRemindMe() {
     if (busy) return;
     setBusy(true);
+    // One event per tap: a reschedule that throws after the answer is known
+    // must not add an `unavailable` on top of it.
+    let reported = false;
     try {
       // Asked of iOS immediately before the request, so the alert appears on
       // this tap or the system has already refused to show one.
       if (await canAskPermission()) {
         const isGranted = await requestPermission();
         setGranted(isGranted);
-        trackNotificationPermission(isGranted ? "granted" : "denied");
+        trackNotificationPermission(isGranted ? "granted" : "denied", {
+          source: "onboarding",
+          prompted: true,
+        });
+        reported = true;
         // The service the quiz already logged has a due date; without this it
         // gets no notification until some later cold start, because the launch
         // that scheduled reminders ran before permission existed.
@@ -142,11 +155,18 @@ export default function OnboardingNotify() {
         // Already granted, or hard-denied in a way no prompt can revisit. Both
         // are outcomes the funnel has to see, and neither is a decision made
         // here, so reminders are simply rebuilt against whatever iOS allows.
+        const state = await permissionState();
+        trackNotificationPermission(state === "granted" ? "granted" : "denied", {
+          source: "onboarding",
+          prompted: false,
+        });
+        reported = true;
         await rescheduleAll();
       }
     } catch {
       // Unavailable, which is not a denial and is not the user's answer
       // either. The app works without notifications.
+      if (!reported) trackNotificationPermission("unavailable", { source: "onboarding" });
     } finally {
       // Released before we leave, because this screen stays mounted after we
       // do: the next question is pushed on top of it, so a Back from there

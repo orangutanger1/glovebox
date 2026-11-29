@@ -24,7 +24,7 @@ same thing, **the shipped name stays** and the mapping is recorded here.
 | `onboarding_step_blocked` | A greyed-out Continue is tapped | `route`, `reason` |
 | `quiz_answered` | A quiz question is answered | `route`, `answer_*`, `answer_*_count` |
 | `vehicle_entry` | Vehicle/odometer field focused or skipped | `field`, `event` |
-| `notification_permission` | The reminder ask resolves | `outcome` |
+| `notification_permission` | The reminder ask resolves (onboarding notify screen, or the Settings reminders row) | `outcome` = `granted` \| `denied` \| `unavailable` \| `deferred`; `source` = `onboarding` \| `settings`; `prompted` = whether iOS showed its dialog on that tap (false = already decided). Events before 2026-11-28 have no `source` and are all onboarding. |
 | `paywall_shown` | The paywall route is reached | — |
 | `paywall_presented` | The RevenueCat sheet actually appeared | On the onboarding paywall, `paywall_preview` = `preview` arm only: `preview` = `dated` \| `undated` \| `none`, whether the plan preview's open row carried a due date |
 | `paywall_closed` | The sheet was dismissed | — |

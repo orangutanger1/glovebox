@@ -372,6 +372,14 @@ test("the notification outcome is the whole event", () => {
   });
 });
 
+test("the notification event names where it was asked and whether iOS asked", () => {
+  load("phc_test").trackNotificationPermission("granted", { source: "settings", prompted: false });
+  expect(onlyEvent()).toEqual({
+    event: "notification_permission",
+    properties: { outcome: "granted", source: "settings", prompted: false },
+  });
+});
+
 test("a vehicle entry event carries the field and what happened, never a value", () => {
   const analytics = load("phc_test");
   analytics.trackVehicleEntry("make", "focused");

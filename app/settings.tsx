@@ -19,9 +19,15 @@ import { distanceUnitLabel, formatDistance } from "../src/units/format";
 import { exportAndShare } from "../src/export/share";
 import { restore, presentPaywall, presentCustomerCenter } from "../src/purchases";
 import { useIsPro } from "../src/purchases/useIsPro";
-import { requestPermission, rescheduleAll, reminderStatus, type ReminderStatus } from "../src/notify";
+import {
+  canAskPermission,
+  requestPermission,
+  rescheduleAll,
+  reminderStatus,
+  type ReminderStatus,
+} from "../src/notify";
 import { resetOnboarding } from "../src/onboarding";
-import { track } from "../src/analytics";
+import { track, trackNotificationPermission } from "../src/analytics";
 import { isRedesign } from "../src/design/theme";
 import { latestRelease } from "../src/whatsnew";
 import { LOOK_FROM_SETTINGS_HREF, whatsNewHref } from "../src/routes";
@@ -118,12 +124,27 @@ export default function Settings() {
     if (reminders?.permission === "denied") {
       // Nothing else can be done in-app: once iOS has a hard denial recorded,
       // requestPermissionsAsync returns denied without ever prompting again.
+      trackNotificationPermission("denied", { source: "settings", prompted: false });
       Linking.openSettings().catch(() => setMsg(t("settings.reminders.openSettings")));
       return;
     }
 
+    // One event per tap, as in onboarding: a failed reschedule after the
+    // answer is known is not an `unavailable`.
+    let reported = false;
     try {
-      if (reminders?.permission === "granted" || (await requestPermission())) {
+      let isGranted = reminders?.permission === "granted";
+      if (isGranted) {
+        trackNotificationPermission("granted", { source: "settings", prompted: false });
+      } else {
+        // `reminders` can be null when its read failed, so whether a dialog
+        // will appear is asked of iOS rather than inferred from it.
+        const prompted = await canAskPermission();
+        isGranted = await requestPermission();
+        trackNotificationPermission(isGranted ? "granted" : "denied", { source: "settings", prompted });
+      }
+      reported = true;
+      if (isGranted) {
         await rescheduleAll();
         await refreshReminders();
         setMsg(t("settings.reminders.scheduled"));
@@ -132,6 +153,7 @@ export default function Settings() {
         setMsg(t("settings.reminders.denied"));
       }
     } catch {
+      if (!reported) trackNotificationPermission("unavailable", { source: "settings" });
       setMsg(t("settings.reminders.error"));
     }
   }
