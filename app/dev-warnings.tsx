@@ -86,7 +86,7 @@ async function runTestSet(cfg: Settings) {
     const times: number[] = [];
     const n = TESTSET.photos.length;
     if (!n) {
-      say("test set not in this build (bundle with WL_TESTSET=1)");
+      say("test set not in this build (preview EAS build with WL_TESTSET=1)");
       return;
     }
     for (let i = 0; i < n; i++) {
@@ -179,6 +179,8 @@ export default function DevWarnings() {
   const [, tick] = useState(0);
   const { nativeAvailable } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
   const hasNative = nativeAvailable();
+  const { TESTSET } = require("../assets/warnings-testset") as typeof import("../assets/warnings-testset");
+  const photos = TESTSET.photos.length;
   const [units, setUnits] = useState("all");
   useEffect(() => {
     const f = () => tick((n) => n + 1);
@@ -186,6 +188,7 @@ export default function DevWarnings() {
     return () => void listeners.delete(f);
   }, []);
   const { busy, progress, log } = job;
+  const off = busy || !hasNative;
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 64, gap: 12 }}>
@@ -196,12 +199,12 @@ export default function DevWarnings() {
         <Text>No native detector in this build.</Text>
       )}
       {[1, 5].map((n) => (
-        <Pressable key={n} disabled={busy} onPress={() => void run(n, { units })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
+        <Pressable key={n} disabled={off} onPress={() => void run(n, { units })} style={{ padding: 12, backgroundColor: off ? "#999" : "#2a6", borderRadius: 8 }}>
           <Text style={{ color: "white", textAlign: "center" }}>{`Pick photo, run ${n}x`}</Text>
         </Pressable>
       ))}
-      <Pressable disabled={busy} onPress={() => void runTestSet({ units })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#26a", borderRadius: 8 }}>
-        <Text style={{ color: "white", textAlign: "center" }}>Run test set (42 labelled photos)</Text>
+      <Pressable disabled={off || !photos} onPress={() => void runTestSet({ units })} style={{ padding: 12, backgroundColor: off || !photos ? "#999" : "#26a", borderRadius: 8 }}>
+        <Text style={{ color: "white", textAlign: "center" }}>{photos ? `Run test set (${photos} labelled photos)` : "Run test set (not in this build)"}</Text>
       </Pressable>
       {busy ? (
         <View style={{ gap: 8 }}>
