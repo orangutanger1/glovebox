@@ -1,7 +1,5 @@
 // The JS side of the native engine with a fake module: view list and order, the score floor (passed down and
 // re-applied for older binaries), photo-pixel mapping, warm-up once.
-jest.mock("../assets/models/wl.onnx", () => 1, { virtual: true });
-jest.mock("../assets/models/wl-blobs.onnx", () => 2, { virtual: true });
 const calls: { fn: string; arg?: unknown }[] = [];
 jest.mock("../modules/wl-detector", () => ({
   WlDetector: {

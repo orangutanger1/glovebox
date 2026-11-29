@@ -1,13 +1,9 @@
-// Default Expo Metro config, plus:
-// - .onnx as a bundled asset (warning-light detector models, src/warnings/detect.ts);
-// - assets/warnings-testset (~11 MB of test photos for the dev screen's on-phone gate run) only when the bundle is
-//   made with WL_TESTSET=1; store builds and OTAs get assets/warnings-testset-stub.ts, an empty set.
+// Default Expo Metro config, plus assets/warnings-testset (~11 MB of test photos for the dev screen's on-phone gate run) only when the bundle is
+// made with WL_TESTSET=1; store builds and OTAs get assets/warnings-testset-stub.ts, an empty set.
 const path = require("path");
 const { getDefaultConfig } = require("expo/metro-config");
 
 const config = getDefaultConfig(__dirname);
-config.resolver.assetExts.push("onnx");
-
 // Opt-in worker cap. Twelve default workers on an 8 GB WSL host get
 // `expo export --clear` (ship ota) OOM-killed (exit 137); METRO_MAX_WORKERS=2
 // exports fine. Unset, Metro keeps its default.

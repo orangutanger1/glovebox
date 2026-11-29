@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ScrollView, Text, Pressable, View, Switch } from "react-native";
+import { ScrollView, Text, Pressable, View } from "react-native";
 
 /**
  * Tester-only timing check for the warning-light detector (plan Task 7): pick a dashboard photo, run the
@@ -18,7 +18,7 @@ const say = (s: string) => {
   changed();
 };
 
-type Settings = { engine: "native" | "ort"; units: string; coreml: boolean; threads: number };
+type Settings = { units: string };
 
 async function run(times: number, cfg: Settings) {
   const picker = require("expo-image-picker") as typeof import("expo-image-picker");
@@ -28,7 +28,7 @@ async function run(times: number, cfg: Settings) {
   job.signal = { cancelled: false };
   job.progress = "loading…";
   changed();
-  const label = cfg.engine === "native" ? `Core ML ${cfg.units}` : `onnxruntime coreml=${cfg.coreml} threads=${cfg.threads}`;
+  const label = `Core ML ${cfg.units}`;
   try {
     const { readPhotoUri } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
     const meta = require("../src/warnings/model.json");
@@ -71,7 +71,7 @@ async function runTestSet(cfg: Settings) {
   job.signal = { cancelled: false };
   job.progress = "loading test photos…";
   changed();
-  const label = cfg.engine === "native" ? `Core ML ${cfg.units}` : `onnxruntime coreml=${cfg.coreml} threads=${cfg.threads}`;
+  const label = `Core ML ${cfg.units}`;
   try {
     const { Asset } = require("expo-asset") as typeof import("expo-asset");
     const { TESTSET, TESTSET_ASSETS } = require("../assets/warnings-testset") as typeof import("../assets/warnings-testset");
@@ -179,10 +179,7 @@ export default function DevWarnings() {
   const [, tick] = useState(0);
   const { nativeAvailable } = require("../src/warnings/detect") as typeof import("../src/warnings/detect");
   const hasNative = nativeAvailable();
-  const [engine, setEngine] = useState<"native" | "ort">(hasNative ? "native" : "ort");
   const [units, setUnits] = useState("all");
-  const [coreml, setCoreml] = useState(false);
-  const [threads, setThreads] = useState(2);
   useEffect(() => {
     const f = () => tick((n) => n + 1);
     listeners.add(f);
@@ -193,24 +190,17 @@ export default function DevWarnings() {
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 64, gap: 12 }}>
       <Text style={{ fontSize: 20, fontWeight: "600" }}>Warning-light detector timing</Text>
-      <Choice label="Engine" value={engine} options={hasNative ? ["native", "ort"] : ["ort"]} onChange={setEngine} disabled={busy} />
-      {engine === "native" ? (
+      {hasNative ? (
         <Choice label="Core ML units" value={units} options={["all", "ane", "gpu", "cpu"]} onChange={setUnits} disabled={busy} />
       ) : (
-        <>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Switch value={coreml} onValueChange={setCoreml} disabled={busy} />
-            <Text style={{ flex: 1 }}>onnxruntime Core ML provider</Text>
-          </View>
-          <Choice label="CPU threads" value={threads} options={[1, 2, 4, 6]} onChange={setThreads} disabled={busy} />
-        </>
+        <Text>No native detector in this build.</Text>
       )}
       {[1, 5].map((n) => (
-        <Pressable key={n} disabled={busy} onPress={() => void run(n, { engine, units, coreml, threads })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
+        <Pressable key={n} disabled={busy} onPress={() => void run(n, { units })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#2a6", borderRadius: 8 }}>
           <Text style={{ color: "white", textAlign: "center" }}>{`Pick photo, run ${n}x`}</Text>
         </Pressable>
       ))}
-      <Pressable disabled={busy} onPress={() => void runTestSet({ engine, units, coreml, threads })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#26a", borderRadius: 8 }}>
+      <Pressable disabled={busy} onPress={() => void runTestSet({ units })} style={{ padding: 12, backgroundColor: busy ? "#999" : "#26a", borderRadius: 8 }}>
         <Text style={{ color: "white", textAlign: "center" }}>Run test set (42 labelled photos)</Text>
       </Pressable>
       {busy ? (
