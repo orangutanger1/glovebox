@@ -85,6 +85,10 @@ async function runTestSet(cfg: Settings) {
     const misses: string[] = [];
     const times: number[] = [];
     const n = TESTSET.photos.length;
+    if (!n) {
+      say("test set not in this build (bundle with WL_TESTSET=1)");
+      return;
+    }
     for (let i = 0; i < n; i++) {
       if (job.signal?.cancelled) throw new Error("cancelled");
       const ph = TESTSET.photos[i];
@@ -133,6 +137,8 @@ async function runTestSet(cfg: Settings) {
 
 function Credits() {
   const [open, setOpen] = useState(false);
+  const { TESTSET } = require("../assets/warnings-testset") as typeof import("../assets/warnings-testset");
+  if (!TESTSET.photos.length) return null;
   if (!open) {
     return (
       <Pressable onPress={() => setOpen(true)}>
@@ -140,7 +146,6 @@ function Credits() {
       </Pressable>
     );
   }
-  const { TESTSET } = require("../assets/warnings-testset") as typeof import("../assets/warnings-testset");
   return (
     <View style={{ gap: 4 }}>
       {TESTSET.photos.map((p) => (
