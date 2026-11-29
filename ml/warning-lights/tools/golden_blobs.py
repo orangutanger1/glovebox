@@ -1,4 +1,7 @@
-"""Golden cases for the app's red-blob proposals (src/warnings/blobs.ts must reproduce wl.proposals.red_blobs).
+"""No longer used by the app (2026-11-28: Core ML only; the JS blobs/pixels code, its fixtures and assets/models/ are
+removed). Kept for reference.
+
+Golden cases for the app's red-blob proposals (src/warnings/blobs.ts must reproduce wl.proposals.red_blobs).
 
     .venv/bin/python -I tools/golden_blobs.py   # -> ../../tests/fixtures/warnings-blobs.json
 Crops of real test photos (small enough that red_blobs does not resize) plus a synthetic panel; pixels stored

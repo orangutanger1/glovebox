@@ -5,7 +5,7 @@
 //
 //   load(units)            compile (once, cached) and load both detectors; units: all | ane | gpu | cpu
 //   open(uri, maxSide)     decode a photo (ImageIO, EXIF-upright, at most maxSide px) -> handle
-//   blobs(handle)          red-blob boxes [x0, y0, x1, y1, ...] (Swift port of src/warnings/blobs.ts)
+//   blobs(handle)          red-blob boxes [x0, y0, x1, y1, ...] (Swift port of the JS redBlobs, removed 2026-11-28; source of truth ml/warning-lights/wl/proposals.py)
 //   run(handle, views)     each view through both detectors: per view {sx, sy, dets: [model][x0,y0,x1,y1,score,cls,...]}
 //                          in detector-input pixels (JS maps them back with sx, sy and the view rect)
 //   close(handle)

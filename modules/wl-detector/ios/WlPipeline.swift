@@ -1,7 +1,7 @@
 // Pure-Swift parts of the warning-light detector: view preparation, red-blob proposals, head decode and NMS.
 // Each mirrors a reference that tests already pin to the Python policy (ml/warning-lights/wl):
-//   prepareView    <- src/warnings/pixels.ts viewFeeds + tools/make_app_models.py pre_graph (OpenCV INTER_CUBIC)
-//   redBlobs       <- src/warnings/blobs.ts redBlobs (OpenCV 8-bit HSV, 31x31 box blur, dilate/close, 8-components)
+//   prepareView    <- ml/warning-lights/wl/export.py preprocess (was pixels.ts viewFeeds, removed 2026-11-28) (OpenCV INTER_CUBIC)
+//   redBlobs       <- ml/warning-lights/wl/proposals.py red_blobs (OpenCV 8-bit HSV, 31x31 box blur, dilate/close, 8-components)
 //   decodeHead/nms <- wl/export.py decode + multiclass_nms (Paddle MultiClassNMS)
 // No Apple-only frameworks here, so it can be unit-tested anywhere Swift runs.
 

@@ -1,4 +1,7 @@
-"""Check the app ONNX files (tools/make_app_models.py) against the Python reference on real photos:
+"""No longer used by the app (2026-11-28: Core ML only; the JS blobs/pixels code, its fixtures and assets/models/ are
+removed). Kept for reference.
+
+Check the app ONNX files (tools/make_app_models.py) against the Python reference on real photos:
 - detector-with-preparation vs export.preprocess + plain detector, for full views at each size, crops, zoom-out;
 - wl-blobs mask + connected components vs proposals.red_blobs.
   .venv/bin/python tools/check_app_models.py export/app photo.jpg [...]
