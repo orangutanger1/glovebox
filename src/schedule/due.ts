@@ -66,7 +66,7 @@ export function dueDates<R extends DueRecord>(
   const latest = new Map<string, R>();
   for (const r of records) {
     const seen = latest.get(r.service_type);
-    if (!seen || r.performed_at > seen.performed_at) latest.set(r.service_type, r);
+    if (!seen || isLater(r, seen)) latest.set(r.service_type, r);
   }
 
   const out: DueDate<R>[] = [];
@@ -77,4 +77,25 @@ export function dueDates<R extends DueRecord>(
     out.push({ type, dueAt: due.dueAt, dueOdometer: due.dueOdometer, last });
   }
   return out;
+}
+
+/**
+ * Whether `a` is a later service than `b`. A later day wins; on the same day
+ * the higher odometer does.
+ *
+ * Every record on a day is stored at noon local, so two on one day tie on
+ * `performed_at` and insertion order used to decide. An old 90,000 mi entry
+ * logged after the real 95,454 one on the same date became "the last oil
+ * change", and the car read 454 mi over straight after being serviced.
+ */
+function isLater(a: DueRecord, b: DueRecord): boolean {
+  const da = localDay(a.performed_at);
+  const db = localDay(b.performed_at);
+  if (da !== db) return da > db;
+  return (a.odometer ?? -Infinity) > (b.odometer ?? -Infinity);
+}
+
+function localDay(iso: string): number {
+  const d = new Date(iso);
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 }

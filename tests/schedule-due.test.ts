@@ -109,3 +109,34 @@ test("states come out in the order the types were first seen", () => {
   });
   expect(states.map((s) => s.type)).toEqual(["Wiper Blades", "Oil Change"]);
 });
+
+test("two records of one type on the same day: the higher odometer is the latest", () => {
+  // Oct 14 logged twice — an older 90,000 mi entry inserted after the real
+  // 95,454 one. Every record on a day is stored at noon, so performed_at ties
+  // and the insertion order used to decide: the car read 454 mi over a
+  // 95,000 due point straight after an oil change.
+  const records = [
+    { service_type: "Oil Change", performed_at: performedOn(2026, 9, 14), odometer: 90000 },
+    { service_type: "Oil Change", performed_at: performedOn(2026, 9, 14), odometer: 95454 },
+  ];
+  for (const order of [records, [...records].reverse()]) {
+    const [state] = dueStates({ records: order, intervals: INTERVALS, odometer: 95454, unit: "mi", now: NOW });
+    expect(state.last.odometer).toBe(95454);
+    expect(state.dueOdometer).toBe(100454);
+    expect(state.overBy).toBeUndefined();
+  }
+});
+
+test("a later day still wins over a higher odometer on an earlier day", () => {
+  const [state] = dueStates({
+    records: [
+      { service_type: "Oil Change", performed_at: performedOn(2026, 9, 1), odometer: 95000 },
+      { service_type: "Oil Change", performed_at: performedOn(2026, 9, 14), odometer: 90000 },
+    ],
+    intervals: INTERVALS,
+    odometer: 95454,
+    unit: "mi",
+    now: NOW,
+  });
+  expect(state.last.odometer).toBe(90000);
+});
