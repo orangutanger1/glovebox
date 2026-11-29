@@ -1,0 +1,5 @@
+{
+  "modelVersion": "wl-3-coreml-1",
+  "sha256": "40d7c8bd443d8bba4ae477d7196177145e68a46750c62b77f93f589578a756a2",
+  "note": "wl-d = v640d, wl-e = round-5 m640 (2026-11-27). Bump modelVersion in WlDetectorModule.swift and here whenever the .mlp files change; tests/wl-model-version.test.ts enforces it."
+}

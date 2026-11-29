@@ -31,7 +31,7 @@ struct ViewSpec: Record {
 final class WlEngine {
   static let shared = WlEngine()
   static let modelNames = ["wl-d", "wl-e"]
-  static let modelVersion = "wl-2-coreml-1"
+  static let modelVersion = "wl-3-coreml-1"
   static let numClasses = 40
   static let strides = [8, 16, 32, 64]
   static let batch = 16
