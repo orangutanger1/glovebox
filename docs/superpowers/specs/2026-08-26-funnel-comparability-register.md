@@ -810,3 +810,11 @@ document, build the widget before document photos.
 - **Affects:** garage card, vehicle screen, widget snapshot, reminders — anything built on `dueStates`/`dueDates`.
 - **Events:** none new.
 - **Funnel effect:** none expected (post-onboarding bug fix). Fixes-only: when 1.3.2.x / next version ships with only this, it goes in `NO_RELEASE`.
+- **Also carried (added 11-28):** exported from `d1ce62d`, one commit past the `6a6680b` in the message: OTA bundles resolve `assets/warnings-testset` to an empty stub (the 42 dev-screen test photos are no longer downloaded with updates) and the dev screen says so instead of scoring 0/0. Nothing user-facing.
+
+### Pending — 1.3.3 native build: app size trim (warning-light test photos and onnxruntime out)
+
+- **What:** the 42 test photos (~11 MB) ship only in bundles made with `WL_TESTSET=1`; the onnxruntime fallback is gone (`onnxruntime-react-native`, `wl.onnx`, `wl-blobs.onnx`, ~9.8 MB of models plus the static library). Core ML (`modules/wl-detector`) was already the engine on every iOS build since 11-13. Build 53 measured 125.6 MB install / 60.4 MB download (ASC, universal / iPhone); 1.3.1 (46) was 72.7 / 27.3. Expected ~80 MB install.
+- **Affects:** install size and download size only. Reader behaviour unchanged (same Core ML models, views, thresholds). A phone where Core ML fails to load now gets "unavailable" (the picker) instead of the older ONNX model.
+- **Also:** EAS iOS builds no longer pull the `onnxruntime-c` pod (its download host has had a bad certificate since ~11-20).
+- **Events:** none new. **Funnel effect:** none expected; a smaller download could only help store conversion on cellular. Fixes-only → `NO_RELEASE` 1.3.3.

@@ -52,7 +52,9 @@ export const RELEASES: readonly Release[] = [
 ];
 
 /** Versions shipped with fixes only: nothing to announce. */
-export const NO_RELEASE: readonly string[] = [];
+export const NO_RELEASE: readonly string[] = [
+  "1.3.3", // size trim: warning-light test photos and the onnxruntime fallback out of the app
+];
 
 /** Most items one screen shows when several releases were missed. */
 const MAX_ITEMS = 5;

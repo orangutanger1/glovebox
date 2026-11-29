@@ -1,4 +1,6 @@
-"""Build the on-device ONNX files the app ships (assets/models/), so every per-pixel step runs in onnxruntime's
+"""No longer used by the app (2026-11-28: Core ML only, assets/models/ removed); kept for reference.
+
+Build the on-device ONNX files the app shipped (assets/models/), so every per-pixel step runs in onnxruntime's
 native code instead of JavaScript (Hermes interprets JS; the JS port of these steps took ~30 s+ per photo on a phone).
 
 wl-{d,e}.onnx (app): the detector with its input preparation in front, one run per view.

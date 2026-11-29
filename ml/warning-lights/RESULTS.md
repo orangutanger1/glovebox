@@ -209,6 +209,8 @@ JPEG re-encode of crops and zoom canvas). 2.9 s/photo on this laptop's CPU; the 
 
 ### App pipeline parity (2026-11-12)
 
+> 2026-11-28: the app's onnxruntime path and `tools/warnings-parity.ts` / `warnings-phone-sim.ts` were removed (1.3.3 size trim); the app runs Core ML only. On-phone gate now = the dev screen's test-set run in a build bundled with `WL_TESTSET=1`.
+
 `src/warnings/detect.ts` (TypeScript, the same ONNX files) run in Node via `tools/warnings-parity.ts`
 (onnxruntime-node standing in for onnxruntime-react-native, jpeg-js decoding):
 
